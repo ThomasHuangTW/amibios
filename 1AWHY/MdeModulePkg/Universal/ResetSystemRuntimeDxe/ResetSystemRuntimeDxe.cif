@@ -1,0 +1,10 @@
+<component>
+	name = "ResetSystemRuntimeDxe"
+	category = ModulePart
+	LocalRoot = "MdeModulePkg\Universal\ResetSystemRuntimeDxe\"
+	RefName = "MdeModulePkg.Wrapper.ResetSystemRuntimeDxe"
+[INF]
+"ResetSystemRuntimeDxe.inf"
+[files]
+"ResetSystemRuntimeDxe.sdl"	
+<endComponent>

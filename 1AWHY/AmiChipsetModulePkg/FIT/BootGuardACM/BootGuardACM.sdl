@@ -1,0 +1,258 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#<AMI_FHDR_START>
+#
+# Name: BootGuardACM.sdl
+#
+# Description: SDL file for BootGuardACM
+#
+#<AMI_FHDR_END>
+#**********************************************************************
+
+TOKEN
+        Name  = "BOOT_GUARD_ACM_SUPPORT"
+        Value  = "1"
+        Help  = "Main switch to enable BOOT_GUARD_ACM_SUPPORT in Project"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+        Master = Yes
+End
+
+TOKEN
+        Name  = "BOOT_GUARD_ACM"
+        Value = "2"
+        Help  = "Must use the correct ACM binary for the matching CPUs, else platform will not behave as expected. You can check the Token AncACM to set value 0-3. For ES/Pre-Prod CPU set the token as 0-1, for QS/Prod CPU set the token as 2-3. Please be very careful when setting 3(The highest Level)."
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BOOT_GUARD_SPECIFICATION_VERSION"
+        Value = "11"
+        Help  = "The SkyLake, KabyLake and CoffeeLake project use BootGuard 1.0, please set to 10. The ConnonLake and IceLake project use Boot Guard 1.1, please set to 11."
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BOOTGUARD_SILICON_PACKAGES"
+        Value = "ClientOneSiliconPkg/SiPkg.dec"
+        Help  = "For each project please set correct SiPkg.dec for Intel FIT."
+        TokenType = Expression
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "BOOTGUARD_FVMAIN_NOTIFY_GUID"
+        Value = "gSiPolicyReadyPpiGuid"
+        Help  = "For each project please set proper Notify event Guid for verification of FvMain."
+        TokenType = Expression
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "FV_BOOT_GUARD_ACM_BASE"
+        Value  = "0xFFFC0000"
+        TokenType = Integer
+        TargetH = Yes
+        TargetFDF = Yes
+End
+
+TOKEN
+        Name  = "MODIFY_ACMSIZE_FILENAME"
+        Value = "v1.14.20_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.DBG_signed_256K.bin"
+        Help  = "This ACM bin is for ES CPU."
+        TokenType = Expression
+        TargetFDF = Yes
+        TargetMAK = Yes
+		Token = "BOOT_GUARD_ACM" "=" "0"
+End
+
+TOKEN
+        Name  = "MODIFY_ACMSIZE_FILENAME"
+        Value = "v1.14.20_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.DBG_signed_256K.bin"
+        Help  = "This ACM bin is for ES CPU."
+        TokenType = Expression
+        TargetFDF = Yes
+        TargetMAK = Yes
+		Token = "BOOT_GUARD_ACM" "=" "1"
+End
+
+TOKEN
+        Name  = "MODIFY_ACMSIZE_FILENAME"
+        Value = "v1.14.20_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.NPW_signed_256K.bin"
+        Help  = "This ACM bin is for QS CPU."
+        TokenType = Expression
+        TargetFDF = Yes
+        TargetMAK = Yes
+		Token = "BOOT_GUARD_ACM" "=" "2"		
+End
+
+TOKEN
+        Name  = "MODIFY_ACMSIZE_FILENAME"
+        Value = "v1.14.20_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.PW_signed_256K.bin"
+        Help  = "This ACM bin is for QS CPU."
+        TokenType = Expression
+        TargetFDF = Yes
+        TargetMAK = Yes
+		Token = "BOOT_GUARD_ACM" "=" "3"
+End
+
+TOKEN
+        Name  = "MODIFY_ACMSIZE"
+        Value = "262144"
+        Help  = "Set Boot Guard ACM FFS size. Please set size of 2^N >= actual ACM binary size"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes 
+End
+
+FFS_FILE
+        Name  = "AnCACM"
+        FD_AREA  = "FV_BB"
+        FILE_Stmt  = "AmiChipsetModulePkg/FIT/BootGuardACM/Boot_Guard_ACM_FdfFileStatement.txt"
+        Help  = ""
+End
+
+PATH
+        Name  = "BOOT_GUARD_ACM_DIR"
+End
+
+PcdMapping
+        Name  = "PcdBtgHeapSize"
+        GuidSpace  = "gIntelFitPkgTokenSpaceGuid"
+        PcdType  = "PcdsDynamicDefault"
+        DataType  = "UINT32"
+        Value  = "0x5000"
+        Offset  = 00h
+        Length  = 04h
+        TargetDSC = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "HASH_ALG_KM_SIG"
+        Value  = "1"
+        Help  = "Hash algorithm in KM signature(RSASSA), 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+        TokenType = Integer
+        TargetMAK = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "HASH_ALG_KM_PUB"
+        Value  = "1"
+        Help  = "Hash algorithm for KM public key, 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+        TokenType = Integer
+        TargetMAK = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "TXT_CF_RESET_AUX_CONTROL"
+        Value  = "0"
+        Help  = "0 - AUX Reset leaf will reset AUX index; 1 - AUX Reset leaf will delete AUX Index"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BPM_IBB_MCHBAR"
+        Help  = "BpmKmGen.exe only support the decimal value"
+        Value  = "0xfed10000 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes        
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "BOOT_GUARD_ACM_MAX_LOCATION"
+        Value = "0x800000"
+        Help  = "Boot Guard ACM must be within the range of 4GB to 4GB minus this Token Value. KBL:2M; CNL:2M; Other Platform:8M."
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "SIGN_ALGORITHM"
+        Value  = "1"
+        Help  = "0: RSA-PKCS#1 v1.5, 1: RSA-PSS"
+        TokenType = Integer
+        TargetMAK = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "TXT_CF_RESET_AUX_CONTROL"
+        Value  = "0"
+        Help  = "0 - AUX Reset leaf will reset AUX index; 1 - AUX Reset leaf will delete AUX Index"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "TXT_CF_BACKUP_ACT_POLICY"
+        Value  = "0"
+        Help  = "0 - Default policy; 1 - Force Memory Power Down; 2 - Force BtG Unbreakable Shutdown"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "TXT_CF_MEM_SCRUB_POLICY"
+        Value  = "0"
+        Help  = "0 - Default policy; 1 - BIOS Action to scrub memory; 2 - S-ACM Action to scrub memory"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "TXT_CF_EXECUTION_PROFILE"
+        Value  = "0"
+        Help  = "0 - Default profile A; 1 - Profile B: Server model; 2 - Profile D: Client model"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+#*********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

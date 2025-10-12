@@ -1,0 +1,37 @@
+TOKEN
+    Name  = "I2c_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling I2c RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SerialIoI2cDriver"
+    File  = "I2cDriver\SerialIoI2cDriver.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiSerialIoI2cMasterLib"
+    File  = "Library\PeiSerialIoI2cMasterLib\PeiSerialIoI2cMasterLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SerialIoI2cMasterLib"
+    Instance  = "ClientOneSiliconPkg.PeiSerialIoI2cMasterLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiDxeSerialIoI2cMasterCommonLib"
+    File  = "LibraryPrivate\PeiDxeSerialIoI2cMasterCommonLib\PeiDxeSerialIoI2cMasterCommonLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+LibraryMapping
+    Class  = "SerialIoI2cMasterCommonLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSerialIoI2cMasterCommonLib"
+End

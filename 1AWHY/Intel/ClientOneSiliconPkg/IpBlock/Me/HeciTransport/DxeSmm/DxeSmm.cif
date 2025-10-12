@@ -1,0 +1,9 @@
+<component>
+	name = "DxeSmm"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Me\HeciTransport\DxeSmm\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Me.HeciTransport.DxeSmm"
+[INF]
+"HeciTransportDxe.inf"
+"HeciTransportSmm.inf"
+<endComponent>

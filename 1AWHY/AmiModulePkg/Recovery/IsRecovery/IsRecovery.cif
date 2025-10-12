@@ -1,0 +1,11 @@
+<component>
+        name = "IsRecovery"
+        category = ModulePart
+        LocalRoot = "AmiModulePkg\Recovery\IsRecovery\"
+        RefName = "IsRecovery"
+[INF]
+"IsRecovery.inf"
+[files]
+"IsRecovery.sdl"
+"IsRecovery.txt"
+<endComponent>

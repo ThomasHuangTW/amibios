@@ -1,0 +1,31 @@
+<component>
+	name = "LibraryPrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\MemoryInit\Tgl\LibraryPrivate\"
+	RefName = "ClientOneSiliconPkg.IpBlock.MemoryInit.Tgl.LibraryPrivate"
+[INF]
+"DxeDriverAddrDecodeTest\AddrDecodeEncodeTest0.inf"
+"PeiMemoryInitLib\PeiMemoryInitLib.inf"
+"PeiMemoryInitLib\PeiMemoryInitLibFsp.inf"
+[files]
+"LibraryPrivate.sdl"
+"PeiMemoryInitLib\Source\Api\MrcInterpreter.c"
+"PeiMemoryInitLib\Source\Api\MrcInterpreter.h"
+"PeiMemoryInitLib\Source\Include\MrcRegisters\Tigerlake\MrcMcRegisterStructTgl1Exxx.h"
+"PeiMemoryInitLib\Source\Include\MrcRegisters\Tigerlake\MrcMcRegisterStructTgl1Fxxx.h"
+"PeiMemoryInitLib\Source\Include\MrcRegisters\Tigerlake\MrcMcRegisterStructTglExxx.h"
+"PeiMemoryInitLib\Source\Include\MrcRegisters\Tigerlake\MrcMcRegisterStructTglFxxx.h"
+"PeiMemoryInitLib\Source\Include\MrcRegisters\Tigerlake\MrcMcRegisterTgl1Exxx.h"
+"PeiMemoryInitLib\Source\Include\MrcRegisters\Tigerlake\MrcMcRegisterTgl1Fxxx.h"
+"PeiMemoryInitLib\Source\Include\MrcRegisters\Tigerlake\MrcMcRegisterTglExxx.h"
+"PeiMemoryInitLib\Source\Include\MrcRegisters\Tigerlake\MrcMcRegisterTglFxxx.h"
+"PeiMemoryInitLib\Source\MemoryTypes\MrcLpddr4Registers.h"
+"PeiMemoryInitLib\Source\StaticConfig\Ddr4.asm"
+"PeiMemoryInitLib\Source\StaticConfig\Ddr4.S"
+"PeiMemoryInitLib\Source\StaticConfig\McDone.asm"
+"PeiMemoryInitLib\Source\StaticConfig\McDone.S"
+"PeiMemoryInitLib\Source\StaticConfig\McInit.asm"
+"PeiMemoryInitLib\Source\StaticConfig\McInit.S"
+"PeiMemoryInitLib\Source\StaticConfig\McMemoryMap.asm"
+"PeiMemoryInitLib\Source\StaticConfig\McMemoryMap.S"
+<endComponent>

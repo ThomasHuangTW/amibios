@@ -1,0 +1,30 @@
+<component>
+    name = "SouthBridge"
+    category = eChipset
+    LocalRoot = "AmiChipsetModulePkg\"
+    RefName = "AmiChipsetModulePkg.SouthBridge"
+[INF]
+"SB\PowerButton\PowerButton.inf"
+"SB\LegacyInterrupt\LegacyInterrupt.inf"
+[files]
+"Sb.sdl"	
+"Sb.mak"	
+"Elink\SbElinks.txt"	
+"LegacyRom\Pxe\GbE_OR.BIN"	
+"LegacyRom\Raid\RaidOrom.bin"	
+"SB\IntelFdfRules.txt"	
+[parts]
+"AmiChipsetModulePkg.SbInit"
+"AmiChipsetModulePkg.SbSetup"
+"AmiChipsetModulePkg.AcpiModeEnable"
+"AmiChipsetModulePkg.SbAsl"
+"AmiChipsetModulePkg.SbLibrary"
+"AmiChipsetModulePkg.SbInclude"
+"AmiChipsetModulePkg.AmiCspSuppressPciBarHooks"
+"AmiChipsetModulePkg.UpdateSmbiosType41"
+"AmiChipsetModulePkg.AmiPciPlatform"
+"AmiChipsetModulePkg.I2cHcOperation"
+"AmiChipsetModulePkg.MmioSerialUart"
+"AmiChipsetModulePkg.NvmeRstPassword"
+"AmiChipsetModulePkg.SpiHcOperation"
+<endComponent>

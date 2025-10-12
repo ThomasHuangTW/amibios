@@ -1,0 +1,85 @@
+TOKEN
+    Name  = "MdeModulePkg_Library_Wrapper_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable MdeModulePkg Library Wrapper support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SmmSmiHandlerProfileLib"
+    File  = "SmmSmiHandlerProfileLib/SmmSmiHandlerProfileLib.inf"
+    Package  = "MdeModulePkg"
+End
+
+LibraryMapping
+    Class  = "SmiHandlerProfileLib"
+    Instance  = "MdeModulePkg.SmmSmiHandlerProfileLib"
+End
+
+INFComponent
+    Name  = "BaseResetSystemLibNull"
+    File  = "BaseResetSystemLibNull/BaseResetSystemLibNull.inf"
+    Package  = "MdeModulePkg"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "MdeModulePkg.BaseResetSystemLibNull"
+    Arch  = "IA32"
+    ModuleTypes  = "SEC"
+End
+
+INFComponent
+    Name  = "PeiResetSystemLib"
+    File  = "PeiResetSystemLib/PeiResetSystemLib.inf"
+    Package  = "MdeModulePkg"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "MdeModulePkg.PeiResetSystemLib"
+    Arch  = "IA32"
+End
+
+TOKEN
+    Name = "MdeModulePkg_Library_DxeResetSystemLib_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable MdeModulePkg DxeResetSystemLib in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "DxeResetSystemLib"
+    File  = "DxeResetSystemLib/DxeResetSystemLib.inf"
+    Package  = "MdeModulePkg"
+    Token = "MdeModulePkg_Library_DxeResetSystemLib_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "MdeModulePkg.DxeResetSystemLib"
+    Arch  = "X64"
+    Token = "MdeModulePkg_Library_DxeResetSystemLib_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name = "MdeModulePkg_Library_BaseBmpSupportLib_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable MdeModulePkg BaseBmpSupportLib in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "BaseBmpSupportLib"
+    File  = "BaseBmpSupportLib/BaseBmpSupportLib.inf"
+    Package  = "MdeModulePkg"
+    Token = "MdeModulePkg_Library_BaseBmpSupportLib_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "BmpSupportLib"
+    Instance  = "MdeModulePkg.BaseBmpSupportLib"
+    Token = "MdeModulePkg_Library_BaseBmpSupportLib_SUPPORT" "=" "1"
+End
+

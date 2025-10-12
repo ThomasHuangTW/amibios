@@ -1,0 +1,8 @@
+<component>
+	name = "Protocol"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Telemetry\Include\Protocol"
+	RefName = "TigerLakePlatSamplePkg.Telemetry.Include.Protocol"
+[files]
+"TelemetryAdapterInformation.h"
+<endComponent>

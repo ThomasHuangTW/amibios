@@ -1,0 +1,21 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\CapsuleUpdate\Library\"
+	RefName = "TigerLakePlatSamplePkg.Features.CapsuleUpdate.Library"
+[INF]
+"CapsuleUpdatePolicyLib\CapsuleUpdatePolicyLib.inf"
+"FmpDeviceLibMe\FmpDeviceLibMe.inf"
+"FmpDeviceLibTbtRetimer\FmpDeviceLibTbtRetimer.inf"
+"FwUpdateLib\FwUpdateLib.inf"
+"PlatformFlashAccessLib\PlatformFlashAccessLib.inf"
+"SeamlessRecoverySupportLib\SeamlessRecoverySupportLib.inf"
+"SeamlessRecoverySupportLib\SeamlessRecoveryVarLockLib.inf"
+"TbtRetimerNvmUpdateLib\TbtRetimerNvmUpdateLib.inf"
+"FmpDeviceLibBtGAcm\FmpDeviceLibBtGAcm.inf"
+[files]
+"Library.sdl"
+"CapsuleUpdatePolicyLib\CapsuleUpdatePolicyLib.uni"
+"TbtRetimerNvmUpdateLib\TbtNvmDrvCioProtocol.h"
+"TbtRetimerNvmUpdateLib\TbtNvmDrvDevice.h"
+<endComponent>

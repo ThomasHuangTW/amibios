@@ -1,0 +1,16 @@
+<component>
+	name = "TigerLakeFspPkg"
+	category = eBoard
+	Rank = 58
+	LocalRoot = "Intel\TigerLakeFspPkg\"
+	RefName = "TigerLakeFspPkg"
+[files]
+"TigerLakeFspPkg.chm"	
+"TigerLakeFspPkg.dec"	
+"TigerLakeFspPkg.sdl"	
+[parts]
+"TigerLakeFspPkg.TigerLakeFspSource"
+"TigerLakeFspPkg.Include"
+"TigerLakeFspPkg.Rebuild"
+"TigerLakeFspPkg.Tools"
+<endComponent>

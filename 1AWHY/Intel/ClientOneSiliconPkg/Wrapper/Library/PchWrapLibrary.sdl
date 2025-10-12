@@ -1,0 +1,48 @@
+TOKEN
+	Name  = "PchWrapLibrary_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Pch Library support in the project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PchPcieSsdHookLib"
+	File  = "PchHookLib/PchPcieSsdHookLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "NULL"
+	Instance  = "ClientOneSiliconPkg.PchPcieSsdHookLib"
+	Override  = "AmiModulePkg.Bds"
+End
+
+# INFComponent
+# 	Name  = "PeiDxeSmmPchSerialIoLibTgl"
+# 	File  = "PeiDxeSmmPchSerialIoLib/PeiDxeSmmPchSerialIoLibTgl.inf"
+# 	Package  = "ClientOneSiliconPkg"
+# End
+
+# LibraryMapping
+# 	Class  = "PchSerialIoLib"
+# 	Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchSerialIoLibTgl"
+# End
+
+INFComponent
+	Name  = "PeiDxeSmmPchSerialIoUartLib"
+	File  = "PeiDxeSmmPchSerialIoUartLib/PeiDxeSmmPchSerialIoUartLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PchSerialIoUartLib"
+	Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchSerialIoUartLib"
+End
+
+ELINK
+	Name  = "LocateAndInitializePcieSsd,"
+	Parent  = "SignalAllDriversConnectedEvent,"
+	InvokeOrder = BeforeParent
+End

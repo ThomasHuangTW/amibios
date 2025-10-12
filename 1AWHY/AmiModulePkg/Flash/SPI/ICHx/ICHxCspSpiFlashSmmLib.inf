@@ -1,0 +1,33 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+    INF_VERSION     = 0x00010005
+    BASE_NAME       = ICHxCspSpiFlashSmmLib
+    FILE_GUID       = C08EEA31-7C7E-4EC9-B658-49F410940CD9
+    MODULE_TYPE     = DXE_SMM_DRIVER
+    VERSION_STRING  = 1.0
+    LIBRARY_CLASS   = CspSpiFlashLib | DXE_SMM_DRIVER SMM_CORE
+
+[Sources]
+    ../SpiFlash.h
+    SPIFlash.c
+
+[Packages]
+    MdePkg/MdePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+    BaseMemoryLib
+    CacheMaintenanceLib
+    PciLib
+    TimerLib
+    AmiCspFlashLib
+    BiosGuardFlashLib
+
+[BuildOptions]
+    *_*_*_CC_FLAGS = -D SMM_BUILD

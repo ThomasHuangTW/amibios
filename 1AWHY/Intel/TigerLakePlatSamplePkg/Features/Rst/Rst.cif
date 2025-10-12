@@ -1,0 +1,13 @@
+<component>
+	name = "Rst"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Rst\"
+	RefName = "TigerLakePlatSamplePkg.Features.Rst"
+[files]
+"Rst.sdl"
+"RstOneClickEnable\RstConfigVariable.h"
+"RstOneClickEnable\RstOneClickEnable.h"
+[INF]
+"RstOneClickEnable\RstOneClickEnable.inf"
+"RstUefiDriverSupport\RstUefiDriverSupport.inf"
+<endComponent>

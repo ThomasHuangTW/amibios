@@ -1,0 +1,14 @@
+<component>
+	name = "FspWrapper"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\FspWrapper\"
+	RefName = "TigerLakePlatSamplePkg.FspWrapper"
+[INF]
+"CheckFspErrorInfoHob\CheckFspErrorInfoHobDxe.inf"
+"DebugEventHandler\DebugEventHandler.inf"
+"FspWrapperPeim\FspWrapperPeim.inf"
+[files]
+"FspWrapper.sdl"
+[parts]
+"TigerLakePlatSamplePkg.FspWrapper.Library"
+<endComponent>

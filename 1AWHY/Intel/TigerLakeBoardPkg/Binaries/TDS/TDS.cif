@@ -1,0 +1,10 @@
+<component>
+	name = "TDS"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Binaries\TDS\"
+	RefName = "TigerLakeBoardPkg.Binaries.TDS"
+[files]
+"TDS.sdl"
+"Intel_TDS_Extension.efi"
+"Intel_TDS_ExtensionFdfFileStatement.txt"
+<endComponent>

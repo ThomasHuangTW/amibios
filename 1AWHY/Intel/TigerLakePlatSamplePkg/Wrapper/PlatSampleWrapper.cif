@@ -1,0 +1,21 @@
+<component>
+    name = "Wrapper"
+    category = ModulePart
+    LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\"
+    RefName = "TigerLakePlatSamplePkg.Wrapper"
+[files]
+"PlatSampleWrapper.sdl"
+[parts]
+"TigerLakePlatSamplePkg.Wrapper.Include"
+"TigerLakePlatSamplePkg.Wrapper.Library"
+"TigerLakePlatSamplePkg.Wrapper.MeWrapper"
+"TigerLakePlatSamplePkg.Wrapper.PlatformInfo"
+"TigerLakePlatSamplePkg.Wrapper.PlatformWrapper"
+"TigerLakePlatSamplePkg.Wrapper.AmiSyncSetupData"
+"TigerLakePlatSamplePkg.Wrapper.VtdExceptionDevice"
+"MdeModulePkg.Wrapper"
+"MdePkg.Wrapper"
+"TigerLakePlatSamplePkg.Wrapper.TrustedDeviceWrapper"
+"TigerLakePlatSamplePkg.Wrapper.AmiPpamPlatformSmm"
+"TigerLakePlatSamplePkg.Wrapper.AmiWrapperSetup"
+<endComponent>

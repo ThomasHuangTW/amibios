@@ -1,0 +1,9 @@
+TOKEN
+    Name = "IntelRoyalParkPkg_Edk2_NetworkPkg_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable IntelRoyalParkPkg Edk2 NetworkPkg in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes      
+End

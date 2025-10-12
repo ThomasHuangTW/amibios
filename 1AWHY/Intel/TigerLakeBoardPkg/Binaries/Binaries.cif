@@ -1,0 +1,18 @@
+<component>
+  name = "Binaries"
+  category = ModulePart
+  LocalRoot = "Intel\TigerLakeBoardPkg\Binaries\"
+  RefName = "TigerLakeBoardPkg.Binaries"
+[files]
+"Binaries.sdl"
+[parts]
+"TigerLakeBoardPkg.Binaries.Bluetooth"
+"TigerLakeBoardPkg.Binaries.FWUpdate"
+"TigerLakeBoardPkg.Binaries.IntelSaGopDriver"
+"TigerLakeBoardPkg.Binaries.NiftyRock"
+"TigerLakeBoardPkg.Binaries.Pct"
+"TigerLakeBoardPkg.Binaries.Sinit"
+"TigerLakeBoardPkg.Binaries.TDS"
+"TigerLakeBoardPkg.Binaries.Vmd"
+"TigerLakeBoardPkg.Binaries.Wifi"
+<endComponent>

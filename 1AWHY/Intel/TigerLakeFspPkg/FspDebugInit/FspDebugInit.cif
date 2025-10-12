@@ -1,0 +1,10 @@
+<component>
+	name = "FspDebugInit"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeFspPkg\FspDebugInit\"
+	RefName = "TigerLakeFspPkg.FspDebugInit"
+[INF]
+"Pei\FspDebugServicePei.inf"
+[files]
+"FspDebugInit.sdl"	
+<endComponent>

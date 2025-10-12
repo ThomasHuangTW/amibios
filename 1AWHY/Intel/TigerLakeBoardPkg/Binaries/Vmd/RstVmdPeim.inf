@@ -1,0 +1,24 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010015
+  BASE_NAME                      = RstVmdPeim
+  FILE_GUID                      = 24ddc83f-9f06-44ab-b696-60fe7df2c948
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  DPX_SOURCE                     = RstVmdPeim.dxs
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  CometLakeSiliconPkg/SiPkg.dec
+  
+[Binaries.IA32]
+  PE32|RstVmdPeim.efi

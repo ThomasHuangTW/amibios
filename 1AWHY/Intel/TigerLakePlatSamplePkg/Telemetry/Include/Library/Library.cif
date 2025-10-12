@@ -1,0 +1,9 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Telemetry\Include\Library"
+	RefName = "TigerLakePlatSamplePkg.Telemetry.Include.Library"
+[files]
+"NvmeLib.h"
+"TelemetryFviLib.h"
+<endComponent>

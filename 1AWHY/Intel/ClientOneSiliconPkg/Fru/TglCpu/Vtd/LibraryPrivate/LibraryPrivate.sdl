@@ -1,0 +1,29 @@
+TOKEN
+	Name  = "Vtd_LibraryPrivate_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Vtd LibraryPrivate support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "DxeVtdInitFruLib"
+	File  = "DxeVtdInitLib\DxeVtdInitFruLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "DxeVtdInitFruLib"
+	Instance  = "ClientOneSiliconPkg.DxeVtdInitFruLib"
+End
+
+INFComponent
+	Name  = "PeiVtdInitFruLib"
+	File  = "PeiVtdInitFruLib\PeiVtdInitFruLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiVtdInitFruLib"
+	Instance  = "ClientOneSiliconPkg.PeiVtdInitFruLib"
+End

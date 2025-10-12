@@ -1,0 +1,24 @@
+<component>
+    name = "TglCpu"
+    category = ModulePart
+    LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\"
+    RefName = "ClientOneSiliconPkg.Fru.TglCpu"
+[files]
+"TglCpu.sdl"	
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.CpuDmi"
+"ClientOneSiliconPkg.Fru.TglCpu.CpuPcieRp"
+"ClientOneSiliconPkg.Fru.TglCpu.Graphics"
+"ClientOneSiliconPkg.Fru.TglCpu.Ipu"
+"ClientOneSiliconPkg.Fru.TglCpu.HostBridge"
+"ClientOneSiliconPkg.Fru.TglCpu.Include"
+"ClientOneSiliconPkg.Fru.TglCpu.IncludePrivate"
+"ClientOneSiliconPkg.Fru.TglCpu.LibraryPrivate"
+"ClientOneSiliconPkg.Fru.TglCpu.Overclocking"
+"ClientOneSiliconPkg.Fru.TglCpu.Tcss"
+"ClientOneSiliconPkg.Fru.TglCpu.Telemetry"
+"ClientOneSiliconPkg.Fru.TglCpu.TraceHub"
+"ClientOneSiliconPkg.Fru.TglCpu.TwoLm"
+"ClientOneSiliconPkg.Fru.TglCpu.VoltageRegulator"
+"ClientOneSiliconPkg.Fru.TglCpu.Vtd"
+<endComponent>

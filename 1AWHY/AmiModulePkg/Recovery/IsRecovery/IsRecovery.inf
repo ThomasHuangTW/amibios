@@ -1,0 +1,55 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#   This driver installs 
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = IsRecovery
+  FILE_GUID                      = 8e199d3f-3a74-492b-8cb3-93d668d87d07
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = IsRecoveryEntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#
+
+[Sources]
+  IsRecovery.c
+
+[Packages]
+  AmiModulePkg/AmiModulePkg.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  PeimEntryPoint
+  DebugLib
+  PcdLib
+#TODO  AmiTopSwapLib
+  PeiServicesLib
+  ReportStatusCodeLib
+
+[Ppis]
+  gEfiPeiBootInRecoveryModePpiGuid
+  gEfiPeiMasterBootModePpiGuid
+  gEfiPeiReadOnlyVariable2PpiGuid
+
+[Guids]
+  gAmiGlobalVariableGuid
+  
+[Pcd]
+#TODO  gAmiModulePkgTokenSpaceGuid.AmiPcdForceBootMode
+
+[Depex]
+  gEfiPeiReadOnlyVariable2PpiGuid

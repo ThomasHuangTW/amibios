@@ -1,0 +1,34 @@
+TOKEN
+	Name  = "Fru_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Fru RC support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+PATH
+	Name  = "Fru_RC_DIR"
+End
+
+PATH
+	Name  = "Fru_TglCpu_IncludePrivate_DIR"
+	Path  = "Intel\ClientOneSiliconPkg\Fru\TglCpu\IncludePrivate"
+End
+
+TOKEN
+	Name = "TglCpu_ENABLE"
+	Value = "1"
+	Help  = "Switch to enable TigerLake CPU in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name = "TglPch_ENABLE"
+	Value = "1"
+	Help  = "Switch to enable TigerLake PCH in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End

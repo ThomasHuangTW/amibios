@@ -1,0 +1,32 @@
+TOKEN
+    Name  = "PlatSamplePkg_AMT_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform AMT support in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "BaseAmtWrapperLib"
+    File  = "BaseAmtWrapperLib/BaseAmtWrapperLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "BaseAmtWrapperLib"
+    Instance  = "TigerLakePlatSamplePkg.BaseAmtWrapperLib"
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "BaseAmtWrapperLibNull"
+    File  = "BaseAmtWrapperLibNull/BaseAmtWrapperLibNull.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    Token = "iAMT_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "BaseAmtWrapperLib"
+    Instance  = "TigerLakePlatSamplePkg.BaseAmtWrapperLibNull"
+    Token = "iAMT_SUPPORT" "=" "0"
+End

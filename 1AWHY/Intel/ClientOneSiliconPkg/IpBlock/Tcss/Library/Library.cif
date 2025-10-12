@@ -1,0 +1,11 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Tcss\Library\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Tcss.Library"
+[INF]
+"PeiDxeSmmTcssInfoLib\TcssInfoLib.inf"
+"PeiDxeSmmTcssInfoLibNull\TcssInfoLibNull.inf"
+[files]
+"Library.sdl"
+<endComponent>

@@ -1,0 +1,8 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "IntelRoyalParkPkg\Edk2\NetworkPkg\Include"
+	RefName = "NetworkPkg.Include"
+[files]
+"Guid\WifiConnectionManagerConfigHii.h"	
+<endComponent>

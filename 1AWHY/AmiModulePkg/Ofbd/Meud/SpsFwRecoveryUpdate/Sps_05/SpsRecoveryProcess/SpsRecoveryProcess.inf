@@ -1,0 +1,47 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+    INF_VERSION     = 0x00010005
+    BASE_NAME       = SpsRecoveryProcess
+    FILE_GUID       = CE876629-A845-46B5-97F9-50ED426A5D44
+    MODULE_TYPE     = DXE_RUNTIME_DRIVER
+    VERSION_STRING  = 1.0
+    LIBRARY_CLASS   = SpsRecoveryProcess | DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SMM_DRIVER
+
+[Sources]
+   SpsRecoveryProcess.c
+   SpsRecoveryProcess.h
+   10GbeUpdate.c
+
+[Packages] 
+   MdePkg/MdePkg.dec
+   AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+   Intel/CannonLakeSiliconPkg/MeEntryServer/Me/MePkg.dec
+   AmiModulePkg/AmiModulePkg.dec
+   CannonLakeSiliconPkg/SiPkg.dec
+   ClientSiliconPkg/ClientSiliconPkg.dec
+
+[LibraryClasses]
+   AmiDxeLib
+   HobLib
+   AmiFlashLib
+   DebugLib
+   UefiLib
+   BaseMemoryLib
+   PrintLib
+   SpsRecoveryLib
+
+[Guids]
+   gEfiFirmwareFileSystem2Guid
+   gAmiRecoveryImageHobGuid
+
+[Protocols]
+   gEfiDecompressProtocolGuid
+   gSpsSmmHmrfpoProtocolGuid
+   gEfiSmmCommunicationProtocolGuid

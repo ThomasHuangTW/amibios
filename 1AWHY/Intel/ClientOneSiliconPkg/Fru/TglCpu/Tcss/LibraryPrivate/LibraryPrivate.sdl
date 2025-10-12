@@ -1,0 +1,18 @@
+TOKEN
+	Name  = "Tcss_LibraryPrivate_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Tcss LibraryPrivate support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PeiTcssInitFruLib"
+	File  = "PeiTcssInitFruLib/PeiTcssInitFruLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "TcssInitFruLib"
+	Instance  = "ClientOneSiliconPkg.PeiTcssInitFruLib"
+End

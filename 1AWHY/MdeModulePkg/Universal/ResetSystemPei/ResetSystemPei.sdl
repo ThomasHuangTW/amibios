@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "ResetSystemPei_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable ResetSystemPei support in Project"
+End
+
+INFComponent
+    Name  = "ResetSystemPei"
+    File  = "ResetSystemPei.inf"
+    Package  = "MdeModulePkg"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "ClientOneSiliconPkg.BaseResetSystemLib" 
+    Override = "MdeModulePkg.ResetSystemPei"
+End

@@ -1,0 +1,68 @@
+TOKEN
+    Name  = "IsRecovery_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "IsRecovery"
+    File  = "IsRecovery.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes = "PEIM"
+End
+
+ELINK
+    Name  = "IsPlatformRecovery"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "IsFlashUpdate"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ForceRecovery"
+    Parent  = "IsPlatformRecovery"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+ELINK
+    Name  = "IsTopSwapRecovery"
+    Parent  = "IsPlatformRecovery"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+ELINK
+    Name  = "IsRecoveryKeyPressed"
+    Parent  = "IsPlatformRecovery"
+    Help  = "Recovery key combination detection"
+    Token = "PS2KBDPEI_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+ELINK
+    Name  = "IsMediaCapsule"
+    Parent  = "IsFlashUpdate"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ForceFlashUpdate"
+    Parent  = "IsFlashUpdate"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+OUTPUTREGISTER
+    Name = "IsRecoveryElinksFile"
+    File = "IsRecoveryElinks.h"
+    Path = "Build"    
+    Template = "IsRecovery.txt"
+End

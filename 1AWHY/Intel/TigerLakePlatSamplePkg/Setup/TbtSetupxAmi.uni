@@ -1,0 +1,83 @@
+#include "VFR.uni"
+#langdef   x-AMI "AmiMappingLanguage"           // AMI Mapping Language
+
+#string STR_PCIE_TUNNEL_FOR_USB4_PROMPT      #language x-AMI "TBT013"
+
+#string STR_INTEGRATED_TBT_SUPPORT_PROMPT       #language x-AMI "TBT001"
+
+#string STR_ITBT_CONTROLLER_FORCEPOWERON_TIMEOUT_PROMPT    #language x-AMI "TBT008"
+
+#string STR_ITBT_RTD3_PROMPT                    #language x-AMI "TBT009"
+
+#string STR_ITBT_RTD3_EXIT_DELAY_PROMPT         #language x-AMI "TBT00A"
+
+#string STR_ITBT_CONNECTTOPOLOGY_TIMEOUT_PROMPT    #language x-AMI "TBT007"
+
+#string STR_TBT_VTD_SECURITY_SETTINGS                  #language x-AMI "TBT004"
+
+#string STR_TBT_DEVICE_WAKE_UP_SUPPORT_PROMPT   #language x-AMI "TBT002"
+
+#string STR_TBT_SECURITY_LEVEL_PROMPT           #language x-AMI "TBT003"
+
+#string STR_INTEGRATED_TBT_FORM                    #language x-AMI "TBT005"
+
+#string STR_ITBT_ROOTPORT0_FORM                    #language x-AMI "TBT00B"
+
+#string STR_ITBT_ROOTPORT1_FORM                    #language x-AMI "TBT00C"
+
+#string STR_ITBT_ROOTPORT2_FORM                    #language x-AMI "TBT00D"
+
+#string STR_ITBT_ROOTPORT3_FORM                    #language x-AMI "TBT00E"
+
+#string STR_PCI_ITBT_ROOTPORT0                     #language x-AMI "TBT00F"
+
+#string STR_PCI_ITBT_ROOTPORT1                     #language x-AMI "TBT00L"
+
+#string STR_PCI_ITBT_ROOTPORT2                     #language x-AMI "TBT00R"
+
+#string STR_PCI_ITBT_ROOTPORT3                     #language x-AMI "TBT00X"
+
+#string STR_ITBT_RP0_PCIE_RBUS_PROMPT              #language x-AMI "TBT00G"
+
+#string STR_ITBT_RP0_PCIE_RMEM_PROMPT              #language x-AMI "TBT00H"
+
+#string STR_ITBT_RP0_PCIE_RMEM_ADDRRNGMAX          #language x-AMI "TBT00I"
+
+#string STR_ITBT_RP0_PCIE_RPMEM_PROMPT             #language x-AMI "TBT00J"
+
+#string STR_ITBT_RP0_PCIE_RPMEM_ADDRRNGMAX         #language x-AMI "TBT00K"
+
+#string STR_ITBT_RP1_PCIE_RBUS_PROMPT                #language x-AMI "TBT00M"
+
+#string STR_ITBT_RP1_PCIE_RMEM_PROMPT                #language x-AMI "TBT00N"
+
+#string STR_ITBT_RP1_PCIE_RMEM_ADDRRNGMAX            #language x-AMI "TBT00O"
+
+#string STR_ITBT_RP1_PCIE_RPMEM_PROMPT               #language x-AMI "TBT00P"
+
+#string STR_ITBT_RP1_PCIE_RPMEM_ADDRRNGMAX           #language x-AMI "TBT00Q"
+
+#string STR_ITBT_RP2_PCIE_RBUS_PROMPT                #language x-AMI "TBT00S"
+
+#string STR_ITBT_RP2_PCIE_RMEM_PROMPT                #language x-AMI "TBT00T"
+
+#string STR_ITBT_RP2_PCIE_RMEM_ADDRRNGMAX            #language x-AMI "TBT00U"
+
+#string STR_ITBT_RP2_PCIE_RPMEM_PROMPT               #language x-AMI "TBT00V"
+
+#string STR_ITBT_RP2_PCIE_RPMEM_ADDRRNGMAX           #language x-AMI "TBT00W"
+
+#string STR_ITBT_RP3_PCIE_RBUS_PROMPT                #language x-AMI "TBT00Y"
+
+#string STR_ITBT_RP3_PCIE_RMEM_PROMPT                #language x-AMI "TBT00Z"
+
+#string STR_ITBT_RP3_PCIE_RMEM_ADDRRNGMAX            #language x-AMI "TBT010"
+
+#string STR_ITBT_RP3_PCIE_RPMEM_PROMPT               #language x-AMI "TBT011"
+
+#string STR_ITBT_RP3_PCIE_RPMEM_ADDRRNGMAX           #language x-AMI "TBT012"
+
+#string STR_OS_NATIVE_RESOURCE_BALANCE_PROMPT        #language x-AMI "TBT006"
+
+
+// ***Don't modify this line, its automatically generated.?#013#!***

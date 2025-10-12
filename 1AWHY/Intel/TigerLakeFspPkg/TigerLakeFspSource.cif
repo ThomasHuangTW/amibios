@@ -1,0 +1,26 @@
+<component>
+    name = "TigerLakeFspSource"
+    category = ModulePart
+    LocalRoot = "Intel\TigerLakeFspPkg\"
+    RefName = "TigerLakeFspPkg.TigerLakeFspSource"
+[files]
+"TigerLakeFspSource.sdl"	
+"TigerLakeFspPkg.dsc"	
+"TigerLakeFspPkgExtConfig.dsc"	
+"BuildFspBin.mak"	
+"FspFdfRules.txt"	
+"FspmUpdFdfFileStatements.txt"	
+"FspsUpdFdfFileStatements.txt"	
+"FsptUpdFdfFileStatements.txt"	
+[parts]
+"TigerLakeFspPkg.FspDebugInit"
+"TigerLakeFspPkg.FspDescription"
+"TigerLakeFspPkg.FspEndOfPei2"
+"TigerLakeFspPkg.FspGlobalDataInit"
+"TigerLakeFspPkg.FspHeader"
+"TigerLakeFspPkg.FspInit"
+"TigerLakeFspPkg.FspPcdInit"
+"TigerLakeFspPkg.Library"
+"TigerLakeFspPkg.Override"
+"TigerLakeFspPkg.Upd"
+<endComponent>

@@ -1,0 +1,11 @@
+<component>
+	name = "Vtio"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Vtio\"
+	RefName = "TigerLakePlatSamplePkg.Vtio"
+[INF]
+"Dxe\VtioDxe.inf"
+[files]
+"Vtio.sdl"
+"Dxe\VtioDxe.h"
+<endComponent>

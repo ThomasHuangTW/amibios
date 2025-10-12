@@ -1,0 +1,10 @@
+<component>
+	name = "FspWrapper"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\FspWrapper\"
+	RefName = "TigerLakeBoardPkg.FspWrapper"
+[files]
+"FspWrapper.sdl"	
+[parts]
+"TigerLakeBoardPkg.FspWrapper.Library"
+<endComponent>

@@ -1,0 +1,21 @@
+TOKEN
+	Name  = "HybridGraphics_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling HybridGraphics RC support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "HgAcpiTables"
+	File  = "AcpiTables/Peg/HgAcpiTables.inf"
+	Package  = "ClientOneSiliconPkg"
+	ModuleTypes="USER_DEFINED"
+End
+
+INFComponent
+	Name  = "HgAcpiTablesPch"
+	File  = "AcpiTables/Pch/HgAcpiTablesPch.inf"
+	Package  = "ClientOneSiliconPkg"
+	ModuleTypes="USER_DEFINED"
+End

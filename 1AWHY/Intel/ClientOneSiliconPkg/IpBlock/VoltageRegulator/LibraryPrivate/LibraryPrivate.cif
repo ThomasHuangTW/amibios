@@ -1,0 +1,11 @@
+<component>
+	name = "LibraryPrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\VoltageRegulator\LibraryPrivate\"
+	RefName = "ClientOneSiliconPkg.IpBlock.VoltageRegulator.LibraryPrivate"
+[INF]
+"PeiVrLib\PeiVrLib.inf"
+"PeiVrPolicyLib\PeiVrPolicyLib.inf"
+[files]
+"LibraryPrivate.sdl"
+<endComponent>

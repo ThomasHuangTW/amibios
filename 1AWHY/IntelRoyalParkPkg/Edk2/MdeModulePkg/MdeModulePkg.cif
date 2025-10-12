@@ -1,0 +1,8 @@
+<component>
+    name = "MdeModulePkg"
+    category = eChipset
+    LocalRoot = "IntelRoyalParkPkg\Edk2\MdeModulePkg\"
+    RefName = "IntelRoyalParkPkg.MdeModulePkg"
+[parts]
+"IntelRoyalParkPkg.MdeModulePkg.PciHostBridgeDxe"
+<endComponent>

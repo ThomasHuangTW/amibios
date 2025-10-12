@@ -1,0 +1,10 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Tcc\Library\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Tcc.Library"
+[INF]
+"PeiDxeSmmTccLib\PeiDxeSmmTccLib.inf"
+[files]
+"Library.sdl"
+<endComponent>

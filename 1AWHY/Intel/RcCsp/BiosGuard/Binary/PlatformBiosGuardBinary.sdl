@@ -1,0 +1,73 @@
+TOKEN
+  Name  = "PlatformBiosGuardBinary_SUPPORT"
+  Value  = "1"
+  Help  = "Main switch to enable Platform BiosGuardBinary support in Project"
+  TokenType = Boolean
+  TargetEQU = Yes
+  TargetMAK = Yes
+  Master = Yes
+End
+
+TOKEN
+  Name  = "PLATFORM_BIOS_GUARD_SL2BIN"
+  Value  = "$(PLATFORM_BIOSGUARD_BIN_PATH)$(PATH_SLASH)BIOSGuardSL2BIN_alpha_2.0.4318.exe"
+  TokenType = File
+  TargetMAK = Yes
+End
+
+TOKEN
+  Name  = "PLATFORM_BIOS_GUARD_PB"
+  Value  = "$(PLATFORM_BIOSGUARD_BIN_PATH)$(PATH_SLASH)BIOSGuardPB_alpha_2.0.4318.exe"
+  TokenType = File
+  TargetMAK = Yes
+End
+
+TOKEN
+  Name  = "PLATFORM_BIOS_GUARD_BIN"
+  Value  = "$(PLATFORM_BIOSGUARD_BIN_PATH)/BIOSGuardModule_alpha_2.0.4318.bin"
+  TokenType = File
+  TargetMAK = Yes
+  TargetFDF = Yes
+End
+
+TOKEN
+  Name  = "PLATFORM_BIOS_GUARD_SL2BIN_BX"
+  Value  = "$(PLATFORM_BIOSGUARD_BIN_PATH)$(PATH_SLASH)BIOSGuardSL2BIN_qs_2.0.4687.exe"
+  TokenType = File
+  TargetMAK = Yes
+End
+
+TOKEN
+  Name  = "PLATFORM_BIOS_GUARD_PB_BX"
+  Value  = "$(PLATFORM_BIOSGUARD_BIN_PATH)$(PATH_SLASH)BIOSGuardPB_qs_2.0.4687.exe"
+  TokenType = File
+  TargetMAK = Yes
+End
+
+TOKEN
+  Name  = "PLATFORM_BIOS_GUARD_BIN_BX"
+  Value  = "$(PLATFORM_BIOSGUARD_BIN_PATH)/BIOSGuardModule_qs_2.0.4687.bin"
+  TokenType = File
+  TargetMAK = Yes
+  TargetFDF = Yes
+End
+
+PATH
+  Name  = "PLATFORM_BIOSGUARD_BIN_PATH"
+End
+
+MODULE
+  File  = "PlatformBiosGuardBinary.mak"
+End
+
+FFS_FILE
+  Name  = "PlatformBiosGuardBinary"
+  FD_AREA  = "FV_BB"
+  FILE_Stmt  = "Intel/RcCsp/BiosGuard/Binary/BiosGuardBinary_FdfFileStatement.txt"
+End
+
+FFS_FILE
+  Name  = "PlatformBiosGuardBinaryBx"
+  FD_AREA  = "FV_BB"
+  FILE_Stmt  = "Intel/RcCsp/BiosGuard/Binary/BiosGuardBinaryBx_FdfFileStatement.txt"
+End

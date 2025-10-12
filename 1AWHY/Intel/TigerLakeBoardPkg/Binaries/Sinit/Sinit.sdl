@@ -1,0 +1,42 @@
+TOKEN
+	Name  = "SINIT_BINARY_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling SINIT binary"
+	TokenType = Boolean
+	Master = Yes
+End
+
+PATH
+    Name = "SINIT_PATH"
+End
+
+TOKEN
+    Name = "SELECT_SINIT_ACM"
+    Value = "0"
+    TokenType = Integer
+    Help = "Select Sinit ACM: 0 for ES CPU (DBG), 1 for QS CPU (NPW) and 2 for QS CPU (PW)"
+End
+
+TOKEN
+    Name  = "SinitAcmFile"
+    Value  = "$(SINIT_PATH)/v1.14.21_TigerLake_sinit_TGL_SINIT_REL_NT_O1.DBG_signed.bin"
+    TokenType = File
+    TargetFDF = Yes
+    Token = "SELECT_SINIT_ACM" "=" "0"
+End
+
+TOKEN
+    Name  = "SinitAcmFile"
+    Value  = "$(SINIT_PATH)/v1.14.21_TigerLake_sinit_TGL_SINIT_REL_NT_O1.NPW_signed.bin"
+    TokenType = File
+    TargetFDF = Yes
+    Token = "SELECT_SINIT_ACM" "=" "1"
+End
+
+TOKEN
+    Name  = "SinitAcmFile"
+    Value  = "$(SINIT_PATH)/v1.14.21_TigerLake_sinit_TGL_SINIT_REL_NT_O1.PW_signed.bin"
+    TokenType = File
+    TargetFDF = Yes
+    Token = "SELECT_SINIT_ACM" "=" "2"
+End

@@ -1,0 +1,76 @@
+TOKEN
+    Name  = "IntelGraphicsPeim_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling IntelGraphicsPeim support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "IntelGraphicsPeim"
+    File  = "Binaries/IntelGraphicsPeim.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+FFS_FILE
+    Name  = "IntelGraphicsPeim"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "ClientOneSiliconPkg.IntelGraphicsPeim"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "IntelGraphicsPeim"
+    File  = "../../../../../../Build/IntelGraphicsPeim.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "AMI_PEIM_LOGO_BIN_FILE"
+    Value  = "AmiTsePkg/Core/em/AMITSE/SmLogo.bmp"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+FFS_FILE
+    Name  = "PeiLogoFdfFileStatements"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    FILE_Stmt  = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Graphics\IntelGraphicsPeim\PeiLogoFdfFileStatements.txt"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "INTEL_GRAPHICS_PEIM_SOURCE"
+    Value = "../Intel/ClientOneSiliconPkg/Fru/TglCpu/Graphics/IntelGraphicsPeim/Binaries/IntelGraphicsPeim.efi"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "INTEL_GRAPHICS_PEIM_SOURCE"
+    Value = "../Intel/ClientOneSiliconPkg/Fru/TglCpu/Graphics/IntelGraphicsPeim/Binaries/IntelGraphicsPeimDebug.efi"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "INTEL_GRAPHICS_PEIM_DPX_SOURCE"
+    Value = "../Intel/ClientOneSiliconPkg/Fru/TglCpu/Graphics/IntelGraphicsPeim/Binaries/IntelGraphicsPeim.dxs"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+OUTPUTREGISTER
+    Name  = "IntelGraphicsPeim"
+    Path  = "Build"
+    File  = "IntelGraphicsPeim.inf"
+    Template  = "Binaries/IntelGraphicsPeim.txt"
+End

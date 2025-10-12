@@ -1,0 +1,11 @@
+<component>
+	name = "TigerLakeHBoards"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\TigerLakeHBoards\"
+	RefName = "TigerLakeBoardPkg.TigerLakeHBoards"
+[files]
+"TigerLakeHBoards.sdl"	
+[parts]
+"TigerLakeBoardPkg.TigerLakeHBoards.Include"
+"TigerLakeBoardPkg.TigerLakeHBoards.Library"
+<endComponent>

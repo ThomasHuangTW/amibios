@@ -1,0 +1,12 @@
+<component>
+	name = "MdeModulePkgWrapper"
+	category = ModulePart
+	LocalRoot = "MdeModulePkg\"
+	RefName = "MdeModulePkg.Wrapper"
+[files]
+"Include\Ppi\PeiCoreFvLocation.h"
+[parts]
+"MdeModulePkg.Wrapper.Library"
+"MdeModulePkg.Wrapper.ResetSystemPei"
+"MdeModulePkg.Wrapper.ResetSystemRuntimeDxe"
+<endComponent>

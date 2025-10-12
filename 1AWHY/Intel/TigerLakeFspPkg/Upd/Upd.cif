@@ -1,0 +1,10 @@
+<component>
+	name = "Upd"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeFspPkg\Upd\"
+	RefName = "TigerLakeFspPkg.Upd"
+[files]
+"FspmUpd.dsc"	
+"FspsUpd.dsc"	
+"FsptUpd.dsc"	
+<endComponent>

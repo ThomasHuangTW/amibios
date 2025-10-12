@@ -1,0 +1,20 @@
+TOKEN
+    Name  = "CpuPcieRp_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling CpuPcieRp LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiCpuPcieDekelInitLib"
+    File  = "PeiCpuPcieDekelInitLib\PeiCpuPcieDekelInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DekelInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPcieDekelInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "Pcd_CpuPcie_Enable" "=" "1"
+End

@@ -1,0 +1,11 @@
+<component>
+	name = "Platform Configuration Tool"
+	category = ModulePart
+	LocalRoot = "Intel/TigerLakeBoardPkg/Binaries/Pct"
+	RefName = "TigerLakeBoardPkg.Binaries.Pct"
+[files]
+"Pct.sdl"
+"PctGpioFdfFileStatements.txt"
+"smip.pre_mem_combined.sec"
+"smip.pst_mem_combined.sec"
+<endComponent>

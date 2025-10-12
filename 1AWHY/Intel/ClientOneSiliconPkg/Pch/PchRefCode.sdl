@@ -1,0 +1,16 @@
+TOKEN
+    Name = "PCH_RC_SUPPORT"
+    Value = "1"
+    Help = "Switch for Enabling Pch RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name = "PCIE_PORT_SWAP"
+    Value = "0"
+    Help = "Pch PCIE pport swap function"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End

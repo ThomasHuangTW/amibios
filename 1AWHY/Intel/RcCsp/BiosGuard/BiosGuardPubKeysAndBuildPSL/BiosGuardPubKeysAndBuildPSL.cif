@@ -1,0 +1,9 @@
+<component>
+	name = "BiosGuardPubKeysAndBuildPSL"
+	category = ModulePart
+	LocalRoot = "Intel/RcCsp/BiosGuard/BiosGuardPubKeysAndBuildPSL"
+	RefName = "BiosGuardPubKeysAndBuildPSL"
+
+[files]
+"BiosGuardPubKeysAndBuildPSL.sdl"
+<endComponent>

@@ -1,0 +1,15 @@
+<component>
+	name = "PeiPolicyUpdateLib"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Library\PeiPolicyUpdateLib\"
+	RefName = "TigerLakePlatSamplePkg.Library.PeiPolicyUpdateLib"
+[INF]
+"PeiPolicyUpdateLib.inf"
+"PeiPolicyUpdateLibFsp.inf"
+[files]
+"PeiCpuPolicyUpdate.h"
+"PeiPchPolicyUpdate.h"
+"PeiSaPolicyUpdate.h"
+"PeiSiPolicyUpdate.h"
+"PeiTbtPolicyUpdate.h"
+<endComponent>

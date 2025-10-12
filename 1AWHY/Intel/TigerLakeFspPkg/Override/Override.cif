@@ -1,0 +1,8 @@
+<component>
+    name = "Override"
+    category = ModulePart
+    LocalRoot = "Intel\TigerLakeFspPkg\Override\"
+    RefName = "TigerLakeFspPkg.Override"
+[files]
+"Override.sdl"	
+<endComponent>

@@ -1,0 +1,51 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiSbDxeLib
+  FILE_GUID                      = d1a1ffef-7fc2-4d55-915c-6d10d7693185  
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiSbDxeLib
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  AmiSbDxeLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  TigerLakePlatSamplePkg/PlatformPkg.dec
+  Build/ChipsetReference.dec
+  AmiModulePkg/AmiModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec ## AmiDxeLib.h
+  TigerLakeBoardPkg/BoardPkg.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiLib
+  AslUpdateLib
+  PchPcieRpLib
+
+[Guids]
+  gEfiAcpiTableGuid
+  gAmiSetupVariableGuid
+  gPchSetupVariableGuid
+
+[Protocols]
+  gPchNvsAreaProtocolGuid
+  gAmiAhciPlatformPolicyProtocolGuid
+  gEfiPlatformDriverOverrideProtocolGuid
+  gPlatformNvsAreaProtocolGuid
+
+[Pcd]
+  gSiPkgTokenSpaceGuid.PcdSiliconInitTempMemBaseAddr
+  gSiPkgTokenSpaceGuid.PcdSmbusBaseAddress
+

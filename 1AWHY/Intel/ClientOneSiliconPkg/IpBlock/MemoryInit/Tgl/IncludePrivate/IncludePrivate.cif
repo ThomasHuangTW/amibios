@@ -1,0 +1,8 @@
+<component>
+	name = "IncludePrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\MemoryInit\Tgl\IncludePrivate\"
+	RefName = "ClientOneSiliconPkg.IpBlock.MemoryInit.Tgl.IncludePrivate"
+[parts]
+"ClientOneSiliconPkg.IpBlock.MemoryInit.Tgl.IncludePrivate.Library"
+<endComponent>

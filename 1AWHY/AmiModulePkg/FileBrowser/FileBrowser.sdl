@@ -1,0 +1,26 @@
+TOKEN
+	Name  = "FileBrowser_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable FileBrowser support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	Master = Yes
+End
+
+INFComponent
+	Name  = "AmiFileExplorerLib"
+	File  = "FileBrowser.inf"
+	Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "FileExplorerLib"
+    Instance  = "AmiModulePkg.AmiFileExplorerLib"
+    ModuleTypes  = "DXE_DRIVER UEFI_DRIVER DXE_SMM_DRIVER"
+End
+
+LibraryMapping
+    Class  = "AmiFileBrowserLib"
+    Instance  = "AmiModulePkg.AmiFileExplorerLib"
+    ModuleTypes  = "DXE_DRIVER UEFI_DRIVER DXE_SMM_DRIVER"
+End

@@ -1,0 +1,8 @@
+<component>
+	name = "Guid"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Include\Guid\"
+	RefName = "TigerLakeBoardPkg.Include.Guid"
+[files]
+"BootDeviceInfoVariable.h"
+<endComponent>

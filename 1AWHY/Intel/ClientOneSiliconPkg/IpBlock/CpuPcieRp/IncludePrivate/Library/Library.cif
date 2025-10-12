@@ -1,0 +1,16 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\CpuPcieRp\IncludePrivate\Library\"
+	RefName = "ClientOneSiliconPkg.IpBlock.CpuPcieRp.IncludePrivate.Library"
+[files]
+"CpuPcieExpressHelpersLib.h"
+"DxeCpuPcieRpLib.h"
+"ItbtPcieRpInitLib.h"
+"PeiCpuPciePolicyLib.h"
+"PeiCpuPciePreMemRpInitLib.h"
+"PeiCpuPcieRpInitLib.h"
+"PeiCpuPcieSip16InitLib.h"
+"PeiCpuPcieSip17InitLib.h"
+"PeiCpuPcieVgaInitLib.h"
+<endComponent>

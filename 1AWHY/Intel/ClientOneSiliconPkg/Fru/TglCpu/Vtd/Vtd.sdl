@@ -1,0 +1,7 @@
+TOKEN
+	Name  = "Tgl_Fru_Vtd_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Tgl Fru Vtd support in the project"
+	TokenType = Boolean
+	Master = Yes
+End

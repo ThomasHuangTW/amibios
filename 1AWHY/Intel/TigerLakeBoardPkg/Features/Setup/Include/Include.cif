@@ -1,0 +1,9 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Features\Setup\Include\"
+	RefName = "TigerLakeBoardPkg.Features.Setup.Include"
+[files]
+[parts]
+"TigerLakeBoardPkg.Features.Setup.Include.Library"
+<endComponent>

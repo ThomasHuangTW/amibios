@@ -1,0 +1,146 @@
+TOKEN
+	Name  = "BoardPkg_Library_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for BoardPkg Library support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "BaseMmioInitLib"
+	File  = "BaseMmioInitLib/BaseMmioInitLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "MmioInitLib"
+	Instance  = "TigerLakeBoardPkg.BaseMmioInitLib"
+End
+
+INFComponent
+	Name  = "BasePlatformHookLib"
+	File  = "BasePlatformHookLib/BasePlatformHookLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "PlatformHookLib"
+	Instance  = "TigerLakeBoardPkg.BasePlatformHookLib"
+End
+
+INFComponent
+	Name  = "DxeBoardConfigLib"
+	File  = "DxeBoardConfigLib/DxeBoardConfigLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "BoardConfigLib"
+	Instance  = "TigerLakeBoardPkg.DxeBoardConfigLib"
+End
+
+INFComponent
+	Name  = "DxeUpdatePlatformInfoLib"
+	File  = "DxeUpdatePlatformInfoLib/DxeUpdatePlatformInfoLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "DxeUpdatePlatformInfoLib"
+	Instance  = "TigerLakeBoardPkg.DxeUpdatePlatformInfoLib"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+	Name  = "PeiBoardConfigLib"
+	File  = "PeiBoardConfigLib/PeiBoardConfigLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "BoardConfigLib"
+	Instance  = "TigerLakeBoardPkg.PeiBoardConfigLib"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "PeiBootModeLib"
+	File  = "PeiBootModeLib/PeiBootModeLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "PeiBootModeLib"
+	Instance  = "TigerLakeBoardPkg.PeiBootModeLib"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "PeiDxeBoardIdsLib"
+	File  = "PeiDxeBoardIdsLib/PeiDxeBoardIdsLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "BoardIdsLib"
+	Instance  = "TigerLakeBoardPkg.PeiDxeBoardIdsLib"
+End
+
+INFComponent
+	Name  = "PeiFirmwareBootMediaInfoLib"
+	File  = "PeiFirmwareBootMediaInfoLib/PeiFirmwareBootMediaInfoLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "FirmwareBootMediaInfoLib"
+	Instance  = "TigerLakeBoardPkg.PeiFirmwareBootMediaInfoLib"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "PeiReportFvLib"
+	File  = "PeiReportFvLib/PeiReportFvLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "ReportFvLib"
+	Instance  = "TigerLakeBoardPkg.PeiReportFvLib"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "SiliconPolicyUpdateLib"
+	File  = "PeiSiliconPolicyUpdateLib/PeiSiliconPolicyUpdateLibFsp.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "SiliconPolicyUpdateLib"
+	Instance  = "TigerLakeBoardPkg.SiliconPolicyUpdateLib"
+	ModuleTypes  = "PEIM"
+	Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+INFComponent
+	Name  = "SiliconInitLib"
+	File  = "SiliconInitLib/SiliconInitLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "SiliconInitLib"
+	Instance  = "TigerLakeBoardPkg.SiliconInitLib"
+End
+
+INFComponent
+	Name  = "WakeupEventLib"
+	File  = "WakeupEventLib/WakeupEventLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "WakeupEventLib"
+	Instance  = "TigerLakeBoardPkg.WakeupEventLib"
+End

@@ -1,0 +1,13 @@
+<component>
+    name = "IntelClientCommonPkg"
+    category = eChipset
+    LocalRoot = "IntelRoyalParkPkg\Intel\ClientCommonPkg\"
+    RefName = "ClientCommonPkg"
+[files]
+"ClientCommonPkg.sdl"	
+"ClientCommonPkg.dec"	
+"ClientCommonPkg.ssp"	
+[parts]
+"ClientCommonPkg.Include"
+"ClientCommonPkg.Library"
+<endComponent>

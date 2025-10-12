@@ -1,0 +1,21 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\Include\"
+	RefName = "TigerLakePlatSamplePkg.Wrapper.Include"
+[files]
+"AmiSmbiosPlatformInfoDefaultSample.h"
+"AmiWrapperSetup.h"
+"Library\AmiBoardInfoLib.h"
+"Library\AmiBoardInitPeiLib.h"
+"Library\AmiFmpCapsuleFileLib.h"
+"Library\AmiFmpSupportLib.h"
+"Library\AmiGetUcsiRevLib.h"
+"Library\AmiOemSetupValueHookPeiLib.h"
+"Library\AmiPlatformBootManagerLib.h"
+"Library\AmiPlatformInfoHob.h"
+"Library\AmiSetupValueHookPeiLib.h"
+"Library\AmiTbtDxeSmmLib.h"
+"Library\DebugPortLib.h"
+"Library\DxePlatformBootManagerLib\BdsPlatform.h"
+<endComponent>

@@ -1,0 +1,10 @@
+<component>
+	name = "LibraryPrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Tcss\LibraryPrivate\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.Tcss.LibraryPrivate"
+[INF]
+"PeiTcssInitFruLib\PeiTcssInitFruLib.inf"
+[files]
+"LibraryPrivate.sdl"
+<endComponent>

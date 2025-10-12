@@ -1,0 +1,54 @@
+TOKEN
+    Name = "BoardPkg_TigerLakeUBoards_Library_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable BoardPkg TigerLakeUBoards Library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "TglUBaseMultiBoardAcpiTableLib"
+    File  = "BoardAcpiLib/BaseMultiBoardAcpiSupportLib.inf"
+    Package  = "TigerLakeBoardPkg"
+End
+
+INFComponent
+    Name  = "DxeTglUMultiBoardInitLib"
+    File  = "BoardInitLib/Dxe/DxeMultiBoardInitlib.inf"
+    Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakeBoardPkg.DxeTglUMultiBoardInitLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Override  = "MinPlatformPkg.PlatformInitDxe"
+End
+
+INFComponent
+    Name  = "PeiTglUMultiBoardInitLib"
+    File  = "BoardInitLib/Pei/PeiMultiBoardInitPostMemLib.inf"
+    Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakeBoardPkg.PeiTglUMultiBoardInitLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MinPlatformPkg.PlatformInitPostMem"
+End
+
+INFComponent
+    Name  = "PeiTglUMultiBoardInitPreMemLib"
+    File  = "BoardInitLib/Pei/PeiMultiBoardInitPreMemLib.inf"
+    Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakeBoardPkg.PeiTglUMultiBoardInitPreMemLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MinPlatformPkg.PlatformInitPreMem"
+End

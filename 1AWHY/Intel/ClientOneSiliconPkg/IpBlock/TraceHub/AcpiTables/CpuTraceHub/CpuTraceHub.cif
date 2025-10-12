@@ -1,0 +1,8 @@
+<component>
+	name = "CpuTraceHub"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\TraceHub\AcpiTables\CpuTraceHub\"
+	RefName = "ClientOneSiliconPkg.IpBlock.TraceHub.AcpiTables.CpuTraceHub"
+[INF]
+"CpuTraceHubSsdt.inf"
+<endComponent>

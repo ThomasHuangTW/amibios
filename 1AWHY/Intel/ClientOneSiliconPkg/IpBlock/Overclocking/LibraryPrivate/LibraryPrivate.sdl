@@ -1,0 +1,61 @@
+TOKEN
+	Name  = "Overclocking_LibraryPrivate_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Overclocking LibraryPrivate support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PeiOcInitLib"
+	File  = "PeiOcInitLib/PeiOcInitLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiOcInitLib"
+	Instance  = "ClientOneSiliconPkg.PeiOcInitLib"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "PeiOcInitLibNull"
+	File  = "PeiOcInitLibNull/PeiOcInitLibNull.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+	Name  = "PeiOcLib"
+	File  = "PeiOcLib/PeiOcLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiOcLib"
+	Instance  = "ClientOneSiliconPkg.PeiOcLib"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "PeiOcLibNull"
+	File  = "PeiOcLibNull/PeiOcLibNull.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+	Name  = "PeiOcPolicyLib"
+	File  = "PeiOcPolicyLib/PeiOcPolicyLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiOcPolicyLib"
+	Instance  = "ClientOneSiliconPkg.PeiOcPolicyLib"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "PeiOcPolicyLibNull"
+	File  = "PeiOcPolicyLibNull/PeiOcPolicyLibNull.inf"
+	Package  = "ClientOneSiliconPkg"
+End

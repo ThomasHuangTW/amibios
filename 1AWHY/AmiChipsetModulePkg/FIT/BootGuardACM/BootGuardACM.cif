@@ -1,0 +1,14 @@
+<component>
+	name = "BootGuardACM"
+	category = ModulePart
+	LocalRoot = "AmiChipsetModulePkg\FIT\BootGuardACM\"
+	RefName = "BootGuardACM"
+
+[files]
+"BootGuardACM.chm"
+"BootGuardACM.sdl"
+"Boot_Guard_ACM_FdfFileStatement.txt"	
+"v1.14.20_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.DBG_signed_256K.bin"
+"v1.14.20_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.NPW_signed_256K.bin"
+"v1.14.20_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.PW_signed_256K.bin"
+<endComponent>

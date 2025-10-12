@@ -1,0 +1,10 @@
+<component>
+	name = "Mebx"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\MeWrapper\Amt\Mebx\"
+	RefName = "TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt.Mebx"
+[files]
+"Mebx.efi"
+"Mebx.sdl"
+"MebxRuleOverride.txt"
+<endComponent>

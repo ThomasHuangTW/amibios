@@ -1,0 +1,10 @@
+<component>
+	name = "Ipu"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Ipu\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.Ipu"
+[files]
+"Ipu.sdl"
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.Ipu.LibraryPrivate"
+<endComponent>

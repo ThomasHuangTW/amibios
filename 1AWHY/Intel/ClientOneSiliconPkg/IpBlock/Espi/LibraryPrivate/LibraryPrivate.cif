@@ -1,0 +1,12 @@
+<component>
+	name = "LibraryPrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Espi\LibraryPrivate\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Espi.LibraryPrivate"
+[INF]
+"PeiDxeSmmEspiAccessPrivateLib\PeiDxeSmmEspiAccessPrivateLib.inf"
+"PeiEspiInitLib\PeiEspiInitLib.inf"
+"PeiEspiPolicyLib\PeiEspiPolicyLib.inf"
+[files]
+"LibraryPrivate.sdl"
+<endComponent>

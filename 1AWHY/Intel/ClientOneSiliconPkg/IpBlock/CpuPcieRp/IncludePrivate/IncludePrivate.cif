@@ -1,0 +1,9 @@
+<component>
+	name = "IncludePrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\CpuPcieRp\IncludePrivate\"
+	RefName = "ClientOneSiliconPkg.IpBlock.CpuPcieRp.IncludePrivate"
+[parts]
+"ClientOneSiliconPkg.IpBlock.CpuPcieRp.IncludePrivate.LegacyGen3"
+"ClientOneSiliconPkg.IpBlock.CpuPcieRp.IncludePrivate.Library"
+<endComponent>

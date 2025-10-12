@@ -1,0 +1,39 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiUpdateMemoryRecordLib
+  FILE_GUID                      = f691b063-a84a-483d-aadd-efe696bf26bc  
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiUpdateMemoryRecordLib
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  AmiUpdateMemoryRecordLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  Build/ChipsetReference.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  ConfigBlockLib
+
+[Guids]
+  gMemoryDxeConfigGuid
+
+[Protocols]
+  gMemInfoProtocolGuid
+  gSaPolicyProtocolGuid
+
+[Depex]
+  gSaPolicyProtocolGuid AND
+  gMemInfoProtocolGuid

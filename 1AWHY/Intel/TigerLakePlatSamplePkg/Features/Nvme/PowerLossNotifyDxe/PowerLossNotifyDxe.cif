@@ -1,0 +1,10 @@
+<component>
+    name = "PowerLossNotifyDxe"
+    category = ModulePart
+    LocalRoot = "Intel/TigerLakePlatSamplePkg/Features/Nvme/PowerLossNotifyDxe/"
+    RefName = "TigerLakePlatSamplePkg.Features.Nvme.PowerLossNotifyDxe"
+[INF]
+"PowerLossNotifyDxe.inf"
+[files]
+"PowerLossNotify.h"
+<endComponent>

@@ -1,0 +1,17 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Include\"
+	RefName = "TigerLakeBoardPkg.Include"
+[files]
+"PlatformBoardConfig.h"
+"PlatformBoardId.h"
+"PlatformDpInPcdConfig.h"
+"PlatformGpioConfig.h"
+"PlatformNvsAreaDef.h"
+"SioRegs.h"
+[parts]
+"TigerLakeBoardPkg.Include.Guid"
+"TigerLakeBoardPkg.Include.Library"
+"TigerLakeBoardPkg.Include.Protocol"
+<endComponent>

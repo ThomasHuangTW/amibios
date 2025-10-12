@@ -1,0 +1,14 @@
+<component>
+	name = "AcpiAslWrap"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Wrapper\AcpiTablesWrap\AcpiAslWrap\"
+	RefName = "TigerLakeBoardPkg.Wrapper.AcpiTablesWrap.AcpiAslWrap"
+[files]
+"AcpiAslWrap.sdl"
+"BatBst.asl"
+"IntelDsdtWrap.asl"
+"NbSx.asl"
+"PlatformPS2Wake.asl"
+"PlatformEC.asl"
+"PlatformDock.asl"
+<endComponent>

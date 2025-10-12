@@ -1,0 +1,13 @@
+<component>
+    name = "Platform"
+    category = ModulePart
+    LocalRoot = "Intel\TigerLakePlatSamplePkg\Platform\"
+    RefName = "TigerLakePlatSamplePkg.Platform"
+[INF]
+"PlatformSetup\Dxe\PlatformSetup.inf"
+"SaveMemoryConfig\Dxe\SaveMemoryConfig.inf"
+"SaveTraceHubConfig\Dxe\SaveTraceHubConfig.inf"
+"SmbiosPlatformInfo\SmbiosPlatformInfo.inf"
+[files]
+"Platform.sdl"
+<endComponent>

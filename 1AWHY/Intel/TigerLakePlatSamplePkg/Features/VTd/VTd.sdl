@@ -1,0 +1,30 @@
+TOKEN
+	Name  = "PlatSamplePkg_VTd_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Intel VTd support in Project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PlatformVTdInfoSamplePei"
+	File  = "PlatformVTdInfoSamplePei/PlatformVTdInfoSamplePei.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "PlatformVTdSampleDxe"
+	File  = "PlatformVTdSampleDxe/PlatformVTdSampleDxe.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+PcdMapping
+	Name  = "PcdVTdPolicyPropertyMask"
+	GuidSpace  = "gIntelSiliconPkgTokenSpaceGuid"
+	PcdType  = "PcdsDynamicDefault"
+	DataType  = "UINT8"
+	Value  = "0x00000000"
+	TargetDSC = Yes
+End

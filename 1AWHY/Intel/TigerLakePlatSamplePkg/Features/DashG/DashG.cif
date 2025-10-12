@@ -1,0 +1,13 @@
+<component>
+	name = "DashG"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\DashG\"
+	RefName = "TigerLakePlatSamplePkg.Features.DashG"
+[INF]
+"Dg1\DxeDg1OpregionInit.inf"
+"Dg2\DxeDg2OpregionInit.inf"
+[files]
+"DashG.sdl"
+"Dg1\Dg1OpRegion.h"
+"Dg2\Dg2OpRegion.h"
+<endComponent>

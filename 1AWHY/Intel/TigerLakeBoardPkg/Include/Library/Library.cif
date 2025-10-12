@@ -1,0 +1,14 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Include\Library\"
+	RefName = "TigerLakeBoardPkg.Include.Library"
+[files]
+"BoardConfigLib.h"
+"DxeUpdatePlatformInfoLib.h"
+"MmioInitLib.h"
+"PeiBootModeLib.h"
+"PeiDxeBoardIdsLib.h"
+"SiliconInitLib.h"
+"WakeupEventLib.h"
+<endComponent>

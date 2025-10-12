@@ -1,0 +1,10 @@
+<component>
+	name = "LibraryPrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Telemetry\LibraryPrivate\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.Telemetry.LibraryPrivate"
+[INF]
+"PeiDxeTelemetryFruLib\PeiDxeTelemetryFruLib.inf"
+[files]
+"LibraryPrivate.sdl"
+<endComponent>

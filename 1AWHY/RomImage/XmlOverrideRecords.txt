@@ -1,0 +1,6 @@
+1. TopSwapOverride = 256 KB
+2. BuildFWUpdateWithFullImage = Yes
+3. 
+PttSupported = Yes
+PttPwrUpState = Enabled 
+PttSupportedFpf = Yes

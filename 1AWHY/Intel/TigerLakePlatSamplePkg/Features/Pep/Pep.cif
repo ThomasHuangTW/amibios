@@ -1,0 +1,12 @@
+<component>
+	name = "Pep"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Pep"
+	RefName = "TigerLakePlatSamplePkg.Features.Pep"
+[INF]
+"Smm\PepBccdSmm.inf"
+[files]
+"Pep.sdl"
+"AcpiTables\Pep.asl"
+"AcpiTables\PepPcieSsd.asl"
+<endComponent>

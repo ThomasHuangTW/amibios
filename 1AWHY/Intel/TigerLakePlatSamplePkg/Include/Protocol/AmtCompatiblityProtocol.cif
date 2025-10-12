@@ -1,0 +1,8 @@
+<component>
+	name = "AmtCompatiblityProtocol"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Include\Protocol"
+	RefName = "TigerLakePlatSamplePkg.Include.AmtCompatiblityProtocol"
+[files]
+"AmtCompatiblity.h"
+<endComponent>

@@ -1,0 +1,11 @@
+<component>
+	name = "Resiliency"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\CapsuleUpdate\Resiliency\"
+	RefName = "TigerLakePlatSamplePkg.Features.CapsuleUpdate.Resiliency"
+[INF]
+"Dxe\ResiliencyDxe.inf"
+"MeResiliencyDxe\MeResiliencyDxe.inf"
+[files]
+"Resiliency.sdl"
+<endComponent>

@@ -1,0 +1,52 @@
+TOKEN
+	Name  = "WIFI_BINARY_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Wifi binary in POST in the project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"	
+End
+
+TOKEN
+    Name  = "INTEL_WIFI_FMAC_BINARY"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/Wifi/FmacDrv.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+End
+
+TOKEN
+    Name  = "INTEL_WIFI_SUPPLICANT_BINARY"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/Wifi/Supplicant.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+End
+
+TOKEN
+    Name  = "INTEL_WIFI_WLANFW_BINARY"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/Wifi/WlanFw.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+End
+
+FFS_FILE
+	Name  = "FmacDrvFdfFileStatement"
+	FD_AREA  = "FV_MAIN"
+	FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/Wifi/FmacDrvFdfFileStatement.txt"
+End
+
+FFS_FILE
+	Name  = "SupplicantFdfFileStatement"
+	FD_AREA  = "FV_MAIN"
+	FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/Wifi/SupplicantFdfFileStatement.txt"
+End
+
+FFS_FILE
+    Name  = "WlanFwFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/Wifi/WlanFwFdfFileStatement.txt"
+End

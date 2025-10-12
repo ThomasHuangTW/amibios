@@ -1,0 +1,42 @@
+TOKEN
+    Name = "FspGlobalDataInit_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable FspGlobalDataInit support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "FspGlobalDataInitPei"
+    File  = "Pei/FspGlobalDataInitPei.inf"
+    Package  = "TigerLakeFspPkg"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "TigerLakeFspPkg.MmPciCf8Lib"
+    Override  = "TigerLakeFspPkg.FspGlobalDataInitPei"
+End
+
+LibraryMapping
+    Class  = "PciLib"
+    Instance  = "MdePkg.BasePciLibCf8"
+    Override  = "TigerLakeFspPkg.FspGlobalDataInitPei"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "MdePkg.BaseDebugLibSerialPort"
+    Override  = "TigerLakeFspPkg.FspGlobalDataInitPei"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "MdePkg.BaseDebugLibNull"
+    Override  = "TigerLakeFspPkg.FspGlobalDataInitPei"
+    Token = "DEBUG_MODE" "=" "0"
+End

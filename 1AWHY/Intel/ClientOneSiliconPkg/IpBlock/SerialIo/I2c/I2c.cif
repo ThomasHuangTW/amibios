@@ -1,0 +1,14 @@
+<component>
+	name = "I2c"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\SerialIo\I2c\"
+	RefName = "ClientOneSiliconPkg.IpBlock.SerialIo.I2c"
+[INF]
+"I2cDriver\SerialIoI2cDriver.inf"
+"Library\PeiSerialIoI2cMasterLib\PeiSerialIoI2cMasterLib.inf"
+"LibraryPrivate\PeiDxeSerialIoI2cMasterCommonLib\PeiDxeSerialIoI2cMasterCommonLib.inf"
+[files]
+"I2c.sdl"
+[parts]
+"ClientOneSiliconPkg.IpBlock.SerialIo.I2c.IncludePrivate"
+<endComponent>

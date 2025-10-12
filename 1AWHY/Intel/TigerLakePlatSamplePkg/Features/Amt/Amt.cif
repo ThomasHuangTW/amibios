@@ -1,0 +1,29 @@
+<component>
+	name = "Amt"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Amt\"
+	RefName = "TigerLakePlatSamplePkg.Features.Amt"
+[INF]
+"AmtWrapperDxe\AmtWrapperDxe.inf"
+"AsfTable\AsfTable.inf"
+"AmtStatusCodePei\AmtStatusCodePei.inf"
+"AmtMacPassThrough\AmtMacPassThrough.inf"
+"AmtPetAlertDxe\AmtPetAlertDxe.inf"
+"AmtSaveMebxConfigDxe\AmtSaveMebxConfigDxe.inf"
+"OneClickRecovery\OneClickRecovery.inf"
+"SecureEraseDxe\SecureEraseDxe.inf"
+[files]
+"Amt.sdl"
+"AmiTsePasswordCheck.c"
+"AsfTable\AsfTable.h"
+"AmtPetAlertDxe\AmtPetAlert.h"
+"AmtWrapperDxe\AmtWrapperDxe.h"
+"AmtWrapperDxe\AsfSupport.h"
+"SecureEraseDxe\AtaSecureErase.h"
+"SecureEraseDxe\NvmeSecureErase.h"
+"SecureEraseDxe\SimulatedSecureErase.h"
+"SecureEraseDxe\Ui.h"
+[parts]
+"TigerLakePlatSamplePkg.Features.Amt.Include"
+"TigerLakePlatSamplePkg.Features.Amt.Library"
+<endComponent>

@@ -1,0 +1,11 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Include\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.Include"
+[files]
+"TcssInfo.h"
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.Include.Register"
+"ClientOneSiliconPkg.Fru.TglCpu.Include.Library"
+<endComponent>

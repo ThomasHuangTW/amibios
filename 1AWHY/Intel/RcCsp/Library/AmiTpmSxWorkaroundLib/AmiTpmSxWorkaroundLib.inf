@@ -1,0 +1,34 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiTpmSxWorkaroundLib
+  FILE_GUID                      = 490E0FB7-DC0C-4e03-BB77-718DAE6A2F69 
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiTpmSxWorkaroundLib
+  
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  AmiTpmSxWorkaroundLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  
+[LibraryClasses]
+  DebugLib
+  IoLib
+  
+[Guids]
+  gMeDataHobGuid
+ 

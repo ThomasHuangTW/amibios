@@ -1,0 +1,11 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Features\Setup\Include\Library\"
+	RefName = "TigerLakeBoardPkg.Features.Setup.Include.Library"
+[files]
+"SetupDataCacheLib.h"
+"SetupInitLib.h"
+"UefiVariableDefaultHobLib.h"
+"UefiVariableHelperLib.h"
+<endComponent>

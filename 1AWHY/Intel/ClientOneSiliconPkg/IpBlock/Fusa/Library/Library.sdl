@@ -1,0 +1,18 @@
+TOKEN
+	Name  = "Fusa_Library_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Fusa Library support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "FusaInfoLib"
+	File  = "PeiDxeSmmFusaInfoLib/FusaInfoLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "FusaInfoLib"
+	Instance  = "ClientOneSiliconPkg.FusaInfoLib"
+End

@@ -1,0 +1,55 @@
+TOKEN
+    Name  = "Uart_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Uart RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmSerialIoUartLib"
+    File  = "Library/PeiDxeSmmSerialIoUartLib/PeiDxeSmmSerialIoUartLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "BaseSerialIoUartLibNull"
+    File  = "Library/BaseSerialIoUartLibNull/BaseSerialIoUartLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SerialIoUartLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmSerialIoUartLib"
+    Token = "PCD_SERIALIO_UART_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "SerialIoUartLib"
+    Instance  = "ClientOneSiliconPkg.BaseSerialIoUartLibNull"
+    Token = "PCD_SERIALIO_UART_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "DxeRuntimeSerialIoUartLib"
+    File  = "Library/PeiDxeSmmSerialIoUartLib/DxeRuntimeSerialIoUartLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "SerialIoUartDriver"
+    File  = "UartDriver/SerialIoUartDriver.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "SerialIoUartDebugPropertyPcdLib"
+    File  = "Library/SerialIoUartDebugPropertyPcdLib/SerialIoUartDebugPropertyPcdLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SerialIoUartDebugPropertyPcdLib"
+    Instance  = "ClientOneSiliconPkg.SerialIoUartDebugPropertyPcdLib"
+End

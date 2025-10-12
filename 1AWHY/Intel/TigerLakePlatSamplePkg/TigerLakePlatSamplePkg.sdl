@@ -1,0 +1,299 @@
+TOKEN
+    Name = "TigerLakePlatSamplePkg_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable CRB Setup support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "PLATFORM_SAMPLE_PKG_DIR"
+End
+
+Token
+    Name = "INTEL_PLAT_SAMPLE_PKG"
+    Value = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "BasePciLibPciExpress"
+    Instance  = "MdePkg.BasePciLibPciExpress"
+End
+
+ELINK
+    Name  = "-D MDEPKG_NDEBUG"
+    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+ELINK
+    Name  = "/ALIGN:4096"
+    Parent  = "MSFT:*_*_*_DLINK_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-z common-page-size=0x1000"
+    Parent  = "GCC:*_*_*_DLINK_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+PcdMapping
+    Name  = "PcdPciReservedMemBase"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT32"
+    Value  = "0x80000000"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedMemLimit"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT32"
+    Value  = "0xC0000000"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedMemAbove4GBBase"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT64"
+    Value  = "0xFFFFFFFFFFFFFFFF"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedMemAbove4GBLimit"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT64"
+    Value  = "0x0000000000000000"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedPMemBase"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT32"
+    Value  = "0xFFFFFFFF"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedPMemLimit"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT32"
+    Value  = "0x00000000"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedPMemAbove4GBBase"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT64"
+    Value  = "0xFFFFFFFFFFFFFFFF"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedPMemAbove4GBLimit"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT64"
+    Value  = "0x0000000000000000"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdNct677FPresent"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPlatformEfiRtCodeMemorySize"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0xC4"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPlatformEfiRtDataMemorySize"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x2A"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPlatformEfiAcpiNvsMemorySize"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0xA2"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPlatformEfiAcpiReclaimMemorySize"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0xCC"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPlatformEfiReservedMemorySize"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x3100"  #0x188B, After checking debug message, the value of Intel is larger than Aptio BIOS.
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name = "PCD_RESILIENCY_ENABLE"
+    Value = "0"
+    Help  = "Main switch to enable PCD Resiliency feature in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdResiliencyEnable"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdResiliencyEnable"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "PCD_RESILIENCY_ENABLE" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name = "PCD_ONE_CLICK_RECOVERY_ENABLE"
+    Value = "0"
+    Help  = "Main switch to enable PCD Resiliency feature in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdOneClickRecoveryEnable"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "PCD_ONE_CLICK_RECOVERY_ENABLE" "=" "0"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdOneClickRecoveryEnable"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "PCD_ONE_CLICK_RECOVERY_ENABLE" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name = "PCD_EXTENDED_BIOS_REGION_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable PCD Resiliency feature in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdExtendedBiosRegionSupport"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "PCD_EXTENDED_BIOS_REGION_SUPPORT" "=" "0"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdExtendedBiosRegionSupport"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "PCD_EXTENDED_BIOS_REGION_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPcieResizableBarSupport"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    Value = "0"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "RESIZABLE_BAR_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPcieResizableBarSupport"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    Value = "$(RESIZABLE_BAR_SUPPORT_DEFAULT_VALUE)"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "RESIZABLE_BAR_SUPPORT" "=" "1"
+End
+
+OUTPUTREGISTER
+    Name  = "PlatSamplePkgSetup"
+    Path  = "Build"
+    File  = "PlatSamplePkgSetup.h"
+    Template  = "Include/Setup.h"
+End
+
+OUTPUTREGISTER
+    Name  = "PlatSamplePkgSetupVariable"
+    Path  = "Build"
+    File  = "AmiSetupVariable.h"
+    Template  = "Include/SetupVariable.h"
+End

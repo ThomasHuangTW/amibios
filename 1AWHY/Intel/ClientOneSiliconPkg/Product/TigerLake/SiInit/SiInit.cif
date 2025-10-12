@@ -1,0 +1,17 @@
+<component>
+	name = "SiInit"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Product\TigerLake\SiInit\"
+	RefName = "ClientOneSiliconPkg.Product.TigerLake.SiInit"
+[INF]
+"Dxe\SiInitDxe.inf"
+"Pei\SiInit.inf"
+"Pei\SiInitFsp.inf"
+"Pei\SiInitPreMem.inf"
+"Pei\SiInitPreMemFsp.inf"
+[files]
+"SiInit.sdl"
+"Dxe\SiInitDxe.h"
+"Pei\SiInit.h"
+"Pei\SiInitPreMem.h"
+<endComponent>

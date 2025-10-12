@@ -1,0 +1,17 @@
+TOKEN
+	Name  = "PlatSamplePkg_Nvme_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable Nvme support in Project"
+End
+
+INFComponent
+	Name  = "PowerLossNotifyDxe"
+	File  = "PowerLossNotifyDxe/PowerLossNotifyDxe.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "DXE_DRIVER"
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

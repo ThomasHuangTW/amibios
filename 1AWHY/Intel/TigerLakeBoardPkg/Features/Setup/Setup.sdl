@@ -1,0 +1,21 @@
+TOKEN
+    Name  = "TigerLakeBoardPkg_Setup_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable TigerLakeBoardPkg Setup support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SetupVariablePei"
+    File  = "SetupVariablePei/SetupVariablePei.inf"
+    Package  = "TigerLakeBoardPkg"
+    ModuleTypes  = "PEIM"
+End
+
+FFS_FILE
+    Name  = "SetupVariablePei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "TigerLakeBoardPkg.SetupVariablePei"
+    Index  = "1"
+End

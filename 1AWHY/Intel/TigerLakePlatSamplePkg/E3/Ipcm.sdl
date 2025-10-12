@@ -1,0 +1,65 @@
+TOKEN
+  Name  = "INTEL_IPCM_SUPPORT"
+  Value  = "1"
+  Help  = "Main switch to enable Intel IPCM support in Project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+  Master = Yes
+End
+
+INFComponent
+  Name  = "E3DonglePei"
+  File  = "Pei/E3DonglePei/E3DonglePei.inf"
+  Package  = "TigerLakePlatSamplePkg"
+  ModuleTypes  = "PEIM"
+End
+
+INFComponent
+  Name  = "E3DongleDxe"
+  File  = "Dxe/E3DongleDxe/E3DongleDxe.inf"
+  Package  = "TigerLakePlatSamplePkg"
+  ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+  Name  = "E3DataTest"
+  File  = "App/E3DataTest/E3DataTest.inf"
+  Package  = "TigerLakePlatSamplePkg"
+  ModuleTypes  = "UEFI_APPLICATION"
+  Help  = "ShellPkg needs to be added for E3DataTest building."
+  Token = "ShellPkg_SUPPORT" "=" "1"
+  Skip_Packaging = Yes
+End
+
+INFComponent
+  Name  = "E3DongleLib"
+  File  = "Library/E3DongleLib/E3DongleLib.inf"
+  Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+  Class  = "E3DongleLib"
+  Instance  = "TigerLakePlatSamplePkg.E3DongleLib"
+End
+
+ELINK
+  Name  = "-D INTEL_IPCM_SUPPORT_FLAG"
+  Parent  = "*_*_*_CC_FLAGS"
+  Type  = "BuildOptions"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "-D INTEL_IPCM_SUPPORT_FLAG"
+  Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "Intel/TigerLakePlatSamplePkg/E3/Asl/PAC193x.asl"
+  Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+  Help  = "Link the ASL file into DSDT.asl."
+  InvokeOrder = AfterParent
+End
+

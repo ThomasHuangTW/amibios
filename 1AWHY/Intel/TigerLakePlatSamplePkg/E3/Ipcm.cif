@@ -1,0 +1,15 @@
+<component>
+	name = "Intel Integrated Power Consumption Measurement"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\E3\"
+	RefName = "TigerLakePlatSamplePkg.Ipcm"
+[INF]
+"Pei\E3DonglePei\E3DonglePei.inf"
+"Dxe\E3DongleDxe\E3DongleDxe.inf"
+"App\E3DataTest\E3DataTest.inf"
+"Library\E3DongleLib\E3DongleLib.inf"
+[files]
+"Ipcm.sdl"
+"Include\E3DongleLib.h"
+"Asl\PAC193x.asl"
+<endComponent>

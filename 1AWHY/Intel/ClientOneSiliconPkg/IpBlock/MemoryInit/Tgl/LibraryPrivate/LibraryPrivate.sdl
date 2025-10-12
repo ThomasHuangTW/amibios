@@ -1,0 +1,26 @@
+TOKEN
+	Name  = "MemoryInitTgl_LibraryPrivate_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling MemoryInit Tgl LibraryPrivate support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PeiMemoryInitLib"
+	File  = "PeiMemoryInitLib/PeiMemoryInitLib.inf"
+	Package  = "ClientOneSiliconPkg"
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+	Name  = "PeiMemoryInitLib"
+	File  = "PeiMemoryInitLib/PeiMemoryInitLibFsp.inf"
+	Package  = "ClientOneSiliconPkg"
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+	Class  = "MemoryInitLib"
+	Instance  = "ClientOneSiliconPkg.PeiMemoryInitLib"
+End

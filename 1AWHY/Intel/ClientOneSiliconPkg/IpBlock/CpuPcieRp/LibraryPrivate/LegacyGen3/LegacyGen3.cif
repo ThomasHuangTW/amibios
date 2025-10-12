@@ -1,0 +1,10 @@
+<component>
+	name = "LegacyGen3"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\CpuPcieRp\LibraryPrivate\LegacyGen3\"
+	RefName = "ClientOneSiliconPkg.IpBlock.CpuPcieRp.LibraryPrivate.LegacyGen3"
+[INF]
+"PeiSaDmiInitLibNull\PeiSaDmiInitLibNull.inf"
+"PeiSaPcieInitLibNull\PeiSaPcieInitLibNull.inf"
+"PeiSaPciePolicyLibNull\PeiSaPciePolicyLibNull.inf"
+<endComponent>

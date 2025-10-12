@@ -1,0 +1,13 @@
+<component>
+	name = "UsbTypeC"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\UsbTypeC\"
+	RefName = "TigerLakePlatSamplePkg.Features.UsbTypeC"
+[INF]
+"UsbTypeCDxe\UsbTypeCDxe.inf"
+[files]
+"UsbTypeC.sdl"
+"UsbTypeCDxe\UsbTypeC.asl"
+[parts]
+"TigerLakePlatSamplePkg.Features.UsbTypeC.Include"
+<endComponent>

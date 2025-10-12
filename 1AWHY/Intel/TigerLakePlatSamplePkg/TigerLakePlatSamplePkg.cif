@@ -1,0 +1,25 @@
+<component>
+	name = "TigerLakePlatSamplePkg"
+	category = eChipset
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\"
+	RefName = "TigerLakePlatSamplePkg"
+[files]
+"TigerLakePlatSamplePkg.sdl"
+"PlatformPkg.dec"
+"TigerLakePlatSamplePkg.chm"
+"PlatformFdfRules.txt"
+[parts]
+"TigerLakePlatSamplePkg.EC"
+"TigerLakePlatSamplePkg.Features"
+"TigerLakePlatSamplePkg.FspWrapper"
+"TigerLakePlatSamplePkg.Include"
+"TigerLakePlatSamplePkg.Library"
+"TigerLakePlatSamplePkg.Platform"
+"TigerLakePlatSamplePkg.PlatformInitAdvanced"
+"TigerLakePlatSamplePkg.Setup"
+"TigerLakePlatSamplePkg.Telemetry"
+"TigerLakePlatSamplePkg.Tools"
+"TigerLakePlatSamplePkg.Vtio"
+"TigerLakePlatSamplePkg.Wrapper"
+"TigerLakePlatSamplePkg.Ipcm"
+<endComponent>

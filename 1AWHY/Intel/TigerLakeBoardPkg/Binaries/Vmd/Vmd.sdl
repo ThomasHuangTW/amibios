@@ -1,0 +1,55 @@
+TOKEN
+    Name  = "Intel_Vmd_Binary_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Intel Vmd Binary support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "RstVmdDriver_FILE_PATH"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/Vmd/RstVmdDriver.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "RstVmdDriver File name and path"
+End
+
+FFS_FILE
+    Name  = "RstVmdDriver"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/Vmd/RstVmdDriverRuleOverride.txt"
+End
+
+TOKEN
+    Name  = "RstVmdPeim_FILE_PATH"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/Vmd/RstVmdPeim.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "RstVmdPeim File name and path"
+End
+
+TOKEN
+    Name  = "RstVmdPeim_Depex"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/Vmd/RstVmdPeim.depex"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "RstVmdPeim depex name and path"
+End
+
+INFComponent
+    Name = "RstVmdPeim"
+    File = "RstVmdPeim.inf"
+    Package = "TigerLakeBoardPkg"
+    Arch  = "IA32"
+    ModuleTypes = "PEIM"
+End
+
+FFS_FILE
+    Name  = "RstVmdPeim"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "TigerLakeBoardPkg.RstVmdPeim"
+    Rule_Override  = "Compressed"
+End

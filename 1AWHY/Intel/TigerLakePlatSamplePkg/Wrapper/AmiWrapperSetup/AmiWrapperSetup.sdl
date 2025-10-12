@@ -1,0 +1,39 @@
+TOKEN
+    Name  = "AmiWrapperSetup_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable AmiWrapperSetup support in Project"
+End
+
+PATH
+    Name  = "AMI_WRAPPER_SETUP_DIR"
+End
+
+ELINK
+    Name  = "$(AMI_WRAPPER_SETUP_DIR)/AmiWrapperSetup.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gAmiWrapperSetupVariableGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(AMI_WRAPPER_SETUP_DIR)/AmiSavedConfigChanges.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+    Token = "RESIZABLE_BAR_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "AmiPcieResizableBarSupportSavedConfigChanges,"
+    Parent  = "SavedConfigChangesHook,"
+    InvokeOrder = AfterParent
+    Token = "RESIZABLE_BAR_SUPPORT" "=" "1"
+End

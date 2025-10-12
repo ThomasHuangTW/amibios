@@ -1,0 +1,20 @@
+<component>
+	name = "TigerLakeFspBinPkg"
+	category = eChipset
+	LocalRoot = "Intel\TigerLakeFspBinPkg\"
+	RefName = "TigerLakeFspBinPkg"
+[files]
+"IntelFsp.chm"	
+"TigerLakeFspBinPkg.dec"	
+"TigerLakeFspBinPkg.sdl"	
+"FvFspSFdfFileStatement.txt"	
+"Fsp.bsf"	
+"AmiFspBin\Release\Fsp.fd"	
+"AmiFspBin\Debug\Fsp.fd"	
+"IntelFspBin\Release\Fsp.fd"	
+"IntelFspBin\Debug\Fsp.fd"	
+[parts]
+"TigerLakeFspBinPkg.Include"
+"TigerLakeFspBinPkg.Library"
+"TigerLakeFspBinPkg.Tools"
+<endComponent>

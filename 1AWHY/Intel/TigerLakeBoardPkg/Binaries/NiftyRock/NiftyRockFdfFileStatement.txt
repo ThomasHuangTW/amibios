@@ -1,0 +1,16 @@
+
+FILE FREEFORM = 943d4107-5d78-4233-a382-6260062c554c {
+    SECTION RAW = $(Ppam11File)
+}
+
+FILE FREEFORM = 6c8faee0-6521-477a-83bf-0d6598dd28a2 {
+    SECTION RAW = $(Ppam11ManifestFile)
+}
+
+FILE FREEFORM = 7134e3ee-7fa6-4489-87a7-ae38984eaed8 {
+    SECTION RAW = $(SpsFile)
+}
+
+FILE FREEFORM = 7c7d635b-8b9c-463c-9f7f-91f60906848f {
+    SECTION RAW = $(SpsSmmEntryPointFile)
+}

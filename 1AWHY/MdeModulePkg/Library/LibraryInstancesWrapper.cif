@@ -1,0 +1,12 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "MdeModulePkg/Library/"
+	RefName = "MdeModulePkg.Wrapper.Library"
+[files]
+"LibraryInstancesWrapper.sdl"
+[INF]
+"SmmSmiHandlerProfileLib/SmmSmiHandlerProfileLib.inf"
+"DxeResetSystemLib/DxeResetSystemLib.inf"
+"PeiResetSystemLib/PeiResetSystemLib.inf"
+<endComponent>

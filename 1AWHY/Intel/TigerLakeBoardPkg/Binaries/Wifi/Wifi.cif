@@ -1,0 +1,14 @@
+<component>
+	name = "Wifi"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Binaries\Wifi\"
+	RefName = "TigerLakeBoardPkg.Binaries.Wifi"
+[files]
+"Wifi.sdl"
+"FmacDrv.efi"
+"FmacDrvFdfFileStatement.txt"
+"Supplicant.efi"
+"SupplicantFdfFileStatement.txt"
+"WlanFw.bin"
+"WlanFwFdfFileStatement.txt"
+<endComponent>

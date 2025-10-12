@@ -1,0 +1,11 @@
+<component>
+	name = "TrustedDeviceSetup"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\TrustedDeviceSetup\"
+	RefName = "TigerLakePlatSamplePkg.Features.TrustedDeviceSetup"
+[INF]
+"TrustedDeviceSetup.inf"
+[files]
+"TrustedDeviceSetup.sdl"
+"TrustedDeviceSetupExtensionProtocol.h"
+<endComponent>

@@ -1,0 +1,15 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "IntelRoyalParkPkg\Intel\ClientCommonPkg\Include\Library\"
+	RefName = "ClientCommonPkg.Include.Library"
+[files]
+"BaseAmtWrapperLib.h"	
+"BeepLib.h"	
+"DxeSmbiosFirmwareVersionInfoLib.h"	
+"LogoLib.h"
+"PlatformBeepMapLib.h"
+"PlatformPostCodeMapLib.h"  
+"RamDebugLib.h"	
+"SerialPortParameterLib.h"	
+<endComponent>

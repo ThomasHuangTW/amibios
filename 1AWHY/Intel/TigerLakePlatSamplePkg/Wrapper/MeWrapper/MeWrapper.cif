@@ -1,0 +1,11 @@
+<component>
+	name = "MeWrapper"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\MeWrapper\"
+	RefName = "TigerLakePlatSamplePkg.Wrapper.MeWrapper"
+[files]
+"MeWrapper.sdl"	
+[parts]
+"TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt"
+"TigerLakePlatSamplePkg.Wrapper.MeWrapper.MebxPrompt"
+<endComponent>

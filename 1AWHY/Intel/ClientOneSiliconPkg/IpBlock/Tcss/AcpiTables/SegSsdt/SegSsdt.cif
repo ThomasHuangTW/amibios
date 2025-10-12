@@ -1,0 +1,10 @@
+<component>
+	name = "SegSsdt"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Tcss\AcpiTables\SegSsdt\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Tcss.AcpiTables.SegSsdt"
+[INF]
+"SegSsdt.inf"
+[files]
+"ExtraHostBus.asl"
+<endComponent>

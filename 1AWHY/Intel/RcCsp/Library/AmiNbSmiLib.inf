@@ -1,0 +1,41 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiNbSmiLib
+  FILE_GUID                      = bf90812f-7e6e-4cd0-9625-7523362d396b  
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiNbSmiLib
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  AmiNbSmiLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  TigerLakePlatSamplePkg/PlatformPkg.dec
+  TigerLakeBoardPkg/BoardPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+
+[LibraryClasses]
+  PcdLib
+  DebugLib
+
+[Guids]
+  gSaSetupVariableGuid
+
+[Protocols]
+  gPchTcoSmiDispatchProtocolGuid
+
+[Pcd]
+  gBoardModuleTokenSpaceGuid.PcdDDISelection
+
+[Depex.common.DXE_SMM_DRIVER]
+  gPchTcoSmiDispatchProtocolGuid

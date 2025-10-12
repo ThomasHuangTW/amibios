@@ -1,0 +1,10 @@
+<component>
+	name = "Dxe"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Me\Asf\Dxe\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Me.Asf.DxeModule"
+[INF]
+"AsfDxe.inf"
+[files]
+"AsfDxe.sdl"
+<endComponent>

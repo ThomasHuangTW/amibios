@@ -1,0 +1,16 @@
+<component>
+    name = "AmtWrapper"
+    category = ModulePart
+    LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\MeWrapper\Amt\"
+    RefName = "TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt"
+[files]
+"AmtWrapper.sdl"
+[parts]
+"TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt.AmtCompatiblity"
+"TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt.AmtLockKBD"
+"TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt.AmtSetup"
+"TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt.ASFVerbosity"
+"TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt.Mebx"
+"TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt.MebxSetupBrowser"
+"TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt.AmtBdsLib"
+<endComponent>

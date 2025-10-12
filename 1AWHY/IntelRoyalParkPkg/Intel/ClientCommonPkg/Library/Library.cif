@@ -1,0 +1,12 @@
+<component>
+    name = "Library"
+    category = ModulePart
+    LocalRoot = "IntelRoyalParkPkg\Intel\ClientCommonPkg\Library\"
+    RefName = "ClientCommonPkg.Library"
+[INF]
+"BaseRamDebugLibNull\BaseRamDebugLibNull.inf"
+"BaseSerialPortParameterLibPcd\BaseSerialPortParameterLibPcd.inf"
+"DxeSmbiosFirmwareVersionInfoLib\DxeSmbiosFirmwareVersionInfoLib.inf"
+[files]
+"Library.sdl"	
+<endComponent>

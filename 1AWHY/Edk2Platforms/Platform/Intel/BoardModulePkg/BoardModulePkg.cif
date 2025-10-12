@@ -1,0 +1,14 @@
+<component>
+    name = "BoardModulePkg"
+    category = eChipset
+    LocalRoot = "Edk2Platforms\Platform\Intel\BoardModulePkg\"
+    RefName = "BoardModulePkg"
+[INF]
+"FirmwareBootMediaInfo\FirmwareBootMediaInfoPei.inf"    
+[files]
+"BoardModulePkg.sdl"	
+"BoardModulePkg.dec"	
+[parts]
+"BoardModulePkg.Include"
+"BoardModulePkg.Library"
+<endComponent>

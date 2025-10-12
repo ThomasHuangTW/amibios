@@ -1,0 +1,12 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Sata\Library\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Sata.Library"
+[INF]
+"PeiDxeSmmSataLib\PeiDxeSmmSataLibVer1.inf"
+"PeiDxeSmmSataLib\PeiDxeSmmSataLibVer2.inf"
+"PeiDxeSmmSataLib\PeiDxeSmmSataLibVer3.inf"
+[files]
+"Library.sdl"
+<endComponent>

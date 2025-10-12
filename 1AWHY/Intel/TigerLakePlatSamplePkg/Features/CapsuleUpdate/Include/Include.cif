@@ -1,0 +1,9 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\CapsuleUpdate\Include\"
+	RefName = "TigerLakePlatSamplePkg.Features.CapsuleUpdate.Include"
+[parts]
+"TigerLakePlatSamplePkg.Features.CapsuleUpdate.Include.Guid"
+"TigerLakePlatSamplePkg.Features.CapsuleUpdate.Include.Library"
+<endComponent>

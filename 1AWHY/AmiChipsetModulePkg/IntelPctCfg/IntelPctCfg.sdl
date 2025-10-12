@@ -1,0 +1,71 @@
+TOKEN
+  Name  = "INTEL_PCT_CFG_SUPPORT"
+  Value  = "1"
+  Help  = "Main switch to enable Intel Pct Configuration support in Project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+  Master = Yes
+End
+
+TOKEN
+  Name  = "INTEL_PCT_OUTPUT_FOLDER_PATH"
+  Value  = "Intel/TigerLakeBoardPkg/Binaries/Pct"
+  Help  = "VeB would copy Intel PCT generated output to the folder path indicated in INTEL_PCT_OUTPUT_FOLDER_PATH."
+  TokenType = Expression
+  TargetMAK = Yes
+  TargetFDF = Yes
+End
+
+TOKEN
+  Name  = "INTEL_PCT_OUTPUT_FILE_1"
+  Value  = "smip.pre_mem_combined.sec"
+  Help  = "VeB would copy Intel PCT generated file, indicated in INTEL_PCT_OUTPUT_FILE_1, to INTEL_PCT_OUTPUT_FOLDER_PATH."
+  TokenType = Expression
+  TargetMAK = Yes
+  TargetFDF = Yes
+End
+
+TOKEN
+  Name  = "INTEL_PCT_OUTPUT_FILE_2"
+  Value  = "smip.pst_mem_combined.sec"
+  Help  = "VeB would copy Intel PCT generated file, indicated in INTEL_PCT_OUTPUT_FILE_2, to INTEL_PCT_OUTPUT_FOLDER_PATH."
+  TokenType = Expression
+  TargetMAK = Yes
+  TargetFDF = Yes
+End
+
+TOKEN
+  Name  = "INTEL_PCT_FIT_XML_FILE"
+  Value  = "RomImage/TGL_UP3_Consumer_A_ES2/PlatformType.xml"
+  Help  = "VeB will provide the file indicated in INTEL_PCT_FIT_XML_FILE to PCT for modification."
+  TokenType = Expression
+  TargetMAK = Yes
+End
+
+OUTPUTREGISTER
+  Name  = "IntelPctCfg"
+  Path  = "Build"
+  File  = "IntelPctCfg.dat"
+  Template  = "IntelPctCfg.txt"
+End
+
+ELINK
+  Name  = "INTEL_PCT_OUTPUT_FILE"
+  InvokeOrder = ReplaceParent
+End
+
+ELINK
+  Name  = "$(INTEL_PCT_OUTPUT_FILE_1)"
+  Parent  = "INTEL_PCT_OUTPUT_FILE"
+  Help  = "VeB would copy the same file of Intel PCT generated output to the folder path indicated in INTEL_PCT_OUTPUT_FOLDER_PATH."
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "$(INTEL_PCT_OUTPUT_FILE_2)"
+  Parent  = "INTEL_PCT_OUTPUT_FILE"
+  Help  = "VeB would copy the same file of Intel PCT generated output to the folder path indicated in INTEL_PCT_OUTPUT_FOLDER_PATH."
+  InvokeOrder = AfterParent
+End
+

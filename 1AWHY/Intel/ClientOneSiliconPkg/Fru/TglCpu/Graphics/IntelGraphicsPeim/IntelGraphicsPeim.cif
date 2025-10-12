@@ -1,0 +1,11 @@
+<component>
+	name = "IntelGraphicsPeim"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Graphics\IntelGraphicsPeim\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.Graphics.IntelGraphicsPeim"
+[files]
+"IntelGraphicsPeim.sdl"	
+"PeiLogoFdfFileStatements.txt"
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.Graphics.IntelGraphicsPeim.Binaries"
+<endComponent>

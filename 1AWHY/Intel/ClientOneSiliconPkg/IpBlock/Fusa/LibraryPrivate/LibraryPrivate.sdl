@@ -1,0 +1,64 @@
+TOKEN
+	Name  = "Fusa_LibraryPrivate_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Fusa LibraryPrivate support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PeiFusaE2eCtcLib"
+	File  = "PeiFusaE2eCtcLib/PeiFusaE2eCtcLib.inf"
+	Package  = "ClientOneSiliconPkg"
+	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
+End
+
+INFComponent
+	Name  = "PeiFusaE2eCtcLib"
+	File  = "PeiFusaE2eCtcLibNull/PeiFusaE2eCtcLibNull.inf"
+	Package  = "ClientOneSiliconPkg"
+	Token = "PCD_EMBEDDED_ENABLE" "=" "0"
+End
+
+LibraryMapping
+	Class  = "PeiFusaE2eCtcLib"
+	Instance  = "ClientOneSiliconPkg.PeiFusaE2eCtcLib"
+End
+
+INFComponent
+	Name  = "PeiFusaLib"
+	File  = "PeiFusaLib/PeiFusaLib.inf"
+	Package  = "ClientOneSiliconPkg"
+	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
+End
+
+INFComponent
+	Name  = "PeiFusaLib"
+	File  = "PeiFusaLibNull/PeiFusaLibNull.inf"
+	Package  = "ClientOneSiliconPkg"
+	Token = "PCD_EMBEDDED_ENABLE" "=" "0"
+End
+
+LibraryMapping
+	Class  = "PeiFusaLib"
+	Instance  = "ClientOneSiliconPkg.PeiFusaLib"
+End
+
+INFComponent
+	Name  = "PeiFusaPolicyLib"
+	File  = "PeiFusaPolicyLib/PeiFusaPolicyLib.inf"
+	Package  = "ClientOneSiliconPkg"
+	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
+End
+
+INFComponent
+	Name  = "PeiFusaPolicyLib"
+	File  = "PeiFusaPolicyLibNull/PeiFusaPolicyLibNull.inf"
+	Package  = "ClientOneSiliconPkg"
+	Token = "PCD_EMBEDDED_ENABLE" "=" "0"
+End
+
+LibraryMapping
+	Class  = "PeiFusaPolicyLib"
+	Instance  = "ClientOneSiliconPkg.PeiFusaPolicyLib"
+End

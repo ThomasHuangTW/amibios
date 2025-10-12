@@ -1,0 +1,11 @@
+<component>
+	name = "RebuildFsp"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeFspPkg\Rebuild\"
+	RefName = "TigerLakeFspPkg.Rebuild"
+[files]
+"Rebuild.sdl"	
+"Rebuild.xdl"	
+"ReBuild.mak"	
+"Rebuild.bat"	
+<endComponent>

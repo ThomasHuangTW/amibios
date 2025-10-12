@@ -1,0 +1,15 @@
+TOKEN
+	Name  = "PlatSamplePkg_UsbDeviceDxe_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable TigerLakePlatSamplePkg UsbDeviceDxe support in Project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "UsbDeviceDxe"
+	File  = "UsbDeviceDxe.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "UEFI_DRIVER"
+End
+

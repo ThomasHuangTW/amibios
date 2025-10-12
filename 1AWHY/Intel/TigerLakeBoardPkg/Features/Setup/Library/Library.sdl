@@ -1,0 +1,42 @@
+TOKEN
+	Name  = "TigerLakeBoardPkg_Setup_Library_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for TigerLakeBoardPkg Setup Library support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "BaseUefiVariableHelperLib"
+	File  = "BaseUefiVariableHelperLib/BaseUefiVariableHelperLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "UefiVariableHelperLib"
+	Instance  = "TigerLakeBoardPkg.BaseUefiVariableHelperLib"
+End
+
+INFComponent
+	Name  = "PeiSetupInitLib"
+	File  = "PeiSetupInitLib/PeiSetupInitLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "SetupInitLib"
+	Instance  = "TigerLakeBoardPkg.PeiSetupInitLib"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "PeiUefiVariableDefaultHobLib"
+	File  = "PeiUefiVariableDefaultHobLib/PeiUefiVariableDefaultHobLib.inf"
+	Package  = "TigerLakeBoardPkg"
+End
+
+LibraryMapping
+	Class  = "UefiVariableDefaultHobLib"
+	Instance  = "TigerLakeBoardPkg.PeiUefiVariableDefaultHobLib"
+	ModuleTypes  = "PEIM"
+End

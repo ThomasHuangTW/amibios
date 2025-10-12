@@ -1,0 +1,12 @@
+<component>
+	name = "CpuAcpiTables"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Cpu\AcpiTables\"
+	RefName = "ClientOneSiliconPkg.Cpu.AcpiTables"
+[INF]
+"CpuAcpiTables.inf"
+[files]
+"CpuSsdt\BiosGuardNvs.asl"
+"CpuSsdt\CpuNvs.asl"
+"CpuAcpiTables.sdl"
+<endComponent>

@@ -1,0 +1,13 @@
+<component>
+	name = "IntelSaGopDriver"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Binaries\IntelSaGopDriver\"
+	RefName = "TigerLakeBoardPkg.Binaries.IntelSaGopDriver"
+
+[files]
+"IntelSaGopDriver.sdl"
+"x64\IntelGopDriver.efi"
+"Vbt.bin"
+"Vbt_tgl_Mipi.bin"
+"VbtFdfFileStatements.txt"
+<endComponent>

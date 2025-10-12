@@ -1,0 +1,86 @@
+TOKEN
+    Name  = "TGL_UP3_Consumer_B_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "TGL_UP3_Consumer_B_DIR"
+End
+
+ELINK
+    Name  = "$(TGL_UP3_Consumer_B_DIR)"
+    Parent  = "ROMIMAGE_BUILD_PATHS"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "ROMIMAGE_FW_UPDATE_LIB_FILE"
+    Value  = "$(TGL_UP3_Consumer_B_DIR)$(PATH_SLASH)FwUpdateEfiLib.lib"
+    Help  = "Decide which FwUpdateEfiLib will be used in build flow."
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+    Token = "TGL_UP3_Corporate_B_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "Corporate_FWUpdate_Enable"
+    Value  = "0"
+    Help  = "Update BIOS_ME_FILE bin for Corporate FW. Default is Enabled."
+    TokenType = Boolean
+    Token = "TGL_UP3_Corporate_B_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)TGL_UP3_Cons_B_DDR4_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "=" "0x11"
+    Token = "Corporate_FWUpdate_Enable" "=" "0"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)TGL_UP3_Cons_B_LP4x_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "=" "0x12"
+    Token = "Corporate_FWUpdate_Enable" "=" "0"
+End
+
+ELINK
+    Name  = "$(TGL_UP3_Consumer_B_DIR)$(PATH_SLASH)TGL_UP3_Cons_B_DDR4.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "=" "0x11"
+End
+
+ELINK
+    Name  = "$(TGL_UP3_Consumer_B_DIR)$(PATH_SLASH)TGL_UP3_Cons_B_DDR4_TraceHub.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "=" "0x11"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+ELINK
+    Name  = "$(TGL_UP3_Consumer_B_DIR)$(PATH_SLASH)TGL_UP3_Cons_B_LP4x.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "=" "0x12"
+End
+
+ELINK
+    Name  = "$(TGL_UP3_Consumer_B_DIR)$(PATH_SLASH)TGL_UP3_Cons_B_LP4x_TraceHub.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "=" "0x12"
+    Token = "DEBUG_MODE" "=" "1"
+End

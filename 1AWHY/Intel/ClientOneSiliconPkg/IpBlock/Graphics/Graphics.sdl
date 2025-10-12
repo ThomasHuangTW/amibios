@@ -1,0 +1,28 @@
+TOKEN
+	Name  = "Graphics_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Graphics RC support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "IgfxSsdt"
+	File  = "AcpiTables/IgfxSsdt.inf"
+	Package  = "ClientOneSiliconPkg"
+	ModuleTypes="USER_DEFINED"
+End
+
+FFS_FILE
+	Name  = "IgfxSsdt"
+	FD_AREA  = "FV_MAIN"
+	INFComponent  = "ClientOneSiliconPkg.IgfxSsdt"
+	Rule_Override  = "ACPITABLE"
+End
+
+ELINK
+    Name  = "-include AutoGen.h"
+    Parent  = "GCC:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,11 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Amt\Include"
+	RefName = "TigerLakePlatSamplePkg.Features.Amt.Include"
+
+[files]
+
+[parts]
+"TigerLakePlatSamplePkg.Features.Amt.Include.Protocol"
+<endComponent>

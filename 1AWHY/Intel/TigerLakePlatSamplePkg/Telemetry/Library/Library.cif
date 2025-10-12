@@ -1,0 +1,11 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Telemetry\Library\"
+	RefName = "TigerLakePlatSamplePkg.Telemetry.Library"
+[files]
+"Library.sdl"
+[INF]
+"DxeTelemetryAcpiLib\DxeTelemetryAcpiLib.inf"
+"DxeTelemetryFviLib\DxeTelemetryFviLib.inf"
+<endComponent>

@@ -1,0 +1,28 @@
+<component>
+  name = "Library"
+  category = ModulePart
+  LocalRoot = "Intel\RcCsp\Library\"
+  RefName = "TigerLakeRcCsp.Library"
+[INF]
+"AmiUpdateMemoryRecordLib.inf"
+"AmiNbPeiLib.inf"
+"AmiNbDxeLib.inf"
+"AmiNbSmiLib.inf"
+"AmiNbMiscExtLib.inf"
+"AmiSbRunSmmLib.inf"
+"AmiSbDxeLib.inf"
+"AmiSbPeiLib.inf"
+"AmiCspUsbPeiLib\AmiCspUsbPeiLib.inf"
+"AmiTpmSxWorkaroundLib\AmiTpmSxWorkaroundLib.inf"
+"AmiSbPciHotPlugLib.inf"
+"SbPolicyUpdate\SbPolicyUpdate.inf"
+"SbHdaVerbTableLib\SbHdaVerbTableLib.inf"
+"AmiChipsetInitDoneLib.inf"
+"AmiCrbDxeLib.inf"
+"MultipleVBiosVbtLib\MultipleVBiosVbtLib.inf"
+"SbCspDxeLib\SbCspDxeLib.inf"
+[files]
+"Library.sdl"	
+"Library.mak"	
+"AmiMemoryConfig.txt"
+<endComponent>

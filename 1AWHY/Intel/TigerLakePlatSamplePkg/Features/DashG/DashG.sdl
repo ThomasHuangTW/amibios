@@ -1,0 +1,23 @@
+TOKEN
+	Name  = "DashG_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable DashG support in Project"
+End
+
+INFComponent
+	Name  = "DxeDg1OpregionInit"
+	File  = "Dg1/DxeDg1OpregionInit.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+	Name  = "DxeDg2OpregionInit"
+	File  = "Dg2/DxeDg2OpregionInit.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End

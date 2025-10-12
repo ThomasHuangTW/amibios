@@ -1,0 +1,8 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\UsbTypeC\Include"
+	RefName = "TigerLakePlatSamplePkg.Features.UsbTypeC.Include"
+[files]
+"UsbTypeC.h"
+<endComponent>

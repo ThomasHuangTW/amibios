@@ -1,0 +1,11 @@
+<component>
+    name = "CommonPkg"
+    category = ModulePart
+    LocalRoot = "Intel\ClientOneSiliconPkg\"
+    RefName = "ClientOneSiliconPkg.Common"
+[parts]
+"ClientOneSiliconPkg.Common.Include"
+"ClientOneSiliconPkg.Common.IncludePrivate"
+"ClientOneSiliconPkg.Common.Library"
+"ClientOneSiliconPkg.Common.LibraryPrivate"
+<endComponent>

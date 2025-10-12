@@ -1,0 +1,15 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Pch\IncludePrivate\Library\"
+	RefName = "ClientOneSiliconPkg.Pch.IncludePrivate.Library"
+[files]
+"PchInitLib.h"
+"PchXhciLib.h"
+"PcieInitLib.h"
+"PeiCpuAndPchTraceHubLib.h"
+"PeiHsioLib.h"
+"PeiLpcLib.h"
+"SiScheduleResetLib.h"
+"SmmPchPrivateLib.h"
+<endComponent>

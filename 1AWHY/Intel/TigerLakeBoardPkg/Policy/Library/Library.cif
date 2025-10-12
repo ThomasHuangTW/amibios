@@ -1,0 +1,10 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Policy\Library\"
+	RefName = "TigerLakeBoardPkg.Policy.Library"
+[INF]
+"DxeSiliconPolicyUpdateLib\DxeSiliconPolicyUpdateLib.inf"
+[files]
+"Library.sdl"
+<endComponent>

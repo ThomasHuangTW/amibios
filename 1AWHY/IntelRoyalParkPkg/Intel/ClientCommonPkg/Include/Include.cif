@@ -1,0 +1,17 @@
+<component>
+    name = "Include"
+    category = ModulePart
+    LocalRoot = "IntelRoyalParkPkg\Intel\ClientCommonPkg\Include\"
+    RefName = "ClientCommonPkg.Include"
+[files]
+"BootState.h"	
+"BootTime.h"	
+"FastBootDataDef.h"	
+"FastBootExceptionInfoHob.h"	
+"FastBootFunctionEnabledHob.h"	
+"SystemConfigVariable.h"	
+"WdtAppVariable.h"	
+[parts]
+"ClientCommonPkg.Include.Library"
+"ClientCommonPkg.Include.Protocol"
+<endComponent>

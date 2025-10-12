@@ -1,0 +1,598 @@
+TOKEN
+  Name  = "RcCsp_Library_SUPPORT"
+  Value  = "1"
+  Help  = "Switch for RcCsp Library support in the project"
+  TokenType = Boolean
+  Master = Yes
+End
+
+MODULE
+  Help  = "Includes Library.mak to Project"
+  File  = "Library.mak"
+End
+
+OUTPUTREGISTER
+  Name  = "AMI_OEM_HDA_VERB_TABLES"
+  Path  = "Build"
+  File  = "AmiOemHdaVerbTables.h"
+  Template  = "SbHdaVerbTableLib/SbHdaVerbTableList.h"
+  Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their VerbTable for meeting their H/w design."
+End
+
+TOKEN
+  Name  = "=============== TigerLakeBoardPkg Output =============="
+  TokenType = Expression
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPlatformBoardId"
+  Path  = "Build"
+  File  = "AmiPlatformBoardId.h"
+  Template  = "../../../Intel/TigerLakeBoardPkg/Include/PlatformBoardId.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPlatformNvsArea"
+  Path  = "Build"
+  File  = "AmiPlatformNvsArea.h"
+  Template  = "../../../Intel/TigerLakeBoardPkg/Include/Protocol/PlatformNvsArea.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPlatformNvsAreaDef"
+  Path  = "Build"
+  File  = "PlatformNvsAreaDef.h"
+  Template  = "../../../Intel/TigerLakeBoardPkg/Include/PlatformNvsAreaDef.h"
+End
+
+TOKEN
+  Name  = "=============== ClientOneSiliconPkg Output =============="
+  TokenType = Expression
+End
+
+OUTPUTREGISTER
+  Name  = "AmiMemInfo"
+  Path  = "Build"
+  File  = "AmiMemInfo.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/SystemAgent/Include/Protocol/MemInfo.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiMemoryDxeConfig"
+  Path  = "Build"
+  File  = "AmiMemoryDxeConfig.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/SystemAgent/Include/ConfigBlock/MemoryDxeConfig.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiConfigBlock"
+  Path  = "Build"
+  File  = "ConfigBlock.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/ConfigBlock.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiVer2MemoryConfig"
+  Help  = "Please refer to SiPkg.dec to know which MemoryConfig.h should be included."
+  Path  = "Build"
+  File  = "AmiVer2MemoryConfig.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/ConfigBlock/Memory/Ver2/MemoryConfig.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiMrcDebugHook"
+  Path  = "Build"
+  File  = "AmiMrcDebugHook.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/IpBlock/MemoryInit/Tgl/Include/MrcDebugHook.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiSaPcieDmiRegs"
+  Path  = "Build"
+  File  = "AmiSaPcieDmiRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Register/SaPcieDmiRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiMemoryConfig"
+  Path  = "Build"
+  File  = "AmiMemoryConfig.h"
+  Template  = "AmiMemoryConfig.txt"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiUsbRegs"
+  Path  = "Build"
+  File  = "AmiUsbRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Register/UsbRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiGopComponentName2"
+  Path  = "Build"
+  File  = "AmiGopComponentName2.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Protocol/GopComponentName2.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchInfoLib"
+  Path  = "Build"
+  File  = "AmiPchInfoLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Pch/Include/Library/PchInfoLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiSaPlatformLib"
+  Path  = "Build"
+  File  = "AmiSaPlatformLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/SystemAgent/Include/Library/SaPlatformLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiCpuRegs"
+  Path  = "Build"
+  File  = "AmiCpuRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Cpu/Include/CpuRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiSaNvsArea"
+  Path  = "Build"
+  File  = "AmiSaNvsArea.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/SystemAgent/IncludePrivate/Protocol/SaNvsArea.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchTcoSmiDispatch"
+  Path  = "Build"
+  File  = "AmiPchTcoSmiDispatch.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Pch/Include/Protocol/PchTcoSmiDispatch.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchRegs"
+  Path  = "Build"
+  File  = "AmiPchRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Pch/Include/Register/PchRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchBdfAssignment"
+  Path  = "Build"
+  File  = "AmiPchBdfAssignment.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Fru/TglPch/Include/PchBdfAssignment.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiSmbusRegs"
+  Path  = "Build"
+  File  = "AmiSmbusRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/IpBlock/Smbus/IncludePrivate/Register/SmbusRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiAslUpdateLib"
+  Path  = "Build"
+  File  = "AmiAslUpdateLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Library/AslUpdateLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPmcLib"
+  Path  = "Build"
+  File  = "AmiPmcLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Library/PmcLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiSataLib"
+  Path  = "Build"
+  File  = "AmiSataLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Library/SataLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiGbeRegs"
+  Path  = "Build"
+  File  = "AmiGbeRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/IpBlock/Gbe/IncludePrivate/Register/GbeRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchPciBdfLib"
+  Path  = "Build"
+  File  = "AmiPchPciBdfLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Pch/Include/Library/PchPciBdfLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiSerialIoI2cRegs"
+  Path  = "Build"
+  File  = "AmiSerialIoI2cRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Register/SerialIoI2cRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiSerialIoI2cMasterCommonLib"
+  Path  = "Build"
+  File  = "AmiSerialIoI2cMasterCommonLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/IpBlock/SerialIo/I2c/IncludePrivate/Library/SerialIoI2cMasterCommonLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiSpiRegs"
+  Path  = "Build"
+  File  = "AmiSpiRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/IpBlock/Spi/IncludePrivate/Register/SpiRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiSpiAccessLib"
+  Path  = "Build"
+  File  = "AmiSpiAccessLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Library/SpiAccessLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiRtcRegs"
+  Path  = "Build"
+  File  = "AmiRtcRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Register/RtcRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchDmiRegs"
+  Path  = "Build"
+  File  = "AmiPchDmiRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Register/PchDmiRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchPcieRpInfo"
+  Path  = "Build"
+  File  = "AmiPchPcieRpInfo.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Fru/TglPch/Include/PchPcieRpInfo.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchPcieRpRegs"
+  Path  = "Build"
+  File  = "AmiPchPcieRpRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Register/PchPcieRpRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiSmbusCommonLib"
+  Path  = "Build"
+  File  = "AmiSmbusCommonLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/IpBlock/Smbus/IncludePrivate/Library/SmbusCommonLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiItssRegs"
+  Path  = "Build"
+  File  = "AmiItssRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/IpBlock/Itss/IncludePrivate/Register/ItssRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchGpioLib"
+  Path  = "Build"
+  File  = "AmiPchGpioLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Library/GpioLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiGpioPrivateLib.h"
+  Path  = "Build"
+  File  = "AmiGpioPrivateLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/IpBlock/Gpio/IncludePrivate/Library/GpioPrivateLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiGpioNativeLib.h"
+  Path  = "Build"
+  File  = "AmiGpioNativeLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Library/GpioNativeLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiHdaRegs.h"
+  Path  = "Build"
+  File  = "AmiHdaRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/IpBlock/Hda/IncludePrivate/Register/HdaRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchCycleDecodingLib.h"
+  Path  = "Build"
+  File  = "AmiPchCycleDecodingLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Pch/Include/Library/PchCycleDecodingLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchRegsPsth.h"
+  Path  = "Build"
+  File  = "AmiPchRegsPsth.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Pch/Include/Register/PchRegsPsth.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiWdtCommonLib.h"
+  Path  = "Build"
+  File  = "AmiWdtCommonLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/IpBlock/Wdt/IncludePrivate/Library/WdtCommonLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiGpioRegs.h"
+  Path  = "Build"
+  File  = "AmiGpioRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Register/GpioRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchPcieRpLib.h"
+  Path  = "Build"
+  File  = "AmiPchPcieRpLib.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Library/PchPcieRpLib.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiDxeTbtCommonDefinition.h"
+  Path  = "Build"
+  File  = "AmiDxeTbtCommonDefinition.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/DxeTbtCommonDefinition.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiMemInfoHob.h"
+  Path  = "Build"
+  File  = "AmiMemInfoHob.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/SystemAgent/Include/MemInfoHob.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiMeRegs.h"
+  Path  = "Build"
+  File  = "AmiMeRegs.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/Register/MeRegs.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchNvsArea.h"
+  Path  = "Build"
+  File  = "AmiPchNvsArea.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Pch/IncludePrivate/Protocol/PchNvsArea.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiDxeHdaNhlt.h"
+  Path  = "Build"
+  File  = "AmiDxeHdaNhlt.h"
+  Template  = "../../../Intel/ClientOneSiliconPkg/Include/DxeHdaNhlt.h"
+End
+
+TOKEN
+  Name  = "=============== TigerLakePlatSamplePkg Output =============="
+  TokenType = Expression
+End
+
+OUTPUTREGISTER
+  Name  = "AmiI2cAccessLib"
+  Path  = "Build"
+  File  = "AmiI2cAccessLib.h"
+  Template  = "../../../Intel/TigerLakePlatSamplePkg/Include/Library/I2cAccessLib.h"
+End
+
+INFComponent
+  Name  = "AmiUpdateMemoryRecordLib"
+  File  = "AmiUpdateMemoryRecordLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "AmiChipsetModulePkg.AmiUpdateMemoryRecordLib"
+  Override  = "AmiChipsetModulePkg.UpdateMemoryRecord"
+  Token = "UpdateMemoryRecord_SUPPORT" "=" "1"
+End
+
+INFComponent
+  Name  = "AmiNbPeiLib"
+  File  = "AmiNbPeiLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "AmiChipsetModulePkg.AmiNbPeiLib"
+  Override  = "AmiChipsetModulePkg.NBPEI"
+End
+
+INFComponent
+  Name  = "AmiNbDxeLib"
+  File  = "AmiNbDxeLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "AmiChipsetModulePkg.AmiNbDxeLib"
+  Override  = "AmiChipsetModulePkg.NBDXE"
+End
+
+INFComponent
+  Name  = "AmiNbSmiLib"
+  File  = "AmiNbSmiLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "AmiChipsetModulePkg.AmiNbSmiLib"
+  Override  = "AmiChipsetModulePkg.NbSmi"
+End
+
+INFComponent
+  Name  = "AmiNbMiscExtLib"
+  File  = "AmiNbMiscExtLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "AmiNbMiscExtLib"
+  Instance  = "AmiChipsetModulePkg.AmiNbMiscExtLib"
+End
+
+INFComponent
+  Name  = "AmiSbRunSmmLib"
+  File  = "AmiSbRunSmmLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "AmiChipsetModulePkg.AmiSbRunSmmLib"
+  Override  = "AmiChipsetModulePkg.SbRunSmm"
+End
+
+INFComponent
+  Name  = "AmiSbDxeLib"
+  File  = "AmiSbDxeLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "AmiChipsetModulePkg.AmiSbDxeLib"
+  Override  = "AmiChipsetModulePkg.SbDxe"
+End
+
+INFComponent
+  Name  = "AmiSbPeiLib"
+  File  = "AmiSbPeiLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "AmiChipsetModulePkg.AmiSbPeiLib"
+  Override  = "AmiChipsetModulePkg.SbPei"
+End
+
+INFComponent
+  Name  = "AmiCspUsbPeiLib"
+  File  = "AmiCspUsbPeiLib/AmiCspUsbPeiLib.inf"
+  Package  = "AmiChipsetModulePkg"
+  Token = "USBPEI_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "AmiChipsetModulePkg.AmiCspUsbPeiLib"
+  Override  = "AmiModulePkg.UsbPei"
+  Token = "USBPEI_SUPPORT" "=" "1"
+End
+
+INFComponent
+  Name  = "AmiTpmSxWorkaroundLib"
+  File  = "AmiTpmSxWorkaroundLib/AmiTpmSxWorkaroundLib.inf"
+  Package  = "AmiChipsetModulePkg"
+  PreProcess  = Yes
+End
+
+LibraryMapping
+  Class  = "AmiTpmSxWorkaroundLib"
+  Instance  = "AmiChipsetModulePkg.AmiTpmSxWorkaroundLib"
+End
+
+ELINK
+  Name  = "AmiTpmSxWorkaroundLib"
+  Parent  = "AMI_FTPM_LIB"
+  InvokeOrder = AfterParent
+  OutDSC = Yes
+End
+
+INFComponent
+  Name  = "AmiSbPciHotPlugLib"
+  File  = "AmiSbPciHotPlugLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "AmiSbPciHotPlugLib"
+  Instance  = "AmiChipsetModulePkg.AmiSbPciHotPlugLib"
+End
+
+INFComponent
+  Name  = "SbPolicyUpdate"
+  File  = "SbPolicyUpdate/SbPolicyUpdate.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "SbPolicyUpdate"
+  Instance  = "AmiChipsetModulePkg.SbPolicyUpdate"
+End
+
+INFComponent
+  Name  = "SbHdaVerbTableLib"
+  File  = "SbHdaVerbTableLib/SbHdaVerbTableLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "SbHdaVerbTableLib"
+  Instance  = "AmiChipsetModulePkg.SbHdaVerbTableLib"
+End
+
+INFComponent
+  Name = "AmiChipsetInitDoneLib"
+  File = "AmiChipsetInitDoneLib.inf"
+  Package = "CrbPkg"
+End
+
+INFComponent
+  Name  = "AmiCrbDxeLib"
+  File  = "AmiCrbDxeLib.inf"
+  Package  = "CrbPkg"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "CrbPkg.AmiCrbDxeLib"
+  Override  = "CrbPkg.CrbDxe"
+End
+
+INFComponent
+  Name  = "MultipleVBiosVbtLib"
+  File  = "MultipleVBiosVbtLib/MultipleVBiosVbtLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "MultipleVBiosVbtLib"
+  Instance  = "AmiChipsetModulePkg.MultipleVBiosVbtLib"
+  ModuleTypes  = "PEIM"
+End
+
+ELINK
+  Name  = "ConstructWifiBootOptionNameByHandle,"
+  Parent  = "ConstructBootOptionNameByHandle,"
+  InvokeOrder = AfterParent
+  Token = "WIFI_BOOT_SUPPORT" "=" "1"    
+End
+
+INFComponent
+  Name  = "SbCspDxeLib"
+  File  = "SbCspDxeLib/SbCspDxeLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "AmiChipsetModulePkg.SbCspDxeLib"
+  Override  = "AmiModulePkg.Bds"
+  Token = "WIFI_BOOT_SUPPORT" "=" "1"
+End

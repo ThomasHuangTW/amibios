@@ -1,0 +1,266 @@
+TOKEN
+	Name  = "VFR_INSTEAD_HEADER_FILES"
+	Value  = "1"
+	Help  = "Main switch to enable Vfr Parsing support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	Master = Yes
+	Lock = Yes
+End
+
+PATH
+	Name  = "VFR_PARSER"
+End
+
+TOKEN
+	Name  = "VFR_PREPARSER_RCSETUP"
+	Value  = "$(BUILD_DIR)$(PATH_SLASH)RCSetup"
+	TokenType = Expression
+	TargetMAK = Yes
+End
+
+MODULE
+	Help  = "Includes VfrParser.mak to Project"
+	File  = "VfrParser.mak"
+End
+
+TOKEN
+	Name  = "VFR_RULE_FILE"
+	Value  = "$(VFR_PARSER)$(PATH_SLASH)VfrRuleFile"
+	Help  = "The rule file for VfrPreprocessor."
+	TokenType = Expression
+	TargetMAK = Yes
+End
+
+ELINK
+	Name  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "{AcpiSetup.hfr, ACPI},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{CpuSetup.hfr, CPU},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{SaSetup.hfr, SA},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{PchSetup.hfr, PCH},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{MeSetup.hfr, ME},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{PlatformSetup.hfr, PLATFORM},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{OverClockSetup.hfr, OC},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{AmtSetup.hfr, AMT},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{IccSetup.hfr, ICC},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{TbtSetup.hfr, TBT},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{DebugSetup.hfr, DEBUG},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{StatusCodeSetup.hfr, STATUSCODE},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{ConnectivitySetup.hfr, CONNECTIVITY},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{TccSetup.hfr, TCC},"
+	Parent  = "VFR_FILES_OF_READY_TOTRANSLATE_LIST"
+	Help  = "Connect this file into VFR header translating list"
+	InvokeOrder = AfterParent
+	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
+End
+
+ELINK
+	Name  = "PLATFORM_VFR_FILES_LIST"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "AcpiSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "CpuSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "SaSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "PchSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "MeSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "PlatformSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "StatusCodeSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "OverClockSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "AmtSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "IccSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "TbtSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "DebugSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ConnectivitySetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "TccSetup.hfr"
+	Parent  = "PLATFORM_VFR_FILES_LIST"
+	Help  = "Connect this file into AMI_LIST_OF_VfI and AMI_LIST_OF_VfI2"
+	InvokeOrder = AfterParent
+	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
+End
+
+OUTPUTREGISTER
+	Name  = "VfrParser"
+	Path  = "Build"
+	File  = "VfrParser.mak"
+	Template  = "VfrParser.txt"
+End
+
+OUTPUTREGISTER
+    Name     = "WaitVfrParser"
+    Path     = "Build"
+    File     = "WaitVfrParser.bat"
+    Template = "WaitVfrParser.bat"
+    Help     = "Create WaitVfrParser bat file for c/cpp build rule to wait if vfr parser is busy during post auto gen"
+    Token    = "TOOL_CHAIN_TAG" "=" "VS2015"
+End
+
+OUTPUTREGISTER
+    Name     = "WaitVfrParser"
+    Path     = "Build"
+    File     = "WaitVfrParser.sh"
+    Template = "WaitVfrParser.sh"
+    Help     = "Create WaitVfrParser bat file for c/cpp build rule to wait if vfr parser is busy during post auto gen"
+    Token    = "TOOL_CHAIN_TAG" "=" "GCC"
+End

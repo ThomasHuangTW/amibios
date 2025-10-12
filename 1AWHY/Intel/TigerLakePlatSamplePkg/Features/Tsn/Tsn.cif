@@ -1,0 +1,11 @@
+<component>
+	name = "Tsn"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Tsn\"
+	RefName = "TigerLakePlatSamplePkg.Features.Tsn"
+[INF]
+"PeiTsnFvLib\PeiTsnFvLib.inf"
+"PeiTsnFvLib\PeiTsnFvLibNull.inf"
+[files]
+"Tsn.sdl"
+<endComponent>

@@ -1,0 +1,173 @@
+TOKEN
+    Name  = "TigerLakeFspPkg_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable TigerLakeFspPkg in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "====== FSP Flash Configuration ======"
+    TokenType = Expression
+End
+
+#
+# Expose the FSP layout to FSP Wrapper
+#
+TOKEN
+    Name  = "AMI_FSP_FLASH_SIZE"
+    Value  = "0x100000"
+    Help  = "Size of the FSP Flash Device in bytes. FV_FSP_SIZE in FspWrapper.sdl should be more 64 KB than this value."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMI_FSP_FLASH_SIZE"
+    Value  = "0x200000"
+    Help  = "Size of the FSP Flash Device in bytes. FV_FSP_SIZE in FspWrapper.sdl should be more 64 KB than this value."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "AMI_FSP_FLASH_SIZE"
+    Value  = "0x220000"
+    Help  = "Size of the FSP Flash Device in bytes. FV_FSP_SIZE in FspWrapper.sdl should be more 64 KB than this value."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "TOOL_CHAIN_TAG" "=" "GCC"
+End
+
+#
+# The max size of (FV_FSP_S_SIZE + FV_FSP_M_SIZE + FV_FSP_T_SIZE) should be less than $(AMI_FSP_FLASH_SIZE) - 0x1000
+# because prefix pad.bin to FSP_S after RebaseAndPatchFspBinBaseAddress
+#
+TOKEN
+    Name  = "FV_FSP_S_SIZE"
+    Value  = "0x5A000"
+    Help  = "Size of FSP S area"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_S_SIZE"
+    Value  = "0xAC000"
+    Help  = "Size of FSP S area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_FSP_S_SIZE"
+    Value  = "0xb6000"
+    Help  = "Size of FSP S area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "TOOL_CHAIN_TAG" "=" "GCC"
+End
+
+TOKEN
+    Name  = "FV_FSP_M_SIZE"
+    Value  = "0x8B000"
+    Help  = "Size of FSP M area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_FSP_M_SIZE"
+    Value  = "0x125000"
+    Help  = "Size of FSP M area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_FSP_M_SIZE"
+    Value  = "0x150000"
+    Help  = "Size of FSP M area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "TOOL_CHAIN_TAG" "=" "GCC"
+End
+
+TOKEN
+    Name  = "FV_FSP_M_SIZE"
+    Value  = "0x9B000"
+    Help  = "Size of FSP M area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "0"
+    Token = "TOOL_CHAIN_TAG" "=" "GCC"
+End
+
+TOKEN
+    Name  = "FV_FSP_M_SIZE"
+    Value  = "0x8B000"
+    Help  = "Size of FSP M area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "PERFORMANCE_MEASUREMENTS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_FSP_T_SIZE"
+    Value  = "0x6000"
+    Help  = "Size of FSP T area."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_FSP_T_SIZE"
+    Value  = "0x7000"
+    Help  = "Size of FSP T area."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "USE_INTEL_FSP_BIN" "=" "1"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_FSP_T_SIZE"
+    Value  = "0x7000"
+    Help  = "Size of FSP T area."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "0"
+    Token = "TOOL_CHAIN_TAG" "=" "GCC"
+End
+
+TOKEN
+    Name  = "FV_FSP_T_SIZE"
+    Value  = "0xB000"
+    Help  = "Size of FSP T area."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_FSP_T_SIZE"
+    Value  = "0xD000"
+    Help  = "Size of FSP T area."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "TOOL_CHAIN_TAG" "=" "GCC"
+End

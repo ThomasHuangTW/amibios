@@ -1,0 +1,18 @@
+TOKEN
+	Name  = "Tcss_Library_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Tcss Library support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "TcssInfoLib"
+	File  = "PeiDxeSmmTcssInfoLib/TcssInfoLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "TcssInfoLib"
+	Instance  = "ClientOneSiliconPkg.TcssInfoLib"
+End

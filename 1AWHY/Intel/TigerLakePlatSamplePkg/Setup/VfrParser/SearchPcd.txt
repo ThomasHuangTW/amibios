@@ -1,0 +1,14 @@
+BEGIN {
+FS="#define[[:space:]+]"
+}
+{
+  if ($2 ~ "FixedPcdGet")
+  {
+    print ($0)
+  }
+  else if ($2 ~ "_PCD_VALUE_")
+  {
+    print ($0)
+  }
+}
+END {}

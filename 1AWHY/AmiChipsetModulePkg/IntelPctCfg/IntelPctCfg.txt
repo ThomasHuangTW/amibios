@@ -1,0 +1,3 @@
+OutputFolderPath=@Token(INTEL_PCT_OUTPUT_FOLDER_PATH)
+OutPutFile=@elink(INTEL_PCT_OUTPUT_FILE, "@Child", "::", "")
+IntelPctFitXmlFile=@Token(INTEL_PCT_FIT_XML_FILE)

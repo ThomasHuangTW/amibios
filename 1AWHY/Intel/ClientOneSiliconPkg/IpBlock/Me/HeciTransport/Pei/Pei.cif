@@ -1,0 +1,8 @@
+<component>
+	name = "Pei"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Me\HeciTransport\Pei\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Me.HeciTransport.Pei"
+[INF]
+"HeciTransportPei.inf"
+<endComponent>

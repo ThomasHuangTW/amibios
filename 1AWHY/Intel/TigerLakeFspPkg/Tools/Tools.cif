@@ -1,0 +1,8 @@
+<component>
+	name = "Tools"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeFspPkg\Tools\"
+	RefName = "TigerLakeFspPkg.Tools"
+[parts]
+"TigerLakeFspPkg.Tools.GenPartialHeader"
+<endComponent>

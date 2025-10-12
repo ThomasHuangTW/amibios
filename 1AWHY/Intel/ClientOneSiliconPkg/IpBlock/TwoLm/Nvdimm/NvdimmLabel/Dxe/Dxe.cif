@@ -1,0 +1,10 @@
+<component>
+	name = "Dxe"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\TwoLm\Nvdimm\NvdimmLabel\Dxe\"
+	RefName = "ClientOneSiliconPkg.IpBlock.TwoLm.Nvdimm.NvdimmLabel.Dxe"
+[INF]
+"NvdimmLabelDxe.inf"
+[files]
+"NvdimmLabelDxe.h"
+<endComponent>

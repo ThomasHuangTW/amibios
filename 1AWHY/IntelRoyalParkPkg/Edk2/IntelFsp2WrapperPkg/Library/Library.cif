@@ -1,0 +1,11 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "IntelRoyalParkPkg\Edk2\IntelFsp2WrapperPkg\Library\"
+	RefName = "IntelFsp2WrapperPkg.Library"
+[inf]
+"BaseFspWrapperApiLib\BaseFspWrapperApiLib.inf"
+"PeiFspWrapperApiTestLib\PeiFspWrapperApiTestLib.inf"
+[files]
+"Library.sdl"
+<endComponent>

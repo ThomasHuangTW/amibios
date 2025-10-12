@@ -1,0 +1,13 @@
+<component>
+	name = "Setup"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Features\Setup\"
+	RefName = "TigerLakeBoardPkg.Features.Setup"
+[INF]
+"SetupVariablePei\SetupVariablePei.inf"
+[files]
+"Setup.sdl"
+[parts]
+"TigerLakeBoardPkg.Features.Setup.Include"
+"TigerLakeBoardPkg.Features.Setup.Library"
+<endComponent>

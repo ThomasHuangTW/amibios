@@ -1,0 +1,11 @@
+<component>
+    name = "NetworkPkg"
+    category = eCore
+    LocalRoot = "IntelRoyalParkPkg\Edk2\NetworkPkg\"
+    RefName = "IntelRoyalParkPkg.NetworkPkg"
+[files]
+"NetworkPkg.sdl"
+[parts]
+"NetworkPkg.Include"
+"NetworkPkg.WifiConnectionManagerDxe"
+<endComponent>

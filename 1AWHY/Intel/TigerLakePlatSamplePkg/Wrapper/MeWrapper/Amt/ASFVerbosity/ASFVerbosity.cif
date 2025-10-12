@@ -1,0 +1,10 @@
+<component>
+	name = "ASFVerbosity"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\MeWrapper\Amt\ASFVerbosity\"
+	RefName = "TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt.ASFVerbosity"
+[INF]
+"ASFVerbosity.inf"
+[files]
+"ASFVerbosity.sdl"
+<endComponent>

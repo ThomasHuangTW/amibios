@@ -1,0 +1,9 @@
+<component>
+    name = "Include"
+    category = ModulePart
+    LocalRoot = "IntelRoyalParkPkg\Intel\ClientSiliconPkg\Include\"
+    RefName = "ClientSiliconPkg.Include"
+[files]
+"FirmwareVersionInfoHob.h"	
+"HstiFeatureBit_1_1a.h"	
+<endComponent>

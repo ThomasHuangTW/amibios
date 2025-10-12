@@ -1,0 +1,9 @@
+<component>
+	name = "Intel SA GOP Driver"
+	category = ModulePart
+	LocalRoot = "AmiChipsetModulePkg\NB\GOP\"
+	RefName = "AmiChipsetModulePkg.IntelSaGopDriver"
+
+[parts]
+"IntelSaGopSetup"
+<endComponent>

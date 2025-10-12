@@ -1,0 +1,12 @@
+<component>
+	name = "CapsuleUpdate"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\CapsuleUpdate\"
+	RefName = "TigerLakePlatSamplePkg.Features.CapsuleUpdate"
+[files]
+"CapsuleUpdate.sdl"
+[parts]
+"TigerLakePlatSamplePkg.Features.CapsuleUpdate.Include"
+"TigerLakePlatSamplePkg.Features.CapsuleUpdate.Library"
+"TigerLakePlatSamplePkg.Features.CapsuleUpdate.Resiliency"
+<endComponent>

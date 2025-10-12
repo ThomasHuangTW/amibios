@@ -1,0 +1,11 @@
+<component>
+	name = "Smm"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\TwoLm\Nvdimm\Smm\"
+	RefName = "ClientOneSiliconPkg.IpBlock.TwoLm.Nvdimm.Smm"
+[INF]
+"NvdimmSmm.inf"
+[files]
+"DurabilityDsms.asl"
+"RootDsms.asl"
+<endComponent>

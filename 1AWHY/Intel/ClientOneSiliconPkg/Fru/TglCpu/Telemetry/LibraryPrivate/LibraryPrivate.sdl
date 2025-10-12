@@ -1,0 +1,18 @@
+TOKEN
+	Name  = "Telemetry_LibraryPrivate_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Telemetry LibraryPrivate support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PeiDxeTelemetryFruLib"
+	File  = "PeiDxeTelemetryFruLib/PeiDxeTelemetryFruLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiDxeTelemetryFruLib"
+	Instance  = "ClientOneSiliconPkg.PeiDxeTelemetryFruLib"
+End

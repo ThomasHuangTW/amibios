@@ -1,0 +1,8 @@
+<component>
+	name = "Dxe"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\TwoLm\Nvdimm\Dxe\"
+	RefName = "ClientOneSiliconPkg.IpBlock.TwoLm.Nvdimm.Dxe"
+[INF]
+"NfitDxe.inf"
+<endComponent>

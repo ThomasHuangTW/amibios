@@ -1,0 +1,22 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+[Defines]
+INF_VERSION          = 0x00010005
+BASE_NAME            = DscAtiBrgDevSsdt
+FILE_GUID            = 2fe1b1c4-3896-4d81-91f9-9da2802024d5 
+MODULE_TYPE          = USER_DEFINED
+VERSION_STRING       = 1.0
+
+[Sources]
+ DscAtiBrgDevSsdt.asl
+
+[Packages]
+  MdePkg/MdePkg.dec
+  CometLakeSiliconPkg/SiPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+ 

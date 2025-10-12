@@ -1,0 +1,10 @@
+<component>
+	name = "Icc"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Icc\"
+	RefName = "TigerLakePlatSamplePkg.Features.Icc"
+[files]
+"Icc.sdl"
+[parts]
+"TigerLakePlatSamplePkg.Features.Icc.IccOverClocking"
+<endComponent>

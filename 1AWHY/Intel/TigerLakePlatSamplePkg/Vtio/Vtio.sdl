@@ -1,0 +1,15 @@
+TOKEN
+	Name  = "VTIO_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Platform SamplePkg Vtio support in Project"
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+End
+
+INFComponent
+	Name  = "VtioDxe"
+	File  = "Dxe/VtioDxe.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End

@@ -1,0 +1,33 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\Library\"
+	RefName = "TigerLakePlatSamplePkg.Wrapper.Library"
+[INF]
+"AmiBoardInfoLib\AmiBoardInfoLib.inf"
+"AmiPciDxeInitHookLib\AmiPciDxeInitHookLib.inf"
+"AmiPcieSsdHookLib\AmiPcieSsdHookLib.inf"
+"AmiBoardInitPeiLib\AmiBoardInitPeiLib.inf"
+"AmiCmosAccessLib\AmiCmosAccessLib.inf"
+"AmiGetUcsiRevLib\AmiGetUcsiRevLibNull.inf"
+"AmiMultiPlatSupportLib\AmiPeiMultiPlatSupportLib.inf"
+"AmiTbtDxeSmmLib\AmiTbtDxeSmmLib.inf"
+"AmiOemGpioLibSample\AmiOemGpioLibSample.inf"
+"AmiOemVerbTableLibSample\AmiOemVerbTableLibSample.inf"
+"AmiOemMemDownLibSample\AmiOemMemDownLibSample.inf"
+"AmiOemSsidLibSample\AmiOemSsidLibSample.inf"
+"AmiPlatformBootManagerLib\AmiPlatformBootManagerLib.inf"
+"AmiPlatformInfoPeiLibSample\AmiPlatformInfoPeiLibSample.inf"
+"AmiLoadPatchConfigurationDataLib\AmiLoadPatchConfigurationDataLib.inf"
+"AmiSetupValueHookPeiLib\AmiSetupValueHookPeiLib.inf"
+"AmiOemSetupValueHookPeiLibNull\AmiOemSetupValueHookPeiLibNull.inf"
+"BaseDebugPortLibAll\BaseDebugPortLibAll.inf"
+"DxeTpmMeasurementLib\DxeTpmMeasurementLib.inf"
+"AmiHstiCheckSetupChangeLib\AmiDxeHstiCheckSetupChangeLib.inf"
+"AmiHstiCheckAfterFlashUptateLib\AmiHstiCheckAfterFlashUptateLib.inf"
+"AmiFmpSupportLib\AmiFmpSupportLib.inf"
+"AmiFmpCapsuleFileLib\AmiFmpCapsuleFileLib.inf"
+"AmiCheckMeStatePeiLib\AmiCheckMeStatePeiLib.inf"
+[files]
+"PlatformWrapperLibrary.sdl"
+<endComponent>

@@ -1,0 +1,10 @@
+<component>
+    name = "Nvme"
+    category = ModulePart
+    LocalRoot = "Intel/TigerLakePlatSamplePkg/Features/Nvme/"
+    RefName = "TigerLakePlatSamplePkg.Features.Nvme"
+[files]
+"Nvme.sdl"
+[parts]
+"TigerLakePlatSamplePkg.Features.Nvme.PowerLossNotifyDxe"
+<endComponent>

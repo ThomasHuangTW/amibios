@@ -1,0 +1,44 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+    INF_VERSION                 = 0x00010005
+    BASE_NAME                   = SpsRecoverySmm
+    FILE_GUID                   = 8B9F9D48-5383-49F0-A4D8-BBBE2F18FFFA
+    MODULE_TYPE                 = DXE_SMM_DRIVER
+    VERSION_STRING              = 1.0
+    PI_SPECIFICATION_VERSION    = 0x0001000A
+    ENTRY_POINT                 = SpsRecoverySmmEntry
+
+[Sources]
+    SpsRecoverySmm.c
+    SpsRecoverySmm.h
+
+[Packages]
+    MdePkg/MdePkg.dec
+    CannonLakeSiliconPkg/MeEntryServer/Me/MePkg.dec 
+    MdeModulePkg/MdeModulePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+    BaseLib
+    BaseMemoryLib
+    DebugLib
+    MemoryAllocationLib
+    SmmServicesTableLib
+    UefiBootServicesTableLib
+    UefiDriverEntryPoint
+    AmiBufferValidationLib
+
+[Guids]
+
+[Protocols]
+    gSpsSmmHmrfpoProtocolGuid
+
+[Depex]
+    TRUE

@@ -1,0 +1,11 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Amt\Library"
+	RefName = "TigerLakePlatSamplePkg.Features.Amt.Library"
+[INF]
+"BaseAmtWrapperLib\BaseAmtWrapperLib.inf"
+"BaseAmtWrapperLibNull\BaseAmtWrapperLibNull.inf"
+[files]
+"Library.sdl"
+<endComponent>

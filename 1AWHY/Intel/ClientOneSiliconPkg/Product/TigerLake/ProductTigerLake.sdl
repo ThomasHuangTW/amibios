@@ -1,0 +1,7 @@
+TOKEN
+	Name  = "Product_TigerLake_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Product TigerLake support"
+	TokenType = Boolean
+	Master = Yes
+End

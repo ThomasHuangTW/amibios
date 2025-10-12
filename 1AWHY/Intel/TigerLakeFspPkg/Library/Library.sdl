@@ -1,0 +1,349 @@
+TOKEN
+    Name  = "TigerLakeFspPkg_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for TigerLakeFspPkg Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DebugLibDebugPortPei"
+    File  = "DebugLibDebugPort/Pei/DebugLibDebugPort.inf"
+    Package  = "TigerLakeFspPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "DebugLibDebugPortDxe"
+    File  = "DebugLibDebugPort/Dxe/DebugLibDebugPort.inf"
+    Package  = "TigerLakeFspPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "TigerLakeFspPkg.DebugLibDebugPortPei"
+    ModuleTypes  = "SEC PEI_CORE PEIM"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "TigerLakeFspPkg.DebugLibDebugPortDxe"
+    ModuleTypes  = "DXE_DRIVER DXE_RUNTIME_DRIVER UEFI_DRIVER"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "BasePostCodeLibPort80TraceHub"
+    File  = "BasePostCodeLibPort80TraceHub/BasePostCodeLibPort80TraceHub.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "PostCodeLib"
+    Instance  = "TigerLakeFspPkg.BasePostCodeLibPort80TraceHub"
+    ModuleTypes  = "PEI_CORE PEIM SEC"
+End
+
+LibraryMapping
+    Class  = "PostCodeLib"
+    Instance  = "ClientOneSiliconPkg.BasePostCodeLibPort80TraceHub"
+    Arch  = "X64"
+End
+
+INFComponent
+    Name  = "FspDebugPrintErrorLevelLib"
+    File  = "DebugPrintErrorLevelLib/FspDebugPrintErrorLevelLib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "DebugPrintErrorLevelLib"
+    Instance  = "TigerLakeFspPkg.FspDebugPrintErrorLevelLib"
+End
+
+INFComponent
+    Name  = "FspDebugLibService"
+    File  = "FspDebugLibService/FspDebugLibService.inf"
+    Package  = "TigerLakeFspPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "TigerLakeFspPkg.FspDebugLibService"
+    ModuleTypes  = "PEIM"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "FspEmptyLib"
+    File  = "FspEmptyLib/FspEmptyLib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakeFspPkg.FspEmptyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MdeModulePkg.PcdPei"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakeFspPkg.FspEmptyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MdeModulePkg.PcatSingleSegmentPciCfg2Pei"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakeFspPkg.FspEmptyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MdeModulePkg.DxeIpl"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakeFspPkg.FspEmptyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MdeModulePkg.ResetSystemPei"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "MdeModulePkg.BaseResetSystemLibNull"
+    Override  = "MdeModulePkg.DxeIpl"
+End
+
+INFComponent
+    Name  = "FspHelperLib"
+    File  = "FspHelperLib/FspHelperLib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "FspHelperLib"
+    Instance  = "TigerLakeFspPkg.FspHelperLib"
+    Arch  = "IA32"
+End
+
+INFComponent
+    Name  = "FspInfoLib"
+    File  = "FspInfoLib/FspInfoLib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "FspInfoLib"
+    Instance  = "TigerLakeFspPkg.FspInfoLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "FspSerialIoUartDebugHelperLib"
+    File  = "FspSerialIoUartDebugHelperLib/FspSerialIoUartDebugHelperLib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "FspSerialIoUartDebugHelperLib"
+    Instance  = "TigerLakeFspPkg.FspSerialIoUartDebugHelperLib"
+End
+
+INFComponent
+    Name  = "SecFspSiliconLib"
+    File  = "SecFspSiliconLib/SecFspSiliconLib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "SecFspSiliconLib"
+    Instance  = "TigerLakeFspPkg.SecFspSiliconLib"
+    ModuleTypes  = "SEC"
+End
+
+INFComponent
+    Name  = "MmPciCf8Lib"
+    File  = "MmPciCf8Lib/MmPciCf8Lib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "TigerLakeFspPkg.MmPciCf8Lib"
+    ModuleTypes  = "SEC"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "TigerLakeFspPkg.MmPciCf8Lib"
+    Override  = "IntelFsp2Pkg.FspSecCoreT"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "TigerLakeFspPkg.MmPciCf8Lib"
+    Override  = "IntelFsp2Pkg.FspSecCoreM"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "TigerLakeFspPkg.MmPciCf8Lib"
+    Override  = "IntelFsp2Pkg.FspSecCoreS"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "TigerLakeFspPkg.MmPciCf8Lib"
+    Override  = "MdeModulePkg.PeiMain"
+End
+
+INFComponent
+    Name  = "MonoStatusCode"
+    File  = "MonoStatusCode/MonoStatusCode.inf"
+    Package  = "TigerLakeFspPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "MonoStatusCodeLib"
+    Instance  = "TigerLakeFspPkg.MonoStatusCode"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "MonoStatusCodeNull"
+    File  = "MonoStatusCodeNull/MonoStatusCodeNull.inf"
+    Package  = "TigerLakeFspPkg"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "MonoStatusCodeLib"
+    Instance  = "TigerLakeFspPkg.MonoStatusCodeNull"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiPolicyUpdatePreMemLib"
+    File  = "PeiPolicyUpdatePreMemLib/PeiPolicyUpdatePreMemLib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyUpdatePreMemLib"
+    Instance  = "TigerLakeFspPkg.PeiPolicyUpdatePreMemLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiPolicyUpdateLib"
+    File  = "PeiPolicyUpdateLib/PeiPolicyUpdateLib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyUpdateLib"
+    Instance  = "TigerLakeFspPkg.PeiPolicyUpdateLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "SecSerialPortInitLib"
+    File  = "SecSerialPortInitLib/SecSerialPortInitLib.inf"
+    Package  = "TigerLakeFspPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "SecSerialPortLib"
+    Instance  = "TigerLakeFspPkg.SecSerialPortInitLib"
+    Arch  = "IA32"
+    ModuleTypes  = "SEC"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "SecSerialPortInitLibNull"
+    File  = "SecSerialPortInitLib/SecSerialPortInitLibNull.inf"
+    Package  = "TigerLakeFspPkg"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "SecSerialPortLib"
+    Instance  = "TigerLakeFspPkg.SecSerialPortInitLibNull"
+    Arch  = "IA32"
+    ModuleTypes  = "SEC"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+INFComponent
+    Name  = "SerialPortLib"
+    File  = "SerialPortLib/SerialPortLib.inf"
+    Package  = "TigerLakeFspPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "SerialPortLib"
+    Instance  = "TigerLakeFspPkg.SerialPortLib"
+    Arch  = "IA32"
+    ModuleTypes  = "PEI_CORE PEIM SEC"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "BaseSerialPortLibNull"
+    File  = "Library/BaseSerialPortLibNull/BaseSerialPortLibNull.inf"
+    Package  = "MdePkg"
+    Path  = "MDEPKG_DIR"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "SerialPortLib"
+    Instance  = "MdePkg.BaseSerialPortLibNull"
+    Arch  = "IA32"
+    ModuleTypes  = "PEI_CORE PEIM SEC"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+INFComponent
+    Name  = "DxeTscTimerLib"
+    File  = "TscAcpiTimerLib/DxeTscTimerLib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "TigerLakeFspPkg.DxeTscTimerLib"
+    Arch  = "x64"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiTscTimerLib"
+    File  = "TscAcpiTimerLib/PeiTscTimerLib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "TigerLakeFspPkg.PeiTscTimerLib"
+    ModuleTypes  = "PEIM PEI_CORE"
+End
+
+INFComponent
+    Name  = "SecTscTimerLib"
+    File  = "TscAcpiTimerLib/SecTscTimerLib.inf"
+    Package  = "TigerLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "TigerLakeFspPkg.SecTscTimerLib"
+    ModuleTypes  = "SEC"
+End

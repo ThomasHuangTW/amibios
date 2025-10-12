@@ -1,0 +1,21 @@
+<component>
+    name = "ClientOneSiliconPkg"
+    category = eChipset
+    LocalRoot = "Intel\ClientOneSiliconPkg\"
+    RefName = "ClientOneSiliconPkg"
+[files]
+"ClientOneSiliconPkg.sdl"
+"SiPkg.dec"
+"SiPkgBuildOption.mak"
+"SiPkg_History.txt"
+"ClientOneSiliconPkg.chm"
+[parts]
+"ClientOneSiliconPkg.Cpu"
+"ClientOneSiliconPkg.Fru"
+"ClientOneSiliconPkg.SystemAgent"
+"ClientOneSiliconPkg.Pch"
+"ClientOneSiliconPkg.IpBlock"
+"ClientOneSiliconPkg.Product"
+"ClientOneSiliconPkg.Common"
+"ClientOneSiliconPkg.Wrapper"
+<endComponent>

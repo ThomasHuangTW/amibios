@@ -1,0 +1,67 @@
+TOKEN
+    Name  = "SPS_FW_RECOVERY_UPDATE_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SPS_FW_RECOVERY_UPDATE support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "AUTO_MEUD_SUPPORT" "=" "1"
+    Token = "CSP_MEUD_SUPPORT" "=" "0"
+    Token = "MEFwUpdLcl_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "SPS_FW_RECOVERY_UPDATE_CONTROL"
+    Value  = "1"
+    Help  = "Switch for SPS FW \1 - SPS 5.0"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+PATH
+    Name  = "SPS_FW_RECOVERY_UPDATE_DIR"
+End
+
+TOKEN
+    Name  = "NonBIOS_LENGTH"
+    Value  = "0x2000000 - $(FLASH_SIZE)"
+    Help  = "Length of the Full ME"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+MODULE
+    Help  = "Includes SpsFwRecoveryUpdate.mak into project"
+    Path  = "$(SPS_FW_RECOVERY_UPDATE_DIR)"
+    File  = "SpsFwRecoveryUpdate.mak"
+End
+
+ELINK
+    Name  = "SpsFwRecoveryUpdatePackages"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SpsFwRecoveryUpdateDepex"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "SpsFwRecoveryUpdate"
+    File  = "../../../../Build/SpsFwRecoveryUpdate.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+PcdMapping
+    Name  = "PcdUseNewImageOnFlashUpdate"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End

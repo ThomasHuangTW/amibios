@@ -1,0 +1,14 @@
+<component>
+	name = "Acpi"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Acpi\"
+	RefName = "TigerLakeBoardPkg.Acpi"
+[INF]
+"AdvancedAcpiDxe\AdvancedAcpiDxe.inf"
+[files]
+"Acpi.sdl"
+"NotifyInPNOT.txt"  
+"CrbNotifyBat.asl"
+[parts]
+"TigerLakeBoardPkg.Acpi.AcpiTables"
+<endComponent>

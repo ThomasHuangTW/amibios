@@ -1,0 +1,8 @@
+<component>
+	name = "Pi"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Telemetry\Include\Pi"
+	RefName = "TigerLakePlatSamplePkg.Telemetry.Include.Pi"
+[files]
+"TelemetryHob.h"
+<endComponent>

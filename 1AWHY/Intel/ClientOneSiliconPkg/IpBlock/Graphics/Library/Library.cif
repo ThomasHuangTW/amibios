@@ -1,0 +1,10 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Graphics\Library\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Graphics.Library"
+[INF]
+"PeiDxeSmmGraphicsInfoLib\GraphicsInfoLib.inf"
+[files]
+"Library.sdl"
+<endComponent>

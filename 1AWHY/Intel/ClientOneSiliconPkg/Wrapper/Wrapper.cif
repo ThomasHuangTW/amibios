@@ -1,0 +1,13 @@
+<component>
+	name = "Wrapper"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Wrapper\"
+	RefName = "ClientOneSiliconPkg.Wrapper"
+[INF]
+"AmiUpdateDxePolicyCallback/AmiUpdateDxePolicyCallback.inf"
+[files]
+"Wrapper.sdl"
+[parts]
+"ClientOneSiliconPkg.Wrapper.Include"
+"ClientOneSiliconPkg.Wrapper.Library"
+<endComponent>

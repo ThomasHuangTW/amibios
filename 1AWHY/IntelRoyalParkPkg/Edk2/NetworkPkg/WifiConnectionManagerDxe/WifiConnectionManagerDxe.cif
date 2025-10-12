@@ -1,0 +1,10 @@
+<component>
+	name = "WifiConnectionManagerDxe"
+	category = ModulePart
+	LocalRoot = "IntelRoyalParkPkg\Edk2\NetworkPkg\WifiConnectionManagerDxe"
+	RefName = "NetworkPkg.WifiConnectionManagerDxe"
+[INF]
+"WifiConnectionManagerDxe.inf"
+[files]
+"WifiConnectionManagerDxe.sdl"	
+<endComponent>

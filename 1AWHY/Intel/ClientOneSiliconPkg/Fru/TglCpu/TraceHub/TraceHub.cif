@@ -1,0 +1,10 @@
+<component>
+	name = "TraceHub"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\TraceHub\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.TraceHub"
+[files]
+"TraceHub.sdl"	
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.TraceHub.LibraryPrivate"
+<endComponent>

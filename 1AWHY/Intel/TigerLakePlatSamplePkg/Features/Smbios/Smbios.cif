@@ -1,0 +1,10 @@
+<component>
+	name = "Smbios"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Smbios\"
+	RefName = "TigerLakePlatSamplePkg.Features.Smbios"
+[files]
+"Smbios.sdl"
+[parts]
+"TigerLakePlatSamplePkg.Features.Smbios.SmbiosMiscDxe"
+<endComponent>

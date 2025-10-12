@@ -1,0 +1,11 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\HostBridge\Library\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.HostBridge.Library"
+[INF]
+"PeiDxeSmmHostBridgeInfoFruLib\HostBridgeInfoFruLib.inf"
+
+[files]
+"Library.sdl"
+<endComponent>

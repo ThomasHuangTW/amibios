@@ -1,0 +1,25 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Me\Library\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Me.Library"
+[INF]
+"BaseMeFwStsLib\BaseMeFwStsLib.inf"
+"DxeAsfHeciLib\DxeAsfHeciLib.inf"
+"DxeAsfLib\DxeAsfLib.inf"
+"DxeMeLib\DxeMeLib.inf"
+"DxeMePolicyLib\DxeMePolicyLib.inf"
+"DxePttHeciLib\DxePttHeciLib.inf"
+"DxeTouchHeciMsgsLib\DxeTouchHeciMsgsLib.inf"
+"PeiDxeMeChipsetLib\PeiDxeMeChipsetLib.inf"
+"PeiDxeMeShowBufferLib\PeiDxeMeShowBufferLib.inf"
+"PeiDxeMeTypeLib\PeiDxeMeTypeLib.inf"
+"PeiDxeSmmMeUtilsLib\MeUtilsLib.inf"
+"PeiMeLib\PeiMeLib.inf"
+"PeiMeLib\PeiMeLibVer3.inf"
+"PeiMePolicyLib\PeiMePolicyLib.inf"
+"PeiMePolicyLib\PeiMePolicyLibVer3.inf"
+[files]
+"Library.sdl"
+"PeiMePolicyLib\PeiMePolicy.h"
+<endComponent>

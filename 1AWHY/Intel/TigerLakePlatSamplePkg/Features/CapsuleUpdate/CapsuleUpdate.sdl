@@ -1,0 +1,124 @@
+TOKEN
+    Name  = "PlatSamplePkg_CapsuleUpdate_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform CapsuleUpdate support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+
+#======     FMP ME Confing   ==========
+TOKEN
+    Name  = "FMP_DEVICE_DXE_ME_SUPPORT"
+    Value  = "1"
+    Help  = ""
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "FmpDeviceDxeMe"
+    File  = "FmpDxe/FmpDxe.inf"
+    Package  = "FmpDevicePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Path = "FMPDEVICEPKG_DIR" 
+    FILE_GUID = "0eab05c1-766a-4805-a039-3081de0210c7"
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "{ 0x0EAB05C1, 0x766A, 0x4805, { 0xA0, 0x39, 0x30, 0x81, 0xDE, 0x02, 0x10, 0xC7 } }"
+    Parent  = "AmiEsrtCapsuleGuids"
+    InvokeOrder = AfterParent
+    Help  = "FILE_GUID of FmpDeviceDxeMe(FmpDxe/FmpDxe.inf)"    
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFmpDeviceImageIdName"
+    GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "L'TigerLake CSME System Firmware Device'"
+    Override  = "FmpDevicePkg.FmpDeviceDxeMe"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFmpDeviceBuildTimeLowestSupportedVersion"
+    GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "FmpDevicePkg.FmpDeviceDxeMe"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFmpDeviceProgressWatchdogTimeInSeconds"
+    GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "FmpDevicePkg.FmpDeviceDxeMe"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFmpDeviceProgressColor"
+    GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x007F007F"
+    Override  = "FmpDevicePkg.FmpDeviceDxeMe"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name = "PcdSystemFirmwareFmpSupportedMode"
+    GuidSpace = "gPlatformModuleTokenSpaceGuid"
+    PcdType = "PcdsPatchableInModule"
+    Value  = "0xFF"
+    DataType = "UINT8"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+#======     FMP BtGAcm Confing   ==========
+TOKEN
+    Name  = "FMP_DEVICE_DXE_BTGACM_SUPPORT"
+    Value  = "0"
+    Help  = "FMP DEVICE DXE BtGAcm Support"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdFmpDeviceImageIdName"
+    GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "L'TigerLake BtGACM BIOS Firmware Device'"
+    Override  = "FmpDevicePkg.FmpDeviceDxeBtGAcm"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_BTGACM_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "FmpDeviceDxeBtGAcm"
+    File  = "FmpDxe/FmpDxe.inf"
+    Package  = "FmpDevicePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Path = "FMPDEVICEPKG_DIR" 
+    FILE_GUID = "4e88068b-41b2-4e05-893c-db0b43f7d348"
+    TOKEN = "FMP_DEVICE_DXE_BTGACM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ME_FW_OEM_ID"
+    Value  = "{0, 0, 0, {0, 0, 0, 0, 0, 0, 0, 0}}"
+    Help  = "ME Firmware OEM ID. To be Based on TOKEN update the corresponding 'FwUpdateOemId' into ME xml file"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "{0xXXXXXXXX, 0xXXXX, 0xXXXX, {0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX}} : {0, 0, 0, {0, 0, 0, 0, 0, 0, 0, 0}} = Don't any update"
+End

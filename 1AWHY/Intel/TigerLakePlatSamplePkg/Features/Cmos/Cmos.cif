@@ -1,0 +1,18 @@
+<component>
+	name = "Cmos"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Cmos\"
+	RefName = "TigerLakePlatSamplePkg.Features.Cmos"
+[INF]
+"Library\CmosAccessLib\CmosAccessLib.inf"
+"Library\CmosAccessLibNull\CmosAccessLibNull.inf"
+"Library\PlatformCmosAccessLib\PlatformCmosAccessLib.inf"
+"Library\PlatformCmosAccessLibNull\PlatformCmosAccessLibNull.inf"
+"Library\PlatformNvRamHookLibCmos\PlatformNvRamHookLibCmos.inf"
+[files]
+"Cmos.sdl"
+"Include\Library\CmosAccessLib.h"
+"Include\Library\PlatformCmosAccessLib.h"
+"Include\CmosMap.equ"
+"Include\CmosMap.h"
+<endComponent>

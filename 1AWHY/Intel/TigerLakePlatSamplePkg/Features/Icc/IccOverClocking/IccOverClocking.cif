@@ -1,0 +1,11 @@
+<component>
+	name = "IccOverClocking"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Icc\IccOverClocking\"
+	RefName = "TigerLakePlatSamplePkg.Features.Icc.IccOverClocking"
+[files]
+"IccOverClocking.sdl"
+"IccOverClocking.efi"
+"IccOverClocking.depex"
+"IccOverClockingFdfFileStatement.txt"
+<endComponent>

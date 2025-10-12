@@ -1,0 +1,9 @@
+<component>
+	name = "Protocol"
+	category = ModulePart
+	LocalRoot = "IntelRoyalParkPkg\Intel\ClientCommonPkg\Include\Protocol\"
+	RefName = "ClientCommonPkg.Include.Protocol"
+[files]
+"FastBootException.h"
+"OEMBadging.h"
+<endComponent>

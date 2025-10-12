@@ -1,0 +1,29 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = TpvPegSsdt
+MODULE_TYPE = USER_DEFINED
+FILE_GUID = 6A061113-FE54-4A07-A28E-0A69359EB069
+
+[Sources]
+AtiDevice/AtiSsdt.asl
+AtiBrgDev/AtiSsdtBrgDev.asl
+GC6v2/OpSsdt.asl
+GC6v3/OpSsdt1.asl
+GC6v3/NvDDS.asl
+GN20/OpSsdt2.asl
+GN20/NvDDS.asl
+
+[Packages]
+MdePkg/MdePkg.dec
+ClientOneSiliconPkg/SiPkg.dec
+AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+

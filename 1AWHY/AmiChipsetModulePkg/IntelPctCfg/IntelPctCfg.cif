@@ -1,0 +1,9 @@
+<component>
+	name = "IntelPctCfg"
+	category = ModulePart
+	LocalRoot = "AmiChipsetModulePkg\IntelPctCfg"
+	RefName = "AmiChipsetModulePkg.IntelPctCfg"
+[files]
+"IntelPctCfg.sdl"
+"IntelPctCfg.txt"
+<endComponent>

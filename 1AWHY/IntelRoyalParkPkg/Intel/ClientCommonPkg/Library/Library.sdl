@@ -1,0 +1,72 @@
+TOKEN
+    Name  = "ClientCommonPkg_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Platform Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "DEBUG_MESSAGES_INTERFACE"
+    Value  = "0"
+    Help  = "0: Legacy UART.\1: Serial IO UART."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "-D AMI_DEBUG_INTERFACE_PARAMETER=0x82"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "DEBUG_MESSAGES_INTERFACE" "=" "0"
+End
+
+ELINK
+    Name  = "-D AMI_DEBUG_INTERFACE_PARAMETER=0x90"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "DEBUG_MESSAGES_INTERFACE" "=" "1"
+End
+
+INFComponent
+    Name  = "BaseRamDebugLibNull"
+    File  = "BaseRamDebugLibNull/BaseRamDebugLibNull.inf"
+    Package  = "ClientCommonPkg"
+End
+
+LibraryMapping
+    Class  = "RamDebugLib"
+    Instance  = "ClientCommonPkg.BaseRamDebugLibNull"
+End
+
+INFComponent
+    Name  = "BaseSerialPortParameterLibPcd"
+    File  = "BaseSerialPortParameterLibPcd/BaseSerialPortParameterLibPcd.inf"
+    Package  = "ClientCommonPkg"
+End
+
+LibraryMapping
+    Class  = "SerialPortParameterLib"
+    Instance  = "ClientCommonPkg.BaseSerialPortParameterLibPcd"
+End
+
+LibraryMapping
+    Class  = "SerialPortParameterLib"
+    Instance  = "ClientCommonPkg.BaseSerialPortParameterLibPcd"
+    ModuleTypes  = "SEC"
+    Arch  = "IA32"
+End
+
+INFComponent
+    Name  = "DxeSmbiosFirmwareVersionInfoLib"
+    File  = "DxeSmbiosFirmwareVersionInfoLib/DxeSmbiosFirmwareVersionInfoLib.inf"
+    Package  = "ClientCommonPkg"
+End
+
+LibraryMapping
+    Class  = "DxeSmbiosFirmwareVersionInfoLib"
+    Instance  = "ClientCommonPkg.DxeSmbiosFirmwareVersionInfoLib"
+    ModuleTypes  = "DXE_DRIVER"
+End

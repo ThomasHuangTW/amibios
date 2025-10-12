@@ -1,0 +1,16 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IncludePrivate\Library\"
+	RefName = "ClientOneSiliconPkg.Common.IncludePrivate.Library"
+[files]
+"BaseIpuFruLib.h"
+"BaseTraceHubInfoFruLib.h"
+"PchAdrLib.h"
+"PcieInitLib.h"
+"PeiDisplayInitFruLib.h"
+"PeiSiPolicyOverrideLib.h"
+"PeiSiSsidLib.h"
+"PeiTwoLmInitFruLib.h"
+"PeiVtdInitFruLib.h"
+<endComponent>

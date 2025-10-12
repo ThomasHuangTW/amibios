@@ -1,0 +1,10 @@
+<component>
+    name = "ChipsetSpecificPorting - TigerLake"
+    category = eBoard
+    LocalRoot = "AmiChipsetModulePkg\"
+    RefName = "AmiChipsetModulePkg.ChipsetSpecificPorting"
+[files]
+"Csp.sdl"	
+"ASL\DsdtAfterPciTreeAsl.txt"	
+"ASL\DsdtBeforePciTreeAsl.txt"	
+<endComponent>

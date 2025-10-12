@@ -1,0 +1,17 @@
+<component>
+  name = "PlatformBiosGuardBinary"
+  category = ModulePart
+  LocalRoot = "Intel\RcCsp\BiosGuard\Binary\"
+  RefName = "PlatformBiosGuardBinary"
+[files]
+"PlatformBiosGuardBinary.sdl"
+"PlatformBiosGuardBinary.mak"
+"BiosGuardBinary_FdfFileStatement.txt"
+"BiosGuardBinaryBx_FdfFileStatement.txt"
+"BIOSGuardModule_alpha_2.0.4318.bin"
+"BIOSGuardPB_alpha_2.0.4318.exe"
+"BIOSGuardSL2BIN_alpha_2.0.4318.exe"
+"BIOSGuardModule_qs_2.0.4687.bin"
+"BIOSGuardPB_qs_2.0.4687.exe"
+"BIOSGuardSL2BIN_qs_2.0.4687.exe"
+<endComponent>

@@ -1,0 +1,10 @@
+<component>
+	name = "AmiWrapperSetup"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\AmiWrapperSetup\"
+	RefName = "TigerLakePlatSamplePkg.Wrapper.AmiWrapperSetup"
+[files]
+"AmiWrapperSetup.sdl"
+"AmiWrapperSetup.sd"
+"AmiSavedConfigChanges.c"
+<endComponent>

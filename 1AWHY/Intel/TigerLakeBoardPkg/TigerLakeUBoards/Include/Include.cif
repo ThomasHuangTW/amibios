@@ -1,0 +1,8 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\TigerLakeUBoards\Include\"
+	RefName = "TigerLakeBoardPkg.TigerLakeUBoards.Include"
+[files]
+"TigerLakeUBoardConfigPatchTable.h"
+<endComponent>

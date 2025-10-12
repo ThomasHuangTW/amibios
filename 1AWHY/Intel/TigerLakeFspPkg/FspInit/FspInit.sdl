@@ -1,0 +1,31 @@
+TOKEN
+    Name = "FspInit_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable FspInit support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "FspInitPreMem"
+    File  = "Pei/FspInitPreMem.inf"
+    Package  = "TigerLakeFspPkg"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "FspInit"
+    File  = "Pei/FspInit.inf"
+    Package  = "TigerLakeFspPkg"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "FspS3Notify"
+    File  = "Pei/FspS3Notify.inf"
+    Package  = "TigerLakeFspPkg"
+    ModuleTypes  = "PEIM"
+End
+

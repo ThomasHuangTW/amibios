@@ -1,0 +1,41 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+  INF_VERSION = 0x00010017
+  BASE_NAME = AmtCompatiblity
+  FILE_GUID = 890a3508-e816-41cf-b7e6-ed28e5bb5c28
+  VERSION_STRING = 1.0
+  MODULE_TYPE = DXE_DRIVER
+  ENTRY_POINT = AmtCompatiblityEntry
+
+[LibraryClasses]
+  DebugLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiRuntimeServicesTableLib
+  HobLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  TigerLakePlatSamplePkg/PlatformPkg.dec
+  ClientSiliconPkg/ClientSiliconPkg.dec
+
+[Sources]
+  AmtCompatiblity.c
+
+[Protocols]
+  gDxeAmtPolicyGuid
+  gAmtWrapperProtocolGuid
+
+[Guids]
+  gMeBiosPayloadHobGuid
+
+[Depex]
+  TRUE

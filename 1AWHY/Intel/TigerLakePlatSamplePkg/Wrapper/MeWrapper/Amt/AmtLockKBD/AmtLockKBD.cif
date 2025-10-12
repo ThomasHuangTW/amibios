@@ -1,0 +1,12 @@
+<component>
+	name = "AmtLockKBD"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\MeWrapper\Amt\AmtLockKBD\"
+	RefName = "TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt.AmtLockKBD"
+[INF]
+"AmtLockKBD.inf"
+"AmtLockUsbKBD.inf"
+"AmtLockPbtn.inf"
+[files]
+"AmtLockKBD.sdl"
+<endComponent>

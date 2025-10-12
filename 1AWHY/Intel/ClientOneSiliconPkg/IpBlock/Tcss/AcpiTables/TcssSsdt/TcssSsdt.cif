@@ -1,0 +1,14 @@
+<component>
+	name = "TcssSsdt"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Tcss\AcpiTables\TcssSsdt\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Tcss.AcpiTables.TcssSsdt"
+[INF]
+"TcssSsdt.inf"
+[files]
+"TcssDma.asl"
+"TcssItbtPcieRp.asl"
+"TcssXdci.asl"
+"TcssXhci.asl"
+"XdciOp.asl"
+<endComponent>

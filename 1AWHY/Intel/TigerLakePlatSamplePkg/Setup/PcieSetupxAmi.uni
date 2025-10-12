@@ -1,0 +1,17 @@
+#include "VFR.uni"
+#langdef   x-AMI "AmiMappingLanguage"           // AMI Mapping Language
+
+#string STR_PCIE_FORM                           #language x-AMI "PCIE001"
+
+#string STR_PCIE_IMR_CONFIG                     #language x-AMI "PCIE002"
+
+#string STR_PCIE_IMR_PROMPT                     #language x-AMI "PCIE003"
+
+#string STR_PCIE_IMR_SIZE_PROMPT                #language x-AMI "PCIE004"
+
+#string STR_PCIE_IMR_RP_LOCATION_PROMPT         #language x-AMI "PCIE005"
+
+#string STR_PCIE_RP_IMR_INDEX                   #language x-AMI "PCIE006"
+
+
+// ***Don't modify this line, its automatically generated.?#006#!***

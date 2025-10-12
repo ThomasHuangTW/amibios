@@ -1,0 +1,10 @@
+<component>
+	name = "BootMediaInfo"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\BootMediaInfo\"
+	RefName = "TigerLakeBoardPkg.BootMediaInfo"
+[INF]
+"BootMediaInfo.inf"
+[files]
+"BootMediaInfo.sdl"
+<endComponent>

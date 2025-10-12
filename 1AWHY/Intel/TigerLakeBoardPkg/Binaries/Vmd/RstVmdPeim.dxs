@@ -1,0 +1,31 @@
+//*************************************************************************
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+//*************************************************************************
+
+// @file  RstVmdPeim.dxs
+//   Rst BIOS Recovery 
+//
+
+#include <Ppi/MemoryDiscovered.h>
+#include <Ppi/Stall.h>
+#include <Ppi/PciCfg2.h>
+#include <Ppi/BootInRecoveryMode.h>
+
+//
+// Intel\ClientOneSiliconPkg\SiPkg.dec
+// gVmdInitDonePpiGuid =          {0x42a187c8, 0xca0a, 0x4750, {0x82, 0xfd, 0xc9, 0xa0, 0xd5, 0x9, 0xfe, 0xd1}}
+//
+#define INTEL_VMD_INIT_DONE_PPI_GUID \
+    {0x42a187c8, 0xca0a, 0x4750, {0x82, 0xfd, 0xc9, 0xa0, 0xd5, 0x9, 0xfe, 0xd1}}
+
+
+DEPENDENCY_START
+  INTEL_VMD_INIT_DONE_PPI_GUID
+DEPENDENCY_END
+

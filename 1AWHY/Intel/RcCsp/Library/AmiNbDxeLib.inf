@@ -1,0 +1,46 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiNbDxeLib
+  FILE_GUID                      = e63fd47a-9fe4-447b-b4f3-bd72ca24eccb
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiNbDxeLib
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#
+#
+
+[Sources]
+  AmiNbDxeLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  Build/ChipsetReference.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  TigerLakePlatSamplePkg/PlatformPkg.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  DebugLib
+  PchInfoLib
+  ConfigBlockLib
+  AslUpdateLib
+  SaPlatformLib
+
+[Guids]
+  gSaSetupVariableGuid
+  gEfiSmmPeiSmramMemoryReserveGuid
+
+[Protocols]
+  gEdkiiVariableLockProtocolGuid
+  gSaNvsAreaProtocolGuid
+
+[FixedPcd]
+  gSiPkgTokenSpaceGuid.PcdITbtEnable                   ## CONSUMES

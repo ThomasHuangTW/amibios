@@ -1,0 +1,13 @@
+<component>
+	name = "HostBridge"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\HostBridge\"
+	RefName = "ClientOneSiliconPkg.IpBlock.HostBridge"
+[files]
+"HostBridge.sdl"	
+[parts]
+"ClientOneSiliconPkg.IpBlock.HostBridge.AcpiTables"
+"ClientOneSiliconPkg.IpBlock.HostBridge.IncludePrivate"
+"ClientOneSiliconPkg.IpBlock.HostBridge.Library"
+"ClientOneSiliconPkg.IpBlock.HostBridge.LibraryPrivate"
+<endComponent>

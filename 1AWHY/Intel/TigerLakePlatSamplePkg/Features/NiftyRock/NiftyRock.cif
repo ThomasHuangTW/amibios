@@ -1,0 +1,11 @@
+<component>
+	name = "NiftyRock"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\NiftyRock"
+	RefName = "TigerLakePlatSamplePkg.Features.NiftyRock"
+[INF]
+"MsegSmramPei\MsegSmramPei.inf"
+"PpamPlatformSmm\PpamPlatformSmm.inf"
+[files]
+"NiftyRock.sdl"
+<endComponent>

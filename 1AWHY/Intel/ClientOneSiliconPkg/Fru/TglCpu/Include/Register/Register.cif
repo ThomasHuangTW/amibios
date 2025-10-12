@@ -1,0 +1,8 @@
+<component>
+	name = "Register"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Include\Register\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.Include.Register"
+[files]
+"SaRegsHostBridge.h"
+<endComponent>

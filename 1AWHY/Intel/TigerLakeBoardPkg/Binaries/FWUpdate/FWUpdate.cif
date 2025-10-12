@@ -1,0 +1,10 @@
+<component>
+    name = "FWUpdate"
+    category = ModulePart
+    LocalRoot = "Intel\TigerLakeBoardPkg\Binaries\FWUpdate\"
+    RefName = "TigerLakeBoardPkg.Binaries.FWUpdate"
+[files]
+"FWUpdate.sdl"
+"FWUpdate.mak"
+"FwUpdateEfiLib.lib"
+<endComponent>

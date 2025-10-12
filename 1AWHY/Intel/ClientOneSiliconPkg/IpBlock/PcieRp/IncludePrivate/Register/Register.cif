@@ -1,0 +1,11 @@
+<component>
+	name = "Register"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\PcieRp\IncludePrivate\Register\"
+	RefName = "ClientOneSiliconPkg.IpBlock.PcieRp.IncludePrivate.Register"
+[files]
+"EnterprisePcieRpRegs.h"
+"PcieSipRegs.h"
+[parts]
+"ClientOneSiliconPkg.IpBlock.PcieRp.IncludePrivate.Register.Generated"
+<endComponent>

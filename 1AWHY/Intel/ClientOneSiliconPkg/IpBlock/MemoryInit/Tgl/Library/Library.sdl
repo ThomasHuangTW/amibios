@@ -1,0 +1,44 @@
+TOKEN
+	Name  = "MemoryInitTgl_Library_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling MemoryInit Tgl Library support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PeiDxeSmmMemAddrEncodeLib"
+	File  = "PeiDxeSmmMemAddrEncodeLib/PeiDxeSmmMemAddrEncodeLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "MemoryAddressEncodeLib"
+	Instance  = "ClientOneSiliconPkg.PeiDxeSmmMemAddrEncodeLib"
+End
+
+INFComponent
+	Name  = "PeiMemPolicyLib"
+	File  = "PeiMemPolicyLib/PeiMemPolicyLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiMemPolicyLib"
+	Instance  = "ClientOneSiliconPkg.PeiMemPolicyLib"
+	ModuleTypes  = "PEIM"
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+	Name  = "PeiMemPolicyLibFsp"
+	File  = "PeiMemPolicyLib/PeiMemPolicyLibFsp.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiMemPolicyLib"
+	Instance  = "ClientOneSiliconPkg.PeiMemPolicyLibFsp"
+	ModuleTypes  = "PEIM"
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End

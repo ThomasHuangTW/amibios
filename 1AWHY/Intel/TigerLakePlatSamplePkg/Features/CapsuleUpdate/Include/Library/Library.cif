@@ -1,0 +1,13 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\CapsuleUpdate\Include\Library\"
+	RefName = "TigerLakePlatSamplePkg.Features.CapsuleUpdate.Include.Library"
+[files]
+"BiosUpdateHelpersLib.h"
+"CapsuleUpdateResetLib.h"
+"FWUpdateLib.h"
+"PlatformFlashAccessLib.h"
+"SeamlessRecoverySupportLib.h"
+"TcssRetimerNvmUpdateLib.h"
+<endComponent>

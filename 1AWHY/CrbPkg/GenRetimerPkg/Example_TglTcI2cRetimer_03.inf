@@ -1,0 +1,53 @@
+;
+; TglTcI2cRetimer_3.inf
+;
+; Copyright (C) 2016 Microsoft Corporation.  All Rights Reserved.
+;
+[Version]
+Signature="$WINDOWS NT$"
+Class=Firmware
+ClassGuid={f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Provider=%Provider%
+DriverVer=02/13/2020,10.0.18362.03
+PnpLockdown=1
+CatalogFile=TglTcI2cRetimer_3.cat
+
+[Manufacturer]
+%MfgName% = Firmware,NTamd64
+
+[Firmware.NTamd64]
+%FirmwareDesc% = Firmware_Install,UEFI\RES_{9FE02F9C-5BDA-4971-A918-B79451B43E43}
+
+[Firmware_Install.NT]
+CopyFiles = Firmware_CopyFiles
+
+[Firmware_CopyFiles]
+TglTcI2cRetimer_3.cap
+
+[Firmware_Install.NT.Hw]
+AddReg = Firmware_AddReg
+
+[Firmware_AddReg]
+HKR,,FirmwareId,,{9FE02F9C-5BDA-4971-A918-B79451B43E43}
+HKR,,FirmwareVersion,%REG_DWORD%,03
+HKR,,FirmwareFilename,,TglTcI2cRetimer_3.cap
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+TglTcI2cRetimer_3.cap = 1
+
+[DestinationDirs]
+DefaultDestDir = %DIRID_WINDOWS%,Firmware ; %SystemRoot%\Firmware
+
+[Strings]
+; localizable
+Provider     = "Intel"
+MfgName      = "Intel"
+FirmwareDesc = "Intel TcI2c Retimer 0.0.0.03"
+DiskName     = "Firmware Update"
+
+; non-localizable
+DIRID_WINDOWS = 10
+REG_DWORD     = 0x00010001

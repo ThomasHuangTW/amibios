@@ -1,0 +1,9 @@
+<component>
+    name = "SpsRecoveryProtocol"
+    category = ModulePart
+    LocalRoot = "AmiModulePkg\Include\Protocol\"
+    RefName = "SpsRecoveryProtocol"
+[files]
+"SpsRecoveryProtocol.h"	
+"SpsRecoveryLib.h"	
+<endComponent>

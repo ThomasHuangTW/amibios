@@ -1,0 +1,14 @@
+<component>
+	name = "GenPartialHeader"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeFspPkg\Tools\GenPartialHeader\"
+	RefName = "TigerLakeFspPkg.Tools.GenPartialHeader"
+[files]
+"Final.py"
+"name_change.py"
+"partial_header.bat"
+"partial_header.py"
+"Readme.md"
+"UpdList\FSPM.txt"
+"UpdList\FSPS.txt"
+<endComponent>

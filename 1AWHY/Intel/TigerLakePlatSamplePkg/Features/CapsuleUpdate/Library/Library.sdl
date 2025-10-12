@@ -1,0 +1,154 @@
+TOKEN
+    Name  = "PlatSamplePkg_CapsuleUpdate_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform CapsuleUpdate support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "CapsuleUpdatePolicyLib"
+    File  = "CapsuleUpdatePolicyLib/CapsuleUpdatePolicyLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "CapsuleUpdatePolicyLib"
+    Instance  = "TigerLakePlatSamplePkg.CapsuleUpdatePolicyLib"
+End
+
+INFComponent
+    Name  = "FmpDeviceLibTbtRetimer"
+    File  = "FmpDeviceLibTbtRetimer/FmpDeviceLibTbtRetimer.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    TOKEN = "TBT_RETIMER_CAPSULE_UPDATE_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "FmpDeviceLib"
+    Instance  = "TigerLakePlatSamplePkg.FmpDeviceLibTbtRetimer"
+    ModuleTypes  = "DXE_DRIVER"
+    TOKEN = "TBT_RETIMER_CAPSULE_UPDATE_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "FmpDeviceLibTcI2cRetimer"
+    File  = "FmpDeviceLibTcI2cRetimer/FmpDeviceLibTcI2cRetimer.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    TOKEN = "TYPEC_I2C_RETIMER_CAPSULE_UPDATE_SUPPORT" "=" "1"
+    TOKEN = "AmiI2cPkg_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "FmpDeviceLib"
+    Instance  = "TigerLakePlatSamplePkg.FmpDeviceLibTcI2cRetimer"
+    ModuleTypes  = "DXE_DRIVER"
+    TOKEN = "TYPEC_I2C_RETIMER_CAPSULE_UPDATE_SUPPORT" "=" "1"
+    TOKEN = "AmiI2cPkg_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "FwUpdateLib"
+    File  = "FwUpdateLib/FwUpdateLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    PreProcess = Yes
+End
+
+LibraryMapping
+    Class  = "FwUpdateLib"
+    Instance  = "TigerLakePlatSamplePkg.FwUpdateLib"
+End
+
+INFComponent
+    Name  = "PlatformFlashAccessLib"
+    File  = "PlatformFlashAccessLib/PlatformFlashAccessLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PlatformFlashAccessLib"
+    Instance  = "TigerLakePlatSamplePkg.PlatformFlashAccessLib"
+End
+
+INFComponent
+    Name  = "SeamlessRecoverySupportLib"
+    File  = "SeamlessRecoverySupportLib/SeamlessRecoverySupportLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "SeamlessRecoverySupportLib"
+    Instance  = "TigerLakePlatSamplePkg.SeamlessRecoverySupportLib"
+End
+
+INFComponent
+    Name  = "SeamlessRecoveryVarLockLib"
+    File  = "SeamlessRecoverySupportLib/SeamlessRecoveryVarLockLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.SeamlessRecoveryVarLockLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Override  = "AmiModulePkg.Bds"
+End
+
+INFComponent
+    Name  = "TbtRetimerNvmUpdateLib"
+    File  = "TbtRetimerNvmUpdateLib/TbtRetimerNvmUpdateLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    TOKEN = "TBT_RETIMER_CAPSULE_UPDATE_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "TcssRetimerNvmUpdateLib"
+    Instance  = "TigerLakePlatSamplePkg.TbtRetimerNvmUpdateLib"
+    ModuleTypes  = "DXE_DRIVER"
+    TOKEN = "TBT_RETIMER_CAPSULE_UPDATE_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "TcI2cRetimerNvmUpdateLib"
+    File  = "TcI2cRetimerNvmUpdateLib/TcI2cRetimerNvmUpdateLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    TOKEN = "TYPEC_I2C_RETIMER_CAPSULE_UPDATE_SUPPORT" "=" "1"
+    TOKEN = "AmiI2cPkg_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "TcssRetimerNvmUpdateLib"
+    Instance  = "TigerLakePlatSamplePkg.TcI2cRetimerNvmUpdateLib"
+    ModuleTypes  = "DXE_DRIVER"
+    TOKEN = "TYPEC_I2C_RETIMER_CAPSULE_UPDATE_SUPPORT" "=" "1"
+    TOKEN = "AmiI2cPkg_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "FmpDeviceLibMe"
+    File  = "FmpDeviceLibMe/FmpDeviceLibMe.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "FmpDeviceLib"
+    Instance  = "TigerLakePlatSamplePkg.FmpDeviceLibMe" 
+    Override = "FmpDevicePkg.FmpDeviceDxeMe"
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "FmpDeviceLibBtGAcm"
+    File  = "FmpDeviceLibBtGAcm/FmpDeviceLibBtGAcm.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    TOKEN = "FMP_DEVICE_DXE_BTGACM_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "FmpDeviceLib"
+    Instance  = "TigerLakePlatSamplePkg.FmpDeviceLibBtGAcm" 
+    Override = "FmpDevicePkg.FmpDeviceDxeBtGAcm"
+    TOKEN = "FMP_DEVICE_DXE_BTGACM_SUPPORT" "=" "1"
+End
+

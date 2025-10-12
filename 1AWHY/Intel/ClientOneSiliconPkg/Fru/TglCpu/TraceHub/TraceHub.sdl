@@ -1,0 +1,7 @@
+TOKEN
+	Name  = "Tgl_Fru_TraceHub_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Tgl Fru TraceHub support in the project"
+	TokenType = Boolean
+	Master = Yes
+End

@@ -1,0 +1,11 @@
+<component>
+	name = "SubRegion"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\SubRegion\"
+	RefName = "TigerLakePlatSamplePkg.Features.SubRegion"
+[INF]
+"PeiSubRegionLib\PeiSubRegionLib.inf"
+"PeiSubRegionLib\PeiSubRegionLibNull.inf"
+[files]
+"SubRegion.sdl"
+<endComponent>

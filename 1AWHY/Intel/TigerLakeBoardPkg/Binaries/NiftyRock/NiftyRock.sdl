@@ -1,0 +1,86 @@
+TOKEN
+    Name  = "NiftyRock_Binaries_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Intel NiftyRock Binaries support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "PlatSamplePkg_NiftyRock_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "Ppam11File"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/NiftyRock/Debug/Ppam11.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "Ppam11ManifestFile"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/NiftyRock/Debug/Ppam11Manifest.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "SpsFile"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/NiftyRock/Debug/Sps.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "SpsSmmEntryPointFile"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/NiftyRock/Debug/SpsSmmEntryPoint.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "Ppam11File"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/NiftyRock/Release/Ppam11.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "Ppam11ManifestFile"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/NiftyRock/Release/Ppam11Manifest.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "SpsFile"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/NiftyRock/Release/Sps.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "SpsSmmEntryPointFile"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/NiftyRock/Release/SpsSmmEntryPoint.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+FFS_FILE
+    Name  = "NiftyRockFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/NiftyRock/NiftyRockFdfFileStatement.txt"
+End

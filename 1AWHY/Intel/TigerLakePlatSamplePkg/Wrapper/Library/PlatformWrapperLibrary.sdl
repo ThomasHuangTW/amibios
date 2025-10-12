@@ -1,0 +1,418 @@
+TOKEN
+    Name  = "PlatformWrapperLibrary_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Platform Wrapper Library support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+ELINK
+    Name  = "-D ENHANCE_PEI_VARIABLE_FLAG"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "EnhancePeiVariable_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "BaseAmiBoardInfoLib"
+    File  = "AmiBoardInfoLib/AmiBoardInfoLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "AmiBoardInfoLib"
+    Instance  = "TigerLakePlatSamplePkg.BaseAmiBoardInfoLib"
+End
+
+INFComponent
+    Name  = "AmiCmosAccessLib"
+    File  = "AmiCmosAccessLib/AmiCmosAccessLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "CmosAccessLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiCmosAccessLib"
+End
+
+INFComponent
+    Name  = "AmiTbtDxeSmmLib"
+    File  = "AmiTbtDxeSmmLib/AmiTbtDxeSmmLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "AmiTbtDxeSmmLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiTbtDxeSmmLib"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.AmiTbtDxeSmmLib"
+    Override  = "AmiModulePkg.Bds"
+End
+
+INFComponent
+    Name  = "AmiOemGpioLibSample"
+    File  = "AmiOemGpioLibSample/AmiOemGpioLibSample.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "AmiOemGpioLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiOemGpioLibSample"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "AmiOemVerbTableLibSample"
+    File  = "AmiOemVerbTableLibSample/AmiOemVerbTableLibSample.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "AmiOemVerbTableLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiOemVerbTableLibSample"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "AmiOemMemDownLibSample"
+    File  = "AmiOemMemDownLibSample/AmiOemMemDownLibSample.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "AmiOemMemDownLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiOemMemDownLibSample"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "AmiOemSsidLibSample"
+    File  = "AmiOemSsidLibSample/AmiOemSsidLibSample.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "AmiOemSsidLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiOemSsidLibSample"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "AmiBoardInitPeiLib"
+    File  = "AmiBoardInitPeiLib/AmiBoardInitPeiLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "AmiBoardInitPeiLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiBoardInitPeiLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "AmiPlatformInfoPeiLibSample"
+    File  = "AmiPlatformInfoPeiLibSample/AmiPlatformInfoPeiLibSample.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "AmiPlatformInfoPeiLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiPlatformInfoPeiLibSample"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PlatformBootManagerLib"
+    File  = "AmiPlatformBootManagerLib/AmiPlatformBootManagerLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PlatformBootManagerLib"
+    Instance  = "TigerLakePlatSamplePkg.PlatformBootManagerLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AmiPeiMultiPlatSupportLib"
+    File  = "AmiMultiPlatSupportLib/AmiPeiMultiPlatSupportLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "MultiPlatSupportLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiPeiMultiPlatSupportLib"
+    ModuleTypes  = "PEIM"
+End
+
+TOKEN
+    Name  = "DEFAULT_UCSI_REV"
+    Value  = "0x0100"
+    Help  = "The default ucsi revsion."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "PlatSamplePkg_UsbTypeC_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "AmiGetUcsiRevLibNull"
+    File  = "AmiGetUcsiRevLib/AmiGetUcsiRevLibNull.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    Token = "PlatSamplePkg_UsbTypeC_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "AmiGetUcsiRevLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiGetUcsiRevLibNull"
+    Token = "PlatSamplePkg_UsbTypeC_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "AmiLoadPatchConfigurationDataLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiLoadPatchConfigurationDataLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "SKIP_RC_PATCH_SETUP_DATA" "=" "0"
+End
+
+INFComponent
+    Name  = "AmiLoadPatchConfigurationDataLib"
+    File  = "AmiLoadPatchConfigurationDataLib/AmiLoadPatchConfigurationDataLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    Token = "SKIP_RC_PATCH_SETUP_DATA" "=" "0"
+End
+
+ELINK
+    Name  = "AmiLoadPatchConfigurationDataLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+    Token = "SKIP_RC_PATCH_SETUP_DATA" "=" "0"
+End
+
+ELINK
+    Name  = "LoadPatchConfigurationData,"
+    Parent  = "LoadedConfigDefaultsHook,"
+    InvokeOrder = AfterParent
+    Token = "SKIP_RC_PATCH_SETUP_DATA" "=" "0"
+End
+
+LibraryMapping
+    Class  = "AmiSetupValueHookPeiLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiSetupValueHookPeiLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "AmiSetupValueHookPeiLib"
+    File  = "AmiSetupValueHookPeiLib/AmiSetupValueHookPeiLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "AmiOemSetupValueHookPeiLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiOemSetupValueHookPeiLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "AmiOemSetupValueHookPeiLib"
+    File  = "AmiOemSetupValueHookPeiLibNull/AmiOemSetupValueHookPeiLibNull.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+INFComponent
+    Name  = "DxeTpmMeasurementLib"
+    File  = "DxeTpmMeasurementLib/DxeTpmMeasurementLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "TpmMeasurementLib"
+    Instance  = "TigerLakePlatSamplePkg.DxeTpmMeasurementLib"
+End
+
+INFComponent
+	Name  = "BaseDebugPortLibAll"
+	File  = "BaseDebugPortLibAll/BaseDebugPortLibAll.inf"
+	Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+	Class  = "IntelDebugPortLib"
+	Instance  = "TigerLakePlatSamplePkg.BaseDebugPortLibAll"
+End
+
+INFComponent
+    Name  = "AmiPcieSsdHookLib"
+    File  = "AmiPcieSsdHookLib/AmiPcieSsdHookLib.inf"
+    PreProcess = Yes
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.AmiPcieSsdHookLib"
+    Override  = "AmiModulePkg.Bds"
+End
+
+ELINK
+    Name  = "IntelHybridStorageSource"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "Intel/ClientOneSiliconPkg/IpBlock/Rst/LibraryPrivate/PeiHybridStorageLib/PeiHybridStorageLib.c"
+    Parent  = "IntelHybridStorageSource"
+    InvokeOrder = AfterParent
+End
+
+OUTPUTREGISTER
+    Name  = "AmiNVRAM"
+    Path  = "Build"
+    File  = "NVRAM.h"
+    Template  = "../../../../AmiModulePkg/NVRAM/NVRAM.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiCacheVariablePei"
+    Path  = "Build"
+    File  = "CacheVariablePei.h"
+    Template  = "../../../../AmiModulePkg/EnhancePeiVariable/CacheVariablePei/CacheVariablePei.h"
+End
+
+INFComponent
+    Name  = "AmiDxeHstiCheckSetupChangeLib"
+    File  = "AmiHstiCheckSetupChangeLib/AmiDxeHstiCheckSetupChangeLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    Token = "HstiResultDxe_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.AmiDxeHstiCheckSetupChangeLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Override  = "TigerLakePlatSamplePkg.HstiResultDxe"
+    Token = "HstiResultDxe_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "AmiHstiCheckAfterFlashUptateLib"
+    File  = "AmiHstiCheckAfterFlashUptateLib/AmiHstiCheckAfterFlashUptateLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    Token = "HstiResultDxe_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.AmiHstiCheckAfterFlashUptateLib"
+    Override  = "AmiModulePkg.SmiFlash"
+    Token = "HstiResultDxe_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.PlatformBootManagerLib"
+    Override  = "AmiModulePkg.Bds"
+End
+
+ELINK
+    Name  = "HstiCheckAfterFlashUpdate,"
+    Parent  = "SMIFlashEndUpdateList"
+    Priority = 0
+    InvokeOrder = AfterParent
+    Token = "HstiResultDxe_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "AmiConnectPcieNvme,"
+    Parent  = "ConnectEverything,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "PlatformBootManagerBeforeConsole,"
+    Parent  = "SignalEndOfDxe,"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "PlatformBootManagerAfterConsole,"
+    Parent  = "SignalEndOfDxe,"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "AmiFmpSupportLib"
+    File  = "AmiFmpSupportLib/AmiFmpSupportLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "AmiFmpSupportLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiFmpSupportLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AmiFmpCapsuleFileLib"
+    File  = "AmiFmpCapsuleFileLib/AmiFmpCapsuleFileLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "AmiFmpCapsuleFileLib"
+    Instance  = "TigerLakePlatSamplePkg.AmiFmpCapsuleFileLib"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.AmiFmpCapsuleFileLib"
+    Override ="AmiModulePkg.FmpCapsuleUpdate"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AmiPciDxeInitHookLib"
+    File  = "AmiPciDxeInitHookLib/AmiPciDxeInitHookLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.AmiPciDxeInitHookLib"
+    Override  = "AmiModulePkg.PciDxeInit"
+End
+
+ELINK
+    Name  = "ANY_PCI_DEV_CALLBACK(0x8086, 0xFFFF, SkipDg1OpRomActive),"
+    Help  = "ANY_PCI_DEV_CALLBACK(VendorId, DeviceId, Callback), if VendorId and DeviceId set 0xFFFF, it means all devices will execute."
+    Parent  = "AMI_ANY_DEV_HOOK_PCI_DEVICE_PROGRAM"
+    Type  = "InitList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ANY_PCI_DEV_CALLBACK(0x8086, 0xFFFF, SkipDg1OpRomActive),"
+    Help  = "ANY_PCI_DEV_CALLBACK(VendorId, DeviceId, Callback), if VendorId and DeviceId set 0xFFFF, it means all devices will execute."
+    Parent  = "AMI_ANY_DEV_HOOK_PCI_DEVICE_GET_OPT_ROM"
+    Type  = "InitList"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "AmiCheckMeStatePeiLib"
+    File  = "AmiCheckMeStatePeiLib/AmiCheckMeStatePeiLib.inf"
+    PreProcess = Yes
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.AmiCheckMeStatePeiLib"
+    Override  = "AmiModulePkg.AmiTpm20PlatformPei"
+End
+

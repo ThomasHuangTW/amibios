@@ -1,0 +1,9 @@
+<component>
+	name = "Guid"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\CapsuleUpdate\Include\Guid\"
+	RefName = "TigerLakePlatSamplePkg.Features.CapsuleUpdate.Include.Guid"
+[files]
+"BootStateCapsule.h"
+"SysFwUpdateProgress.h"
+<endComponent>

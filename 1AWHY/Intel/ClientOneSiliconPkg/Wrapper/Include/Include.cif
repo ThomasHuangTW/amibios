@@ -1,0 +1,11 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Wrapper\Include\"
+	RefName = "ClientOneSiliconPkg.Wrapper.Include"
+[files]
+"AmiPcieDeviceOverrideTableSample.h"
+"Library\AmiUpdatePeiPolicyLib.h"
+"Library\AmiOemUpdateDxePolicyLib.h"
+"Library\AmiOemUpdatePeiPolicyLib.h"
+<endComponent>

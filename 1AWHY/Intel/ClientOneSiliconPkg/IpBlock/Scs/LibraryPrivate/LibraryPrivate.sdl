@@ -1,0 +1,19 @@
+TOKEN
+	Name  = "Scs_LibraryPrivate_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Scs LibraryPrivate support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PeiScsPolicyLib"
+	File  = "PeiScsPolicyLib/PeiScsPolicyLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiScsPolicyLib"
+	Instance  = "ClientOneSiliconPkg.PeiScsPolicyLib"
+	ModuleTypes  = "PEIM"
+End

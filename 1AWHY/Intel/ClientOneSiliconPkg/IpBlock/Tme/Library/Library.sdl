@@ -1,0 +1,8 @@
+TOKEN
+	Name  = "Tme_Library_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Tme Library support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End

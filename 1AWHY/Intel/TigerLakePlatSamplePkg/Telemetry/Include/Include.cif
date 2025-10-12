@@ -1,0 +1,14 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Telemetry\Include"
+	RefName = "TigerLakePlatSamplePkg.Telemetry.Include"
+[files]
+"TelemetryCommon.h"
+[parts]
+"TigerLakePlatSamplePkg.Telemetry.Include.Guid"
+"TigerLakePlatSamplePkg.Telemetry.Include.IndustryStandard"
+"TigerLakePlatSamplePkg.Telemetry.Include.Library"
+"TigerLakePlatSamplePkg.Telemetry.Include.Pi"
+"TigerLakePlatSamplePkg.Telemetry.Include.Protocol"
+<endComponent>

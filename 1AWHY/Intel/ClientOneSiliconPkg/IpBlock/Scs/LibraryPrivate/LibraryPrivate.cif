@@ -1,0 +1,15 @@
+<component>
+	name = "LibraryPrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Scs\LibraryPrivate\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Scs.LibraryPrivate"
+[INF]
+"PeiScsLib\PeiScsLibVer1.inf"
+"PeiScsLib\PeiScsLibVer2.inf"
+"PeiScsPolicyLib\PeiScsPolicyLib.inf"
+[files]
+"LibraryPrivate.sdl"
+"PeiScsLib\PeiIosf2Ocp.h"
+"PeiScsLib\PeiIosf2OcpInternal.h"
+"PeiScsLib\PeiScsInitInternal.h"
+<endComponent>

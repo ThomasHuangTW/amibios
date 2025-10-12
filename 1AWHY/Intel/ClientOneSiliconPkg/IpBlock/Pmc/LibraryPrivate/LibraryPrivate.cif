@@ -1,0 +1,18 @@
+<component>
+	name = "LibraryPrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Pmc\LibraryPrivate\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Pmc.LibraryPrivate"
+[INF]
+"PeiDxeSmmPmcPrivateLib\PeiDxeSmmPmcPrivateLibVer1.inf"
+"PeiDxeSmmPmcPrivateLib\PeiDxeSmmPmcPrivateLibVer2.inf"
+"PeiDxeSmmPmcPrivateLib\PeiDxeSmmPmcPrivateLibWithS3.inf"
+"PeiDxeSmmPmcPrivateLib\PeiPmcPrivateLibVer1.inf"
+"PeiDxeSmmPmcPrivateLib\PeiPmcPrivateLibVer2.inf"
+"PeiDxeSmmPmcPrivateLib\PeiPmcPrivateLibVer3.inf"
+"PeiDxeSmmPmcPrivateLib\PeiPmcPrivateLibVer4.inf"
+"PeiPmcPolicyLib\PeiPmcPolicyLib.inf"
+[files]
+"LibraryPrivate.sdl"
+"PeiDxeSmmPmcPrivateLib\PmcPrivateLibInternal.h"
+<endComponent>

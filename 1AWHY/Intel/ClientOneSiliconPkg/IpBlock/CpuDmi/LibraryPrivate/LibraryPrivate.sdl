@@ -1,0 +1,32 @@
+TOKEN
+	Name  = "CpuDmi_LibraryPrivate_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable CpuDmi LibraryPrivate support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+INFComponent
+	Name  = "PeiCpuDmiInitLib"
+	File  = "PeiCpuDmiInitLibVer2/PeiCpuDmiInitLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiCpuDmiInitLib"
+	Instance  = "ClientOneSiliconPkg.PeiCpuDmiInitLib"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "PeiCpuDmiPolicyLib"
+	File  = "PeiCpuDmiPolicyLib/PeiCpuDmiPolicyLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiCpuDmiPolicyLib"
+	Instance  = "ClientOneSiliconPkg.PeiCpuDmiPolicyLib"
+	ModuleTypes  = "PEIM"
+End

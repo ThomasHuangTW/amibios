@@ -1,0 +1,86 @@
+TOKEN
+	Name = "FspWrapper_Library_SUPPORT"
+	Value = "1"
+	Help  = "Main switch to enable FspWrapper Library support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PcdMapping
+    Name  = "PcdDebugInterfaceFlags"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "0x02"    # BIT1-UART
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdDebugInterfaceFlags"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "0x10"    # BIT4-Serial IO
+    TargetDSC = Yes
+    Token = "DEBUG_MESSAGES_INTERFACE" "=" "1"  
+End
+
+INFComponent
+    Name  = "DxeFspWrapperPlatformLib"
+    File  = "DxeFspWrapperPlatformLib/DxeFspWrapperPlatformLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "FspWrapperPlatformLib"
+    Instance  = "TigerLakePlatSamplePkg.DxeFspWrapperPlatformLib"
+    Arch  = "X64"
+End
+
+INFComponent
+    Name  = "PeiFspWrapperExtractGuidedLib"
+    File  = "PeiFspWrapperExtractGuidedLib/PeiFspWrapperExtractGuidedLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "FspWrapperExtractGuidedLib"
+    Instance  = "TigerLakePlatSamplePkg.PeiFspWrapperExtractGuidedLib"
+End
+
+INFComponent
+	Name  = "PeiFspWrapperHobProcessLib"
+	File  = "PeiFspWrapperHobProcessLib/PeiFspWrapperHobProcessLib.inf"
+	Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+	Class  = "FspWrapperHobProcessLib"
+	Instance  = "TigerLakePlatSamplePkg.PeiFspWrapperHobProcessLib"
+End
+
+INFComponent
+    Name  = "PeiFspWrapperPlatformLib"
+    File  = "PeiFspWrapperPlatformLib/PeiFspWrapperPlatformLib.inf"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "FspWrapperPlatformLib"
+    Instance  = "TigerLakePlatSamplePkg.PeiFspWrapperPlatformLib"
+End
+
+INFComponent
+	Name  = "SecFspWrapperPlatformSecLib"
+	File  = "SecFspWrapperPlatformSecLib/SecFspWrapperPlatformSecLib.inf"
+	Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+	Class  = "PlatformSecLib"
+	Instance  = "TigerLakePlatSamplePkg.SecFspWrapperPlatformSecLib"
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+

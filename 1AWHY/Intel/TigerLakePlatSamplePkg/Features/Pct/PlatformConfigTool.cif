@@ -1,0 +1,10 @@
+<component>
+	name = "PlatformConfigTool"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Pct\"
+	RefName = "TigerLakePlatSamplePkg.Features.Pct"
+[files]
+"PlatformConfigTool.sdl"
+[INF]
+"PlatformConfigTool.inf"
+<endComponent>

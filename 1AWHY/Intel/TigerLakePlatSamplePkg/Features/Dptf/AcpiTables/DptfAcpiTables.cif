@@ -1,0 +1,31 @@
+<component>
+	name = "DptfAcpiTables"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Dptf\AcpiTables\"
+	RefName = "TigerLakePlatSamplePkg.Features.Dptf.DptfAcpiTables"
+[INF]
+"DptfAcpiTables.inf"
+[files]
+"DptfAcpiTables.sdl"
+"Art.asl"
+"B0d4CtdpPolicy.asl"
+"B0d4Participant.asl"
+"BatteryParticipant.asl"
+"BiosDataVault.asl"
+"ChrgParticipant.asl"
+"Dppm.asl"
+"Psvt.asl"
+"DptfTriggerEvent.asl"
+"HelperFunctions.asl"
+"PchpParticipant.asl"
+"Sen1Participant.asl"
+"Sen2Participant.asl"
+"Sen3Participant.asl"
+"Sen4Participant.asl"
+"Sen5Participant.asl"
+"TFN1Participant.asl"
+"TPwrParticipant.asl"
+"Trt.asl"
+"DptfIncludeFile.txt"
+"BiosDataVaultFile.txt"
+<endComponent>

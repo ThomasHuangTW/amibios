@@ -1,0 +1,22 @@
+<component>
+	name = "Register"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\IncludePrivate\Register\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.IncludePrivate.Register"
+[files]
+"CpuDmi16Regs.h"
+"CpuDmiRegs.h"
+"CpuPcieRegs.h"
+"CpuPsfRegs.h"
+"CpuUsbRegs.h"
+"FusaRegs.h"
+"GnaRegs.h"
+"HostDmaRegs.h"
+"IgdRegs.h"
+"IomRegs.h"
+"IpuRegs.h"
+"ItbtPcieRegs.h"
+"TwoLmRegs.h"
+"VmdRegs.h"
+"VtdRegs.h"
+<endComponent>

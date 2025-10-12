@@ -1,0 +1,11 @@
+<component>
+	name = "CrashLogDxe"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\CrashLogDxe\"
+	RefName = "TigerLakePlatSamplePkg.Features.CrashLogDxe"
+[INF]
+"CrashLogDxe.inf"
+[files]
+"CrashLogDxe.sdl"
+"CrashLogDxe.h"
+<endComponent>

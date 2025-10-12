@@ -1,0 +1,12 @@
+<component>
+	name = "Dptf"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Dptf\"
+	RefName = "TigerLakePlatSamplePkg.Features.Dptf"
+[INF]
+"Dxe\Dptf.inf"
+[files]
+"Dptf.sdl"	
+[parts]
+"TigerLakePlatSamplePkg.Features.Dptf.DptfAcpiTables"
+<endComponent>

@@ -1,0 +1,8 @@
+<component>
+	name = "Dxe"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Me\Jhi\Dxe\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Me.Jhi.Dxe"
+[INF]
+"JhiDxe.inf"
+<endComponent>

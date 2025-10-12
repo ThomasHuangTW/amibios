@@ -1,0 +1,14 @@
+TOKEN
+	Name  = "CpuDmi_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable CpuDmi support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+	Name  = "CpuDmi_DIR"
+	Help  = "CpuDmi Driver files source directory"
+End

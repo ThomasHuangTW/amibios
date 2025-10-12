@@ -1,0 +1,36 @@
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = AmiFmpCapsuleFileLib
+  FILE_GUID                      = a3eba79c-2a4d-42bc-97b2-856d76675582
+  VERSION_STRING                 = 1.0
+  MODULE_TYPE                    = DXE_DRIVER
+  LIBRARY_CLASS                  = AmiFmpCapsuleFileLib|DXE_DRIVER
+#
+# The following information is for reference only and not required by the build tools.
+#
+# VALID_ARCHITECTURES = IA32 X64 IPF
+#
+
+[LibraryClasses]
+  UefiRuntimeServicesTableLib
+  UefiBootServicesTableLib
+  DebugLib
+  HobLib
+  BaseMemoryLib
+  SeamlessRecoverySupportLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  TigerLakePlatSamplePkg/PlatformPkg.dec
+
+[Protocols]
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiBlockIoProtocolGuid
+
+[Sources]
+  AmiFmpCapsuleFileLib.c
+
+[Guids]
+  gEfiFmpCapsuleGuid
+

@@ -1,0 +1,75 @@
+***********************************************************************
+*                                                                     *
+*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+*                                                                     *
+*      All rights reserved. Subject to AMI licensing agreement.       *
+*                                                                     *
+***********************************************************************
+
+                    VfrParser Generic Solution
+
+Release History
+=======================================================================
+VfrParser Generic Solution
+
+Category: Source Code
+Version: 2.0
+Comment: Pcd macros supported with custom build rule method implemented.
+Dependency: VfrParser version >= 3.0 and 
+            VfrPreprocessor version >= 3.4. and 
+            556772_BuildRule.7z
+
+
+EIP addressed in this release : 
+1. EIP556772 - [VfrPreprocessor] FixedPcdGetBool(xxx) recolonization 
+support
+
+Note*: Please follow patch 556772_BuildRule.7z from EIP 556772 to override your build rule.
+=======================================================================
+VfrParser Generic Solution
+
+Category: Source Code
+Version: 1.0
+Comment: Initial Release. Combined release for VfrParser version 3.0 
+         and VfrPreprocessor version 3.4.
+Dependency: VfrParser version >= 3.0 and 
+            VfrPreprocessor version >= 3.4.
+
+EIP addressed in this release : 
+1. EIP556772 - [VfrPreprocessor] FixedPcdGetBool(xxx) recolonization 
+support
+=======================================================================
+
+
+                             VfrParser
+
+Release History
+=======================================================================
+VfrParser 
+
+Category: Binary
+Version: 3.0
+Comment: Initial Release. Combined release for VfrPreprocessor version 3.4.
+Dependency: VfrPreprocessor version 3.4
+
+EIP addressed in this release : 
+1. EIP556772 - [VfrPreprocessor] FixedPcdGetBool(xxx) recolonization support
+Combined release for VfrPreprocessor version 3.4 
+=======================================================================
+
+
+                           VfrPreprocessor
+
+Release History
+=======================================================================
+VfrPreprocessor
+
+Category: Binary
+Version: 3.4
+Comment: Initial Release. Combined release for VfrParser version 3.0.
+Dependency: VfrParser version 3.0
+
+EIP addressed in this release : 
+1. EIP556772 - [VfrPreprocessor] FixedPcdGetBool(xxx) recolonization support
+Combined release for VfrParser version 3.0.
+=======================================================================

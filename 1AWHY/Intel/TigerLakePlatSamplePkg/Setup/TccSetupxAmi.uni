@@ -1,0 +1,19 @@
+#include "VFR.uni"
+#langdef   x-AMI "AmiMappingLanguage"           // AMI Mapping Language
+
+#string STR_TCC_MODE_CONFIG_FORM_TITLE           #language x-AMI "TCC00P"
+
+#string STR_TCC_PCH_PCIE_OPTIONS_FORM_TITLE     #language x-AMI "TCC00O"
+
+#string STR_PSF_TCC_PROMPT                       #language x-AMI "TCC002"
+
+#string STR_AC_SPLIT_LOCK_PROMPT                #language x-AMI "TCC003"
+
+#string STR_GT_CLOS_ENABLE                     #language x-AMI "TCC004"
+
+#string STR_TCC_MODE_PROMPT                     #language x-AMI "TCC001"
+
+#string STR_TCC_CPU_PCIE_OPTIONS_FORM_TITLE     #language x-AMI "TCC00N"
+
+
+// ***Don't modify this line, its automatically generated.?#00P#!***

@@ -1,0 +1,18 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\"
+	RefName = "TigerLakeBoardPkg.TigerLakeUBoards.Library"
+[INF]
+"BoardAcpiLib\BaseMultiBoardAcpiSupportLib.inf"
+"BoardInitLib\Dxe\DxeMultiBoardInitlib.inf"
+"BoardInitLib\Pei\PeiMultiBoardInitPostMemLib.inf"
+"BoardInitLib\Pei\PeiMultiBoardInitPreMemLib.inf"
+[files]
+"Library.sdl"
+"BoardInitLib\Pei\BoardSaConfigPreMem.h"
+"BoardInitLib\Pei\GpioTableTglUPostMem.h"
+"BoardInitLib\Pei\GpioTableTglUPreMem.h"
+"BoardInitLib\Pei\PchUsb2PhyTuningTable.h"
+"BoardInitLib\Pei\PchUsbOcMappingTable.h"
+<endComponent>

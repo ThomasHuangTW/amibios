@@ -1,0 +1,25 @@
+TOKEN
+	Name  = "PlatSamplePkg_SubRegion_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable TigerLakePlatSamplePkg SubRegion support in Project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PeiSubRegionLib"
+	File  = "PeiSubRegionLib\PeiSubRegionLib.inf"
+	Package  = "TigerLakePlatSamplePkg"
+End
+
+INFComponent
+	Name  = "PeiSubRegionLibNull"
+	File  = "PeiSubRegionLib\PeiSubRegionLibNull.inf"
+	Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+	Class  = "PeiSubRegionLib"
+	Instance  = "TigerLakePlatSamplePkg.PeiSubRegionLibNull"
+	ModuleTypes  = "PEIM"
+End

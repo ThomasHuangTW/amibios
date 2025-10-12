@@ -1,0 +1,13 @@
+<component>
+	name = "PchWrapLibrary"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Wrapper\Library\"
+	RefName = "ClientOneSiliconPkg.PchWrapLibrary"
+[INF]
+"PchHookLib\PchPcieSsdHookLib.inf"
+"PeiDxeSmmPchSerialIoLib\PeiDxeSmmPchSerialIoLibTgl.inf"
+"PeiDxeSmmPchSerialIoUartLib\PeiDxeSmmPchSerialIoUartLib.inf"
+[files]
+"PchWrapLibrary.sdl"
+"PeiDxeSmmPchSerialIoUartLib\PchSerialIoUartPrivateLib.h"
+<endComponent>

@@ -1,0 +1,16 @@
+<component>
+	name = "Bluetooth"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Binaries\Bluetooth\"
+	RefName = "TigerLakeBoardPkg.Binaries.Bluetooth"
+[files]
+"Bluetooth.sdl"
+"BtVendorConfigDxe.efi"
+"BtVendorConfigDxeFdfFileStatement.txt"
+"HrpCcpBtFwFdfFileStatement.txt"
+"ThpJfpBtFwFdfFileStatement.txt"
+"TypFwFdfFileStatement.txt"
+"37121006012a340f00.bin"
+"371400060300181100.bin"
+"solar.bin"
+<endComponent>

@@ -1,0 +1,53 @@
+;
+; TglTbtRetimer_3.inf
+;
+; Copyright (C) 2016 Microsoft Corporation.  All Rights Reserved.
+;
+[Version]
+Signature="$WINDOWS NT$"
+Class=Firmware
+ClassGuid={f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Provider=%Provider%
+DriverVer=02/13/2020,10.0.18362.03
+PnpLockdown=1
+CatalogFile=TglTbtRetimer_3.cat
+
+[Manufacturer]
+%MfgName% = Firmware,NTamd64
+
+[Firmware.NTamd64]
+%FirmwareDesc% = Firmware_Install,UEFI\RES_{EED54281-1C11-4358-BF5A-F64995FBF11B}
+
+[Firmware_Install.NT]
+CopyFiles = Firmware_CopyFiles
+
+[Firmware_CopyFiles]
+TglTbtRetimer_3.cap
+
+[Firmware_Install.NT.Hw]
+AddReg = Firmware_AddReg
+
+[Firmware_AddReg]
+HKR,,FirmwareId,,{EED54281-1C11-4358-BF5A-F64995FBF11B}
+HKR,,FirmwareVersion,%REG_DWORD%,03
+HKR,,FirmwareFilename,,TglTbtRetimer_3.cap
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+TglTbtRetimer_3.cap = 1
+
+[DestinationDirs]
+DefaultDestDir = %DIRID_WINDOWS%,Firmware ; %SystemRoot%\Firmware
+
+[Strings]
+; localizable
+Provider     = "Intel"
+MfgName      = "Intel"
+FirmwareDesc = "Intel TBT Retimer 0.0.0.03"
+DiskName     = "Firmware Update"
+
+; non-localizable
+DIRID_WINDOWS = 10
+REG_DWORD     = 0x00010001

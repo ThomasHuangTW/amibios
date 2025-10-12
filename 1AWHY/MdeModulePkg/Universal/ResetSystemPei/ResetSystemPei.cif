@@ -1,0 +1,10 @@
+<component>
+	name = "ResetSystemPei"
+	category = ModulePart
+	LocalRoot = "MdeModulePkg\Universal\ResetSystemPei\"
+	RefName = "MdeModulePkg.Wrapper.ResetSystemPei"
+[INF]
+"ResetSystemPei.inf"
+[files]
+"ResetSystemPei.sdl"	
+<endComponent>

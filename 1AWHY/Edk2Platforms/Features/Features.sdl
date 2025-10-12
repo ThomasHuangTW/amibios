@@ -1,0 +1,13 @@
+TOKEN
+    Name  = "IntelEdk2Platforms_Features_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Features support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+ELINK
+    Name  = "$(WORKSPACE)$(PATH_SLASH)Edk2Platforms$(PATH_SLASH)Features$(PATH_SLASH)Intel;"
+    Parent  = "PACKAGES_PATH"
+    InvokeOrder = AfterParent
+End

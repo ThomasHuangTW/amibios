@@ -1,0 +1,42 @@
+TOKEN
+	Name  = "FeaturesAcpiTables_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Features AcpiTables support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+TOKEN
+	Name  = "PTID_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable SsdtPtid support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+PATH
+	Name  = "FeaturesAcpiASL_DIR"
+	Path  = "Intel\TigerLakePlatSamplePkg\Features\Acpi\AcpiTables\"
+End
+
+INFComponent
+	Name  = "AcpiFeatures"
+	File  = "AcpiTables/AcpiFeatures.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+FFS_FILE
+	Name  = "AcpiFeatures"
+	FD_AREA  = "FV_MAIN"
+	INFComponent  = "TigerLakePlatSamplePkg.AcpiFeatures"
+	Rule_Override = "DRIVER_ACPITABLE"
+End
+
+INFComponent
+	Name  = "IrmtAcpiTables"
+	File  = "AcpiTables/SsdtIrmt/IrmtAcpiTables.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "USER_DEFINED"
+End

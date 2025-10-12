@@ -1,0 +1,10 @@
+<component>
+	name = "HostBridge"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\HostBridge\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.HostBridge"
+[files]
+"HostBridge.sdl"
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.HostBridge.Library"
+<endComponent>

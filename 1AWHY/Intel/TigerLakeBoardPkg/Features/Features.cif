@@ -1,0 +1,10 @@
+<component>
+	name = "Features"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Features\"
+	RefName = "TigerLakeBoardPkg.Features"
+[files]
+"Features.sdl"
+[parts]
+"TigerLakeBoardPkg.Features.Setup"
+<endComponent>

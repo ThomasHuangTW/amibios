@@ -1,0 +1,9 @@
+<component>
+	name = "IncludePrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\SmbusDma\IncludePrivate\"
+	RefName = "ClientOneSiliconPkg.IpBlock.SmbusDma.IncludePrivate"
+[parts]
+"ClientOneSiliconPkg.IpBlock.SmbusDma.IncludePrivate.Library"
+"ClientOneSiliconPkg.IpBlock.SmbusDma.IncludePrivate.Register"
+<endComponent>

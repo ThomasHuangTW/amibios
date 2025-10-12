@@ -1,0 +1,10 @@
+<component>
+	name = "Usb"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Usb"
+	RefName = "TigerLakePlatSamplePkg.Features.Usb"
+[files]
+"Usb.sdl"
+[parts]
+"TigerLakePlatSamplePkg.Features.Usb.UsbDeviceDxe"
+<endComponent>

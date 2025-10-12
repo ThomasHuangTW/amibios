@@ -1,0 +1,18 @@
+<component>
+	name = "FmpDevicePkg"
+	category = eModule
+	LocalRoot = "FmpDevicePkg\"
+	RefName = "FmpDevicePkg"
+[files]
+"FmpDevicePkg.dec"	
+"FmpDevicePkg.sdl"	
+"FmpDevicePkg.uni"	
+"FmpDevicePkgExtra.uni"	
+"FmpDevicePkg.chm"	
+[parts]
+"FmpDevicePkg.Include"
+"FmpDevicePkg.LibraryInstances"
+[INF]
+"FmpDxe/FmpDxe.inf"
+"FmpDxe/FmpDxeLib.inf"
+<endComponent>

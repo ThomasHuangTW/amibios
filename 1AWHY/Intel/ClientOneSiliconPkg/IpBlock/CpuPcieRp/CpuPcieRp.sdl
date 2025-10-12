@@ -1,0 +1,14 @@
+TOKEN
+	Name  = "CpuPcieRp_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling CpuPcieRp RC support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+TOKEN
+	Name  = "Pcd_CpuPcie_Enable"
+	Value  = "1"
+	Help  = "Setting PcdCpuPcieEnable"
+	TokenType = Boolean
+End

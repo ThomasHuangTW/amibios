@@ -1,0 +1,42 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiCrbDxeLib
+  FILE_GUID                      = 944f3515-b863-408b-9a85-ce481c40f46a  
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiCrbDxeLib
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  AmiCrbDxeLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  TigerLakeBoardPkg/BoardPkg.dec
+  MinPlatformPkg/MinPlatformPkg.dec
+  CrbPkg/CrbPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  PcdLib
+  HobLib
+
+[Guids]
+  gAmiBoardIdHobGuid
+
+[Pcd]
+  gBoardModuleTokenSpaceGuid.PcdBoardId
+  gBoardModuleTokenSpaceGuid.PcdEcSmiGpio
+  gBoardModuleTokenSpaceGuid.PcdEcLowPowerExitGpio
+  gMinPlatformPkgTokenSpaceGuid.PcdPciReservedMemAbove4GBBase
+  gMinPlatformPkgTokenSpaceGuid.PcdPciReservedMemAbove4GBLimit
+  gMinPlatformPkgTokenSpaceGuid.PcdPciReservedPMemAbove4GBBase
+  gMinPlatformPkgTokenSpaceGuid.PcdPciReservedPMemAbove4GBLimit

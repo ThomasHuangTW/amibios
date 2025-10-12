@@ -1,0 +1,11 @@
+<component>
+	name = "FileBrowser"
+	category = eModule
+	LocalRoot = "AmiModulePkg\FileBrowser\"
+	RefName = "FileBrowser"
+[INF]
+"FileBrowser.inf"
+[files]
+"FileBrowser.sdl"
+"FileBrowser.chm"
+<endComponent>

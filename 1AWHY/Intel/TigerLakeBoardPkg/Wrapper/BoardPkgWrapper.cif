@@ -1,0 +1,10 @@
+<component>
+	name = "Wrapper"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Wrapper\"
+	RefName = "TigerLakeBoardPkg.Wrapper"
+[files]
+"BoardPkgWrapper.sdl"	
+[parts]
+"TigerLakeBoardPkg.Wrapper.AcpiTablesWrap"
+<endComponent>

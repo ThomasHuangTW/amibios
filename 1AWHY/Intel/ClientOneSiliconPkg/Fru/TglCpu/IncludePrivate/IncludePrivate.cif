@@ -1,0 +1,12 @@
+<component>
+	name = "IncludePrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\IncludePrivate\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.IncludePrivate"
+[files]
+"CpuGenInfoFruLib.h"
+"CpuSbInfo.h"
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.IncludePrivate.Library"
+"ClientOneSiliconPkg.Fru.TglCpu.IncludePrivate.Register"
+<endComponent>

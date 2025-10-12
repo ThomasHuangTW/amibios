@@ -1,0 +1,355 @@
+TOKEN
+    Name  = "TPV_ACPITABLE_PCH_SUPPORT"
+    Value  = "1"
+    Help  = "Add an OEM SSDT for discrete VGA card. When Primarydisplay = Auto or PEG, the system can report OEM SSDT talbes for AMD or nVidia dGPU VGA card."
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes   	
+End
+
+Path
+   Name = "TPV_PCH_ASL_DIR"
+End
+
+INFComponent
+    Name  = "TpvPchSsdt"
+    File  = "PchSsdt.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes="USER_DEFINED"
+End
+
+OUTPUTREGISTER
+    Name  = "TPV_PCH_NVSSDT_ASL_FILES"
+    Path  = "Build"
+    File  = "PchNVSsdtElink.asl"
+    Template  = "GC6v2/PchNVSsdtElink.txt"
+    Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+End
+
+OUTPUTREGISTER
+    Name  = "TPV_PCH_NVSSDT1_ASL_FILES"
+    Path  = "Build"
+    File  = "PchNV1SsdtElink.asl"
+    Template  = "GC6v3/PchNV1SsdtElink.txt"
+    Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+End
+
+OUTPUTREGISTER
+    Name  = "TPV_PCH_NVSSDT2_ASL_FILES"
+    Path  = "Build"
+    File  = "PchNV2SsdtElink.asl"
+    Template  = "GN20/PchNV2SsdtElink.txt"
+    Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+End
+
+ELINK
+    Name  = "../TpvNvs.asl"
+    Parent = "TPV_PCH_NVSSDT_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "../TpvNvs.asl"
+    Parent = "TPV_PCH_NVSSDT1_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "../TpvNvs.asl"
+    Parent = "TPV_PCH_NVSSDT2_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "TPV_PCH_NVSSDT_ASL_FILES"
+    Help = "File List of TPV PCH NV Asl"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "TPV_PCH_NVSSDT1_ASL_FILES"
+    Help = "File List of TPV PCH NV 1 Asl"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "TPV_PCH_NVSSDT2_ASL_FILES"
+    Help = "File List of TPV PCH NV 2 Asl"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "GC6v2/PchNVPowerResource.asl"
+    Parent = "TPV_PCH_NVSSDT_ASL_FILES"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v2_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GC6v3/PchNV1PowerResource.asl"
+    Parent = "TPV_PCH_NVSSDT1_ASL_FILES"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v3_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GN20/PchNV2PowerResource.asl"
+    Parent = "TPV_PCH_NVSSDT2_ASL_FILES"
+    InvokeOrder = ReplaceParent
+    Token = "NV20_SERIAL_SUPPORT" "=" "1"    
+End
+
+ELINK
+    Name  = "GC6v2/NvdGPUPch.asl"
+    Parent = "TPV_PCH_NVSSDT_ASL_FILES"
+    Help = "Include DGPU device namespace"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v2_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GC6v3/NvdGPU3Pch.asl"
+    Parent = "TPV_PCH_NVSSDT1_ASL_FILES"
+    Help = "Include DGPU device namespace"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v3_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GN20/Nv20dGPUPch.asl"
+    Parent = "TPV_PCH_NVSSDT2_ASL_FILES"
+    Help = "Include DGPU device namespace"
+    InvokeOrder = ReplaceParent
+    Token = "NV20_SERIAL_SUPPORT" "=" "1"    
+End
+
+ELINK
+    Name  = "GC6v2/NviGPUPch.asl"
+    Parent = "TPV_PCH_NVSSDT_ASL_FILES"
+    Help = "Include NVHG DSM calls"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v2_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GC6v3/NviGPU3Pch.asl"
+    Parent = "TPV_PCH_NVSSDT1_ASL_FILES"
+    Help = "Include NVHG DSM calls"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v3_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GN20/Nv20iGPUPch.asl"
+    Parent = "TPV_PCH_NVSSDT2_ASL_FILES"
+    Help = "Include NVHG DSM calls"
+    InvokeOrder = ReplaceParent
+    Token = "NV20_SERIAL_SUPPORT" "=" "1"    
+End
+
+ELINK
+    Name  = "GC6v2/NviGDmiscPch.asl"
+    Parent = "TPV_PCH_NVSSDT_ASL_FILES"
+    Help = "Include misc event callback methods"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v2_SUPPORT" "=" "1"
+    Disable = Yes
+End
+
+ELINK
+    Name  = "GC6v2/NvVenturaPch.asl"
+    Parent = "TPV_PCH_NVSSDT_ASL_FILES"
+    Help = "Include Ventura support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_VENTURA_SUPPORT" "=" "1"
+    Token = "NV_GC6v2_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GC6v3/NvVenturaPch.asl"
+    Parent = "TPV_PCH_NVSSDT1_ASL_FILES"
+    Help = "Include Ventura support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_VENTURA_SUPPORT" "=" "1"
+    Token = "NV_GC6v3_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GC6v2/NvGC6v2Pch.asl"
+    Parent = "TPV_PCH_NVSSDT_ASL_FILES"
+    Help = "Include GC6 v2 support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v2_SUPPORT" "=" "1"
+End
+
+
+ELINK
+    Name  = "GC6v3/NvGC6v3Pch.asl"
+    Parent = "TPV_PCH_NVSSDT1_ASL_FILES"
+    Help = "Include GC6 v3 support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v3_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GN20/Nv20GC6Pch.asl"
+    Parent = "TPV_PCH_NVSSDT2_ASL_FILES"
+    Help = "Include GC6 support"
+    InvokeOrder = ReplaceParent
+    Token = "NV20_SERIAL_SUPPORT" "=" "1"    
+End
+
+ELINK
+    Name  = "GC6v2/NvGPSPch.asl"
+    Parent = "TPV_PCH_NVSSDT_ASL_FILES"
+    Help = "Include GPS support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GPS_SUPPORT" "=" "1"
+    Token = "NV_GC6v2_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GC6v3/NvGPSv3Pch.asl"
+    Parent = "TPV_PCH_NVSSDT1_ASL_FILES"
+    Help = "Include GPS support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GPS_SUPPORT" "=" "1"
+    Token = "NV_GC6v3_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GN20/Nv20GPSPch.asl"
+    Parent = "TPV_PCH_NVSSDT2_ASL_FILES"
+    Help = "Include GPS support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GPS_SUPPORT" "=" "1"
+    Token = "NV20_SERIAL_SUPPORT" "=" "1"    
+End
+
+ELINK
+    Name  = "GC6v2/NvWmiPch.asl"
+    Parent = "TPV_PCH_NVSSDT_ASL_FILES"
+    Help = "Include Nv Wmi support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v2_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GC6v3/NvWmiPch.asl"
+    Parent = "TPV_PCH_NVSSDT1_ASL_FILES"
+    Help = "Include Nv Wmi support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v3_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GC6v3/NVPCFPch.asl"
+    Parent = "TPV_PCH_NVSSDT1_ASL_FILES"
+    Help = "Include NVPCF support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_NVOP_SUPPORT" "=" "1"
+    Token = "NV_GC6v3_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "GN20/NV20PCFPch.asl"
+    Parent = "TPV_PCH_NVSSDT2_ASL_FILES"
+    Help = "Include NVPCF support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_NVOP_SUPPORT" "=" "1"
+    Token = "NV20_SERIAL_SUPPORT" "=" "1"    
+End
+
+OUTPUTREGISTER
+    Name  = "TPV_PCH_ATISSDT_ASL_FILES"
+    Path  = "Build"
+    File  = "PchSsdtElink.asl"
+    Template  = "AtiDevice/PchSsdtElink.txt"
+    Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+End
+
+OUTPUTREGISTER
+    Name  = "TPV_PCH_ATISSDT_BRGDEV_ASL_FILES"
+    Path  = "Build"
+    File  = "PchSsdtBrgDevElink.asl"
+    Template  = "AtiBrgDev/PchSsdtBrgDevElink.txt"
+    Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+End
+
+ELINK
+    Name  = "TPV_PCH_ATISSDT_ASL_FILES"
+    Help = "File List of TPV PCH Ati Asl"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "TPV_PCH_ATISSDT_BRGDEV_ASL_FILES"
+    Help = "File List of TPV PCH Ati Asl"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "../TpvNvs.asl"
+    Parent = "TPV_PCH_ATISSDT_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "../TpvNvs.asl"
+    Parent = "TPV_PCH_ATISSDT_BRGDEV_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AtiDevice/PchPowerResource.asl"
+    Parent = "TPV_PCH_ATISSDT_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AtiBrgDev/PchPowerResource.asl"
+    Parent = "TPV_PCH_ATISSDT_BRGDEV_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AtiDevice/AtidGPUPch.asl"
+    Parent = "TPV_PCH_ATISSDT_ASL_FILES"
+    Help = "Include dGPU device namespace"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AtiBrgDev/AtidGPUPch.asl"
+    Parent = "TPV_PCH_ATISSDT_BRGDEV_ASL_FILES"
+    Help = "Include dGPU device namespace"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AtiDevice/AtiGPUPch.asl"
+    Parent = "TPV_PCH_ATISSDT_ASL_FILES"
+    Help = "Include IGD _DSM and AMD ATIF/ATPM/ATRM methods"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AtiBrgDev/AtiGPUPch.asl"
+    Parent = "TPV_PCH_ATISSDT_BRGDEV_ASL_FILES"
+    Help = "Include IGD _DSM and AMD ATIF/ATPM/ATRM methods"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AtiDevice/AtiGDmiscPch.asl"
+    Parent = "TPV_PCH_ATISSDT_ASL_FILES"
+    Help = "Include Ati/Amd misc event callback methods"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AtiBrgDev/AtiGDmiscPch.asl"
+    Parent = "TPV_PCH_ATISSDT_BRGDEV_ASL_FILES"
+    Help = "Include Ati/Amd misc event callback methods"
+    InvokeOrder = ReplaceParent
+End

@@ -1,0 +1,11 @@
+<component>
+    name = "IntelClientSiliconPkg"
+    category = eChipset
+    LocalRoot = "IntelRoyalParkPkg\Intel\ClientSiliconPkg\"
+    RefName = "ClientSiliconPkg"
+[files]
+"ClientSiliconPkg.sdl"	
+"ClientSiliconPkg.dec"	
+[parts]
+"ClientSiliconPkg.Include"
+<endComponent>

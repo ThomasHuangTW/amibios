@@ -1,0 +1,5 @@
+FILE FREEFORM = 787299E3-7623-4de9-a89f-5a2e7bc11c0f {
+    SECTION RAW = Intel/TigerLakeBoardPkg/Binaries/Bluetooth/solar.bin
+    SECTION UI = "solar.bin"
+    }
+

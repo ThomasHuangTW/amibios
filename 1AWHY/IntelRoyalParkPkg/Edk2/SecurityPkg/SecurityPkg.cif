@@ -1,0 +1,25 @@
+<component>
+	name = "IntelSecurityPkg"
+	category = eChipset
+	LocalRoot = "IntelRoyalParkPkg\Edk2\SecurityPkg\"
+	RefName = "SecurityPkg"
+[INF]
+"Library\FmpAuthenticationLibPkcs7\FmpAuthenticationLibPkcs7.inf"
+"Library\TcgStorageCoreLib\TcgStorageCoreLib.inf"
+"Library\TcgStorageOpalLib\TcgStorageOpalLib.inf"
+"Library\Tpm2CommandLib\Tpm2CommandLib.inf"
+"Library\Tpm2DeviceLibTcg2\Tpm2DeviceLibTcg2.inf"
+[files]
+"SecurityPkg.sdl"
+"SecurityPkg.dec"
+"SecurityPkg.uni"
+"SecurityPkgExtra.uni"
+"Include\Guid\AuthenticatedVariableFormat.h"
+"Include\Library\TcgStorageCoreLib.h"
+"Include\Library\TcgStorageOpalLib.h"
+"Include\Library\Tpm2CommandLib.h"
+"Include\Library\Tpm2DeviceLib.h"
+"Include\Library\TpmCommLib.h"
+"Library\Tpm2CommandLib\Tpm2CommandLib.uni"
+"Library\Tpm2DeviceLibTcg2\Tpm2DeviceLibTcg2.uni"
+<endComponent>

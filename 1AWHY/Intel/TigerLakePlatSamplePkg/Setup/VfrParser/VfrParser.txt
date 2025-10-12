@@ -1,0 +1,86 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2021, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+##override EDKII_FLAGS += --post-auto-gen-command="$(APTIO_MAKE) -f $(BUILD_DIR)$(PATH_SLASH)PostAutoGen.mak"
+
+Prepare: VfrSetBuildOptionArguments AMI_LIST_OF_PreVfI AMI_LIST_OF_VfI VfrPostAutoGen
+
+SETUP_DEFINITIONS := $(foreach DIR, $(notdir $(filter %.vfi %.hfr, $(subst \,/,$(SETUP_DEFINITIONS)))), $(BUILD_DIR)/$(DIR)) $(filter-out %.vfi %.hfr,$(subst \,/,$(SETUP_DEFINITIONS)))
+# Let Main.hfr to the latest for Setup Main menu.
+SETUP_DEFINITIONS := $(filter-out %Main.hfr,$(SETUP_DEFINITIONS)) $(filter %Main.hfr,$(SETUP_DEFINITIONS))
+ifeq ($(BUILD_OS), $(BUILD_OS_WINDOWS))
+SETUP_DEFINITIONS_HEADER_FILE := $(patsubst %.h, /FI../../%.h,$(filter %.h, $(subst \,/,$(SETUP_DEFINITIONS))))
+else
+SETUP_DEFINITIONS_HEADER_FILE := $(patsubst %.h, -include %.h,$(filter %.h, $(subst \,/,$(SETUP_DEFINITIONS))))
+endif
+#AMI_LIST_OF_VfI:=@Elink(PLATFORM_VFR_FILES_LIST, "$(BUILD_DIR)/@Child ", "", "")
+#AMI_LIST_OF_PreVfI:=@Elink(PLATFORM_VFR_FILES_LIST, "$(VFR_PREPARSER_RCSETUP)/@Child ", "", "")
+#AMI_LIST_OF_VfI2:=@Elink(PLATFORM_VFR_FILES_LIST, "$(RC_SETUP_DIR)/@Child ", "", "")
+
+VfrSetBuildOptionArguments:
+ifneq ($(DSC_SIPKG_FEATURE_BUILD_OPTIONS),"")
+### Set SiPkg Build Option Arguments ###
+export DSC_SIPKG_FEATURE_BUILD_OPTIONS
+endif
+
+ifeq ($(BUILD_OS), $(BUILD_OS_WINDOWS))
+AMI_LIST_OF_PreVfI: 
+ifneq ("$(wildcard $(VFR_PREPARSER_RCSETUP))","")
+	$(RM) $(VFR_PREPARSER_RCSETUP)$(PATH_SLASH)
+endif
+	$(ECHO) $(foreach DIR, $(notdir $(filter %.vfi %.hfr, $(subst \,/,$(SETUP_DEFINITIONS)))), $(RC_SETUP_DIR)/$(DIR)$(EOL)) > $(BUILD_DIR)\listOfVfi.txt
+	call $(VFR_PARSER)\VfrPrep.bat $(VFR_RULE_FILE) "$(CCX64DIR)\cl.exe" $(BUILD_DIR)\listOfVfi.txt $(VFR_PREPARSER_RCSETUP) "$(SETUP_DEFINITIONS_HEADER_FILE)"
+	del $(BUILD_DIR)\listOfVfi.txt
+
+AMI_LIST_OF_VfI: AMI_LIST_OF_PreVfI
+	$(ECHO) $(VFR_FILES_OF_READY_TOTRANSLATE_LIST) > $(BUILD_DIR)\FileMapping.txt 
+	$(VFR_PARSER)\VfrGen.bat $(BUILD_DIR)\listOfVfi_Prep.txt  $(BUILD_DIR)\FileMapping.txt $(BUILD_DIR)
+	del $(BUILD_DIR)\listOfVfi_Prep.txt
+else
+AMI_LIST_OF_PreVfI: 
+	chmod +w $(RC_SETUP_DIR)/*.hfr
+	$(ECHO) $(foreach DIR, $(notdir $(filter %.vfi %.hfr, $(subst \,/,$(SETUP_DEFINITIONS)))), $(RC_SETUP_DIR)/$(DIR)\$(EOL)) > $(BUILD_DIR)/listOfVfi.txt
+	chmod +x $(VFR_PARSER)/VfrPrep.sh
+	chmod +x $(VFR_PARSER)/VfrPreprocessor
+	$(VFR_PARSER)/VfrPrep.sh $(VFR_RULE_FILE) $(BUILD_DIR)/listOfVfi.txt "$(SETUP_DEFINITIONS_HEADER_FILE)"
+	$(RM) $(BUILD_DIR)/listOfVfi.txt
+
+AMI_LIST_OF_VfI: AMI_LIST_OF_PreVfI
+	$(ECHO) $(VFR_FILES_OF_READY_TOTRANSLATE_LIST) > $(BUILD_DIR)/FileMapping.txt 
+	chmod +x $(VFR_PARSER)/VfrGen.sh
+	chmod +x $(VFR_PARSER)/VfrParser
+	$(VFR_PARSER)/VfrGen.sh $(BUILD_DIR)/listOfVfi_Prep.txt  $(BUILD_DIR)/FileMapping.txt $(BUILD_DIR)/
+	$(RM) $(BUILD_DIR)/listOfVfi_Prep.txt
+endif
+
+VfrPostAutoGen: 
+ifneq ("$(wildcard $(BUILD_DIR)$(PATH_SLASH)VfrPostAutoGenLock.txt)","")
+	$(RM) $(BUILD_DIR)$(PATH_SLASH)VfrPostAutoGenLock.txt
+endif
+	$(CP) $(VFR_PARSER)$(PATH_SLASH)PostAutoGen.mak $(BUILD_DIR)$(PATH_SLASH)PostAutoGen.mak
+
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2021, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

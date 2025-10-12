@@ -1,0 +1,8 @@
+<component>
+	name = "HeciCommonLib"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Me\HeciTransport\HeciCommonLib\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Me.HeciTransport.HeciCommonLib"
+[INF]
+"HeciCommonLib.inf"
+<endComponent>

@@ -1,0 +1,19 @@
+TOKEN
+	Name  = "TwoLm_LibraryPrivate_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling TwoLm LibraryPrivate support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PeiTwoLmInitFruLib"
+	File  = "PeiTwoLmInitFruLib/PeiTwoLmInitFruLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiTwoLmInitFruLib"
+	Instance  = "ClientOneSiliconPkg.PeiTwoLmInitFruLib"
+	Token = "PCD_2LM_ENABLE" "=" "1"
+End

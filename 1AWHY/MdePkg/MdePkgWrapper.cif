@@ -1,0 +1,8 @@
+<component>
+	name = "MdePkgWrapper"
+	category = ModulePart
+	LocalRoot = "MdePkg"
+	RefName = "MdePkg.Wrapper"
+[files]
+"Include\Pi\PiSmmCommunicationAcpiTable.h"
+<endComponent>

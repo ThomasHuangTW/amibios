@@ -1,0 +1,14 @@
+<component>
+    name = "FwRecoveryUpdate:: Sps 5.0"
+    category = ModulePart
+    LocalRoot = "AmiModulePkg\Ofbd\Meud\SpsFwRecoveryUpdate\Sps_05\"
+    RefName = "FwRecoveryUpdate_Sps_05"
+[INF]
+"SpsRecoveryProcess\SpsRecoveryProcess.inf"
+"SpsRecoverySmm\SpsRecoverySmm.inf"
+"SpsRecoveryLib\SpsRecoveryLib.inf"
+[files]
+"SpsRecoveryHandle.sdl"	
+"SpsRecoveryHandle.c"	
+"SpsRecoveryHandle.h"	
+<endComponent>

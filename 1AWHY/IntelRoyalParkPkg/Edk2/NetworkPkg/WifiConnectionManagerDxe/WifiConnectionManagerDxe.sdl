@@ -1,0 +1,15 @@
+TOKEN
+    Name  = "NetworkPkg_WifiConnectionManagerDxe_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for NetworkPkg WifiConnectionManagerDxe support in the project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "WifiConnectionManagerDxe"
+    File  = "WifiConnectionManagerDxe.inf"
+    Package  = "NetworkPkg"
+    ModuleTypes  = "DXE_DRIVER"      
+End

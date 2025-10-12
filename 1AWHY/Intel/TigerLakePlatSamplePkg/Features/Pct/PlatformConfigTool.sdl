@@ -1,0 +1,24 @@
+TOKEN
+	Name  = "PlatSamplePkg_PlatformConfigTool_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Platform PlatformConfigTool support in Project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PlatformConfigTool"
+	File  = "PlatformConfigTool.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "PEIM"
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+FFS_FILE
+	Name  = "PlatformConfigTool"
+	FD_AREA  = "FV_BB"
+	INFComponent  = "TigerLakePlatSamplePkg.PlatformConfigTool"
+	Apriori_Index  = "4"
+	Index  = '"Before" "PlatformInitPreMem"'
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

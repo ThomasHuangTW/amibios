@@ -1,0 +1,10 @@
+<component>
+	name = "Telemetry"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Telemetry\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.Telemetry"
+[files]
+"Telemetry.sdl"	
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.Telemetry.LibraryPrivate"
+<endComponent>

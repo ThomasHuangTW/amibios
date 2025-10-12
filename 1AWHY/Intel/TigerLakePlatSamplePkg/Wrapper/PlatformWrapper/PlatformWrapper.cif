@@ -1,0 +1,10 @@
+<component>
+	name = "PlatformWrapper"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\PlatformWrapper\"
+	RefName = "TigerLakePlatSamplePkg.Wrapper.PlatformWrapper"
+[INF]
+"Dxe\PlatformWrapperDxe.inf"
+[files]
+"PlatformWrapper.sdl"
+<endComponent>

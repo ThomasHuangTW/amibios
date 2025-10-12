@@ -1,0 +1,7 @@
+TOKEN
+    Name  = "Tpl_Fru_CpuPcieRp_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling CpuPcieRp support in the project"
+    TokenType = Boolean
+    Master = Yes
+End

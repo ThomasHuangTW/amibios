@@ -1,0 +1,11 @@
+<component>
+	name = "Sinit"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Binaries\Sinit\"
+	RefName = "TigerLakeBoardPkg.Binaries.Sinit"
+[files]
+"Sinit.sdl"
+"v1.14.21_TigerLake_sinit_TGL_SINIT_REL_NT_O1.DBG_signed.bin"
+"v1.14.21_TigerLake_sinit_TGL_SINIT_REL_NT_O1.NPW_signed.bin"
+"v1.14.21_TigerLake_sinit_TGL_SINIT_REL_NT_O1.PW_signed.bin"
+<endComponent>

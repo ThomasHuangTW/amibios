@@ -1,0 +1,8 @@
+#ifndef __AMI_MEMORY_CONFIG_H__
+#define __AMI_MEMORY_CONFIG_H__
+
+#include <ConfigBlock.h>
+#include <AmiVer2MemoryConfig.h>
+
+
+#endif

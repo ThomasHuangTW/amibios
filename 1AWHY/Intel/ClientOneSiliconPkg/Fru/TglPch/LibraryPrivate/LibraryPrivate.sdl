@@ -1,0 +1,30 @@
+TOKEN
+    Name  = "Fru_TglPch_LibraryPrivate_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Fru TglPch LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiPchInitPreMemFruLib"
+    File  = "PeiPchInitPreMemFruLib/PeiPchInitPreMemFruLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchInitPreMemFruLib"
+    Instance  = "ClientOneSiliconPkg.PeiPchInitPreMemFruLib"
+End
+
+INFComponent
+    Name  = "PeiUsbTypeCMapSupportLib"
+    File  = "PeiUsbTypeCMapSupportLib/PeiUsbTypeCMapSupportLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiUsbTypeCMapSupportLib"
+    Instance  = "ClientOneSiliconPkg.PeiUsbTypeCMapSupportLib"
+    ModuleTypes  = "PEIM"
+End

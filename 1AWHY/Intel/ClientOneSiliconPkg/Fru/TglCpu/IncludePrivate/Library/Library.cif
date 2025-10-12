@@ -1,0 +1,13 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\IncludePrivate\Library\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.IncludePrivate.Library"
+[files]
+"PeiCpuDmiDekelInitLib.h"
+"PeiCpuPcieDekelInitLib.h"
+"PeiDxeTelemetryFruLib.h"
+"PeiTcssInitFruLib.h"
+"VoltageRegulatorDomains.h"
+"VtdInitFruLib.h"
+<endComponent>

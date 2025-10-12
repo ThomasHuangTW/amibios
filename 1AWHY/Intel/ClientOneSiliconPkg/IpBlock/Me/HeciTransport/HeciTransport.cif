@@ -1,0 +1,14 @@
+<component>
+	name = "HeciTransport"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Me\HeciTransport\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Me.HeciTransport"
+[files]
+"HeciTransport.sdl"
+[parts]
+"ClientOneSiliconPkg.IpBlock.Me.HeciTransport.DxeSmm"
+"ClientOneSiliconPkg.IpBlock.Me.HeciTransport.HeciCommonLib"
+"ClientOneSiliconPkg.IpBlock.Me.HeciTransport.HeciTraceLib"
+"ClientOneSiliconPkg.IpBlock.Me.HeciTransport.HeciTransportCoreLib"
+"ClientOneSiliconPkg.IpBlock.Me.HeciTransport.Pei"
+<endComponent>

@@ -1,0 +1,11 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\CpuDmi\Library\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.CpuDmi.Library"
+[INF]
+"PeiDxeSmmCpuDmiInfoFruLib\PeiDxeSmmCpuDmiInfoFruLib.inf"
+
+[files]
+"Library.sdl"
+<endComponent>

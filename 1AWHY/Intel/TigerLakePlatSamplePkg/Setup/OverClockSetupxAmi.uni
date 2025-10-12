@@ -1,0 +1,235 @@
+#include "VFR.uni"
+#langdef   x-AMI "AmiMappingLanguage"           // AMI Mapping Language
+
+#string STR_PERFORMANCE_MENU_CONFIGURATION                      #language x-AMI "OC001"
+
+#string STR_OVERCLOCKING_MENU_CONFIGURATION                     #language x-AMI "OC002"
+
+#string STR_PER_CORE_HT_DISABLE                                 #language x-AMI "OC01E"
+
+#string STR_BOOST_REF_VOLTAGE_CONFIGURATION                     #language x-AMI "OC037"
+
+#string STR_ISO_ENABLE                                         #language x-AMI "OC02L"
+
+#string STR_XTU_INTERFACE_ENABLE                                #language x-AMI "OC004"
+
+#string STR_FIVR_FAULTS_ENABLE                                  #language x-AMI "OC006"
+
+#string STR_FIVR_EFFICIENCY_ENABLE                              #language x-AMI "OC007"
+
+#string STR_VCCIN_MAX_LIMIT                                     #language x-AMI "OC032"
+
+#string STR_VCCIN_VOLTAGE_OVERRIDE                              #language x-AMI "OC02W"
+
+#string STR_RING_CCF_AUTO_GV_DOWN                               #language x-AMI "OC02Y"
+
+#string STR_VCCIO_VOLTAGE_OVERRIDE                              #language x-AMI "OC033"
+
+#string STR_WDT_ENABLE                                          #language x-AMI "OC003"
+
+#string STR_CPU_BCLK_OC_FREQUENCY                               #language x-AMI "OC02X"
+
+#string STR_PLL_TRIM_CONFIGURATION                              #language x-AMI "OC00C"
+
+#string STR_CORE_DISABLE                                        #language x-AMI "OC02C"
+
+#string STR_PERCODE_RATIO_OVERRIDE                              #language x-AMI "OC02N"
+
+#string STR_PROCESSOR_CONFIGURATION                             #language x-AMI "OC008"
+
+#string STR_RING_CONFIGURATION                                  #language x-AMI "OC009"
+
+#string STR_CORE_MAX_OC_RATIO                                   #language x-AMI "OC00D"
+
+#string STR_PERCORE_RATIO_0                                     #language x-AMI "OC02O"
+
+#string STR_PERCORE_RATIO_1                                     #language x-AMI "OC02P"
+
+#string STR_PERCORE_RATIO_2                                     #language x-AMI "OC02Q"
+
+#string STR_PERCORE_RATIO_3                                     #language x-AMI "OC02R"
+
+#string STR_PERCORE_RATIO_4                                     #language x-AMI "OC02S"
+
+#string STR_PERCORE_RATIO_5                                     #language x-AMI "OC02T"
+
+#string STR_PERCORE_RATIO_6                                     #language x-AMI "OC02U"
+
+#string STR_PERCORE_RATIO_7                                     #language x-AMI "OC02V"
+
+#string STR_CORE_VOLTAGE_MODE                                   #language x-AMI "OC00E"
+
+#string STR_CORE_VOLTAGE_OVERRIDE                               #language x-AMI "OC00F"
+
+#string STR_CORE_VOLTAGE_OFFSET                                 #language x-AMI "OC00H"
+
+#string STR_RING_MAX_OC_RATIO                                   #language x-AMI "OC00M"
+
+#string STR_RING_VOLTAGE_MODE                                   #language x-AMI "OC00N"
+
+#string STR_RING_VOLTAGE_OVERRIDE                               #language x-AMI "OC00O"
+
+#string STR_RING_VOLTAGE_OFFSET                                 #language x-AMI "OC00Q"
+
+#string STR_RING_EXTRA_TURBO_VOLTAGE                            #language x-AMI "OC00P"
+
+#string STR_CORE_PLL_VOLTAGE_OFFSET                             #language x-AMI "OC019"
+
+#string STR_GT_PLL_VOLTAGE_OFFSET                               #language x-AMI "OC01A"
+
+#string STR_RING_PLL_VOLTAGE_OFFSET                             #language x-AMI "OC01B"
+
+#string STR_SA_PLL_VOLTAGE_OFFSET                               #language x-AMI "OC01C"
+
+#string STR_MC_PLL_VOLTAGE_OFFSET                               #language x-AMI "OC01D"
+
+#string STR_CORE0                                               #language x-AMI "OC02D"
+
+#string STR_CORE1                                               #language x-AMI "OC02E"
+
+#string STR_CORE2                                               #language x-AMI "OC02F"
+
+#string STR_CORE3                                               #language x-AMI "OC02G"
+
+#string STR_CORE4                                               #language x-AMI "OC02H"
+
+#string STR_CORE5                                               #language x-AMI "OC02I"
+
+#string STR_CORE6                                               #language x-AMI "OC02J"
+
+#string STR_CORE7                                               #language x-AMI "OC02K"
+
+#string STR_CORE_EXTRA_TURBO_VOLTAGE                            #language x-AMI "OC00G"
+
+#string STR_VF_POINT_OFFSET_MODE                                #language x-AMI "OC01F"
+
+#string STR_CORE_AVX2_RATIO_OFFSET                              #language x-AMI "OC00J"
+
+#string STR_CORE_AVX2_GUARD_BAND_PROMPT                         #language x-AMI "OC02A"
+
+#string STR_CORE_AVX3_RATIO_OFFSET                              #language x-AMI "OC00K"
+
+#string STR_CORE_AVX512_GUARD_BAND_PROMPT                       #language x-AMI "OC02B"
+
+#string STR_CORE_TJMAX_OFFSET                                   #language x-AMI "OC00L"
+
+#string STR_BCLK_ADAPTIVE_VOLTAGE_ENABLE                        #language x-AMI "OC005"
+
+#string STR_UNLIMITED_ICC_MAX_ENABLE                            #language x-AMI "OC02M"
+
+#string STR_CORE_VOLTAGE_OFFSET_PREFIX                          #language x-AMI "OC00I"
+
+#string STR_VF_POINT_OFFSET_1                                   #language x-AMI "OC01G"
+
+#string STR_VF_POINT_OFFSET_PREFIX_1                            #language x-AMI "OC01H"
+
+#string STR_VF_POINT_OFFSET_2                                   #language x-AMI "OC01I"
+
+#string STR_VF_POINT_OFFSET_PREFIX_2                            #language x-AMI "OC01J"
+
+#string STR_VF_POINT_OFFSET_3                                   #language x-AMI "OC01K"
+
+#string STR_VF_POINT_OFFSET_PREFIX_3                            #language x-AMI "OC01L"
+
+#string STR_VF_POINT_OFFSET_4                                   #language x-AMI "OC01M"
+
+#string STR_VF_POINT_OFFSET_PREFIX_4                            #language x-AMI "OC01N"
+
+#string STR_VF_POINT_OFFSET_5                                   #language x-AMI "OC01O"
+
+#string STR_VF_POINT_OFFSET_PREFIX_5                            #language x-AMI "OC01P"
+
+#string STR_VF_POINT_OFFSET_6                                   #language x-AMI "OC01Q"
+
+#string STR_VF_POINT_OFFSET_PREFIX_6                            #language x-AMI "OC01R"
+
+#string STR_VF_POINT_OFFSET_7                                   #language x-AMI "OC01S"
+
+#string STR_VF_POINT_OFFSET_PREFIX_7                            #language x-AMI "OC01T"
+
+#string STR_VF_POINT_OFFSET_8                                   #language x-AMI "OC01U"
+
+#string STR_VF_POINT_OFFSET_PREFIX_8                            #language x-AMI "OC01V"
+
+#string STR_VF_POINT_OFFSET_9                                   #language x-AMI "OC01W"
+
+#string STR_VF_POINT_OFFSET_PREFIX_9                            #language x-AMI "OC01X"
+
+#string STR_VF_POINT_OFFSET_10                                  #language x-AMI "OC01Y"
+
+#string STR_VF_POINT_OFFSET_PREFIX_10                           #language x-AMI "OC01Z"
+
+#string STR_VF_POINT_OFFSET_11                                  #language x-AMI "OC020"
+
+#string STR_VF_POINT_OFFSET_PREFIX_11                           #language x-AMI "OC021"
+
+#string STR_VF_POINT_OFFSET_12                                  #language x-AMI "OC022"
+
+#string STR_VF_POINT_OFFSET_PREFIX_12                           #language x-AMI "OC023"
+
+#string STR_VF_POINT_OFFSET_13                                  #language x-AMI "OC024"
+
+#string STR_VF_POINT_OFFSET_PREFIX_13                           #language x-AMI "OC025"
+
+#string STR_VF_POINT_OFFSET_14                                  #language x-AMI "OC026"
+
+#string STR_VF_POINT_OFFSET_PREFIX_14                           #language x-AMI "OC027"
+
+#string STR_VF_POINT_OFFSET_15                                  #language x-AMI "OC028"
+
+#string STR_VF_POINT_OFFSET_PREFIX_15                           #language x-AMI "OC029"
+
+#string STR_RING_VOLTAGE_OFFSET_PREFIX                          #language x-AMI "OC00R"
+
+#string STR_GT_VOLTAGE_OFFSET_PREFIX                            #language x-AMI "OC010"
+
+#string STR_GTUS_VOLTAGE_OFFSET_PREFIX                          #language x-AMI "OC016"
+
+#string STR_UNCORE_VOLTAGE_MODE                                 #language x-AMI "OC02Z"
+
+#string STR_UNCORE_VOLTAGE_OVERRIDE                             #language x-AMI "OC030"
+
+#string STR_UNCORE_EXTRA_TURBO_VOLTAGE                          #language x-AMI "OC031"
+
+#string STR_UNCORE_VOLTAGE_OFFSET_PREFIX                        #language x-AMI "OC018"
+
+#string STR_VCCIN_AUX_ENABLE                                    #language x-AMI "OC035"
+
+#string STR_VCCIN_AUX_VOLTAGE_VALUE                             #language x-AMI "OC036"
+
+#string STR_GT_CONFIGURATION                                    #language x-AMI "OC00A"
+
+#string STR_GT_OC_FREQUENCY_PROMPT                              #language x-AMI "OC00V"
+
+#string STR_GTUS_OC_FREQUENCY_PROMPT                            #language x-AMI "OC011"
+
+#string STR_GT_VOLTAGE_MODE                                     #language x-AMI "OC00W"
+
+#string STR_GTUS_VOLTAGE_MODE                                   #language x-AMI "OC012"
+
+#string STR_GT_VOLTAGE_OVERRIDE                                 #language x-AMI "OC00X"
+
+#string STR_GTUS_VOLTAGE_OVERRIDE                               #language x-AMI "OC013"
+
+#string STR_GT_VOLTAGE_OFFSET                                   #language x-AMI "OC00Z"
+
+#string STR_GTUS_VOLTAGE_OFFSET                                 #language x-AMI "OC015"
+
+#string STR_GT_EXTRA_TURBO_VOLTAGE                              #language x-AMI "OC00Y"
+
+#string STR_GTUS_EXTRA_TURBO_VOLTAGE                            #language x-AMI "OC014"
+
+#string STR_RING_DOWN_BIN_PROMPT                                #language x-AMI "OC00S"
+
+#string STR_MIN_RING_RATIO_LIMIT                                #language x-AMI "OC00T"
+
+#string STR_MAX_RING_RATIO_LIMIT                                #language x-AMI "OC00U"
+
+#string STR_UNCORE_CONFIGURATION                                #language x-AMI "OC00B"
+
+#string STR_VCC_IN_AUX_CONFIGURATION                            #language x-AMI "OC034"
+
+#string STR_UNCORE_VOLTAGE_OFFSET                               #language x-AMI "OC017"
+
+
+// ***Don't modify this line, its automatically generated.?#037#!***

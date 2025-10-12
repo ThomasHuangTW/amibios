@@ -1,0 +1,15 @@
+<component>
+	name = "Tools"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeFspBinPkg\Tools\"
+	RefName = "TigerLakeFspBinPkg.Tools"
+[files]
+"Tools.sdl"
+"Tools.mak"
+"pad.bin"
+"RebaseAndPatchFspBinBaseAddress.py"
+"RebaseAndPatchFspBinBaseAddress.exe"
+"RebaseFspBinBaseAddress.py"
+"RebaseFspBinBaseAddress_Linux.py"
+"RebaseFspBinBaseAddress.exe"
+<endComponent>

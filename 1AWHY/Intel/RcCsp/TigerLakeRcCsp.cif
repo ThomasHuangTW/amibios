@@ -1,0 +1,18 @@
+<component>
+  name = "ChipsetSpecificPorting - TigerLake RC"
+  category = eBoard
+  Rank = 56
+  LocalRoot = "Intel\RcCsp\"
+  RefName = "TigerLakeRcCsp"
+[INF]
+"TcoSmi\TcoSmi.inf"
+"PcieErrorLog\PcieErrorLog.inf"
+"CrbSmbios\CrbSmbios.inf"
+[files]
+"RcCsp.sdl"
+[parts]
+"TigerLakeRcCsp.Library"
+"AmiChipsetModulePkg.AmiMemoryInfoConfig"
+"AmiChipsetModulePkg.SmBus"
+"Platform Bios Guard Technology"
+<endComponent>

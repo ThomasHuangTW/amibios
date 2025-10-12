@@ -1,0 +1,18 @@
+<component>
+    name = "AmiChipsetModulePkg"
+    category = eChipset
+    LocalRoot = "AmiChipsetModulePkg\"
+    RefName = "AmiChipsetModulePkg"
+[files]
+"AmiChipsetModulePkg.sdl"	
+"AmiChipsetModulePkg.dec"	
+"AmiBuildOption.mak"	
+"AmiChipsetModulePkg.chm"	
+[parts]
+"AmiChipsetModulePkg.AmiCspLib"
+"AmiChipsetModulePkg.AmiCspGlobalNvs"
+"AmiChipsetModulePkg.NorthBridge"
+"AmiChipsetModulePkg.SouthBridge"
+"AmiChipsetModulePkg.IntelPctCfg"
+"AmiChipsetModulePkg.SkipStoragePwdPrompt"
+<endComponent>

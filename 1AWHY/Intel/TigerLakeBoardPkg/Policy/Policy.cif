@@ -1,0 +1,10 @@
+<component>
+	name = "Policy"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Policy\"
+	RefName = "TigerLakeBoardPkg.Policy"
+[files]
+"Policy.sdl"	
+[parts]
+"TigerLakeBoardPkg.Policy.Library"
+<endComponent>

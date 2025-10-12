@@ -1,0 +1,13 @@
+<component>
+	name = "Tgl"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\MemoryInit\Tgl\"
+	RefName = "ClientOneSiliconPkg.IpBlock.MemoryInit.Tgl"
+[files]
+"MemoryInitTgl.sdl"
+[parts]
+"ClientOneSiliconPkg.IpBlock.MemoryInit.Tgl.Include"
+"ClientOneSiliconPkg.IpBlock.MemoryInit.Tgl.IncludePrivate"
+"ClientOneSiliconPkg.IpBlock.MemoryInit.Tgl.Library"
+"ClientOneSiliconPkg.IpBlock.MemoryInit.Tgl.LibraryPrivate"
+<endComponent>

@@ -1,0 +1,27 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+ ## @file
+#   This package files provides definitions for AMI ThirdPartyVideo interfaces and library classes.
+##
+ [Defines]
+ DEC_SPECIFICATION              = 0x00010005
+ PACKAGE_NAME                   = ThirdPartyVideo
+ PACKAGE_GUID                   = AA295B76-755D-41e8-ACE9-155996AA2366
+ PACKAGE_VERSION                = 0.1 
+ 
+[Includes]
+
+[LibraryClasses]
+
+[Guids]
+  gThirdPartyVideoTokenSpaceGuid = {0x633a9708, 0x3789, 0x490b, { 0x91, 0x98, 0xb2, 0x7d, 0xa0, 0xac, 0x6, 0xf6 }}
+    
+[PcdsDynamicEx]
+  gThirdPartyVideoTokenSpaceGuid.PcdSgMuxlessSsvidDid|0x0|UINT32|0x1000001
+  gThirdPartyVideoTokenSpaceGuid.PcdSgPegSourceClockNumber|0x0|UINT8|0x1000002
+  

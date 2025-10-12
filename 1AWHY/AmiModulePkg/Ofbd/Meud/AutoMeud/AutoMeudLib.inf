@@ -1,0 +1,46 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AutoMeudLib
+  COMPONENT_TYPE                 = LIBRARY
+  FILE_GUID                      = CFF3CB5E-B3F5-4663-AB80-DBFCC9AE002D
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = AutoMeudLib|DXE_DRIVER
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  AutoMeudLib.c
+
+[Packages] 
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  HobLib
+  UefiLib
+
+[Guids]
+  gEfiFirmwareFileSystem2Guid
+
+[Protocols]
+  gEfiDecompressProtocolGuid
+  gAmiPostManagerProtocolGuid
+
+[Depex]
+  TRUE

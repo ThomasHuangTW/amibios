@@ -1,0 +1,10 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\CpuPcieRp\IncludePrivate\LegacyGen3\Library\"
+	RefName = "ClientOneSiliconPkg.IpBlock.CpuPcieRp.IncludePrivate.LegacyGen3.Library"
+[files]
+"PeiSaPciePolicyLib.h"
+"SaDmiInitLib.h"
+"SaPcieInitLib.h"
+<endComponent>

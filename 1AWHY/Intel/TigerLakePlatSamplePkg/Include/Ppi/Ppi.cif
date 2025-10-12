@@ -1,0 +1,12 @@
+<component>
+	name = "Ppi"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Include\Ppi\"
+	RefName = "TigerLakePlatSamplePkg.Include.Ppi"
+[files]
+"DebugEventHandler.h"
+"GraphicsPlatformPolicyPpi.h"
+"NvmExpressPassThru.h"
+"OverClockPpi.h"
+"RstConfigPpi.h"
+<endComponent>

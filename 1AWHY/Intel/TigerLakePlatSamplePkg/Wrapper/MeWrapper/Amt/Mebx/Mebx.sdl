@@ -1,0 +1,33 @@
+TOKEN
+	Name  = Mebx_SUPPORT
+	Value  = 1
+	TokenType = Boolean
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable Mebx support in Project"
+End
+
+PATH
+	Name = "MEBX_PATH"
+End
+
+TOKEN
+	Name  = "EFIMebx_FILE_PATH"
+	Value  = "Intel/TigerLakePlatSamplePkg/Wrapper/MeWrapper/Amt/Mebx/Mebx.efi"
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetFDF = Yes
+	Help  = "Mebx File name and path"
+End
+
+FFS_FILE
+	Name  = "Mebx"
+	FD_AREA  = "FV_MAIN"
+	FILE_Stmt  = "Intel/TigerLakePlatSamplePkg/Wrapper/MeWrapper/Amt/Mebx/MebxRuleOverride.txt"
+End
+
+ELINK
+	Name  = "{0xe58809f8, 0xfbc1, 0x48e2, {0x88, 0x3a, 0xa3, 0xf, 0xdc, 0x4b, 0x44, 0x1e}}, "
+	Parent  = "AMITSE_FILTER_CLASSGUID_FORMSETS"
+	InvokeOrder = AfterParent
+End

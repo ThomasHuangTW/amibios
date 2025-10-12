@@ -1,0 +1,33 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+    INF_VERSION                 = 0x00010005
+    BASE_NAME                   = SpsRecoveryLib
+    FILE_GUID                   = 7710C6E3-1178-4544-B160-3F43143A9A7B
+    MODULE_TYPE                 = DXE_SMM_DRIVER
+    VERSION_STRING              = 1.0
+    LIBRARY_CLASS               = SpsRecoveryLib
+
+[Sources]
+    SpsRecoveryLib.c
+
+[Packages]
+   MdePkg/MdePkg.dec
+   AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+   AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+   AmiDxeLib
+   DebugLib
+   UefiLib
+   BaseMemoryLib
+
+[Guids]
+
+[Protocols]

@@ -1,0 +1,13 @@
+<component>
+    name = "SpsFirmwareRecoveryUpdate"
+    category = ModulePart
+    LocalRoot = "AmiModulePkg\Ofbd\Meud\SpsFwRecoveryUpdate\"
+    RefName = "SpsFwRecoveryUpdate"
+[files]
+"SpsFwRecoveryUpdate.c"	
+"SpsFwRecoveryUpdate.sdl"	
+"SpsFwRecoveryUpdate.mak"	
+[parts]
+"FwRecoveryUpdate_Sps_05"
+"SpsRecoveryProtocol"
+<endComponent>

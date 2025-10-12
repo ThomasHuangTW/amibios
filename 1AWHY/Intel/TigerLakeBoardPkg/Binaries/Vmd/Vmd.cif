@@ -1,0 +1,16 @@
+<component>
+	name = "Vmd"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeBoardPkg\Binaries\Vmd"
+	RefName = "TigerLakeBoardPkg.Binaries.Vmd"
+[files]
+"Vmd.sdl"
+"Version.txt"
+"RstVmdDriver.efi"
+"RstVmdDriverRuleOverride.txt"
+"RstVmdPeim.depex"
+"RstVmdPeim.efi"
+"RstVmdPeim.inf"
+"RstVmdPeim.dxs"
+"BSD_License.txt"
+<endComponent>

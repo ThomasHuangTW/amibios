@@ -1,0 +1,10 @@
+<component>
+	name = "TwoLm"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\TwoLm\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.TwoLm"
+[files]
+"TwoLm.sdl"	
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.TwoLm.LibraryPrivate"
+<endComponent>

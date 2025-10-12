@@ -1,0 +1,30 @@
+TOKEN
+	Name  = "HostBridge_Library_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling HostBridge Library support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "HostBridgeDataLib"
+	File  = "HostBridgeDataLib\HostBridgeDataLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "HostBridgeDataLib"
+	Instance  = "ClientOneSiliconPkg.HostBridgeDataLib"
+End
+
+INFComponent
+	Name  = "SecHostBridgeLib"
+	File  = "SecHostBridgeLib/SecHostBridgeLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "SecHostBridgeLib"
+	Instance  = "ClientOneSiliconPkg.SecHostBridgeLib"
+	ModuleTypes  = "SEC"
+End

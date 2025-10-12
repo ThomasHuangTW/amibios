@@ -1,0 +1,77 @@
+TOKEN
+    Name  = "IntelSaGopDriver_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable IntelSaGopDriver support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "Include_IntelSaGopDriver"
+    Value  = "1"
+    Help  = "The switch to include IntelSaGopDriver in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Include_IntelSaGopVbtFile"
+    Value  = "1"
+    Help  = "The switch to include IntelSaGop VBT file in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_INTEL_GOP_VBT_BIN_FILE"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/IntelSaGopDriver/Vbt.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "OEM_PLATFROM_1_INTEL_GOP_VBT_BIN_FILE"
+    Value  = "$(OEM_INTEL_GOP_VBT_BIN_FILE)"
+    Help  = "This file guid is followed gIntelSiliconPkgTokenSpaceGuid.PcdIntelGraphicsVbtFileGuid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "OEM_INTEL_GOP_VBT_MIPI_BIN_FILE"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/IntelSaGopDriver/Vbt_tgl_Mipi.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "OEM_INTEL_GOP_EFI_DRIVER_FILE"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/IntelSaGopDriver/x64/IntelGopDriver.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+#    Token = "DEBUG_MODE" "=" "0"
+End
+
+#TOKEN
+#    Name  = "OEM_INTEL_GOP_EFI_DRIVER_FILE"
+#    Value  = "AmiChipsetModulePkg/NB/GOP/TigerLake/x64/IntelGopDriverDebug.efi"
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    TargetFDF = Yes
+#    Token = "DEBUG_MODE" "=" "1"
+#End
+
+FFS_FILE
+    Name  = "VbtFileStatements"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/IntelSaGopDriver/VbtFdfFileStatements.txt"
+    Token = "Include_IntelSaGopVbtFile" "=" "1"
+End

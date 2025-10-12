@@ -1,0 +1,11 @@
+<component>
+	name = "VTd"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\VTd\"
+	RefName = "TigerLakePlatSamplePkg.Features.VTd"
+[INF]
+"PlatformVTdInfoSamplePei\PlatformVTdInfoSamplePei.inf"
+"PlatformVTdSampleDxe\PlatformVTdSampleDxe.inf"
+[files]
+"VTd.sdl"
+<endComponent>

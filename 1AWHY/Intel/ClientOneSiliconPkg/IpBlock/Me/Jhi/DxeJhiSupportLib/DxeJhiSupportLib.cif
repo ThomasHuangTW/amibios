@@ -1,0 +1,12 @@
+<component>
+	name = "DxeJhiSupportLib"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Me\Jhi\DxeJhiSupportLib\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Me.Jhi.DxeJhiSupportLib"
+[INF]
+"DxeJhiSupportLib.inf"
+[files]
+"File.h"
+"MsgPrintf.h"
+"StrHelper.h"
+<endComponent>

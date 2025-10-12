@@ -1,0 +1,11 @@
+<component>
+	name = "VtdExceptionDevice"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\VtdExceptionDevice\"
+	RefName = "TigerLakePlatSamplePkg.Wrapper.VtdExceptionDevice"
+[INF]
+"AmiVtdExceptionDeviceDxeLib.inf"
+[files]
+"VtdExceptionDevice.sdl"
+"VtdExceptionDeviceHooks.txt"
+<endComponent>

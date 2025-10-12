@@ -1,0 +1,10 @@
+<component>
+	name = "Cnv"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Cnv\"
+	RefName = "TigerLakePlatSamplePkg.Features.Cnv"
+[INF]
+"CnvUefiVariables\CnvUefiVariables.inf"
+[files]
+"Cnv.sdl"
+<endComponent>

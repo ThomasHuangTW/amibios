@@ -1,0 +1,105 @@
+TOKEN
+  Name  = "TwoLm_LibraryPrivate_RC_SUPPORT"
+  Value  = "1"
+  Help  = "Switch for Enabling TwoLm LibraryPrivate support in the project"
+  TokenType = Boolean
+  Master = Yes
+End
+
+INFComponent
+    Name  = "NvdimmCacheInfoLib"
+    File  = "DPMem/NvdimmCacheInfoLib/Pei/NvdimmCacheInfoLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "NvdimmCacheInfoLib"
+    Instance  = "ClientOneSiliconPkg.NvdimmCacheInfoLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_2LM_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "FmssMbLib"
+    File  = "FmssMbLib/FmssMbLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "FmssMbLib"
+    Instance  = "ClientOneSiliconPkg.FmssMbLib"
+    Token = "PCD_2LM_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "FmssMbLib"
+    Instance  = "ClientOneSiliconPkg.FmssMbLib"
+    Override  = "ClientOneSiliconPkg.NfitDxe"
+    Token = "PCD_2LM_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "FmssMbLib"
+    Instance  = "ClientOneSiliconPkg.FmssMbLib"
+    Override  = "ClientOneSiliconPkg.NvdimmSmm"
+    Token = "PCD_2LM_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "FmssMbLib"
+    Instance  = "ClientOneSiliconPkg.FmssMbLib"
+    Override  = "ClientOneSiliconPkg.NvdimmLabelDxe"
+    Token = "PCD_2LM_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "TwoLmInitLib"
+    File  = "TwoLmInitLib/TwoLmInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "TwoLmInitLibNull"
+    File  = "TwoLmInitLibNull/TwoLmInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TwoLmInitLib"
+    Instance  = "ClientOneSiliconPkg.TwoLmInitLibNull"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_2LM_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "TwoLmInitLib"
+    Instance  = "ClientOneSiliconPkg.TwoLmInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_2LM_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "TwoLmPreMemPolicyLib"
+    File  = "TwoLmPreMemPolicyLib/TwoLmPreMemPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "TwoLmPreMemPolicyLibNull"
+    File  = "TwoLmPreMemPolicyLibNull/TwoLmPreMemPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TwoLmPreMemPolicyLib"
+    Instance  = "ClientOneSiliconPkg.TwoLmPreMemPolicyLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_2LM_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "TwoLmPreMemPolicyLib"
+    Instance  = "ClientOneSiliconPkg.TwoLmPreMemPolicyLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_2LM_ENABLE" "=" "1"
+End

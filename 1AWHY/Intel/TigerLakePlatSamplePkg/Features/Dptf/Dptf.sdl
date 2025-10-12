@@ -1,0 +1,37 @@
+TOKEN
+	Name  = "Dptf_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable Dptf support in Project"
+End
+
+INFComponent
+	Name  = "Dptf"
+	File  = "Dxe/Dptf.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+FFS_FILE
+    Name  = "Dptf"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "TigerLakePlatSamplePkg.Dptf"
+    Index  = '"AFTER" "AdvancedAcpiDxe"'
+End
+
+INFComponent
+	Name  = "DptfAcpiTables"
+	File  = "AcpiTables/DptfAcpiTables.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes="USER_DEFINED"
+End
+
+FFS_FILE
+	Name  = "DptfAcpiTables"
+	FD_AREA  = "FV_MAIN"
+	INFComponent  = "TigerLakePlatSamplePkg.DptfAcpiTables"
+	Rule_Override  = "ACPITABLE"
+End

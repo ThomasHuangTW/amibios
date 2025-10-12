@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "ResetSystemRuntimeDxe_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable ResetSystemRuntimeDxe support in Project"
+End
+
+INFComponent
+    Name  = "ResetSystemRuntimeDxe"
+    File  = "ResetSystemRuntimeDxe.inf"
+    Package  = "MdeModulePkg"
+    ModuleTypes  = "DXE_RUNTIME_DRIVER"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "ClientOneSiliconPkg.BaseResetSystemLib" 
+    Override = "MdeModulePkg.ResetSystemRuntimeDxe"
+End

@@ -1,0 +1,12 @@
+<component>
+	name = "Nvdimm"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\TwoLm\Nvdimm\"
+	RefName = "ClientOneSiliconPkg.IpBlock.TwoLm.Nvdimm"
+[files]
+"Nvdimm.sdl"
+[parts]
+"ClientOneSiliconPkg.IpBlock.TwoLm.Nvdimm.Dxe"
+"ClientOneSiliconPkg.IpBlock.TwoLm.Nvdimm.NvdimmLabel"
+"ClientOneSiliconPkg.IpBlock.TwoLm.Nvdimm.Smm"
+<endComponent>

@@ -1,0 +1,75 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = TpvDxe
+  FILE_GUID                      = 3FE57AC2-C675-46B1-8458-AC6206588424
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = TpvDxeEntryPoint
+
+[Sources]
+  TpvAcpiS3Save.c
+  TpvAcpiS3Save.h
+  TpvAcpiTables.c
+  TpvAcpiTables.h
+  TpvDgpuVbios.c
+  TpvDgpuVbios.h
+  TpvDxe.c
+  TpvDxe.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  TigerLakePlatSamplePkg/PlatformPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  ClientSiliconPkg/ClientSiliconPkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  ClientCommonPkg/ClientCommonPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  TigerLakeBoardPkg/BoardPkg.dec
+  Build/ThirdPartyVideo.dec
+  
+ [PcdEx]
+ gThirdPartyVideoTokenSpaceGuid.PcdSgMuxlessSsvidDid
+ gThirdPartyVideoTokenSpaceGuid.PcdSgPegSourceClockNumber
+ 
+[LibraryClasses]
+  UefiLib
+  AmiDxeLib
+  PchInfoLib
+  PciSegmentLib
+  AmiCspPcieLib
+  PciExpressLib
+  PciLib
+  UefiDriverEntryPoint
+  HobLib
+  ConfigBlockLib
+  MmPciLib
+  MemoryAllocationLib
+  PcdLib
+  TpvDxeLib
+
+[Protocols]
+  gSaNvsAreaProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiS3SaveStateProtocolGuid
+  gEfiPciIoProtocolGuid
+  gAmiTpvNvsAreaProtocolGuid
+  gEfiAcpiTableProtocolGuid
+
+[Guids]
+  gEfiHobListGuid
+  gSaConfigHobGuid
+  gSetupVariableGuid
+  gSaSetupVariableGuid
+  gEfiEndOfDxeEventGroupGuid
+
+[Depex]
+  gEfiVariableArchProtocolGuid AND
+  gEfiVariableWriteArchProtocolGuid

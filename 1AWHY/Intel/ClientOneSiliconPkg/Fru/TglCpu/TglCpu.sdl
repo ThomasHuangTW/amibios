@@ -1,0 +1,15 @@
+TOKEN
+	Name  = "TglCpu_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling TglCpu RC support in the project"
+	TokenType = Boolean
+	Master = Yes
+	Token = "TglCpu_ENABLE" "=" "1"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiSaRegsHostBridge"
+    Path  = "Build"
+    File  = "AmiSaRegsHostBridge.h"
+    Template  = "Include/Register/SaRegsHostBridge.h"
+End

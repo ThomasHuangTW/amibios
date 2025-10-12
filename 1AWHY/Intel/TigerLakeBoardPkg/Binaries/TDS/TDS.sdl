@@ -1,0 +1,33 @@
+TOKEN
+  Name  = "TDS_Binary_Support"
+  Value  = "1"
+  Help  = "Switch for Enabling Intel_TDS_Extension binary in POST in the project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+  Master = Yes
+  Token = "Intel_TrustedDeviceSetup_SUPPORT" "=" "1"
+End
+
+TOKEN
+  Name  = "INTEL_TDS_EXTENSION_BINARY"
+  Value  = "Intel/TigerLakeBoardPkg/Binaries/TDS/Intel_TDS_Extension.efi"
+  TokenType = Expression
+  TargetMAK = Yes
+  TargetFDF = Yes
+  Token = "Intel_TrustedDeviceSetup_SUPPORT" "=" "1"
+End
+
+TOKEN
+  Name  = "INTEL_TDS_EXTENSION_VERSION"
+  Value  = "01.00.01.0010"
+  TokenType = Expression
+End
+
+FFS_FILE
+  Name  = "Intel_TDS_ExtensionFdfFileStatement"
+  FD_AREA = "FV_MAIN"
+  FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/TDS/Intel_TDS_ExtensionFdfFileStatement.txt"
+  Token = "Intel_TrustedDeviceSetup_SUPPORT" "=" "1"
+End
+

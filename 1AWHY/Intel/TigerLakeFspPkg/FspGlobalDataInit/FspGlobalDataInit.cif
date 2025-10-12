@@ -1,0 +1,10 @@
+<component>
+	name = "FspGlobalDataInit"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeFspPkg\FspGlobalDataInit\"
+	RefName = "TigerLakeFspPkg.FspGlobalDataInit"
+[INF]
+"Pei\FspGlobalDataInitPei.inf"
+[files]
+"FspGlobalDataInit.sdl"	
+<endComponent>

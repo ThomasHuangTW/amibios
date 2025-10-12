@@ -1,0 +1,8 @@
+<component>
+	name = "Bzm"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\TwoLm\Bzm\"
+	RefName = "ClientOneSiliconPkg.IpBlock.TwoLm.Bzm"
+[INF]
+"BzmDxe.inf"
+<endComponent>

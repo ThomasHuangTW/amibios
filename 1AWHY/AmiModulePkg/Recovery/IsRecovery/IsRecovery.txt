@@ -1,0 +1,22 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+
+/** @file IsRecovery.txt
+
+**/
+
+@Elink(IsPlatformRecovery, "BOOLEAN @Child(IN EFI_PEI_SERVICES **PeiServices);
+", "", "")
+
+#define IsRecovery @Elink(IsPlatformRecovery, "@Child,", "", "")
+
+@Elink(IsFlashUpdate, "BOOLEAN @Child(IN EFI_PEI_SERVICES **PeiServices);
+", "", "")
+
+#define IsFlashUpdate @Elink(IsFlashUpdate, "@Child,", "", "")

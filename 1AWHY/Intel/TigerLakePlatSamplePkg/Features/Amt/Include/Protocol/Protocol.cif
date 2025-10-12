@@ -1,0 +1,9 @@
+<component>
+	name = "Protocol"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Amt\Include\Protocol"
+	RefName = "TigerLakePlatSamplePkg.Features.Amt.Include.Protocol"
+
+[files]
+"AmtWrapperProtocol.h"
+<endComponent>

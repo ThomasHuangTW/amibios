@@ -1,0 +1,53 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiSbPeiLib
+  FILE_GUID                      = 3f56f3f2-e0ec-4fd7-a0d6-d7b824466317  
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiSbPeiLib
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  AmiSbPeiLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  Build/ChipsetReference.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  TigerLakePlatSamplePkg/PlatformPkg.dec
+  IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec
+  TigerLakeFspBinPkg/TigerLakeFspBinPkg.dec
+  IntelFsp2Pkg/IntelFsp2Pkg.dec
+
+[LibraryClasses]
+  PeiServicesLib
+  PeiServicesTablePointerLib
+  DebugLib
+  PchInfoLib
+  PmcLib
+  PchPciBdfLib
+
+[Guids]
+  gMemoryConfigNoCrcGuid
+
+[Ppis]
+  gPeiCapsulePpiGuid
+  gSiPreMemPolicyPpiGuid
+
+[Pcd]
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspmUpdDataAddress
+  gSiPkgTokenSpaceGuid.PcdSiliconInitTempMemBaseAddr
+
+[FixedPcd]
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspModeSelection
+

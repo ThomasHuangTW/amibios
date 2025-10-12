@@ -1,0 +1,12 @@
+<component>
+	name = "AmtCompatiblity"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\MeWrapper\Amt\AmtCompatiblity\"
+	RefName = "TigerLakePlatSamplePkg.Wrapper.MeWrapper.Amt.AmtCompatiblity"
+[INF]
+"AmtCompatiblity.inf"
+[files]
+"AmtCompatiblity.sdl"
+[parts]
+"TigerLakePlatSamplePkg.Include.AmtCompatiblityProtocol"
+<endComponent>

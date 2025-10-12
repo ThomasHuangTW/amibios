@@ -1,0 +1,17 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeFspBinPkg\Include\"
+	RefName = "TigerLakeFspBinPkg.Include"
+[files]
+"FirmwareVersionInfoHob.h"
+"FspInfoHob.h"
+"FspmUpd.h"
+"FspsUpd.h"
+"FsptUpd.h"
+"FspUpd.h"
+"FusaInfoHob.h"
+"GpioConfig.h"
+"GpioSampleDef.h"
+"MemInfoHob.h"
+<endComponent>

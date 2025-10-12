@@ -1,0 +1,10 @@
+<component>
+	name = "Tcss"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Tcss\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.Tcss"
+[files]
+"Tcss.sdl"	
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.Tcss.LibraryPrivate"
+<endComponent>

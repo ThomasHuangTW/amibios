@@ -1,0 +1,11 @@
+<component>
+    name = "TrustedDeviceWrapper"
+    category = ModulePart
+    LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\TrustedDeviceWrapper\"
+    RefName = "TigerLakePlatSamplePkg.Wrapper.TrustedDeviceWrapper"
+[INF]
+"TrustedDeviceWrapper.inf"
+[files]
+"TrustedDeviceWrapper.sdl"
+"TrustedDeviceTse.c"
+<endComponent>

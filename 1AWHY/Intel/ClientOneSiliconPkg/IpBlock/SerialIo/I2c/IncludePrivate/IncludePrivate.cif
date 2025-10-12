@@ -1,0 +1,8 @@
+<component>
+	name = "IncludePrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\SerialIo\I2c\IncludePrivate\"
+	RefName = "ClientOneSiliconPkg.IpBlock.SerialIo.I2c.IncludePrivate"
+[files]
+"Library\SerialIoI2cMasterCommonLib.h"
+<endComponent>

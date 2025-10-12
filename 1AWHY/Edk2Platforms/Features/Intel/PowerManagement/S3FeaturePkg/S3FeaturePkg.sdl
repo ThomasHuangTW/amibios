@@ -1,0 +1,15 @@
+TOKEN
+    Name  = "S3FeaturePkg_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling S3FeaturePkg support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "S3Pei"
+    File  = "S3Pei/S3Pei.inf"
+    Package  = "S3FeaturePkg"
+    ModuleTypes  = "PEIM"
+    TOKEN = "FSP_WRAPPER_ENABLE" "=" "0"
+End

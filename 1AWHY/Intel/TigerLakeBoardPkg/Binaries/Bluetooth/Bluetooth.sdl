@@ -1,0 +1,34 @@
+TOKEN
+    Name  = "BlUETOOTH_FW_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Bluetooth support in BIOS in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "UEFI_BlUETOOTH_SUPPORT" "=" "1"    
+End
+
+FFS_FILE
+    Name  = "BtVendorConfigDxeFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/Bluetooth/BtVendorConfigDxeFdfFileStatement.txt"
+End
+
+FFS_FILE
+    Name  = "HrpCcpBtFwFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/Bluetooth/HrpCcpBtFwFdfFileStatement.txt"
+End
+
+FFS_FILE
+    Name  = "ThpJfpBtFwFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/Bluetooth/ThpJfpBtFwFdfFileStatement.txt"
+End
+
+FFS_FILE
+    Name  = "TypFwFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/Bluetooth/TypFwFdfFileStatement.txt"
+End

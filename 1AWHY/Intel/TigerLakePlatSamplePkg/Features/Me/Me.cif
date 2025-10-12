@@ -1,0 +1,15 @@
+<component>
+	name = "Me"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Me"
+	RefName = "TigerLakePlatSamplePkg.Features.Me"
+[INF]
+"MeExtMeasurement\Dxe\MeExtMeasurement.inf"
+"MeSmbiosUpdateConfigDxe\MeSmbiosUpdateConfigDxe.inf"
+"MeUlvCheckDxe\MeUlvCheckDxe.inf"
+[files]
+"Me.sdl"
+"MeExtMeasurement\Dxe\MeExtConfig.h"
+"MeExtMeasurement\Dxe\MeExtMeasurement.h"
+"MeUlvCheckDxe\MeUlvCheck.h"
+<endComponent>

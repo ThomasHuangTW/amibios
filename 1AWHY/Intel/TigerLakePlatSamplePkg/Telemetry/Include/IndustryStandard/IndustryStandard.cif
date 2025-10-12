@@ -1,0 +1,8 @@
+<component>
+	name = "IndustryStandard"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Telemetry\Include\IndustryStandard"
+	RefName = "TigerLakePlatSamplePkg.Telemetry.Include.IndustryStandard"
+[files]
+"PlatformTelemetryDataTable.h"
+<endComponent>

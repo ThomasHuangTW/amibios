@@ -1,0 +1,10 @@
+<component>
+	name = "LibraryPrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Overclocking\LibraryPrivate\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.Overclocking.LibraryPrivate"
+[INF]
+"BaseOcFruLib\BaseOcFruLib.inf"
+[files]
+"LibraryPrivate.sdl"
+<endComponent>

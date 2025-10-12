@@ -1,0 +1,28 @@
+TOKEN
+	Name  = "Features_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Features support in Project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+TOKEN
+	Name  = "PTID_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable SsdtPtid support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdStatusCodeUseSerialIoUart"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Boolean"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "DEBUG_MESSAGES_INTERFACE" "=" "1"
+    Token = "PCD_SERIALIO_UART_ENABLE" "=" "1"
+End

@@ -1,0 +1,11 @@
+<component>
+	name = "CpuPcieRp"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\CpuPcieRp\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.CpuPcieRp"
+[files]
+"CpuPcieRp.sdl"
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.CpuPcieRp.Library"
+"ClientOneSiliconPkg.Fru.TglCpu.CpuPcieRp.LibraryPrivate"
+<endComponent>

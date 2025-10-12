@@ -1,0 +1,12 @@
+<component>
+	name = "Graphics"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Graphics\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.Graphics"
+[files]
+"Graphics.sdl"
+[parts]
+"ClientOneSiliconPkg.Fru.TglCpu.Graphics.IntelGraphicsPeim"
+"ClientOneSiliconPkg.Fru.TglCpu.Graphics.Library"
+"ClientOneSiliconPkg.Fru.TglCpu.Graphics.LibraryPrivate"
+<endComponent>

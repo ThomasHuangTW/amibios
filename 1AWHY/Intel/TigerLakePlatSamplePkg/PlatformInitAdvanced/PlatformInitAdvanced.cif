@@ -1,0 +1,18 @@
+<component>
+	name = "PlatformInitAdvanced"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\PlatformInitAdvanced\"
+	RefName = "TigerLakePlatSamplePkg.PlatformInitAdvanced"
+[INF]
+"PlatformInitAdvancedDxe\PlatformInitAdvancedDxe.inf"
+"PlatformInitAdvancedPei\PlatformInitAdvancedPostMem.inf"
+"PlatformInitAdvancedPei\PlatformInitAdvancedPostMemFsp.inf"
+"PlatformInitAdvancedPei\PlatformInitAdvancedPreMem.inf"
+"PlatformInitAdvancedSmm\PlatformInitAdvancedSmm.inf"
+[files]
+"PlatformInitAdvanced.sdl"
+"PlatformInitAdvancedPei\FvCallback.c"
+"PlatformInitAdvancedPei\FvCallback.h"
+[parts]
+"TigerLakePlatSamplePkg.PlatformInitAdvanced.PolicyInitAdvancedDxe"
+<endComponent>

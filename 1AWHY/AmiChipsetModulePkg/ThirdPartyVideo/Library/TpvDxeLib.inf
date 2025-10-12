@@ -1,0 +1,35 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = TpvDxeLib
+  FILE_GUID                      = 62a9478b-f668-44b2-8f3e-b29329a283e4 
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = TpvDxeLib|DXE_DRIVER
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  TpvDxeLib.c
+  TpvDxeLib.h
+  
+[Packages]
+  MdePkg/MdePkg.dec  
+  ClientOneSiliconPkg/SiPkg.dec
+
+[LibraryClasses]
+  DebugLib
+

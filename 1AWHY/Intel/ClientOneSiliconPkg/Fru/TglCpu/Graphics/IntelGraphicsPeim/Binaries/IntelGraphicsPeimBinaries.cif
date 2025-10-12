@@ -1,0 +1,13 @@
+<component>
+	name = "Binaries"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Graphics\IntelGraphicsPeim\Binaries\"
+	RefName = "ClientOneSiliconPkg.Fru.TglCpu.Graphics.IntelGraphicsPeim.Binaries"
+[files]
+"IntelGraphicsPeim.inf"
+"IntelGraphicsPeim.dxs"
+"IntelGraphicsPeim.efi"
+"IntelGraphicsPeimDebug.efi"
+"IntelGraphicsPeim.dxs"	
+"IntelGraphicsPeim.txt"	
+<endComponent>

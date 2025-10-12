@@ -1,0 +1,16 @@
+TOKEN
+	Name  = "BootMediaInfo_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable BootMediaInfo support in Project"
+End
+
+INFComponent
+	Name  = "BootMediaInfo"
+	File  = "BootMediaInfo.inf"
+	Package  = "TigerLakeBoardPkg"
+	ModuleTypes  = "DXE_DRIVER"
+End

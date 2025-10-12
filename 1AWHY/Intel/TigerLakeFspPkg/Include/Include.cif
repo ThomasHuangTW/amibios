@@ -1,0 +1,17 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakeFspPkg\Include\"
+	RefName = "TigerLakeFspPkg.Include"
+[files]
+"BootLoaderPlatformData.h"
+"FspUpd.h"
+"FspmUpd.h"
+"FspsUpd.h"
+"FsptUpd.h"
+"MemInfoHob.h"
+"SwitchStack.h"
+"Library\FspHelperLib.h"
+"Library\FspInfoLib.h"
+"Library\FspSerialIoUartDebugHelperLib.h"
+<endComponent>

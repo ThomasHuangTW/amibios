@@ -1,0 +1,27 @@
+<component>
+	name = "VfrParser"
+	category = ModulePart
+	Rank = 1
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Setup\VfrParser\"
+	RefName = "TigerLakePlatSamplePkg.Setup.VfrParser"
+[files]
+"VfrParser.sdl"
+"VfrPrep.bat"
+"VfrGen.bat"
+"VfrParser.mak"
+"VfrParser"
+"VfrParser.exe"
+"VfrPreprocessor"
+"VfrPreprocessor.exe"
+"VfrRuleFile"
+"PostAutoGen.mak"
+"SearchPcd.txt"
+"ReleaseHistory.txt"
+"VfrGen.sh"
+"VfrPrep.sh"
+"VfrParser.txt"
+"build_rule_legacy.txt"
+"build_rule.txt"
+"WaitVfrParser.bat"
+"WaitVfrParser.sh"
+<endComponent>

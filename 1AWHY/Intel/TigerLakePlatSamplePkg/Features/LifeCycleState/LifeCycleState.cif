@@ -1,0 +1,10 @@
+<component>
+	name = "LifeCycleState"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\LifeCycleState\"
+	RefName = "TigerLakePlatSamplePkg.Features.LifeCycleState"
+[files]
+"LifeCycleState.sdl"
+[INF]
+"LifeCycleState.inf"
+<endComponent>

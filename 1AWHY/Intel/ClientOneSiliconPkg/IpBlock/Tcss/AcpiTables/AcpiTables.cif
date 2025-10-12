@@ -1,0 +1,11 @@
+<component>
+	name = "AcpiTables"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Tcss\AcpiTables\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Tcss.AcpiTables"
+[files]
+"AcpiTables.sdl"
+[parts]
+"ClientOneSiliconPkg.IpBlock.Tcss.AcpiTables.SegSsdt"
+"ClientOneSiliconPkg.IpBlock.Tcss.AcpiTables.TcssSsdt"
+<endComponent>

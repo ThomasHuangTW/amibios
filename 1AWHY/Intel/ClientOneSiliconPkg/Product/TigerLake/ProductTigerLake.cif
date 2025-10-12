@@ -1,0 +1,10 @@
+<component>
+	name = "TigerLake"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\Product\TigerLake\"
+	RefName = "ClientOneSiliconPkg.Product.TigerLake"
+[files]
+"ProductTigerLake.sdl"
+[parts]
+"ClientOneSiliconPkg.Product.TigerLake.SiInit"
+<endComponent>

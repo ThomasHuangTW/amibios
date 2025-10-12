@@ -1,0 +1,27 @@
+<component>
+	name = "LibraryPrivate"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\CpuPcieRp\LibraryPrivate\"
+	RefName = "ClientOneSiliconPkg.IpBlock.CpuPcieRp.LibraryPrivate"
+[INF]
+"DxeCpuPcieRpLib\DxeCpuPcieRpLib.inf"
+"DxeCpuPcieRpLibNull\DxeCpuPcieRpLibNull.inf"
+"PeiCpuPciePolicyLib\PeiCpuPciePolicyLib.inf"
+"PeiCpuPciePolicyLibNull\PeiCpuPciePolicyLibNull.inf"
+"PeiCpuPcieRpInitLib\PeiCpuPciePreMemRpInitLib.inf"
+"PeiCpuPcieRpInitLib\PeiCpuPcieRpInitLib.inf"
+"PeiCpuPcieRpInitLibNull\PeiCpuPciePreMemRpInitLibNull.inf"
+"PeiCpuPcieRpInitLibNull\PeiCpuPcieRpInitLibNull.inf"
+"PeiCpuPcieSip16InitLib\PeiCpuPcieSip16InitLib.inf"
+"PeiCpuPcieSip17InitLib\PeiCpuPcieSip17InitLib.inf"
+"PeiCpuPcieSip17InitLibNull\PeiCpuPcieSip17InitLibNull.inf"
+"PeiCpuPcieVgaInitLib\PeiCpuPcieVgaInitLib.inf"
+"PeiCpuPcieVgaInitLibNull\PeiCpuPcieVgaInitLibNull.inf"
+"PeiItbtPcieRpInitLib\ItbtPcieRpInitLib.inf"
+"PeiItbtPcieRpInitLibNull\ItbtPcieRpInitLibNull.inf"
+[files]
+"LibraryPrivate.sdl"
+"PeiCpuPcieRpInitLib\CpuPcieRpInitLibInternal.h"
+[parts]
+"ClientOneSiliconPkg.IpBlock.CpuPcieRp.LibraryPrivate.LegacyGen3"
+<endComponent>

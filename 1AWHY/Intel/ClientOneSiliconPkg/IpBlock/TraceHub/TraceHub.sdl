@@ -1,0 +1,7 @@
+TOKEN
+	Name  = "TraceHub_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling TraceHub RC support in the project"
+	TokenType = Boolean
+	Master = Yes
+End

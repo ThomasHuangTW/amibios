@@ -1,0 +1,61 @@
+TOKEN
+    Name  = "TGL_UP4_Consumer_B_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "TGL_UP4_Consumer_B_DIR"
+End
+
+ELINK
+    Name  = "$(TGL_UP4_Consumer_B_DIR)"
+    Parent  = "ROMIMAGE_BUILD_PATHS"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "&" "0x20"
+End
+
+TOKEN
+    Name  = "ROMIMAGE_FW_UPDATE_LIB_FILE"
+    Value  = "$(TGL_UP4_Consumer_B_DIR)$(PATH_SLASH)FwUpdateEfiLib.lib"
+    Help  = "Decide which FwUpdateEfiLib will be used in build flow."
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x20"
+    Token = "TGL_UP4_Corporate_B_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "Corporate_FWUpdate_Enable"
+    Value  = "0"
+    Help  = "Update BIOS_ME_FILE bin for Corporate FW. Default is Enabled."
+    TokenType = Boolean
+    Token = "TGL_UP4_Corporate_B_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)TGL_UP4_Cons_B_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "=" "0x21"
+    Token = "Corporate_FWUpdate_Enable" "=" "0"
+End
+
+ELINK
+    Name  = "$(TGL_UP4_Consumer_B_DIR)$(PATH_SLASH)TGL_UP4_Cons_B.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "=" "0x21"
+End
+
+ELINK
+    Name  = "$(TGL_UP4_Consumer_B_DIR)$(PATH_SLASH)TGL_UP4_Cons_B_TraceHub.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "=" "0x21"
+    Token = "DEBUG_MODE" "=" "1"
+End

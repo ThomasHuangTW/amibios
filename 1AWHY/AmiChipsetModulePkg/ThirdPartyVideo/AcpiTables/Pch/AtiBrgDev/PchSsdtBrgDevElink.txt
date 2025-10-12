@@ -1,0 +1,2 @@
+include("@eLink(TPV_PCH_ATISSDT_BRGDEV_ASL_FILES,"@Child", "\")
+include(\"", "\")")

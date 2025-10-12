@@ -1,0 +1,29 @@
+TOKEN
+	Name  = "TraceHub_Library_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling TraceHub Library support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "PeiDxeSmmCpuTraceHubInfoLib"
+	File  = "PeiDxeSmmCpuTraceHubInfoLib/PeiDxeSmmCpuTraceHubInfoLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "CpuTraceHubInfoLib"
+	Instance  = "ClientOneSiliconPkg.PeiDxeSmmCpuTraceHubInfoLib"
+End
+
+INFComponent
+	Name  = "PeiDxeSmmTraceHubHookLib"
+	File  = "PeiDxeSmmTraceHubHookLib/PeiDxeSmmTraceHubHookLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "TraceHubHookLib"
+	Instance  = "ClientOneSiliconPkg.PeiDxeSmmTraceHubHookLib"
+End

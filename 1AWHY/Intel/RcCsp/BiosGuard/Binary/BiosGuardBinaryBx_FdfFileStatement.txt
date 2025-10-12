@@ -1,0 +1,6 @@
+  #
+  #  BIOS Guard ACM
+  #
+  FILE RAW = cb2c2ff6-3027-49b0-8e45-b3c255774309 {
+    $(PLATFORM_BIOS_GUARD_BIN_BX)
+  }

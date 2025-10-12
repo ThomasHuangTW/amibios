@@ -1,0 +1,31 @@
+TOKEN
+    Name  = "Platform_Configuration_Tool_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Intel Platform Configuration Tool support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "PCT_PRE_MEM_GPIO_BINARY"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/Pct/smip.pre_mem_combined.sec"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+End
+
+TOKEN
+    Name  = "PCT_POST_MEM_GPIO_BINARY"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/Pct/smip.pst_mem_combined.sec"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+End
+
+FFS_FILE
+    Name  = "PctGpioFdfFileStatements"
+    FD_AREA  = "FV_BB"
+    FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/Pct/PctGpioFdfFileStatements.txt"
+    Rule_Override  = "UncompressedNoChecksum"    
+End
+

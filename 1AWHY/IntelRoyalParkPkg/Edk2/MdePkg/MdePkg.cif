@@ -1,0 +1,10 @@
+<component>
+	name = "MdePkg"
+	category = eChipset
+	LocalRoot = "IntelRoyalParkPkg\Edk2\MdePkg\"
+	RefName = "IntelRoyalParkPkg.MdePkg"
+[files]
+"MdePkg.sdl"
+[INF]
+"Library/MmServicesTableLib/MmServicesTableLib.inf"
+<endComponent>

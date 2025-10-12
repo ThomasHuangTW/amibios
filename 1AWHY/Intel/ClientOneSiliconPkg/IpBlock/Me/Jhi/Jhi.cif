@@ -1,0 +1,11 @@
+<component>
+	name = "Jhi"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Me\Jhi\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Me.Jhi"
+[files]
+"Jhi.sdl"
+[parts]
+"ClientOneSiliconPkg.IpBlock.Me.Jhi.Dxe"
+"ClientOneSiliconPkg.IpBlock.Me.Jhi.DxeJhiSupportLib"
+<endComponent>

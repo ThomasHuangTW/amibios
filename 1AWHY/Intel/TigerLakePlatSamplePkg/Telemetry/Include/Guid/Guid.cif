@@ -1,0 +1,8 @@
+<component>
+	name = "Guid"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Telemetry\Include\Guid"
+	RefName = "TigerLakePlatSamplePkg.Telemetry.Include.Guid"
+[files]
+"ComponentID.h"
+<endComponent>

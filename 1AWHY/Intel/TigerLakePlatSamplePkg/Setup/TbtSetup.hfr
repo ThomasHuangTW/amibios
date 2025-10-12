@@ -1,0 +1,246 @@
+/** @file
+
+@copyright
+  INTEL CONFIDENTIAL
+  Copyright 2014 - 2020 Intel Corporation.
+
+  The source code contained or described herein and all documents related to the
+  source code ("Material") are owned by Intel Corporation or its suppliers or
+  licensors. Title to the Material remains with Intel Corporation or its suppliers
+  and licensors. The Material may contain trade secrets and proprietary and
+  confidential information of Intel Corporation and its suppliers and licensors,
+  and is protected by worldwide copyright and trade secret laws and treaty
+  provisions. No part of the Material may be used, copied, reproduced, modified,
+  published, uploaded, posted, transmitted, distributed, or disclosed in any way
+  without Intel's prior express written permission.
+
+  No license under any patent, copyright, trade secret or other intellectual
+  property right is granted to or conferred upon you by disclosure or delivery
+  of the Materials, either expressly, by implication, inducement, estoppel or
+  otherwise. Any license under such intellectual property rights must be
+  express and approved by Intel in writing.
+
+  Unless otherwise agreed by Intel in writing, you may not remove or alter
+  this notice or any other notice embedded in Materials by Intel or
+  Intel's suppliers or licensors in any way.
+
+  This file contains a 'Sample Driver' and is licensed as such under the terms
+  of your license agreement with Intel or your vendor. This file may be modified
+  by the user, subject to the additional terms of the license agreement.
+
+@par Specification
+**/
+
+// AMI_OVERRIDE_START >>> For AMI setup style
+
+//AMI_OVERRIDE_START >>> Define CONCATENATE to use VfrParser and generate AutoId
+#include "SetupPreProcTools.hfr"
+//AMI_OVERRIDE_END <<< Define CONCATENATE to use VfrParser and generate AutoId
+
+#ifdef ADVANCED_FORM_SET
+
+#ifdef FORM_SET_TYPEDEF
+#include <SetupVariable.h>
+#endif // End of FORM_SET_TYPEDEF
+
+#ifdef FORM_SET_VARSTORE
+  varstore TBT_SETUP_VOLATILE_DATA, 
+    key   = AUTO_ID(TBT_SETUP_VOLATILE_DATA_ID),
+    name  = TbtSetupVolatileData,
+    guid  = SETUP_GUID;
+#endif // End of FORM_SET_VARSTORE
+
+#ifdef FORM_SET_FORM
+// AMI_OVERRIDE_END <<< For AMI setup style
+
+  // Define forms
+    form formid = AUTO_ID(TBT_FORM_ID),
+    title     = STRING_TOKEN(STR_TBT_FORM);
+
+    oneof varid = SETUP_DATA.IntegratedTbtSupport,
+      questionid = AUTO_ID(KEY_ITBT_SUPPORT),
+      prompt   = STRING_TOKEN(STR_INTEGRATED_TBT_SUPPORT_PROMPT),
+      help     = STRING_TOKEN(STR_INTEGRATED_TBT_SUPPORT_HELP),
+//AMI_OVERRIDE_START >>> EIP367210 : Add required switch into SDL
+#if 0
+      default  = 1, defaultstore = MyStandardDefault,
+#else
+      default  = DEFAULT_INTEGRATED_THUNDERBOLT_SUPPORT,
+#endif
+//AMI_OVERRIDE_END <<< EIP367210 : Add required switch into SDL
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
+    endoneof;
+    //
+    // Setup Options Common to Discrete Tbt and Integrated Tbt
+    //
+    suppressif ideqval SETUP_DATA.IntegratedTbtSupport == 0;
+
+      checkbox varid  = SETUP_DATA.TbtWakeupSupport,
+        prompt   = STRING_TOKEN(STR_TBT_DEVICE_WAKE_UP_SUPPORT_PROMPT),
+        help     = STRING_TOKEN(STR_TBT_DEVICE_WAKE_UP_SUPPORT_HELP),
+        // Flags behavior for checkbox is overloaded so that it equals
+        // a DEFAULT value.  CHECKBOX_DEFAULT = ON, 0 = off
+        flags    =  CHECKBOX_DEFAULT | RESET_REQUIRED,
+        key      = 0,
+      endcheckbox;
+//AMI_OVERRIDE_START >>> Skip OpROM is not required due to AMI moves SX_EXIT CMD to BDS phase if S4 resume
+      //oneof varid = SETUP_DATA.TbtSkipPciOprom,
+      //  prompt   = STRING_TOKEN(STR_TBT_SKIP_PCI_OPROM_PROMPT),
+      //  help     = STRING_TOKEN(STR_TBT_SKIP_PCI_OPROM_HELP),
+      //  option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+      //  option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      //endoneof;
+//AMI_OVERRIDE_END <<< Skip OpROM is not required due to AMI moves SX_EXIT CMD to BDS phase if S4 resume
+
+      oneof varid  = SETUP_DATA.TbtVtdBaseSecurity,
+// AMI_OVERRIDE_START >>> generate AutoId    
+          questionid  = AUTO_ID(KEY_TBT_VTD_SECURITY_ID),
+// AMI_OVERRIDE_END <<< generate AutoId    
+          prompt      = STRING_TOKEN(STR_TBT_VTD_SECURITY_SETTINGS),
+          help        = STRING_TOKEN(STR_TBT_VTD_SECURITY_SETTINGS_HELP),
+          flags       = INTERACTIVE,
+          default     = 1, defaultstore = MyStandardDefault,
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED| INTERACTIVE;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | RESET_REQUIRED| INTERACTIVE;
+      endoneof;
+    endif; // Options Common to ITbt
+
+    //
+    // Setup Options Specific to Integrated Tbt
+    //
+    suppressif ideqval SETUP_DATA.IntegratedTbtSupport == 0;
+
+       goto ITBT_FORM_ID,
+          prompt = STRING_TOKEN(STR_INTEGRATED_TBT_FORM),
+          help = STRING_TOKEN(STR_INTEGRATED_TBT_FORM_HELP);
+    endif;
+    endform;  // TBT_FORM_ID
+
+    //
+    // Form to configure Integrated TBT
+    //
+    form formid = AUTO_ID(ITBT_FORM_ID),
+    title = STRING_TOKEN(STR_INTEGRATED_TBT_FORM);
+
+    SUBTITLE(STRING_TOKEN(STR_INTEGRATED_TBT_FORM))
+    SEPARATOR
+    //
+    // Add All Integrated TBT Options Here
+    //
+    oneof varid = SETUP_DATA.OsNativeResourceBalance,
+      prompt   = STRING_TOKEN(STR_OS_NATIVE_RESOURCE_BALANCE_PROMPT),
+      help     = STRING_TOKEN(STR_OS_NATIVE_RESOURCE_BALANCE_HELP),
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+    endoneof;
+
+    oneof varid = SETUP_DATA.ITbtPcieTunnelingForUsb4,
+      prompt   = STRING_TOKEN(STR_PCIE_TUNNEL_FOR_USB4_PROMPT),
+      help     = STRING_TOKEN(STR_PCIE_TUNNEL_FOR_USB4_HELP),
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+    endoneof;
+
+    numeric varid = SETUP_DATA.ITbtConnectTopologyTimeoutInMs,
+      prompt      = STRING_TOKEN (STR_ITBT_CONNECTTOPOLOGY_TIMEOUT_PROMPT),
+      help        = STRING_TOKEN (STR_ITBT_CONNECTTOPOLOGY_TIMEOUT_HELP),
+      flags       = RESET_REQUIRED | INTERACTIVE,
+      minimum     = 0,
+      maximum     = 65535,
+      step        = 1,    // Stepping of 0 equates to a manual entering of a value, otherwise it will auto-increment with a left/right arrow
+      default     = 5000,    // default timeout value 5 seconds
+    endnumeric;
+
+    numeric varid = SETUP_DATA.ITbtForcePowerOnTimeoutInMs,
+      prompt      = STRING_TOKEN (STR_ITBT_CONTROLLER_FORCEPOWERON_TIMEOUT_PROMPT),
+      help        = STRING_TOKEN (STR_ITBT_CONTROLLER_FORCEPOWERON_TIMEOUT_HELP),
+      flags       = RESET_REQUIRED | INTERACTIVE,
+      minimum     = 1,
+      maximum     = 65535,
+      step        = 1,    // Stepping of 0 equates to a manual entering of a value, otherwise it will auto-increment with a left/right arrow
+      default     = 500,    // default timeout value 500 ms
+    endnumeric;
+
+    oneof varid  = SETUP_DATA.ITbtRtd3,
+      prompt      = STRING_TOKEN (STR_ITBT_RTD3_PROMPT),
+      help        = STRING_TOKEN (STR_ITBT_RTD3_HELP),
+      option text = STRING_TOKEN (STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+      option text = STRING_TOKEN (STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+    endoneof;
+
+    numeric varid = SETUP_DATA.ITbtRtd3ExitDelay,
+      prompt    = STRING_TOKEN (STR_ITBT_RTD3_EXIT_DELAY_PROMPT),
+      help      = STRING_TOKEN (STR_ITBT_RTD3_EXIT_DELAY_HELP),
+      flags     = RESET_REQUIRED | INTERACTIVE,
+      minimum   = 0,
+      maximum   = 20000,
+      step      = 1,    // Stepping of 0 equates to a manual entering of a value, otherwise it will auto-increment with a left/right arrow
+      default   = 0,
+    endnumeric;
+
+
+    suppressif NOT ideqval TBT_SETUP_VOLATILE_DATA.ITbtRootPortsNumber >= 1;
+      suppressif ideqval SETUP_DATA.ITbtPcieRootPortSupported[0] == 0;
+        goto ITBT_ROOTPORT0_FORM_ID,
+          prompt = STRING_TOKEN(STR_ITBT_ROOTPORT0_FORM),
+          help = STRING_TOKEN(STR_ITBT_ROOTPORT0_FORM);
+      endif;
+    endif;
+    suppressif NOT ideqval TBT_SETUP_VOLATILE_DATA.ITbtRootPortsNumber >= 2;
+      suppressif ideqval SETUP_DATA.ITbtPcieRootPortSupported[1] == 0;
+        goto ITBT_ROOTPORT1_FORM_ID,
+          prompt = STRING_TOKEN(STR_ITBT_ROOTPORT1_FORM),
+          help = STRING_TOKEN(STR_ITBT_ROOTPORT1_FORM);
+      endif;
+    endif;
+    suppressif NOT ideqval TBT_SETUP_VOLATILE_DATA.ITbtRootPortsNumber >= 3;
+      suppressif ideqval SETUP_DATA.ITbtPcieRootPortSupported[2] == 0;
+        goto ITBT_ROOTPORT2_FORM_ID,
+          prompt = STRING_TOKEN(STR_ITBT_ROOTPORT2_FORM),
+          help = STRING_TOKEN(STR_ITBT_ROOTPORT2_FORM);
+      endif;
+    endif;
+    suppressif NOT ideqval TBT_SETUP_VOLATILE_DATA.ITbtRootPortsNumber >= 4;
+      suppressif ideqval SETUP_DATA.ITbtPcieRootPortSupported[3] == 0;
+        goto ITBT_ROOTPORT3_FORM_ID,
+          prompt = STRING_TOKEN(STR_ITBT_ROOTPORT3_FORM),
+          help = STRING_TOKEN(STR_ITBT_ROOTPORT3_FORM);
+      endif;
+    endif;
+    endform; // ITBT_FORM_ID
+
+    #include "TbtStringPool.hfr"
+
+    // ITBT Root Port Default Enable[01]/Disable[00] Value
+//AMI_OVERRIDE_START >>> Set default ITBT HOST configuration by token.
+#if 0
+    #define ITBT_ROOTPORT0_DEFAULT_VALUE 1
+    #define ITBT_ROOTPORT1_DEFAULT_VALUE 1
+    #define ITBT_ROOTPORT2_DEFAULT_VALUE 1
+    #define ITBT_ROOTPORT3_DEFAULT_VALUE 1
+#else
+    #define ITBT_ROOTPORT0_DEFAULT_VALUE DEFAULT_ITBT_HOST_0_ENABLE
+    #define ITBT_ROOTPORT1_DEFAULT_VALUE DEFAULT_ITBT_HOST_1_ENABLE
+    #define ITBT_ROOTPORT2_DEFAULT_VALUE DEFAULT_ITBT_HOST_2_ENABLE
+    #define ITBT_ROOTPORT3_DEFAULT_VALUE DEFAULT_ITBT_HOST_3_ENABLE
+#endif
+//AMI_OVERRIDE_END <<< Set default ITBT HOST configuration by token.
+
+    #define ROOTPORT_INDEX 0
+      #include "IntegratedTbtOptions.hfr"
+    #undef ROOTPORT_INDEX
+    #define ROOTPORT_INDEX 1
+      #include "IntegratedTbtOptions.hfr"
+    #undef ROOTPORT_INDEX
+    #define ROOTPORT_INDEX 2
+      #include "IntegratedTbtOptions.hfr"
+    #undef ROOTPORT_INDEX
+    #define ROOTPORT_INDEX 3
+      #include "IntegratedTbtOptions.hfr"
+    #undef ROOTPORT_INDEX
+
+// AMI_OVERRIDE_START >>> For AMI setup style
+#endif // End of FORM_SET_FORM
+#endif // End of ADVANCED_FORM_SET
+// AMI_OVERRIDE_END <<< For AMI setup style

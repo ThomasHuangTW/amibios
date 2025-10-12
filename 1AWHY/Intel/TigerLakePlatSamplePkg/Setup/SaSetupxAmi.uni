@@ -1,0 +1,3242 @@
+#include "VFR.uni"
+#string STR_TC_COLD_POWER_SAVING_FACTOR_SWITCH        #language x-AMI "SA159"
+
+#string STR_IOM_BEFORE_ENTERING_TC_COLD_SECONDS       #language x-AMI "SA15A"
+
+#string STR_IOM_STAY_IN_TC_COLD_SECONDS               #language x-AMI "SA15B"
+
+#langdef   x-AMI "AmiMappingLanguage"           // AMI Mapping Language
+
+#string STR_NB_FORM                             #language x-AMI "SA001"
+
+#string STR_MEMORY_FORM                         #language x-AMI "SA03L"
+
+#string STR_HOB_BUFFER_SIZE_PROMPT              #language x-AMI "SA01E"
+
+#string STR_ECC_SUPPORT_PROMPT                  #language x-AMI "SA01F"
+
+#string STR_MAX_TOLUD_PROMPT                    #language x-AMI "SA01G"
+
+#string STR_CH_HASH_OVERRIDE_PROMPT             #language x-AMI "SA020"
+
+#string STR_CH_HASH_SUPPORT_PROMPT              #language x-AMI "SA021"
+
+#string STR_CH_HASH_MASK_SUPPORT_PROMPT         #language x-AMI "SA022"
+
+#string STR_PER_BANK_REFRESH_PROMPT             #language x-AMI "SA024"
+
+#string STR_CH_HASH_INTLVED_BIT_SUPPORT_PROMPT  #language x-AMI "SA023"
+
+#string STR_EXTENDED_BANK_HASHING_PROMPT        #language x-AMI "SA14P"
+
+#string STR_VC1_READ_METER_ENABLE_PROMPT        #language x-AMI "SA025"
+
+#string STR_STRONG_WK_LEAKER_PROMPT             #language x-AMI "SA026"
+
+#string STR_RH_PREVENTION_PROMPT                #language x-AMI "SA01T"
+
+#string STR_RH_SOLUTION_PROMPT                  #language x-AMI "SA01U"
+
+#string STR_RH_ACT_PROBABILITY_PROMPT           #language x-AMI "SA01V"
+
+#string STR_REFRESH_WM_PROMPT                   #language x-AMI "SA158"
+
+#string STR_REFRESH_PANIC_WM_PROMPT             #language x-AMI "SA14L"
+
+#string STR_REFRESH_HP_WM_PROMPT                #language x-AMI "SA14M"
+
+#string STR_EXIT_ON_FAIL_PROMPT                 #language x-AMI "SA01W"
+
+#string STR_MRC_NEW_FEATURES_1_PROMPT           #language x-AMI "SA01X"
+
+#string STR_MRC_NEW_FEATURES_2_PROMPT           #language x-AMI "SA01Y"
+
+#string STR_MAX_RTT_WR_PROMPT                   #language x-AMI "SA0CF"
+
+#string STR_SAFE_MODE_SUPPORT_PROMPT            #language x-AMI "SA01B"
+
+#string STR_OVERRIDE_DOWNGRADE_FOR_MIXED_MEMORY_PROMPT   #language x-AMI "SA157"
+
+#string STR_MEMTEST_WARMBOOT_SUPPORT_PROMPT     #language x-AMI "SA01C"
+
+#string STR_RETRAIN_ON_FAST_FAIL_PROMPT         #language x-AMI "SA01R"
+
+#string STR_DDR4_ONE_DPC_PROMPT                 #language x-AMI "SA01S"
+
+#string STR_POWER_DOWN_MODE_PROMPT                          #language x-AMI "SA027"
+
+#string STR_POWER_DOWN_IDLE_COUNTER_PROMPT                  #language x-AMI "SA028"
+
+#string STR_PAGE_IDLE_TIMEOUT_PROMPT                        #language x-AMI "SA029"
+
+#string STR_MEMORY_THERMAL_CONFIG_FORM_TITLE                #language x-AMI "SA016"
+
+#string STR_MEMORY_CONFIGURATION                                #language x-AMI "SA018"
+
+#string STR_XMP_PROFILE_PROMPT                                  #language x-AMI "SA04D"
+
+#string STR_REALTIME_MEMORY_OC_PROMPT                           #language x-AMI "SA14Y"
+
+#string STR_DDR_REFCLK_PROMPT                                   #language x-AMI "SA04E"
+
+#string STR_DDR_RATIO_PROMPT                                    #language x-AMI "SA04F"
+
+#string STR_DDR_ODD_RATIO_MODE_PROMPT                           #language x-AMI "SA04G"
+
+#string STR_TCL_VALUE                                           #language x-AMI "SA04H"
+
+#string STR_TRCD_TRP_VALUE                                      #language x-AMI "SA04I"
+
+#string STR_TRAS_VALUE                                          #language x-AMI "SA04J"
+
+#string STR_TCWL_VALUE                                          #language x-AMI "SA04K"
+
+#string STR_TFAW_VALUE                                          #language x-AMI "SA04L"
+
+#string STR_TREFI_VALUE                                         #language x-AMI "SA04M"
+
+#string STR_TRFC_VALUE                                          #language x-AMI "SA04N"
+
+#string STR_TRRD_VALUE                                          #language x-AMI "SA04O"
+
+#string STR_TRTP_VALUE                                          #language x-AMI "SA04P"
+
+#string STR_TWR_VALUE                                           #language x-AMI "SA04Q"
+
+#string STR_TWTR_VALUE                                          #language x-AMI "SA04R"
+
+#string STR_NMODE_SUPPORT_PROMPT                                #language x-AMI "SA04S"
+
+#string STR_MEMORY_VOLTAGE_VALUE                                #language x-AMI "SA04T"
+
+#string STR_MEM_THERMMGT_TITLE                              #language x-AMI "SA0DG"
+
+#string STR_PWRDN_PROMPT                                    #language x-AMI "SA0DM"
+
+#string STR_PWRDN_LPDDR_PROMPT                              #language x-AMI "SA0DN"
+
+#string STR_REFRESH_2X_MODE_PROMPT                          #language x-AMI "SA0DO"
+
+#string STR_SREFCFGENA_PROMPT                    #language x-AMI "SA0DP"
+
+#string STR_SREFCFGIDLETMR_PROMPT                #language x-AMI "SA0DQ"
+
+#string STR_THRTCKEMINDEFEAT_PROMPT              #language x-AMI "SA0DR"
+
+#string STR_THRTCKEMINTMR_PROMPT                 #language x-AMI "SA0DS"
+
+#string STR_THRTCKEMINDEFEAT_LPDDR_PROMPT        #language x-AMI "SA0DT"
+
+#string STR_THRTCKEMINTMR_LPDDR_PROMPT           #language x-AMI "SA0DU"
+
+#string STR_CVF_SUPPORT                         #language x-AMI "SA13V"
+
+#string STR_MEMORY_THERMAL_MANAGEMENT_PROMPT    #language x-AMI "SA0DH"
+
+#string STR_PECI_INJECTED_TEMPERATURE_PROMPT    #language x-AMI "SA0DI"
+
+#string STR_EXTTS_OVER_TS_ON_BOARD_PROMPT       #language x-AMI "SA0DJ"
+
+#string STR_EXTTS_OVER_TS_ON_DIMM_PROMPT        #language x-AMI "SA0DK"
+
+#string STR_VIRTUAL_TEMP_SENSOR_PROMPT          #language x-AMI "SA0DL"
+
+#string STR_SA_GV_PROMPT                        #language x-AMI "SA01H"
+
+#string STR_SAGV_FIRST_FREQ                     #language x-AMI "SA01J"
+
+#string STR_SAGV_FIRST_GEAR                     #language x-AMI "SA01K"
+
+#string STR_SAGV_SECOND_FREQ                    #language x-AMI "SA01L"
+
+#string STR_SAGV_SECOND_GEAR                    #language x-AMI "SA01M"
+
+#string STR_SAGV_THIRD_FREQ                     #language x-AMI "SA01N"
+
+#string STR_SAGV_THIRD_GEAR                     #language x-AMI "SA01O"
+
+#string STR_SAGV_FOURTH_FREQ                    #language x-AMI "SA01P"
+
+#string STR_SAGV_FOURTH_GEAR                    #language x-AMI "SA01Q"
+
+#string STR_GEAR_NO_SAGV_PROMPT                 #language x-AMI "SA01I"
+
+#string STR_MEMORY_TRAINING_ALGOS_PROMPT        #language x-AMI "SA017"
+
+#string STR_EARLY_CMD_TRNG_NAME                 #language x-AMI "SA0C3"
+
+#string STR_SENSEAMP_TRNG_NAME                  #language x-AMI "SA0C4"
+
+#string STR_ERDMPRTC2D_TRNG_NAME                #language x-AMI "SA0C5"
+
+#string STR_RDMPR_TRNG_NAME                     #language x-AMI "SA0C6"
+
+#string STR_RCVEN_TRNG_NAME                     #language x-AMI "SA0C7"
+
+#string STR_JWRL_TRNG_NAME                      #language x-AMI "SA0C8"
+
+#string STR_EWRTC2D_TRNG_NAME                   #language x-AMI "SA0C9"
+
+#string STR_ERDTC2D_TRNG_NAME                   #language x-AMI "SA0CA"
+
+#string STR_WRTC1D_TRNG_NAME                    #language x-AMI "SA0CB"
+
+#string STR_WRVC1D_TRNG_NAME                    #language x-AMI "SA0CC"
+
+#string STR_RDTC1D_TRNG_NAME                    #language x-AMI "SA0CD"
+
+#string STR_DIMMODTT_TRNG_NAME                  #language x-AMI "SA0CE"
+
+#string STR_DIMMRONT_TRNG_NAME                  #language x-AMI "SA0CG"
+
+#string STR_WRDSEQT_TRNG_NAME                   #language x-AMI "SA0CH"
+
+#string STR_WRSRT_TRNG_NAME                     #language x-AMI "SA0CI"
+
+#string STR_RDODTT_TRNG_NAME                    #language x-AMI "SA0CJ"
+
+#string STR_RDEQT_TRNG_NAME                     #language x-AMI "SA0CK"
+
+#string STR_RDAPT_TRNG_NAME                     #language x-AMI "SA0CL"
+
+#string STR_WRTC2D_TRNG_NAME                    #language x-AMI "SA0CM"
+
+#string STR_RDTC2D_TRNG_NAME                    #language x-AMI "SA0CN"
+
+#string STR_CMDVC_TRNG_NAME                     #language x-AMI "SA0CO"
+
+#string STR_WRVC2D_TRNG_NAME                    #language x-AMI "SA0CP"
+
+#string STR_RDVC2D_TRNG_NAME                    #language x-AMI "SA0CQ"
+
+#string STR_LCT_TRNG_NAME                       #language x-AMI "SA0CR"
+
+#string STR_RTL_TRNG_NAME                       #language x-AMI "SA0CS"
+
+#string STR_TAT_TRNG_NAME                       #language x-AMI "SA0CT"
+
+#string STR_RMT_TRNG_NAME                       #language x-AMI "SA0D8"
+
+#string STR_RMTBIT_TRNG_NAME                    #language x-AMI "SA0D7"
+
+#string STR_WRITE0_NAME                         #language x-AMI "SA14Q"
+
+#string STR_PDA_ENUM_NAME                       #language x-AMI "SA141"
+
+#string STR_MEMTST_TRNG_NAME                    #language x-AMI "SA0D9"
+
+#string STR_ALIASCHK_NAME                       #language x-AMI "SA0DA"
+
+#string STR_RCVENC1D_NAME                       #language x-AMI "SA0DB"
+
+#string STR_RMC_NAME                            #language x-AMI "SA0DC"
+
+#string STR_RDVC1D_NAME                         #language x-AMI "SA0CW"
+
+#string STR_TXTCO_NAME                          #language x-AMI "SA0CX"
+
+#string STR_TXTCODQS_NAME                       #language x-AMI "SA0CZ"
+
+#string STR_VCCDLLBP_NAME                       #language x-AMI "SA0D0"
+
+#string STR_CLKTCO_NAME                         #language x-AMI "SA0CY"
+
+#string STR_CMDDSEQ_NAME                        #language x-AMI "SA0CV"
+
+#string STR_CMDSR_NAME                          #language x-AMI "SA0CU"
+
+#string STR_CMDDRUD_NAME                        #language x-AMI "SA0D1"
+
+#string STR_DIMMODTCA_NAME                      #language x-AMI "SA0D2"
+
+#string STR_PVTTDNLP_NAME                       #language x-AMI "SA0D3"
+
+#string STR_RDVREFDC_NAME                       #language x-AMI "SA0D4"
+
+#string STR_VDDQT_NAME                          #language x-AMI "SA0D5"
+
+#string STR_DCC_NAME                            #language x-AMI "SA0D6"
+
+#string STR_WRDSUDT_NAME                        #language x-AMI "SA0DD"
+
+#string STR_MARGIN_LIMIT_CHECK_NAME             #language x-AMI "SA14N"
+
+#string STR_MARGIN_LIMIT_CHECK_L2_THSD_NAME     #language x-AMI "SA14O"
+
+#string STR_LPDDR_MEM_WL_SET_PROMPT             #language x-AMI "SA03I"
+
+#string STR_TRAIN_TRACE_PROMPT                  #language x-AMI "SA03H"
+
+#string STR_RMT_PER_TASK_PROMPT                 #language x-AMI "SA03G"
+
+#string STR_MEMORY_SCRAMBLER_PROMPT             #language x-AMI "SA02A"
+
+#string STR_FORCE_COLDRESET_PROMPT              #language x-AMI "SA02B"
+
+#string STR_DISABLE_MC0_CH0_DIMM_PROMPT         #language x-AMI "SA02C"
+
+#string STR_DISABLE_MC0_CH1_DIMM_PROMPT         #language x-AMI "SA02D"
+
+#string STR_DISABLE_MC0_CH2_DIMM_PROMPT         #language x-AMI "SA02E"
+
+#string STR_DISABLE_MC0_CH3_DIMM_PROMPT         #language x-AMI "SA02F"
+
+#string STR_DISABLE_MC1_CH0_DIMM_PROMPT         #language x-AMI "SA02G"
+
+#string STR_DISABLE_MC1_CH1_DIMM_PROMPT         #language x-AMI "SA02H"
+
+#string STR_DISABLE_MC1_CH2_DIMM_PROMPT         #language x-AMI "SA02I"
+
+#string STR_DISABLE_MC1_CH3_DIMM_PROMPT         #language x-AMI "SA02J"
+
+#string STR_FORCE_SINGLE_RANK_PROMPT            #language x-AMI "SA02K"
+
+#string STR_DDRMEMORYDOWN_PROMPT                #language x-AMI "SA14X"
+
+#string STR_IBECC_ENABLE_PROMPT                 #language x-AMI "SA02L"
+
+#string STR_IBECC_ERROR_INJ                     #language x-AMI "SA14S"
+
+#string STR_ERRINJ_ENABLE_WARNING_POPUP         #language x-AMI "SA14T"
+
+#string STR_IBECC_PARITY_PROMPT                 #language x-AMI "SA02M"
+
+#string STR_IBECC_OPMODE_PROMPT                 #language x-AMI "SA02N"
+
+#string STR_IBECC_PROTECTED_0_ENABLE_PROMPT       #language x-AMI "SA02O"
+
+#string STR_IBECC_PROTECTED_0_BASE_PROMPT         #language x-AMI "SA02P"
+
+#string STR_IBECC_PROTECTED_0_MASK_PROMPT         #language x-AMI "SA02Q"
+
+#string STR_IBECC_PROTECTED_1_ENABLE_PROMPT       #language x-AMI "SA02R"
+
+#string STR_IBECC_PROTECTED_1_BASE_PROMPT         #language x-AMI "SA02S"
+
+#string STR_IBECC_PROTECTED_1_MASK_PROMPT         #language x-AMI "SA02T"
+
+#string STR_IBECC_PROTECTED_2_ENABLE_PROMPT       #language x-AMI "SA02U"
+
+#string STR_IBECC_PROTECTED_2_BASE_PROMPT         #language x-AMI "SA02V"
+
+#string STR_IBECC_PROTECTED_2_MASK_PROMPT         #language x-AMI "SA02W"
+
+#string STR_IBECC_PROTECTED_3_ENABLE_PROMPT       #language x-AMI "SA02X"
+
+#string STR_IBECC_PROTECTED_3_BASE_PROMPT         #language x-AMI "SA02Y"
+
+#string STR_IBECC_PROTECTED_3_MASK_PROMPT         #language x-AMI "SA02Z"
+
+#string STR_IBECC_PROTECTED_4_ENABLE_PROMPT       #language x-AMI "SA030"
+
+#string STR_IBECC_PROTECTED_4_BASE_PROMPT         #language x-AMI "SA031"
+
+#string STR_IBECC_PROTECTED_4_MASK_PROMPT         #language x-AMI "SA032"
+
+#string STR_IBECC_PROTECTED_5_ENABLE_PROMPT       #language x-AMI "SA033"
+
+#string STR_IBECC_PROTECTED_5_BASE_PROMPT         #language x-AMI "SA034"
+
+#string STR_IBECC_PROTECTED_5_MASK_PROMPT         #language x-AMI "SA035"
+
+#string STR_IBECC_PROTECTED_6_ENABLE_PROMPT       #language x-AMI "SA036"
+
+#string STR_IBECC_PROTECTED_6_BASE_PROMPT         #language x-AMI "SA037"
+
+#string STR_IBECC_PROTECTED_6_MASK_PROMPT         #language x-AMI "SA038"
+
+#string STR_IBECC_PROTECTED_7_ENABLE_PROMPT       #language x-AMI "SA039"
+
+#string STR_IBECC_PROTECTED_7_BASE_PROMPT         #language x-AMI "SA03A"
+
+#string STR_IBECC_PROTECTED_7_MASK_PROMPT         #language x-AMI "SA03B"
+
+#string STR_REMAP_ENABLE_PROMPT                 #language x-AMI "SA03C"
+
+#string STR_TIME_MEASURE_PROMPT                 #language x-AMI "SA03D"
+
+#string STR_MRC_FAST_BOOT_ENABLE_PROMPT         #language x-AMI "SA03F"
+
+#string STR_DVMT50_PRE_ALLOC                    #language x-AMI "SA057"
+
+#string STR_DVMT50_DVMT                         #language x-AMI "SA058"
+
+#string STR_DISM_SIZE                           #language x-AMI "SA05A"
+
+#string STR_DFD_RESTORE_ENABLE                  #language x-AMI "SA059"
+
+#string STR_SA_VTD_PROMPT                       #language x-AMI "SA03W"
+
+#string STR_VIDEO_RS2_PROMPT                    #language x-AMI "SA0C0"
+
+#string STR_VIDEO_BT_PROMPT                     #language x-AMI "SA0BM"
+
+#string STR_VIDEO_BT_PIPE_B_PROMPT              #language x-AMI "SA0BN"
+
+#string STR_PRIMARY_DISPLAY                     #language x-AMI "SA04W"
+
+#string STR_IGFX                                #language x-AMI "SA03M"
+
+#string STR_GRAPHICS_TURBO_IMAX                 #language x-AMI "SA04U"
+
+#string STR_SKIP_EXT_GFX_SCAN                   #language x-AMI "SA04V"
+
+#string STR_PCIE_CARD                           #language x-AMI "SA04X"
+
+#string STR_PCIE_SLOT_HG                        #language x-AMI "SA04Y"
+
+#string STR_HG_DELAY_AFTR_PWR_EN                #language x-AMI "SA04Z"
+
+#string STR_HG_DELAY_AFTR_HLD_RST               #language x-AMI "SA050"
+
+#string STR_IGFX_LCD                            #language x-AMI "SA05M"
+
+#string STR_INT_GRAPHICS_PROMPT                 #language x-AMI "SA052"
+
+#string STR_MRC_ULT_SAFE_CONFIG_PROMPT          #language x-AMI "SA019"
+
+#string STR_DQ_DQS_RE_TRAINING_PROMPT           #language x-AMI "SA01A"
+
+#string STR_DDR_FREQ_LIMIT_PROMPT               #language x-AMI "SA01D"
+
+#string STR_PANELTYPE_PROMPT                    #language x-AMI "SA0BO"
+
+#string STR_PANELSCALING_PROMPT                 #language x-AMI "SA0BP"
+
+#string STR_VIDEO_LCD_BLC                       #language x-AMI "SA0BQ"
+
+#string STR_LFP_COLOR_DEPTH                     #language x-AMI "SA0BS"
+
+#string STR_ACTIVE_LFP                          #language x-AMI "SA0BR"
+
+#string STR_VBIOS_BACKLIGHT                     #language x-AMI "SA0BT"
+
+#string STR_PEG0_ASPM_PROMPT                    #language x-AMI "SA06X"
+
+#string STR_PEG1_ASPM_PROMPT                    #language x-AMI "SA076"
+
+#string STR_PEG2_ASPM_PROMPT                    #language x-AMI "SA07F"
+
+#string STR_PEG3_ASPM_PROMPT                    #language x-AMI "SA07P"
+
+#string STR_PEG0_PWRDN_UNUSED_BUNDLES_PROMPT    #language x-AMI "SA06W"
+
+#string STR_PEG1_PWRDN_UNUSED_BUNDLES_PROMPT    #language x-AMI "SA075"
+
+#string STR_PEG2_PWRDN_UNUSED_BUNDLES_PROMPT    #language x-AMI "SA07E"
+
+#string STR_PEG3_PWRDN_UNUSED_BUNDLES_PROMPT    #language x-AMI "SA07O"
+
+#string STR_PEG0_HPE_PROMPT                     #language x-AMI "SA070"
+
+#string STR_PEG1_HPE_PROMPT                     #language x-AMI "SA079"
+
+#string STR_PEG2_HPE_PROMPT                     #language x-AMI "SA07I"
+
+#string STR_PEG2_HPE_PROMPT_00                  #language en-US "PEG2 Hotplug"
+#string STR_PEG2_HPE_PROMPT_00                  #language x-AMI "SA07J"
+
+#string STR_PEG2_HPE_PROMPT_01                  #language en-US "PEG2 Hotplug"
+#string STR_PEG2_HPE_PROMPT_01                  #language x-AMI "SA07S"
+
+#string STR_PEG0_RBUS_PROMPT                    #language x-AMI "SA071"
+
+#string STR_PEG1_RBUS_PROMPT                    #language x-AMI "SA07A"
+
+#string STR_PEG2_RBUS_PROMPT                    #language x-AMI "SA07K"
+
+#string STR_PEG3_RBUS_PROMPT                    #language x-AMI "SA07T"
+
+#string STR_PEG0_RMEM_PROMPT                    #language x-AMI "SA072"
+
+#string STR_PEG1_RMEM_PROMPT                    #language x-AMI "SA07B"
+
+#string STR_PEG2_RMEM_PROMPT                    #language x-AMI "SA07L"
+
+#string STR_PEG3_RMEM_PROMPT                    #language x-AMI "SA07U"
+
+#string STR_PEG0_RVIO_PROMPT                    #language x-AMI "SA073"
+
+#string STR_PEG1_RVIO_PROMPT                    #language x-AMI "SA07C"
+
+#string STR_PEG2_RVIO_PROMPT                    #language x-AMI "SA07M"
+
+#string STR_PEG3_RVIO_PROMPT                    #language x-AMI "SA07V"
+
+#string STR_GTT_SIZE                            #language x-AMI "SA053"
+
+#string STR_APERTURE_SIZE                       #language x-AMI "SA054"
+
+#string STR_GT_PSMI_SUPPORT                     #language x-AMI "SA055"
+
+#string STR_PSMI_REGION_SIZE                    #language x-AMI "SA056"
+
+#string STR_GT_FREQ                             #language x-AMI "SA0C1"
+
+#string STR_DISABLE_TURBO_GT                    #language x-AMI "SA0C2"
+
+#string STR_PEI_DISPLAY                         #language x-AMI "SA05B"
+
+#string STR_PM_SUPPORT                          #language x-AMI "SA05E"
+
+#string STR_RC1P_SUPPORT                        #language x-AMI "SA05F"
+
+#string STR_PAVP_ENABLE                         #language x-AMI "SA05G"
+
+#string STR_CDYNMAX_CLAMP_ENABLE                #language x-AMI "SA05H"
+
+#string STR_CD_CLOCK                            #language x-AMI "SA05I"
+
+#string STR_SKIP_CD_CLK_INIT                    #language x-AMI "SA05J"
+
+#string STR_PEG_ROOTPORT_PROMPT                 #language x-AMI "SA03O"
+
+#string STR_ACPI_ALS_ENABLE                     #language x-AMI "SA05C"
+
+#string STR_PANEL_POWER                         #language x-AMI "SA05D"
+
+#string STR_NB_OPTIONS_FORM_TITLE               #language x-AMI "SA03N"
+
+#string STR_SA_THERMAL_DEVICE_PROMPT            #language x-AMI "SA043"
+
+#string STR_CPU_CRASHLOG_DEVICE_PROMPT          #language x-AMI "SA044"
+
+#string STR_SA_GNA_DEVICE_PROMPT                #language x-AMI "SA045"
+
+#string STR_SA_IPU_DEVICE_PROMPT                #language x-AMI "SA049"
+
+#string STR_SA_IPU_IMR_PROMPT                   #language x-AMI "SA04A"
+
+#string STR_MIPICAM_OPTIONS_FORM_TITLE          #language x-AMI "SA04B"
+
+#string STR_MIPICAM_LINK0                       #language x-AMI "SA0E8"
+
+#string STR_MIPICAM_LINK1                       #language x-AMI "SA0ED"
+
+#string STR_MIPICAM_LINK2                       #language x-AMI "SA0EG"
+
+#string STR_MIPICAM_LINK3                       #language x-AMI "SA0EJ"
+
+#string STR_MIPICAM_LINK4                       #language x-AMI "SA0EM"
+
+#string STR_MIPICAM_LINK5                       #language x-AMI "SA0EP"
+
+#string STR_MIPICAM_INPUT_CLOCK                 #language x-AMI "SA0MN"
+
+#string STR_MIPICAM_INPUT_CLOCK_00              #language en-US "Input Clock"
+#string STR_MIPICAM_INPUT_CLOCK_00              #language x-AMI "SA0MO"
+
+#string STR_MIPICAM_INPUT_CLOCK_01              #language en-US "Input Clock"
+#string STR_MIPICAM_INPUT_CLOCK_01              #language x-AMI "SA0NO"
+
+#string STR_MIPICAM_INPUT_CLOCK_02              #language en-US "Input Clock"
+#string STR_MIPICAM_INPUT_CLOCK_02              #language x-AMI "SA0OP"
+
+#string STR_MIPICAM_INPUT_CLOCK_03              #language en-US "Input Clock"
+#string STR_MIPICAM_INPUT_CLOCK_03              #language x-AMI "SA0PX"
+
+#string STR_MIPICAM_INPUT_CLOCK_04              #language en-US "Input Clock"
+#string STR_MIPICAM_INPUT_CLOCK_04              #language x-AMI "SA0QX"
+
+#string STR_MIPICAM_INPUT_CLOCK_05              #language en-US "Input Clock"
+#string STR_MIPICAM_INPUT_CLOCK_05              #language x-AMI "SA0RW"
+
+#string STR_MIPICAM_CL0_SUBPLATFORM_ID          #language x-AMI "SA0N0"
+
+#string STR_MIPICAM_CL1_SUBPLATFORM_ID          #language x-AMI "SA0NZ"
+
+#string STR_MIPICAM_CL2_SUBPLATFORM_ID          #language x-AMI "SA0P3"
+
+#string STR_MIPICAM_CL3_SUBPLATFORM_ID          #language x-AMI "SA0Q9"
+
+#string STR_MIPICAM_CL4_SUBPLATFORM_ID          #language x-AMI "SA0R8"
+
+#string STR_MIPICAM_CL5_SUBPLATFORM_ID          #language x-AMI "SA0S7"
+
+#string STR_MIPICAM_LINK_OPTIONS                #language x-AMI "SA0E9"
+
+#string STR_MIPICAM_LINK_OPTIONS_00             #language en-US "Link options"
+#string STR_MIPICAM_LINK_OPTIONS_00             #language x-AMI "SA0EA"
+
+#string STR_MIPICAM_LINK_OPTIONS_01             #language en-US "Link options"
+#string STR_MIPICAM_LINK_OPTIONS_01             #language x-AMI "SA0EE"
+
+#string STR_MIPICAM_LINK_OPTIONS_02             #language en-US "Link options"
+#string STR_MIPICAM_LINK_OPTIONS_02             #language x-AMI "SA0EH"
+
+#string STR_MIPICAM_LINK_OPTIONS_03             #language en-US "Link options"
+#string STR_MIPICAM_LINK_OPTIONS_03             #language x-AMI "SA0EK"
+
+#string STR_MIPICAM_LINK_OPTIONS_04             #language en-US "Link options"
+#string STR_MIPICAM_LINK_OPTIONS_04             #language x-AMI "SA0EN"
+
+#string STR_MIPICAM_LINK_OPTIONS_05             #language en-US "Link options"
+#string STR_MIPICAM_LINK_OPTIONS_05             #language x-AMI "SA0EQ"
+
+#string STR_MIPICAM_LINK0_SENSOR_MODEL          #language x-AMI "SA0ES"
+
+#string STR_MIPICAM_LINK1_SENSOR_MODEL          #language x-AMI "SA0G6"
+
+#string STR_MIPICAM_LINK2_SENSOR_MODEL          #language x-AMI "SA0HG"
+
+#string STR_MIPICAM_LINK3_SENSOR_MODEL          #language x-AMI "SA0IQ"
+
+#string STR_MIPICAM_LINK4_SENSOR_MODEL          #language x-AMI "SA0K1"
+
+#string STR_MIPICAM_LINK5_SENSOR_MODEL          #language x-AMI "SA0LB"
+
+#string STR_MIPICAM_LINK0_DEVICES_I2C           #language x-AMI "SA0FE"
+
+#string STR_MIPICAM_LINK1_DEVICES_I2C           #language x-AMI "SA0GP"
+
+#string STR_MIPICAM_LINK2_DEVICES_I2C           #language x-AMI "SA0HZ"
+
+#string STR_MIPICAM_LINK3_DEVICES_I2C           #language x-AMI "SA0JA"
+
+#string STR_MIPICAM_LINK4_DEVICES_I2C           #language x-AMI "SA0KK"
+
+#string STR_MIPICAM_LINK5_DEVICES_I2C           #language x-AMI "SA0LU"
+
+#string STR_MIPICAM_GPIO_PIN_COUNT              #language x-AMI "SA0P4"
+
+#string STR_MIPICAM_GPIO_PIN_COUNT_00           #language en-US "Number of GPIO Pins"
+#string STR_MIPICAM_GPIO_PIN_COUNT_00           #language x-AMI "SA0P5"
+
+#string STR_MIPICAM_GPIO_PIN_COUNT_01           #language en-US "Number of GPIO Pins"
+#string STR_MIPICAM_GPIO_PIN_COUNT_01           #language x-AMI "SA0QA"
+
+#string STR_MIPICAM_GPIO_PIN_COUNT_02           #language en-US "Number of GPIO Pins"
+#string STR_MIPICAM_GPIO_PIN_COUNT_02           #language x-AMI "SA0R9"
+
+#string STR_MIPICAM_GPIO_PIN_COUNT_03           #language en-US "Number of GPIO Pins"
+#string STR_MIPICAM_GPIO_PIN_COUNT_03           #language x-AMI "SA0S8"
+
+#string STR_MIPICAM_CL0_GPIO_PIN_COUNT          #language x-AMI "SA0N1"
+
+#string STR_MIPICAM_CL1_GPIO_PIN_COUNT          #language x-AMI "SA0O0"
+
+#string STR_MIPICAM_LINK0_LANES_CLK_DIV         #language x-AMI "SA0EV"
+
+#string STR_MIPICAM_LINK1_LANES_CLK_DIV         #language x-AMI "SA0G8"
+
+#string STR_MIPICAM_LINK2_LANES_CLK_DIV         #language x-AMI "SA0HI"
+
+#string STR_MIPICAM_LINK3_LANES_CLK_DIV         #language x-AMI "SA0IS"
+
+#string STR_MIPICAM_LINK4_LANES_CLK_DIV         #language x-AMI "SA0K3"
+
+#string STR_MIPICAM_LINK5_LANES_CLK_DIV         #language x-AMI "SA0LD"
+
+#string STR_MIPICAM_I2C_CHANNEL                 #language x-AMI "SA0OT"
+
+#string STR_MIPICAM_I2C_CHANNEL_00              #language en-US "I2C Channel"
+#string STR_MIPICAM_I2C_CHANNEL_00              #language x-AMI "SA0OU"
+
+#string STR_MIPICAM_I2C_CHANNEL_01              #language en-US "I2C Channel"
+#string STR_MIPICAM_I2C_CHANNEL_01              #language x-AMI "SA0Q0"
+
+#string STR_MIPICAM_I2C_CHANNEL_02              #language en-US "I2C Channel"
+#string STR_MIPICAM_I2C_CHANNEL_02              #language x-AMI "SA0R0"
+
+#string STR_MIPICAM_I2C_CHANNEL_03              #language en-US "I2C Channel"
+#string STR_MIPICAM_I2C_CHANNEL_03              #language x-AMI "SA0RZ"
+
+#string STR_MIPICAM_I2C_CHANNEL_04              #language en-US "I2C Channel"
+#string STR_MIPICAM_I2C_CHANNEL_04              #language x-AMI "SA0SY"
+
+#string STR_MIPICAM_I2C_CHANNEL_05              #language en-US "I2C Channel"
+#string STR_MIPICAM_I2C_CHANNEL_05              #language x-AMI "SA0TA"
+
+#string STR_MIPICAM_I2C_CHANNEL_06              #language en-US "I2C Channel"
+#string STR_MIPICAM_I2C_CHANNEL_06              #language x-AMI "SA0TK"
+
+#string STR_MIPICAM_I2C_CHANNEL_07              #language en-US "I2C Channel"
+#string STR_MIPICAM_I2C_CHANNEL_07              #language x-AMI "SA0TU"
+
+#string STR_MIPICAM_I2C_CHANNEL_08              #language en-US "I2C Channel"
+#string STR_MIPICAM_I2C_CHANNEL_08              #language x-AMI "SA0U4"
+
+#string STR_MIPICAM_I2C_CHANNEL_09              #language en-US "I2C Channel"
+#string STR_MIPICAM_I2C_CHANNEL_09              #language x-AMI "SA0UE"
+
+#string STR_MIPICAM_LINK0_I2C_CHANNEL           #language x-AMI "SA0FF"
+
+#string STR_MIPICAM_LINK1_I2C_CHANNEL           #language x-AMI "SA0GQ"
+
+#string STR_MIPICAM_LINK2_I2C_CHANNEL           #language x-AMI "SA0I0"
+
+#string STR_MIPICAM_LINK3_I2C_CHANNEL           #language x-AMI "SA0JB"
+
+#string STR_MIPICAM_LINK4_I2C_CHANNEL           #language x-AMI "SA0KL"
+
+#string STR_MIPICAM_LINK5_I2C_CHANNEL           #language x-AMI "SA0LV"
+
+#string STR_MIPICAM_CL0_I2C_CHANNEL             #language x-AMI "SA0MS"
+
+#string STR_MIPICAM_CL1_I2C_CHANNEL             #language x-AMI "SA0NR"
+
+#string STR_MIPICAM_I2C_ADDRESS_MAIN            #language x-AMI "SA0OV"
+
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_00         #language en-US "I2C Address"
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_00         #language x-AMI "SA0OW"
+
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_01         #language en-US "I2C Address"
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_01         #language x-AMI "SA0Q1"
+
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_02         #language en-US "I2C Address"
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_02         #language x-AMI "SA0R1"
+
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_03         #language en-US "I2C Address"
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_03         #language x-AMI "SA0S0"
+
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_04         #language en-US "I2C Address"
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_04         #language x-AMI "SA0SZ"
+
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_05         #language en-US "I2C Address"
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_05         #language x-AMI "SA0TB"
+
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_06         #language en-US "I2C Address"
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_06         #language x-AMI "SA0TL"
+
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_07         #language en-US "I2C Address"
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_07         #language x-AMI "SA0TV"
+
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_08         #language en-US "I2C Address"
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_08         #language x-AMI "SA0U5"
+
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_09         #language en-US "I2C Address"
+#string STR_MIPICAM_I2C_ADDRESS_MAIN_09         #language x-AMI "SA0UF"
+
+#string STR_MIPICAM_CL0_I2C_ADDRESS_MAIN        #language x-AMI "SA0MT"
+
+#string STR_MIPICAM_CL1_I2C_ADDRESS_MAIN        #language x-AMI "SA0NS"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS0          #language x-AMI "SA0FG"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS1          #language x-AMI "SA0FI"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS2          #language x-AMI "SA0FK"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS3          #language x-AMI "SA0FM"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS4          #language x-AMI "SA0FO"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS5          #language x-AMI "SA0FQ"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS6          #language x-AMI "SA0FS"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS7          #language x-AMI "SA0FU"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS8          #language x-AMI "SA0FW"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS9          #language x-AMI "SA0FY"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS10         #language x-AMI "SA0G0"
+
+#string STR_MIPICAM_LINK0_I2C_ADDRESS11         #language x-AMI "SA0G2"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS0          #language x-AMI "SA0GR"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS1          #language x-AMI "SA0GT"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS2          #language x-AMI "SA0GV"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS3          #language x-AMI "SA0GX"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS4          #language x-AMI "SA0GZ"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS5          #language x-AMI "SA0H1"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS6          #language x-AMI "SA0H3"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS7          #language x-AMI "SA0H5"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS8          #language x-AMI "SA0H7"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS9          #language x-AMI "SA0H9"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS10         #language x-AMI "SA0HB"
+
+#string STR_MIPICAM_LINK1_I2C_ADDRESS11         #language x-AMI "SA0HD"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS0          #language x-AMI "SA0I1"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS1          #language x-AMI "SA0I3"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS2          #language x-AMI "SA0I5"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS3          #language x-AMI "SA0I7"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS4          #language x-AMI "SA0I9"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS5          #language x-AMI "SA0IB"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS6          #language x-AMI "SA0ID"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS7          #language x-AMI "SA0IF"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS8          #language x-AMI "SA0IH"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS9          #language x-AMI "SA0IJ"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS10         #language x-AMI "SA0IL"
+
+#string STR_MIPICAM_LINK2_I2C_ADDRESS11         #language x-AMI "SA0IN"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS0          #language x-AMI "SA0JC"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS1          #language x-AMI "SA0JE"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS2          #language x-AMI "SA0JG"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS3          #language x-AMI "SA0JI"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS4          #language x-AMI "SA0JK"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS5          #language x-AMI "SA0JM"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS6          #language x-AMI "SA0JO"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS7          #language x-AMI "SA0JQ"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS8          #language x-AMI "SA0JS"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS9          #language x-AMI "SA0JU"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS10         #language x-AMI "SA0JW"
+
+#string STR_MIPICAM_LINK3_I2C_ADDRESS11         #language x-AMI "SA0JY"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS0          #language x-AMI "SA0KM"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS1          #language x-AMI "SA0KO"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS2          #language x-AMI "SA0KQ"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS3          #language x-AMI "SA0KS"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS4          #language x-AMI "SA0KU"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS5          #language x-AMI "SA0KW"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS6          #language x-AMI "SA0KY"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS7          #language x-AMI "SA0L0"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS8          #language x-AMI "SA0L2"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS9          #language x-AMI "SA0L4"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS10         #language x-AMI "SA0L6"
+
+#string STR_MIPICAM_LINK4_I2C_ADDRESS11         #language x-AMI "SA0L8"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS0          #language x-AMI "SA0LW"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS1          #language x-AMI "SA0LY"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS2          #language x-AMI "SA0M0"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS3          #language x-AMI "SA0M2"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS4          #language x-AMI "SA0M4"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS5          #language x-AMI "SA0M6"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS6          #language x-AMI "SA0M8"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS7          #language x-AMI "SA0MA"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS8          #language x-AMI "SA0MC"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS9          #language x-AMI "SA0ME"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS10         #language x-AMI "SA0MG"
+
+#string STR_MIPICAM_LINK5_I2C_ADDRESS11         #language x-AMI "SA0MI"
+
+#string STR_MIPICAM_CL0_WLED1_FLASH_MAX_CURRENT #language x-AMI "SA0MV"
+
+#string STR_MIPICAM_CL1_WLED1_FLASH_MAX_CURRENT #language x-AMI "SA0NU"
+
+#string STR_MIPICAM_CL2_WLED1_FLASH_MAX_CURRENT #language x-AMI "SA0OY"
+
+#string STR_MIPICAM_CL3_WLED1_FLASH_MAX_CURRENT #language x-AMI "SA0Q4"
+
+#string STR_MIPICAM_CL4_WLED1_FLASH_MAX_CURRENT #language x-AMI "SA0R3"
+
+#string STR_MIPICAM_CL5_WLED1_FLASH_MAX_CURRENT #language x-AMI "SA0S2"
+
+#string STR_MIPICAM_CL0_WLED2_FLASH_MAX_CURRENT #language x-AMI "SA0MY"
+
+#string STR_MIPICAM_CL1_WLED2_FLASH_MAX_CURRENT #language x-AMI "SA0NX"
+
+#string STR_MIPICAM_CL2_WLED2_FLASH_MAX_CURRENT #language x-AMI "SA0P1"
+
+#string STR_MIPICAM_CL3_WLED2_FLASH_MAX_CURRENT #language x-AMI "SA0Q7"
+
+#string STR_MIPICAM_CL4_WLED2_FLASH_MAX_CURRENT #language x-AMI "SA0R6"
+
+#string STR_MIPICAM_CL5_WLED2_FLASH_MAX_CURRENT #language x-AMI "SA0S5"
+
+#string STR_MIPICAM_CL0_WLED1_TORCH_MAX_CURRENT #language x-AMI "SA0MW"
+
+#string STR_MIPICAM_CL1_WLED1_TORCH_MAX_CURRENT #language x-AMI "SA0NV"
+
+#string STR_MIPICAM_CL2_WLED1_TORCH_MAX_CURRENT #language x-AMI "SA0OZ"
+
+#string STR_MIPICAM_CL3_WLED1_TORCH_MAX_CURRENT #language x-AMI "SA0Q5"
+
+#string STR_MIPICAM_CL4_WLED1_TORCH_MAX_CURRENT #language x-AMI "SA0R4"
+
+#string STR_MIPICAM_CL5_WLED1_TORCH_MAX_CURRENT #language x-AMI "SA0S3"
+
+#string STR_MIPICAM_CL0_WLED2_TORCH_MAX_CURRENT #language x-AMI "SA0MZ"
+
+#string STR_MIPICAM_CL1_WLED2_TORCH_MAX_CURRENT #language x-AMI "SA0NY"
+
+#string STR_MIPICAM_CL2_WLED2_TORCH_MAX_CURRENT #language x-AMI "SA0P2"
+
+#string STR_MIPICAM_CL3_WLED2_TORCH_MAX_CURRENT #language x-AMI "SA0Q8"
+
+#string STR_MIPICAM_CL4_WLED2_TORCH_MAX_CURRENT #language x-AMI "SA0R7"
+
+#string STR_MIPICAM_CL5_WLED2_TORCH_MAX_CURRENT #language x-AMI "SA0S6"
+
+#string STR_MIPICAM_CL0_WLED1_TYPE              #language x-AMI "SA0MU"
+
+#string STR_MIPICAM_CL1_WLED1_TYPE              #language x-AMI "SA0NT"
+
+#string STR_MIPICAM_CL2_WLED1_TYPE              #language x-AMI "SA0OX"
+
+#string STR_MIPICAM_CL3_WLED1_TYPE              #language x-AMI "SA0Q2"
+
+#string STR_MIPICAM_CL3_WLED1_TYPE_00           #language en-US "WLED1 Type"
+#string STR_MIPICAM_CL3_WLED1_TYPE_00           #language x-AMI "SA0Q3"
+
+#string STR_MIPICAM_CL3_WLED1_TYPE_01           #language en-US "WLED1 Type"
+#string STR_MIPICAM_CL3_WLED1_TYPE_01           #language x-AMI "SA0S1"
+
+#string STR_MIPICAM_CL4_WLED1_TYPE              #language x-AMI "SA0R2"
+
+#string STR_MIPICAM_CL0_WLED2_TYPE              #language x-AMI "SA0MX"
+
+#string STR_MIPICAM_CL1_WLED2_TYPE              #language x-AMI "SA0NW"
+
+#string STR_MIPICAM_CL2_WLED2_TYPE              #language x-AMI "SA0P0"
+
+#string STR_MIPICAM_CL3_WLED2_TYPE              #language x-AMI "SA0Q6"
+
+#string STR_MIPICAM_CL4_WLED2_TYPE              #language x-AMI "SA0R5"
+
+#string STR_MIPICAM_CL5_WLED2_TYPE              #language x-AMI "SA0S4"
+
+#string STR_MIPICAM_GPIO_FUNCTION               #language x-AMI "SA0PA"
+
+#string STR_MIPICAM_GPIO_FUNCTION_00            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_00            #language x-AMI "SA0PB"
+
+#string STR_MIPICAM_GPIO_FUNCTION_01            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_01            #language x-AMI "SA0PI"
+
+#string STR_MIPICAM_GPIO_FUNCTION_02            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_02            #language x-AMI "SA0PN"
+
+#string STR_MIPICAM_GPIO_FUNCTION_03            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_03            #language x-AMI "SA0PS"
+
+#string STR_MIPICAM_GPIO_FUNCTION_04            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_04            #language x-AMI "SA0QD"
+
+#string STR_MIPICAM_GPIO_FUNCTION_05            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_05            #language x-AMI "SA0QI"
+
+#string STR_MIPICAM_GPIO_FUNCTION_06            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_06            #language x-AMI "SA0QN"
+
+#string STR_MIPICAM_GPIO_FUNCTION_07            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_07            #language x-AMI "SA0QS"
+
+#string STR_MIPICAM_GPIO_FUNCTION_08            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_08            #language x-AMI "SA0RC"
+
+#string STR_MIPICAM_GPIO_FUNCTION_09            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_09            #language x-AMI "SA0RH"
+
+#string STR_MIPICAM_GPIO_FUNCTION_10            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_10            #language x-AMI "SA0RM"
+
+#string STR_MIPICAM_GPIO_FUNCTION_11            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_11            #language x-AMI "SA0RR"
+
+#string STR_MIPICAM_GPIO_FUNCTION_12            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_12            #language x-AMI "SA0SB"
+
+#string STR_MIPICAM_GPIO_FUNCTION_13            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_13            #language x-AMI "SA0SG"
+
+#string STR_MIPICAM_GPIO_FUNCTION_14            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_14            #language x-AMI "SA0SL"
+
+#string STR_MIPICAM_GPIO_FUNCTION_15            #language en-US "  Function"
+#string STR_MIPICAM_GPIO_FUNCTION_15            #language x-AMI "SA0SQ"
+
+#string STR_MIPICAM_CL0_GPIO_FUNCTION0          #language x-AMI "SA0N4"
+
+#string STR_MIPICAM_CL0_GPIO_FUNCTION1          #language x-AMI "SA0N9"
+
+#string STR_MIPICAM_CL0_GPIO_FUNCTION2          #language x-AMI "SA0NE"
+
+#string STR_MIPICAM_CL0_GPIO_FUNCTION3          #language x-AMI "SA0NJ"
+
+#string STR_MIPICAM_CL1_GPIO_FUNCTION0          #language x-AMI "SA0O3"
+
+#string STR_MIPICAM_CL1_GPIO_FUNCTION1          #language x-AMI "SA0O8"
+
+#string STR_MIPICAM_CL1_GPIO_FUNCTION2          #language x-AMI "SA0OD"
+
+#string STR_MIPICAM_CL1_GPIO_FUNCTION3          #language x-AMI "SA0OI"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER       #language x-AMI "SA0P6"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_00    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_00    #language x-AMI "SA0P7"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_01    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_01    #language x-AMI "SA0PG"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_02    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_02    #language x-AMI "SA0PL"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_03    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_03    #language x-AMI "SA0PQ"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_04    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_04    #language x-AMI "SA0QB"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_05    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_05    #language x-AMI "SA0QG"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_06    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_06    #language x-AMI "SA0QL"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_07    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_07    #language x-AMI "SA0QQ"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_08    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_08    #language x-AMI "SA0RA"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_09    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_09    #language x-AMI "SA0RF"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_10    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_10    #language x-AMI "SA0RK"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_11    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_11    #language x-AMI "SA0RP"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_12    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_12    #language x-AMI "SA0S9"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_13    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_13    #language x-AMI "SA0SE"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_14    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_14    #language x-AMI "SA0SJ"
+
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_15    #language en-US "  Group Pad Number"
+#string STR_MIPICAM_GPIO_GROUP_PAD_NUMBER_15    #language x-AMI "SA0SO"
+
+#string STR_MIPICAM_CL0_GPIO_GROUP_PAD_NUMBER0  #language x-AMI "SA0N2"
+
+#string STR_MIPICAM_CL0_GPIO_GROUP_PAD_NUMBER1  #language x-AMI "SA0N7"
+
+#string STR_MIPICAM_CL0_GPIO_GROUP_PAD_NUMBER2  #language x-AMI "SA0NC"
+
+#string STR_MIPICAM_CL0_GPIO_GROUP_PAD_NUMBER3  #language x-AMI "SA0NH"
+
+#string STR_MIPICAM_CL1_GPIO_GROUP_PAD_NUMBER0  #language x-AMI "SA0O1"
+
+#string STR_MIPICAM_CL1_GPIO_GROUP_PAD_NUMBER1  #language x-AMI "SA0O6"
+
+#string STR_MIPICAM_CL1_GPIO_GROUP_PAD_NUMBER2  #language x-AMI "SA0OB"
+
+#string STR_MIPICAM_CL1_GPIO_GROUP_PAD_NUMBER3  #language x-AMI "SA0OG"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER           #language x-AMI "SA0P8"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_00        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_00        #language x-AMI "SA0P9"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_01        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_01        #language x-AMI "SA0PH"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_02        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_02        #language x-AMI "SA0PM"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_03        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_03        #language x-AMI "SA0PR"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_04        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_04        #language x-AMI "SA0QC"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_05        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_05        #language x-AMI "SA0QH"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_06        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_06        #language x-AMI "SA0QM"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_07        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_07        #language x-AMI "SA0QR"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_08        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_08        #language x-AMI "SA0RB"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_09        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_09        #language x-AMI "SA0RG"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_10        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_10        #language x-AMI "SA0RL"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_11        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_11        #language x-AMI "SA0RQ"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_12        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_12        #language x-AMI "SA0SA"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_13        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_13        #language x-AMI "SA0SF"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_14        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_14        #language x-AMI "SA0SK"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_15        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_15        #language x-AMI "SA0SP"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_16        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_16        #language x-AMI "SA0T2"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_17        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_17        #language x-AMI "SA0TD"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_18        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_18        #language x-AMI "SA0TN"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_19        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_19        #language x-AMI "SA0TX"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_20        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_20        #language x-AMI "SA0U7"
+
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_21        #language en-US "  Group Number"
+#string STR_MIPICAM_GPIO_GROUP_NUMBER_21        #language x-AMI "SA0UH"
+
+#string STR_MIPICAM_CL0_GPIO_GROUP_NUMBER0      #language x-AMI "SA0N3"
+
+#string STR_MIPICAM_CL0_GPIO_GROUP_NUMBER1      #language x-AMI "SA0N8"
+
+#string STR_MIPICAM_CL0_GPIO_GROUP_NUMBER2      #language x-AMI "SA0ND"
+
+#string STR_MIPICAM_CL0_GPIO_GROUP_NUMBER3      #language x-AMI "SA0NI"
+
+#string STR_MIPICAM_CL1_GPIO_GROUP_NUMBER0      #language x-AMI "SA0O2"
+
+#string STR_MIPICAM_CL1_GPIO_GROUP_NUMBER1      #language x-AMI "SA0O7"
+
+#string STR_MIPICAM_CL1_GPIO_GROUP_NUMBER2      #language x-AMI "SA0OC"
+
+#string STR_MIPICAM_CL1_GPIO_GROUP_NUMBER3      #language x-AMI "SA0OH"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE           #language x-AMI "SA0PC"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_00        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_00        #language x-AMI "SA0PD"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_01        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_01        #language x-AMI "SA0PJ"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_02        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_02        #language x-AMI "SA0PO"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_03        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_03        #language x-AMI "SA0PT"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_04        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_04        #language x-AMI "SA0QE"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_05        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_05        #language x-AMI "SA0QJ"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_06        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_06        #language x-AMI "SA0QO"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_07        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_07        #language x-AMI "SA0QT"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_08        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_08        #language x-AMI "SA0RD"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_09        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_09        #language x-AMI "SA0RI"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_10        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_10        #language x-AMI "SA0RN"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_11        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_11        #language x-AMI "SA0RS"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_12        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_12        #language x-AMI "SA0SC"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_13        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_13        #language x-AMI "SA0SH"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_14        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_14        #language x-AMI "SA0SM"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_15        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_15        #language x-AMI "SA0SR"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_16        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_16        #language x-AMI "SA0T3"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_17        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_17        #language x-AMI "SA0TE"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_18        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_18        #language x-AMI "SA0TO"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_19        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_19        #language x-AMI "SA0TY"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_20        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_20        #language x-AMI "SA0U8"
+
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_21        #language en-US "  Active Value"
+#string STR_MIPICAM_GPIO_ACTIVE_VALUE_21        #language x-AMI "SA0UI"
+
+#string STR_MIPICAM_CL0_GPIO_ACTIVE_VALUE0      #language x-AMI "SA0N5"
+
+#string STR_MIPICAM_CL0_GPIO_ACTIVE_VALUE1      #language x-AMI "SA0NA"
+
+#string STR_MIPICAM_CL0_GPIO_ACTIVE_VALUE2      #language x-AMI "SA0NF"
+
+#string STR_MIPICAM_CL0_GPIO_ACTIVE_VALUE3      #language x-AMI "SA0NK"
+
+#string STR_MIPICAM_CL1_GPIO_ACTIVE_VALUE0      #language x-AMI "SA0O4"
+
+#string STR_MIPICAM_CL1_GPIO_ACTIVE_VALUE1      #language x-AMI "SA0O9"
+
+#string STR_MIPICAM_CL1_GPIO_ACTIVE_VALUE2      #language x-AMI "SA0OE"
+
+#string STR_MIPICAM_CL1_GPIO_ACTIVE_VALUE3      #language x-AMI "SA0OJ"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE          #language x-AMI "SA0PE"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_00       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_00       #language x-AMI "SA0PF"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_01       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_01       #language x-AMI "SA0PK"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_02       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_02       #language x-AMI "SA0PP"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_03       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_03       #language x-AMI "SA0PU"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_04       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_04       #language x-AMI "SA0QF"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_05       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_05       #language x-AMI "SA0QK"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_06       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_06       #language x-AMI "SA0QP"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_07       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_07       #language x-AMI "SA0QU"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_08       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_08       #language x-AMI "SA0RE"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_09       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_09       #language x-AMI "SA0RJ"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_10       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_10       #language x-AMI "SA0RO"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_11       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_11       #language x-AMI "SA0RT"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_12       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_12       #language x-AMI "SA0SD"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_13       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_13       #language x-AMI "SA0SI"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_14       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_14       #language x-AMI "SA0SN"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_15       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_15       #language x-AMI "SA0SS"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_16       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_16       #language x-AMI "SA0T4"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_17       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_17       #language x-AMI "SA0TF"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_18       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_18       #language x-AMI "SA0TP"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_19       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_19       #language x-AMI "SA0TZ"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_20       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_20       #language x-AMI "SA0U9"
+
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_21       #language en-US "  Initial Value"
+#string STR_MIPICAM_GPIO_INITIAL_VALUE_21       #language x-AMI "SA0UJ"
+
+#string STR_MIPICAM_CL0_GPIO_INITIAL_VALUE0     #language x-AMI "SA0N6"
+
+#string STR_MIPICAM_CL0_GPIO_INITIAL_VALUE1     #language x-AMI "SA0NB"
+
+#string STR_MIPICAM_CL0_GPIO_INITIAL_VALUE2     #language x-AMI "SA0NG"
+
+#string STR_MIPICAM_CL0_GPIO_INITIAL_VALUE3     #language x-AMI "SA0NL"
+
+#string STR_MIPICAM_CL1_GPIO_INITIAL_VALUE0     #language x-AMI "SA0O5"
+
+#string STR_MIPICAM_CL1_GPIO_INITIAL_VALUE1     #language x-AMI "SA0OA"
+
+#string STR_MIPICAM_CL1_GPIO_INITIAL_VALUE2     #language x-AMI "SA0OF"
+
+#string STR_MIPICAM_CL1_GPIO_INITIAL_VALUE3     #language x-AMI "SA0OK"
+
+#string STR_MIPICAM_LINK0_LOCATION              #language x-AMI "SA0EY"
+
+#string STR_MIPICAM_LINK1_LOCATION              #language x-AMI "SA0GB"
+
+#string STR_MIPICAM_LINK2_LOCATION              #language x-AMI "SA0HL"
+
+#string STR_MIPICAM_LINK3_LOCATION              #language x-AMI "SA0IV"
+
+#string STR_MIPICAM_LINK4_LOCATION              #language x-AMI "SA0K6"
+
+#string STR_MIPICAM_LINK5_LOCATION              #language x-AMI "SA0LG"
+
+#string STR_MIPICAM_MODULE_NAME                 #language x-AMI "SA0F6"
+
+#string STR_MIPICAM_MODULE_NAME_00              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_00              #language x-AMI "SA0F7"
+
+#string STR_MIPICAM_MODULE_NAME_01              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_01              #language x-AMI "SA0GJ"
+
+#string STR_MIPICAM_MODULE_NAME_02              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_02              #language x-AMI "SA0HT"
+
+#string STR_MIPICAM_MODULE_NAME_03              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_03              #language x-AMI "SA0J4"
+
+#string STR_MIPICAM_MODULE_NAME_04              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_04              #language x-AMI "SA0KE"
+
+#string STR_MIPICAM_MODULE_NAME_05              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_05              #language x-AMI "SA0LO"
+
+#string STR_MIPICAM_MODULE_NAME_06              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_06              #language x-AMI "SA0SX"
+
+#string STR_MIPICAM_MODULE_NAME_07              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_07              #language x-AMI "SA0T9"
+
+#string STR_MIPICAM_MODULE_NAME_08              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_08              #language x-AMI "SA0TJ"
+
+#string STR_MIPICAM_MODULE_NAME_09              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_09              #language x-AMI "SA0TT"
+
+#string STR_MIPICAM_MODULE_NAME_10              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_10              #language x-AMI "SA0U3"
+
+#string STR_MIPICAM_MODULE_NAME_11              #language en-US "Camera module name"
+#string STR_MIPICAM_MODULE_NAME_11              #language x-AMI "SA0UD"
+
+#string STR_MIPICAM_PMIC_FLASH_PANEL            #language x-AMI "SA0OR"
+
+#string STR_MIPICAM_PMIC_FLASH_PANEL_00         #language en-US "PMIC Flash Panel"
+#string STR_MIPICAM_PMIC_FLASH_PANEL_00         #language x-AMI "SA0OS"
+
+#string STR_MIPICAM_PMIC_FLASH_PANEL_01         #language en-US "PMIC Flash Panel"
+#string STR_MIPICAM_PMIC_FLASH_PANEL_01         #language x-AMI "SA0PZ"
+
+#string STR_MIPICAM_PMIC_FLASH_PANEL_02         #language en-US "PMIC Flash Panel"
+#string STR_MIPICAM_PMIC_FLASH_PANEL_02         #language x-AMI "SA0QZ"
+
+#string STR_MIPICAM_PMIC_FLASH_PANEL_03         #language en-US "PMIC Flash Panel"
+#string STR_MIPICAM_PMIC_FLASH_PANEL_03         #language x-AMI "SA0RY"
+
+#string STR_MIPICAM_CL0_PMIC_FLASH_PANEL        #language x-AMI "SA0MR"
+
+#string STR_MIPICAM_CL1_PMIC_FLASH_PANEL        #language x-AMI "SA0NQ"
+
+#string STR_MIPICAM_LINK0_FLASH_SUPPORT         #language x-AMI "SA0EZ"
+
+#string STR_MIPICAM_LINK1_FLASH_SUPPORT         #language x-AMI "SA0GC"
+
+#string STR_MIPICAM_LINK2_FLASH_SUPPORT         #language x-AMI "SA0HM"
+
+#string STR_MIPICAM_LINK3_FLASH_SUPPORT         #language x-AMI "SA0IW"
+
+#string STR_MIPICAM_LINK4_FLASH_SUPPORT         #language x-AMI "SA0K7"
+
+#string STR_MIPICAM_LINK5_FLASH_SUPPORT         #language x-AMI "SA0LH"
+
+#string STR_MIPICAM_LINK0_PRIVACY_LED           #language x-AMI "SA0F0"
+
+#string STR_MIPICAM_LINK1_PRIVACY_LED           #language x-AMI "SA0GD"
+
+#string STR_MIPICAM_LINK2_PRIVACY_LED           #language x-AMI "SA0HN"
+
+#string STR_MIPICAM_LINK3_PRIVACY_LED           #language x-AMI "SA0IX"
+
+#string STR_MIPICAM_LINK4_PRIVACY_LED           #language x-AMI "SA0K8"
+
+#string STR_MIPICAM_LINK5_PRIVACY_LED           #language x-AMI "SA0LI"
+
+#string STR_MIPICAM_LINK0_DEGREE                #language x-AMI "SA0F1"
+
+#string STR_MIPICAM_LINK1_DEGREE                #language x-AMI "SA0GE"
+
+#string STR_MIPICAM_LINK2_DEGREE                #language x-AMI "SA0HO"
+
+#string STR_MIPICAM_LINK3_DEGREE                #language x-AMI "SA0IY"
+
+#string STR_MIPICAM_LINK4_DEGREE                #language x-AMI "SA0K9"
+
+#string STR_MIPICAM_LINK5_DEGREE                #language x-AMI "SA0LJ"
+
+#string STR_MIPICAM_LINK0_PMIC_POSITION         #language x-AMI "SA0F2"
+
+#string STR_MIPICAM_LINK1_PMIC_POSITION         #language x-AMI "SA0GF"
+
+#string STR_MIPICAM_LINK2_PMIC_POSITION         #language x-AMI "SA0HP"
+
+#string STR_MIPICAM_LINK3_PMIC_POSITION         #language x-AMI "SA0IZ"
+
+#string STR_MIPICAM_LINK3_PMIC_POSITION_00      #language en-US "PMIC Position"
+#string STR_MIPICAM_LINK3_PMIC_POSITION_00      #language x-AMI "SA0J0"
+
+#string STR_MIPICAM_LINK3_PMIC_POSITION_01      #language en-US "PMIC Position"
+#string STR_MIPICAM_LINK3_PMIC_POSITION_01      #language x-AMI "SA0LK"
+
+#string STR_MIPICAM_LINK4_PMIC_POSITION         #language x-AMI "SA0KA"
+
+#string STR_MIPICAM_LINK0_VOLTAGE_RAIL          #language x-AMI "SA0F3"
+
+#string STR_MIPICAM_LINK1_VOLTAGE_RAIL          #language x-AMI "SA0GG"
+
+#string STR_MIPICAM_LINK2_VOLTAGE_RAIL          #language x-AMI "SA0HQ"
+
+#string STR_MIPICAM_LINK3_VOLTAGE_RAIL          #language x-AMI "SA0J1"
+
+#string STR_MIPICAM_LINK4_VOLTAGE_RAIL          #language x-AMI "SA0KB"
+
+#string STR_MIPICAM_LINK5_VOLTAGE_RAIL          #language x-AMI "SA0LL"
+
+#string STR_MIPICAM_LINK0_PPR_VALUE             #language x-AMI "SA0F4"
+
+#string STR_MIPICAM_LINK1_PPR_VALUE             #language x-AMI "SA0GH"
+
+#string STR_MIPICAM_LINK2_PPR_VALUE             #language x-AMI "SA0HR"
+
+#string STR_MIPICAM_LINK3_PPR_VALUE             #language x-AMI "SA0J2"
+
+#string STR_MIPICAM_LINK4_PPR_VALUE             #language x-AMI "SA0KC"
+
+#string STR_MIPICAM_LINK5_PPR_VALUE             #language x-AMI "SA0LM"
+
+#string STR_MIPICAM_LINK0_PPR_UNIT              #language x-AMI "SA0F5"
+
+#string STR_MIPICAM_LINK1_PPR_UNIT              #language x-AMI "SA0GI"
+
+#string STR_MIPICAM_LINK2_PPR_UNIT              #language x-AMI "SA0HS"
+
+#string STR_MIPICAM_LINK3_PPR_UNIT              #language x-AMI "SA0J3"
+
+#string STR_MIPICAM_LINK4_PPR_UNIT              #language x-AMI "SA0KD"
+
+#string STR_MIPICAM_LINK5_PPR_UNIT              #language x-AMI "SA0LN"
+
+#string STR_MIPICAM_FLASH_DRIVER                #language x-AMI "SA0G4"
+
+#string STR_MIPICAM_FLASH_DRIVER_00             #language en-US "Flash Driver Selection"
+#string STR_MIPICAM_FLASH_DRIVER_00             #language x-AMI "SA0G5"
+
+#string STR_MIPICAM_FLASH_DRIVER_01             #language en-US "Flash Driver Selection"
+#string STR_MIPICAM_FLASH_DRIVER_01             #language x-AMI "SA0HF"
+
+#string STR_MIPICAM_FLASH_DRIVER_02             #language en-US "Flash Driver Selection"
+#string STR_MIPICAM_FLASH_DRIVER_02             #language x-AMI "SA0IP"
+
+#string STR_MIPICAM_FLASH_DRIVER_03             #language en-US "Flash Driver Selection"
+#string STR_MIPICAM_FLASH_DRIVER_03             #language x-AMI "SA0K0"
+
+#string STR_MIPICAM_FLASH_DRIVER_04             #language en-US "Flash Driver Selection"
+#string STR_MIPICAM_FLASH_DRIVER_04             #language x-AMI "SA0LA"
+
+#string STR_MIPICAM_FLASH_DRIVER_05             #language en-US "Flash Driver Selection"
+#string STR_MIPICAM_FLASH_DRIVER_05             #language x-AMI "SA0MK"
+
+#string STR_MIPICAM_SDD_CRD                     #language x-AMI "SA0ON"
+
+#string STR_MIPICAM_SDD_CRD_00                  #language en-US "CRD Version"
+#string STR_MIPICAM_SDD_CRD_00                  #language x-AMI "SA0OO"
+
+#string STR_MIPICAM_SDD_CRD_01                  #language en-US "CRD Version"
+#string STR_MIPICAM_SDD_CRD_01                  #language x-AMI "SA0PW"
+
+#string STR_MIPICAM_SDD_CRD_02                  #language en-US "CRD Version"
+#string STR_MIPICAM_SDD_CRD_02                  #language x-AMI "SA0QW"
+
+#string STR_MIPICAM_SDD_CRD_03                  #language en-US "CRD Version"
+#string STR_MIPICAM_SDD_CRD_03                  #language x-AMI "SA0RV"
+
+#string STR_MIPICAM_LINK0_SDD_CRD               #language x-AMI "SA0EW"
+
+#string STR_MIPICAM_LINK1_SDD_CRD               #language x-AMI "SA0G9"
+
+#string STR_MIPICAM_LINK2_SDD_CRD               #language x-AMI "SA0HJ"
+
+#string STR_MIPICAM_LINK3_SDD_CRD               #language x-AMI "SA0IT"
+
+#string STR_MIPICAM_LINK4_SDD_CRD               #language x-AMI "SA0K4"
+
+#string STR_MIPICAM_LINK5_SDD_CRD               #language x-AMI "SA0LE"
+
+#string STR_MIPICAM_CL0_SDD_CRD                 #language x-AMI "SA0MM"
+
+#string STR_MIPICAM_CL1_SDD_CRD                 #language x-AMI "SA0NN"
+
+#string STR_MIPICAM_LINK0_SDD_LINK_USED         #language x-AMI "SA0F8"
+
+#string STR_MIPICAM_LINK1_SDD_LINK_USED         #language x-AMI "SA0GK"
+
+#string STR_MIPICAM_LINK2_SDD_LINK_USED         #language x-AMI "SA0HU"
+
+#string STR_MIPICAM_LINK3_SDD_LINK_USED         #language x-AMI "SA0J5"
+
+#string STR_MIPICAM_LINK4_SDD_LINK_USED         #language x-AMI "SA0KF"
+
+#string STR_MIPICAM_LINK5_SDD_LINK_USED         #language x-AMI "SA0LP"
+
+#string STR_MIPICAM_LINK0_SDD_LANE_USED         #language x-AMI "SA0F9"
+
+#string STR_MIPICAM_PORT_SPEED                  #language x-AMI "SA142"
+
+#string STR_MIPICAM_PORT_SPEED_00               #language en-US "PortSpeed"
+#string STR_MIPICAM_PORT_SPEED_00               #language x-AMI "SA143"
+
+#string STR_MIPICAM_LINK1_SDD_LANE_USED         #language x-AMI "SA0GL"
+
+#string STR_MIPICAM_PORT_SPEED_01               #language en-US "PortSpeed"
+#string STR_MIPICAM_PORT_SPEED_01               #language x-AMI "SA144"
+
+#string STR_MIPICAM_LINK2_SDD_LANE_USED         #language x-AMI "SA0HV"
+
+#string STR_MIPICAM_PORT_SPEED_02               #language en-US "PortSpeed"
+#string STR_MIPICAM_PORT_SPEED_02               #language x-AMI "SA145"
+
+#string STR_MIPICAM_LINK3_SDD_LANE_USED         #language x-AMI "SA0J6"
+
+#string STR_MIPICAM_PORT_SPEED_03               #language en-US "PortSpeed"
+#string STR_MIPICAM_PORT_SPEED_03               #language x-AMI "SA146"
+
+#string STR_MIPICAM_LINK4_SDD_LANE_USED         #language x-AMI "SA0KG"
+
+#string STR_MIPICAM_PORT_SPEED_04               #language en-US "PortSpeed"
+#string STR_MIPICAM_PORT_SPEED_04               #language x-AMI "SA147"
+
+#string STR_MIPICAM_LINK5_SDD_LANE_USED         #language x-AMI "SA0LQ"
+
+#string STR_MIPICAM_PORT_SPEED_05               #language en-US "PortSpeed"
+#string STR_MIPICAM_PORT_SPEED_05               #language x-AMI "SA148"
+
+#string STR_MIPICAM_LINK0_SDD_MCLK              #language x-AMI "SA0FA"
+
+#string STR_MIPICAM_LINK0_SDD_MCLK_00           #language en-US "MCLK"
+#string STR_MIPICAM_LINK0_SDD_MCLK_00           #language x-AMI "SA0FB"
+
+#string STR_MIPICAM_LINK0_SDD_MCLK_01           #language en-US "MCLK"
+#string STR_MIPICAM_LINK0_SDD_MCLK_01           #language x-AMI "SA0GM"
+
+#string STR_MIPICAM_LINK0_SDD_MCLK_02           #language en-US "MCLK"
+#string STR_MIPICAM_LINK0_SDD_MCLK_02           #language x-AMI "SA0HW"
+
+#string STR_MIPICAM_LINK0_SDD_MCLK_03           #language en-US "MCLK"
+#string STR_MIPICAM_LINK0_SDD_MCLK_03           #language x-AMI "SA0J7"
+
+#string STR_MIPICAM_LINK0_SDD_MCLK_04           #language en-US "MCLK"
+#string STR_MIPICAM_LINK0_SDD_MCLK_04           #language x-AMI "SA0KH"
+
+#string STR_MIPICAM_LINK0_SDD_MCLK_05           #language en-US "MCLK"
+#string STR_MIPICAM_LINK0_SDD_MCLK_05           #language x-AMI "SA0LR"
+
+#string STR_MIPICAM_LINK0_SDD_EEPROM_TYPE       #language x-AMI "SA0FC"
+
+#string STR_MIPICAM_LINK1_SDD_EEPROM_TYPE       #language x-AMI "SA0GN"
+
+#string STR_MIPICAM_LINK2_SDD_EEPROM_TYPE       #language x-AMI "SA0HX"
+
+#string STR_MIPICAM_LINK3_SDD_EEPROM_TYPE       #language x-AMI "SA0J8"
+
+#string STR_MIPICAM_LINK4_SDD_EEPROM_TYPE       #language x-AMI "SA0KI"
+
+#string STR_MIPICAM_LINK5_SDD_EEPROM_TYPE       #language x-AMI "SA0LS"
+
+#string STR_MIPICAM_LINK0_SDD_VCM_TYPE          #language x-AMI "SA0FD"
+
+#string STR_MIPICAM_LINK1_SDD_VCM_TYPE          #language x-AMI "SA0GO"
+
+#string STR_MIPICAM_LINK2_SDD_VCM_TYPE          #language x-AMI "SA0HY"
+
+#string STR_MIPICAM_LINK3_SDD_VCM_TYPE          #language x-AMI "SA0J9"
+
+#string STR_MIPICAM_LINK4_SDD_VCM_TYPE          #language x-AMI "SA0KJ"
+
+#string STR_MIPICAM_LINK5_SDD_VCM_TYPE          #language x-AMI "SA0LT"
+
+#string STR_MIPICAM_CUSTOM_HID                  #language x-AMI "SA0ET"
+
+#string STR_MIPICAM_CUSTOM_HID_00               #language en-US "Custom HID"
+#string STR_MIPICAM_CUSTOM_HID_00               #language x-AMI "SA0EU"
+
+#string STR_MIPICAM_CUSTOM_HID_01               #language en-US "Custom HID"
+#string STR_MIPICAM_CUSTOM_HID_01               #language x-AMI "SA0G7"
+
+#string STR_MIPICAM_CUSTOM_HID_02               #language en-US "Custom HID"
+#string STR_MIPICAM_CUSTOM_HID_02               #language x-AMI "SA0HH"
+
+#string STR_MIPICAM_CUSTOM_HID_03               #language en-US "Custom HID"
+#string STR_MIPICAM_CUSTOM_HID_03               #language x-AMI "SA0IR"
+
+#string STR_MIPICAM_CUSTOM_HID_04               #language en-US "Custom HID"
+#string STR_MIPICAM_CUSTOM_HID_04               #language x-AMI "SA0K2"
+
+#string STR_MIPICAM_CUSTOM_HID_05               #language en-US "Custom HID"
+#string STR_MIPICAM_CUSTOM_HID_05               #language x-AMI "SA0LC"
+
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS       #language x-AMI "SA0DW"
+
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_00    #language en-US "Control Logic options"
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_00    #language x-AMI "SA0DX"
+
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_01    #language en-US "Control Logic options"
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_01    #language x-AMI "SA0DZ"
+
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_02    #language en-US "Control Logic options"
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_02    #language x-AMI "SA0E1"
+
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_03    #language en-US "Control Logic options"
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_03    #language x-AMI "SA0E3"
+
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_04    #language en-US "Control Logic options"
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_04    #language x-AMI "SA0E5"
+
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_05    #language en-US "Control Logic options"
+#string STR_MIPICAM_CONTROL_LOGIC_OPTIONS_05    #language x-AMI "SA0E7"
+
+#string STR_MIPICAM_CONTROL_LOGIC0              #language x-AMI "SA0DV"
+
+#string STR_MIPICAM_CONTROL_LOGIC1              #language x-AMI "SA0DY"
+
+#string STR_MIPICAM_CONTROL_LOGIC2              #language x-AMI "SA0E0"
+
+#string STR_MIPICAM_CONTROL_LOGIC3              #language x-AMI "SA0E2"
+
+#string STR_MIPICAM_CONTROL_LOGIC4              #language x-AMI "SA0E4"
+
+#string STR_MIPICAM_CONTROL_LOGIC5              #language x-AMI "SA0E6"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE0      #language x-AMI "SA0FH"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE1      #language x-AMI "SA0FJ"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE2      #language x-AMI "SA0FL"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE3      #language x-AMI "SA0FN"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE4      #language x-AMI "SA0FP"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE5      #language x-AMI "SA0FR"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE6      #language x-AMI "SA0FT"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE7      #language x-AMI "SA0FV"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE8      #language x-AMI "SA0FX"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE9      #language x-AMI "SA0FZ"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE10     #language x-AMI "SA0G1"
+
+#string STR_MIPICAM_LINK0_I2C_DEVICE_TYPE11     #language x-AMI "SA0G3"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE0      #language x-AMI "SA0GS"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE1      #language x-AMI "SA0GU"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE2      #language x-AMI "SA0GW"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE3      #language x-AMI "SA0GY"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE4      #language x-AMI "SA0H0"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE5      #language x-AMI "SA0H2"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE6      #language x-AMI "SA0H4"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE7      #language x-AMI "SA0H6"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE8      #language x-AMI "SA0H8"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE9      #language x-AMI "SA0HA"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE10     #language x-AMI "SA0HC"
+
+#string STR_MIPICAM_LINK1_I2C_DEVICE_TYPE11     #language x-AMI "SA0HE"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE0      #language x-AMI "SA0I2"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE1      #language x-AMI "SA0I4"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE2      #language x-AMI "SA0I6"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE3      #language x-AMI "SA0I8"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE4      #language x-AMI "SA0IA"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE5      #language x-AMI "SA0IC"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE6      #language x-AMI "SA0IE"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE7      #language x-AMI "SA0IG"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE8      #language x-AMI "SA0II"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE9      #language x-AMI "SA0IK"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE10     #language x-AMI "SA0IM"
+
+#string STR_MIPICAM_LINK2_I2C_DEVICE_TYPE11     #language x-AMI "SA0IO"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE0      #language x-AMI "SA0JD"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE1      #language x-AMI "SA0JF"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE2      #language x-AMI "SA0JH"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE3      #language x-AMI "SA0JJ"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE4      #language x-AMI "SA0JL"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE5      #language x-AMI "SA0JN"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE6      #language x-AMI "SA0JP"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE7      #language x-AMI "SA0JR"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE8      #language x-AMI "SA0JT"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE9      #language x-AMI "SA0JV"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE10     #language x-AMI "SA0JX"
+
+#string STR_MIPICAM_LINK3_I2C_DEVICE_TYPE11     #language x-AMI "SA0JZ"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE0      #language x-AMI "SA0KN"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE1      #language x-AMI "SA0KP"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE2      #language x-AMI "SA0KR"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE3      #language x-AMI "SA0KT"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE4      #language x-AMI "SA0KV"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE5      #language x-AMI "SA0KX"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE6      #language x-AMI "SA0KZ"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE7      #language x-AMI "SA0L1"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE8      #language x-AMI "SA0L3"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE9      #language x-AMI "SA0L5"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE10     #language x-AMI "SA0L7"
+
+#string STR_MIPICAM_LINK4_I2C_DEVICE_TYPE11     #language x-AMI "SA0L9"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE0      #language x-AMI "SA0LX"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE1      #language x-AMI "SA0LZ"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE2      #language x-AMI "SA0M1"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE3      #language x-AMI "SA0M3"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE4      #language x-AMI "SA0M5"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE5      #language x-AMI "SA0M7"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE6      #language x-AMI "SA0M9"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE7      #language x-AMI "SA0MB"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE8      #language x-AMI "SA0MD"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE9      #language x-AMI "SA0MF"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE10     #language x-AMI "SA0MH"
+
+#string STR_MIPICAM_LINK5_I2C_DEVICE_TYPE11     #language x-AMI "SA0MJ"
+
+#string STR_MIPICAM_LINK0_GPIO_CONTROL          #language x-AMI "SA0EX"
+
+#string STR_MIPICAM_LINK1_GPIO_CONTROL          #language x-AMI "SA0GA"
+
+#string STR_MIPICAM_LINK2_GPIO_CONTROL          #language x-AMI "SA0HK"
+
+#string STR_MIPICAM_LINK3_GPIO_CONTROL          #language x-AMI "SA0IU"
+
+#string STR_MIPICAM_LINK4_GPIO_CONTROL          #language x-AMI "SA0K5"
+
+#string STR_MIPICAM_LINK5_GPIO_CONTROL          #language x-AMI "SA0LF"
+
+#string STR_MIPICAM_CONTROL_LOGIC_TYPE          #language x-AMI "SA0OL"
+
+#string STR_MIPICAM_CONTROL_LOGIC_TYPE_00       #language en-US "Control Logic Type"
+#string STR_MIPICAM_CONTROL_LOGIC_TYPE_00       #language x-AMI "SA0OM"
+
+#string STR_MIPICAM_CONTROL_LOGIC_TYPE_01       #language en-US "Control Logic Type"
+#string STR_MIPICAM_CONTROL_LOGIC_TYPE_01       #language x-AMI "SA0PV"
+
+#string STR_MIPICAM_CONTROL_LOGIC_TYPE_02       #language en-US "Control Logic Type"
+#string STR_MIPICAM_CONTROL_LOGIC_TYPE_02       #language x-AMI "SA0QV"
+
+#string STR_MIPICAM_CONTROL_LOGIC_TYPE_03       #language en-US "Control Logic Type"
+#string STR_MIPICAM_CONTROL_LOGIC_TYPE_03       #language x-AMI "SA0RU"
+
+#string STR_MIPICAM_CONTROL_LOGIC0_TYPE         #language x-AMI "SA0ML"
+
+#string STR_MIPICAM_CONTROL_LOGIC1_TYPE         #language x-AMI "SA0NM"
+
+#string STR_MIPICAM_PCH_CLOCK_SOURCE            #language x-AMI "SA0MP"
+
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_00         #language en-US "PCH Clock Source"
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_00         #language x-AMI "SA0MQ"
+
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_01         #language en-US "PCH Clock Source"
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_01         #language x-AMI "SA0NP"
+
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_02         #language en-US "PCH Clock Source"
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_02         #language x-AMI "SA0OQ"
+
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_03         #language en-US "PCH Clock Source"
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_03         #language x-AMI "SA0PY"
+
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_04         #language en-US "PCH Clock Source"
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_04         #language x-AMI "SA0QY"
+
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_05         #language en-US "PCH Clock Source"
+#string STR_MIPICAM_PCH_CLOCK_SOURCE_05         #language x-AMI "SA0RX"
+
+#string STR_MIPICAM_FLASH_OPTIONS                 #language x-AMI "SA0EB"
+
+#string STR_MIPICAM_FLASH_OPTIONS_00              #language en-US "Flash Options"
+#string STR_MIPICAM_FLASH_OPTIONS_00              #language x-AMI "SA0EC"
+
+#string STR_MIPICAM_FLASH_OPTIONS_01              #language en-US "Flash Options"
+#string STR_MIPICAM_FLASH_OPTIONS_01              #language x-AMI "SA0EF"
+
+#string STR_MIPICAM_FLASH_OPTIONS_02              #language en-US "Flash Options"
+#string STR_MIPICAM_FLASH_OPTIONS_02              #language x-AMI "SA0EI"
+
+#string STR_MIPICAM_FLASH_OPTIONS_03              #language en-US "Flash Options"
+#string STR_MIPICAM_FLASH_OPTIONS_03              #language x-AMI "SA0EL"
+
+#string STR_MIPICAM_FLASH_OPTIONS_04              #language en-US "Flash Options"
+#string STR_MIPICAM_FLASH_OPTIONS_04              #language x-AMI "SA0EO"
+
+#string STR_MIPICAM_FLASH_OPTIONS_05              #language en-US "Flash Options"
+#string STR_MIPICAM_FLASH_OPTIONS_05              #language x-AMI "SA0ER"
+
+#string STR_MIPICAM_FLASH_MODEL                   #language x-AMI "SA0ST"
+
+#string STR_MIPICAM_FLASH_MODEL_00                #language en-US "Flash Model"
+#string STR_MIPICAM_FLASH_MODEL_00                #language x-AMI "SA0SU"
+
+#string STR_MIPICAM_FLASH_MODEL_01                #language en-US "Flash Model"
+#string STR_MIPICAM_FLASH_MODEL_01                #language x-AMI "SA0T7"
+
+#string STR_MIPICAM_FLASH_MODEL_02                #language en-US "Flash Model"
+#string STR_MIPICAM_FLASH_MODEL_02                #language x-AMI "SA0TH"
+
+#string STR_MIPICAM_FLASH_MODEL_03                #language en-US "Flash Model"
+#string STR_MIPICAM_FLASH_MODEL_03                #language x-AMI "SA0TR"
+
+#string STR_MIPICAM_FLASH_MODEL_04                #language en-US "Flash Model"
+#string STR_MIPICAM_FLASH_MODEL_04                #language x-AMI "SA0U1"
+
+#string STR_MIPICAM_FLASH_MODEL_05                #language en-US "Flash Model"
+#string STR_MIPICAM_FLASH_MODEL_05                #language x-AMI "SA0UB"
+
+#string STR_MIPICAM_FLASH_MODE                   #language x-AMI "SA0SV"
+
+#string STR_MIPICAM_FLASH_MODE_00                #language en-US "Flash Mode"
+#string STR_MIPICAM_FLASH_MODE_00                #language x-AMI "SA0SW"
+
+#string STR_MIPICAM_FLASH_MODE_01                #language en-US "Flash Mode"
+#string STR_MIPICAM_FLASH_MODE_01                #language x-AMI "SA0T8"
+
+#string STR_MIPICAM_FLASH_MODE_02                #language en-US "Flash Mode"
+#string STR_MIPICAM_FLASH_MODE_02                #language x-AMI "SA0TI"
+
+#string STR_MIPICAM_FLASH_MODE_03                #language en-US "Flash Mode"
+#string STR_MIPICAM_FLASH_MODE_03                #language x-AMI "SA0TS"
+
+#string STR_MIPICAM_FLASH_MODE_04                #language en-US "Flash Mode"
+#string STR_MIPICAM_FLASH_MODE_04                #language x-AMI "SA0U2"
+
+#string STR_MIPICAM_FLASH_MODE_05                #language en-US "Flash Mode"
+#string STR_MIPICAM_FLASH_MODE_05                #language x-AMI "SA0UC"
+
+#string STR_MIPICAM_FLASH_OPERATING_MODE          #language x-AMI "SA0T5"
+
+#string STR_MIPICAM_FLASH_OPERATING_MODE_00       #language en-US "Flash Driver Operating Mode"
+#string STR_MIPICAM_FLASH_OPERATING_MODE_00       #language x-AMI "SA0T6"
+
+#string STR_MIPICAM_FLASH_OPERATING_MODE_01       #language en-US "Flash Driver Operating Mode"
+#string STR_MIPICAM_FLASH_OPERATING_MODE_01       #language x-AMI "SA0TG"
+
+#string STR_MIPICAM_FLASH_OPERATING_MODE_02       #language en-US "Flash Driver Operating Mode"
+#string STR_MIPICAM_FLASH_OPERATING_MODE_02       #language x-AMI "SA0TQ"
+
+#string STR_MIPICAM_FLASH_OPERATING_MODE_03       #language en-US "Flash Driver Operating Mode"
+#string STR_MIPICAM_FLASH_OPERATING_MODE_03       #language x-AMI "SA0U0"
+
+#string STR_MIPICAM_FLASH_OPERATING_MODE_04       #language en-US "Flash Driver Operating Mode"
+#string STR_MIPICAM_FLASH_OPERATING_MODE_04       #language x-AMI "SA0UA"
+
+#string STR_MIPICAM_FLASH_OPERATING_MODE_05       #language en-US "Flash Driver Operating Mode"
+#string STR_MIPICAM_FLASH_OPERATING_MODE_05       #language x-AMI "SA0UK"
+
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER   #language x-AMI "SA0T0"
+
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_00   #language en-US "  Group Pad Number"
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_00   #language x-AMI "SA0T1"
+
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_01   #language en-US "  Group Pad Number"
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_01   #language x-AMI "SA0TC"
+
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_02   #language en-US "  Group Pad Number"
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_02   #language x-AMI "SA0TM"
+
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_03   #language en-US "  Group Pad Number"
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_03   #language x-AMI "SA0TW"
+
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_04   #language en-US "  Group Pad Number"
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_04   #language x-AMI "SA0U6"
+
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_05   #language en-US "  Group Pad Number"
+#string STR_MIPICAM_FLASH_GPIO_GROUP_PAD_NUMBER_05   #language x-AMI "SA0UG"
+
+#string STR_SA_CRID_ENABLE_PROMPT               #language x-AMI "SA046"
+
+#string STR_SA_WRC_FEATURE_PROMPT                #language x-AMI "SA047"
+
+#string STR_MMIO_ABOVE_4G_PROMPT                #language x-AMI "SA048"
+
+#string STR_X2APIC_OPT_OUT_PROMPT               #language x-AMI "SA03X"
+
+#string STR_DMA_CONTROL_GUARANTEE_PROMPT        #language x-AMI "SA03Y"
+
+#string STR_VTD_IGD_PROMPT                      #language x-AMI "SA03Z"
+
+#string STR_VTD_IPU_PROMPT                      #language x-AMI "SA040"
+
+#string STR_VTD_IOP_PROMPT                      #language x-AMI "SA041"
+
+#string STR_VTD_ITBT_PROMPT                     #language x-AMI "SA042"
+
+#string STR_DMI_MAX_SPEED_PROMPT                #language x-AMI "SA05O"
+
+#string STR_AUTO_NSG_PROMPT                     #language x-AMI "SA03U"
+
+#string STR_NUM_STOP_GRANT_PROMPT               #language x-AMI "SA03V"
+
+#string STR_PEG0_ENABLE_PROMPT                  #language x-AMI "SA06V"
+
+#string STR_PEG1_ENABLE_PROMPT                  #language x-AMI "SA074"
+
+#string STR_PEG2_ENABLE_PROMPT                  #language x-AMI "SA07D"
+
+#string STR_PEG3_ENABLE_PROMPT                  #language x-AMI "SA07N"
+
+#string STR_CPU_PCIE_HW_EQ_OVERRIDE_PROMPT      #language x-AMI "SA0XC"
+
+#string STR_CPU_PCIE_HW_EQ_GEN3_COEFF0_CM_PROMPT     #language x-AMI "SA13B"
+
+#string STR_CPU_PCIE_HW_EQ_GEN3_COEFF1_CM_PROMPT     #language x-AMI "SA13D"
+
+#string STR_CPU_PCIE_HW_EQ_GEN3_COEFF2_CM_PROMPT     #language x-AMI "SA13F"
+
+#string STR_CPU_PCIE_HW_EQ_GEN3_COEFF3_CM_PROMPT     #language x-AMI "SA13H"
+
+#string STR_CPU_PCIE_HW_EQ_GEN3_COEFF4_CM_PROMPT     #language x-AMI "SA13J"
+
+#string STR_CPU_PCIE_HW_EQ_GEN3_COEFF0_CP_PROMPT     #language x-AMI "SA13C"
+
+#string STR_CPU_PCIE_HW_EQ_GEN3_COEFF1_CP_PROMPT     #language x-AMI "SA13E"
+
+#string STR_CPU_PCIE_HW_EQ_GEN3_COEFF2_CP_PROMPT     #language x-AMI "SA13G"
+
+#string STR_CPU_PCIE_HW_EQ_GEN3_COEFF3_CP_PROMPT     #language x-AMI "SA13I"
+
+#string STR_CPU_PCIE_HW_EQ_GEN3_COEFF4_CP_PROMPT     #language x-AMI "SA13K"
+
+#string STR_CPU_PCIE_HW_EQ_GEN4_COEFF0_CM_PROMPT     #language x-AMI "SA13L"
+
+#string STR_CPU_PCIE_HW_EQ_GEN4_COEFF1_CM_PROMPT     #language x-AMI "SA13N"
+
+#string STR_CPU_PCIE_HW_EQ_GEN4_COEFF2_CM_PROMPT     #language x-AMI "SA13P"
+
+#string STR_CPU_PCIE_HW_EQ_GEN4_COEFF3_CM_PROMPT     #language x-AMI "SA13R"
+
+#string STR_CPU_PCIE_HW_EQ_GEN4_COEFF4_CM_PROMPT     #language x-AMI "SA13T"
+
+#string STR_CPU_PCIE_HW_EQ_GEN4_COEFF0_CP_PROMPT     #language x-AMI "SA13M"
+
+#string STR_CPU_PCIE_HW_EQ_GEN4_COEFF1_CP_PROMPT     #language x-AMI "SA13O"
+
+#string STR_CPU_PCIE_HW_EQ_GEN4_COEFF2_CP_PROMPT     #language x-AMI "SA13Q"
+
+#string STR_CPU_PCIE_HW_EQ_GEN4_COEFF3_CP_PROMPT     #language x-AMI "SA13S"
+
+#string STR_CPU_PCIE_HW_EQ_GEN4_COEFF4_CP_PROMPT     #language x-AMI "SA13U"
+
+#string STR_DMI_DE_EMPHASIS_PROMPT              #language x-AMI "SA062"
+
+#string STR_DMI_GEN3_ASPM_PROMPT                #language x-AMI "SA13W"
+
+#string STR_DMI_GEN3_ASPM_PROMPT_00             #language en-US "DMI Gen3 ASPM"
+#string STR_DMI_GEN3_ASPM_PROMPT_00             #language x-AMI "SA13X"
+
+#string STR_DMI_GEN3_ASPM_PROMPT_01             #language en-US "DMI Gen3 ASPM"
+#string STR_DMI_GEN3_ASPM_PROMPT_01             #language x-AMI "SA13Y"
+
+#string STR_DMI_GEN3_ASPM_CTRL_PROMPT           #language x-AMI "SA13Z"
+
+#string STR_DMI_GEN3_L1_EXIT_LATENCY_PROMPT     #language x-AMI "SA140"
+
+#string STR_PEG0_MAX_PAYLOAD_PROMPT             #language x-AMI "SA07W"
+
+#string STR_PEG1_MAX_PAYLOAD_PROMPT             #language x-AMI "SA07X"
+
+#string STR_PEG2_MAX_PAYLOAD_PROMPT             #language x-AMI "SA07Y"
+
+#string STR_PEG3_MAX_PAYLOAD_PROMPT             #language x-AMI "SA07Z"
+
+#string STR_DMI_GEN3_EQ_PROMPT                  #language x-AMI "SA05U"
+
+#string STR_PEG_GEN3_EQ_PROMPT                  #language x-AMI "SA082"
+
+#string STR_PEG_GEN4_EQ_PROMPT                  #language x-AMI "SA086"
+
+#string STR_DMI_GEN3_EQ_PHASE3_METHOD_PROMPT    #language x-AMI "SA05S"
+
+#string STR_DMI_GEN3_EQ_PHASE2_PROMPT           #language x-AMI "SA05P"
+
+#string STR_EQ_PH2_PH3_INCONSISTENT_PROMPT      #language x-AMI "SA05Q"
+
+#string STR_EQ_PH2_PH3_INCONSISTENT_PROMPT_00   #language en-US "Phase 3 Eq must be Software or Static if Phase 2 is diabled"
+#string STR_EQ_PH2_PH3_INCONSISTENT_PROMPT_00   #language x-AMI "SA05R"
+
+#string STR_EQ_PH2_PH3_INCONSISTENT_PROMPT_01   #language en-US "Phase 3 Eq must be Software or Static if Phase 2 is diabled"
+#string STR_EQ_PH2_PH3_INCONSISTENT_PROMPT_01   #language x-AMI "SA05T"
+
+#string STR_GEN3_RX_CTLE_CONTROL_PROMPT         #language x-AMI "SA061"
+
+#string STR_DMI_GEN3_RX_CTLE_BUNDLE0_PROMPT     #language x-AMI "SA06R"
+
+#string STR_DMI_GEN3_RX_CTLE_BUNDLE1_PROMPT     #language x-AMI "SA06S"
+
+#string STR_DMI_GEN3_RX_CTLE_BUNDLE2_PROMPT     #language x-AMI "SA06T"
+
+#string STR_DMI_GEN3_RX_CTLE_BUNDLE3_PROMPT     #language x-AMI "SA06U"
+
+#string STR_PEG0_LTR_PROMPT                     #language x-AMI "SA06Z"
+
+#string STR_PEG1_LTR_PROMPT                     #language x-AMI "SA078"
+
+#string STR_PEG2_LTR_PROMPT                     #language x-AMI "SA07H"
+
+#string STR_PEG3_LTR_PROMPT                     #language x-AMI "SA07R"
+
+#string STR_PEG0_OBFF_PROMPT                    #language x-AMI "SA06Y"
+
+#string STR_PEG1_OBFF_PROMPT                    #language x-AMI "SA077"
+
+#string STR_PEG2_OBFF_PROMPT                    #language x-AMI "SA07G"
+
+#string STR_PEG3_OBFF_PROMPT                    #language x-AMI "SA07Q"
+
+#string STR_GEN3_ROOT_PORT_PRESET_PROMPT        #language x-AMI "SA05V"
+
+#string STR_GEN3_ROOT_PORT_PRESET_PROMPT_00     #language en-US " Gen3 Root Port Preset value for each Lane"
+#string STR_GEN3_ROOT_PORT_PRESET_PROMPT_00     #language x-AMI "SA05W"
+
+#string STR_GEN3_ROOT_PORT_PRESET_PROMPT_01     #language en-US " Gen3 Root Port Preset value for each Lane"
+#string STR_GEN3_ROOT_PORT_PRESET_PROMPT_01     #language x-AMI "SA083"
+
+#string STR_GEN3_END_POINT_PRESET_PROMPT        #language x-AMI "SA05X"
+
+#string STR_GEN3_END_POINT_PRESET_PROMPT_00     #language en-US " Gen3 Endpoint Preset value for each Lane"
+#string STR_GEN3_END_POINT_PRESET_PROMPT_00     #language x-AMI "SA05Y"
+
+#string STR_GEN3_END_POINT_PRESET_PROMPT_01     #language en-US " Gen3 Endpoint Preset value for each Lane"
+#string STR_GEN3_END_POINT_PRESET_PROMPT_01     #language x-AMI "SA084"
+
+#string STR_GEN3_END_POINT_HINT_PROMPT          #language x-AMI "SA05Z"
+
+#string STR_GEN3_END_POINT_HINT_PROMPT_00       #language en-US " Gen3 Endpoint Hint value for each Lane"
+#string STR_GEN3_END_POINT_HINT_PROMPT_00       #language x-AMI "SA060"
+
+#string STR_GEN3_END_POINT_HINT_PROMPT_01       #language en-US " Gen3 Endpoint Hint value for each Lane"
+#string STR_GEN3_END_POINT_HINT_PROMPT_01       #language x-AMI "SA085"
+
+#string STR_DMI_GEN3_ROOT_PORT_PRESET_LANE0_PROMPT  #language x-AMI "SA063"
+
+#string STR_PEG_GEN3_ROOT_PORT_PRESET_LANE0_PROMPT  #language x-AMI "SA08A"
+
+#string STR_DMI_GEN3_ROOT_PORT_PRESET_LANE1_PROMPT  #language x-AMI "SA064"
+
+#string STR_PEG_GEN3_ROOT_PORT_PRESET_LANE1_PROMPT  #language x-AMI "SA08B"
+
+#string STR_DMI_GEN3_ROOT_PORT_PRESET_LANE2_PROMPT  #language x-AMI "SA065"
+
+#string STR_PEG_GEN3_ROOT_PORT_PRESET_LANE2_PROMPT  #language x-AMI "SA08C"
+
+#string STR_DMI_GEN3_ROOT_PORT_PRESET_LANE3_PROMPT  #language x-AMI "SA066"
+
+#string STR_PEG_GEN3_ROOT_PORT_PRESET_LANE3_PROMPT  #language x-AMI "SA08D"
+
+#string STR_DMI_GEN3_ROOT_PORT_PRESET_LANE4_PROMPT  #language x-AMI "SA067"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE4_PROMPT  #language x-AMI "SA08E"
+
+#string STR_DMI_GEN3_ROOT_PORT_PRESET_LANE5_PROMPT  #language x-AMI "SA068"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE5_PROMPT  #language x-AMI "SA08F"
+
+#string STR_DMI_GEN3_ROOT_PORT_PRESET_LANE6_PROMPT  #language x-AMI "SA069"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE6_PROMPT  #language x-AMI "SA08G"
+
+#string STR_DMI_GEN3_ROOT_PORT_PRESET_LANE7_PROMPT  #language x-AMI "SA06A"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE7_PROMPT  #language x-AMI "SA08H"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE8_PROMPT  #language x-AMI "SA08I"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE9_PROMPT  #language x-AMI "SA08J"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE10_PROMPT #language x-AMI "SA08K"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE11_PROMPT #language x-AMI "SA08L"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE12_PROMPT #language x-AMI "SA08M"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE13_PROMPT #language x-AMI "SA08N"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE14_PROMPT #language x-AMI "SA08O"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE15_PROMPT #language x-AMI "SA08P"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE16_PROMPT #language x-AMI "SA08Q"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE17_PROMPT #language x-AMI "SA08R"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE18_PROMPT #language x-AMI "SA08S"
+
+#string STR_GEN3_ROOT_PORT_PRESET_LANE19_PROMPT #language x-AMI "SA08T"
+
+#string STR_DMI_GEN3_END_POINT_PRESET_LANE0_PROMPT  #language x-AMI "SA06B"
+
+#string STR_PEG_GEN3_END_POINT_PRESET_LANE0_PROMPT  #language x-AMI "SA08U"
+
+#string STR_DMI_GEN3_END_POINT_PRESET_LANE1_PROMPT  #language x-AMI "SA06C"
+
+#string STR_PEG_GEN3_END_POINT_PRESET_LANE1_PROMPT  #language x-AMI "SA08V"
+
+#string STR_DMI_GEN3_END_POINT_PRESET_LANE2_PROMPT  #language x-AMI "SA06D"
+
+#string STR_PEG_GEN3_END_POINT_PRESET_LANE2_PROMPT  #language x-AMI "SA08W"
+
+#string STR_DMI_GEN3_END_POINT_PRESET_LANE3_PROMPT  #language x-AMI "SA06E"
+
+#string STR_PEG_GEN3_END_POINT_PRESET_LANE3_PROMPT  #language x-AMI "SA08X"
+
+#string STR_DMI_GEN3_END_POINT_PRESET_LANE4_PROMPT  #language x-AMI "SA06F"
+
+#string STR_GEN3_END_POINT_PRESET_LANE4_PROMPT  #language x-AMI "SA08Y"
+
+#string STR_DMI_GEN3_END_POINT_PRESET_LANE5_PROMPT  #language x-AMI "SA06G"
+
+#string STR_GEN3_END_POINT_PRESET_LANE5_PROMPT  #language x-AMI "SA08Z"
+
+#string STR_DMI_GEN3_END_POINT_PRESET_LANE6_PROMPT  #language x-AMI "SA06H"
+
+#string STR_GEN3_END_POINT_PRESET_LANE6_PROMPT  #language x-AMI "SA090"
+
+#string STR_DMI_GEN3_END_POINT_PRESET_LANE7_PROMPT  #language x-AMI "SA06I"
+
+#string STR_GEN3_END_POINT_PRESET_LANE7_PROMPT  #language x-AMI "SA091"
+
+#string STR_GEN3_END_POINT_PRESET_LANE8_PROMPT  #language x-AMI "SA092"
+
+#string STR_GEN3_END_POINT_PRESET_LANE9_PROMPT  #language x-AMI "SA093"
+
+#string STR_GEN3_END_POINT_PRESET_LANE10_PROMPT #language x-AMI "SA094"
+
+#string STR_GEN3_END_POINT_PRESET_LANE11_PROMPT #language x-AMI "SA095"
+
+#string STR_GEN3_END_POINT_PRESET_LANE12_PROMPT #language x-AMI "SA096"
+
+#string STR_GEN3_END_POINT_PRESET_LANE13_PROMPT #language x-AMI "SA097"
+
+#string STR_GEN3_END_POINT_PRESET_LANE14_PROMPT #language x-AMI "SA098"
+
+#string STR_GEN3_END_POINT_PRESET_LANE15_PROMPT #language x-AMI "SA099"
+
+#string STR_GEN3_END_POINT_PRESET_LANE16_PROMPT #language x-AMI "SA09A"
+
+#string STR_GEN3_END_POINT_PRESET_LANE17_PROMPT #language x-AMI "SA09B"
+
+#string STR_GEN3_END_POINT_PRESET_LANE18_PROMPT #language x-AMI "SA09C"
+
+#string STR_GEN3_END_POINT_PRESET_LANE19_PROMPT #language x-AMI "SA09D"
+
+#string STR_DMI_GEN3_END_POINT_HINT_LANE0_PROMPT    #language x-AMI "SA06J"
+
+#string STR_PEG_GEN3_END_POINT_HINT_LANE0_PROMPT    #language x-AMI "SA09E"
+
+#string STR_DMI_GEN3_END_POINT_HINT_LANE1_PROMPT    #language x-AMI "SA06K"
+
+#string STR_PEG_GEN3_END_POINT_HINT_LANE1_PROMPT    #language x-AMI "SA09F"
+
+#string STR_DMI_GEN3_END_POINT_HINT_LANE2_PROMPT    #language x-AMI "SA06L"
+
+#string STR_PEG_GEN3_END_POINT_HINT_LANE2_PROMPT    #language x-AMI "SA09G"
+
+#string STR_DMI_GEN3_END_POINT_HINT_LANE3_PROMPT    #language x-AMI "SA06M"
+
+#string STR_PEG_GEN3_END_POINT_HINT_LANE3_PROMPT    #language x-AMI "SA09H"
+
+#string STR_DMI_GEN3_END_POINT_HINT_LANE4_PROMPT    #language x-AMI "SA06N"
+
+#string STR_GEN3_END_POINT_HINT_LANE4_PROMPT    #language x-AMI "SA09I"
+
+#string STR_DMI_GEN3_END_POINT_HINT_LANE5_PROMPT    #language x-AMI "SA06O"
+
+#string STR_GEN3_END_POINT_HINT_LANE5_PROMPT    #language x-AMI "SA09J"
+
+#string STR_DMI_GEN3_END_POINT_HINT_LANE6_PROMPT    #language x-AMI "SA06P"
+
+#string STR_GEN3_END_POINT_HINT_LANE6_PROMPT    #language x-AMI "SA09K"
+
+#string STR_DMI_GEN3_END_POINT_HINT_LANE7_PROMPT    #language x-AMI "SA06Q"
+
+#string STR_GEN3_END_POINT_HINT_LANE7_PROMPT    #language x-AMI "SA09L"
+
+#string STR_GEN3_END_POINT_HINT_LANE8_PROMPT    #language x-AMI "SA09M"
+
+#string STR_GEN3_END_POINT_HINT_LANE9_PROMPT    #language x-AMI "SA09N"
+
+#string STR_GEN3_END_POINT_HINT_LANE10_PROMPT   #language x-AMI "SA09O"
+
+#string STR_GEN3_END_POINT_HINT_LANE11_PROMPT   #language x-AMI "SA09P"
+
+#string STR_GEN3_END_POINT_HINT_LANE12_PROMPT   #language x-AMI "SA09Q"
+
+#string STR_GEN3_END_POINT_HINT_LANE13_PROMPT   #language x-AMI "SA09R"
+
+#string STR_GEN3_END_POINT_HINT_LANE14_PROMPT   #language x-AMI "SA09S"
+
+#string STR_GEN3_END_POINT_HINT_LANE15_PROMPT   #language x-AMI "SA09T"
+
+#string STR_GEN3_END_POINT_HINT_LANE16_PROMPT   #language x-AMI "SA09U"
+
+#string STR_GEN3_END_POINT_HINT_LANE17_PROMPT   #language x-AMI "SA09V"
+
+#string STR_GEN3_END_POINT_HINT_LANE18_PROMPT   #language x-AMI "SA09W"
+
+#string STR_GEN3_END_POINT_HINT_LANE19_PROMPT   #language x-AMI "SA09X"
+
+#string STR_GEN4_ROOT_PORT_PRESET_PROMPT        #language x-AMI "SA087"
+
+#string STR_GEN4_END_POINT_PRESET_PROMPT        #language x-AMI "SA088"
+
+#string STR_GEN4_END_POINT_HINT_PROMPT          #language x-AMI "SA089"
+
+#string STR_PEG_GEN4_ROOT_PORT_PRESET_LANE0_PROMPT  #language x-AMI "SA09Y"
+
+#string STR_PEG_GEN4_ROOT_PORT_PRESET_LANE1_PROMPT  #language x-AMI "SA09Z"
+
+#string STR_PEG_GEN4_ROOT_PORT_PRESET_LANE2_PROMPT  #language x-AMI "SA0A0"
+
+#string STR_PEG_GEN4_ROOT_PORT_PRESET_LANE3_PROMPT  #language x-AMI "SA0A1"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE4_PROMPT  #language x-AMI "SA0A2"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE5_PROMPT  #language x-AMI "SA0A3"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE6_PROMPT  #language x-AMI "SA0A4"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE7_PROMPT  #language x-AMI "SA0A5"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE8_PROMPT  #language x-AMI "SA0A6"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE9_PROMPT  #language x-AMI "SA0A7"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE10_PROMPT #language x-AMI "SA0A8"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE11_PROMPT #language x-AMI "SA0A9"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE12_PROMPT #language x-AMI "SA0AA"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE13_PROMPT #language x-AMI "SA0AB"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE14_PROMPT #language x-AMI "SA0AC"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE15_PROMPT #language x-AMI "SA0AD"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE16_PROMPT #language x-AMI "SA0AE"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE17_PROMPT #language x-AMI "SA0AF"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE18_PROMPT #language x-AMI "SA0AG"
+
+#string STR_GEN4_ROOT_PORT_PRESET_LANE19_PROMPT #language x-AMI "SA0AH"
+
+#string STR_PEG_GEN4_END_POINT_PRESET_LANE0_PROMPT  #language x-AMI "SA0AI"
+
+#string STR_PEG_GEN4_END_POINT_PRESET_LANE1_PROMPT  #language x-AMI "SA0AJ"
+
+#string STR_PEG_GEN4_END_POINT_PRESET_LANE2_PROMPT  #language x-AMI "SA0AK"
+
+#string STR_PEG_GEN4_END_POINT_PRESET_LANE3_PROMPT  #language x-AMI "SA0AL"
+
+#string STR_GEN4_END_POINT_PRESET_LANE4_PROMPT  #language x-AMI "SA0AM"
+
+#string STR_GEN4_END_POINT_PRESET_LANE5_PROMPT  #language x-AMI "SA0AN"
+
+#string STR_GEN4_END_POINT_PRESET_LANE6_PROMPT  #language x-AMI "SA0AO"
+
+#string STR_GEN4_END_POINT_PRESET_LANE7_PROMPT  #language x-AMI "SA0AP"
+
+#string STR_GEN4_END_POINT_PRESET_LANE8_PROMPT  #language x-AMI "SA0AQ"
+
+#string STR_GEN4_END_POINT_PRESET_LANE9_PROMPT  #language x-AMI "SA0AR"
+
+#string STR_GEN4_END_POINT_PRESET_LANE10_PROMPT #language x-AMI "SA0AS"
+
+#string STR_GEN4_END_POINT_PRESET_LANE11_PROMPT #language x-AMI "SA0AT"
+
+#string STR_GEN4_END_POINT_PRESET_LANE12_PROMPT #language x-AMI "SA0AU"
+
+#string STR_GEN4_END_POINT_PRESET_LANE13_PROMPT #language x-AMI "SA0AV"
+
+#string STR_GEN4_END_POINT_PRESET_LANE14_PROMPT #language x-AMI "SA0AW"
+
+#string STR_GEN4_END_POINT_PRESET_LANE15_PROMPT #language x-AMI "SA0AX"
+
+#string STR_GEN4_END_POINT_PRESET_LANE16_PROMPT #language x-AMI "SA0AY"
+
+#string STR_GEN4_END_POINT_PRESET_LANE17_PROMPT #language x-AMI "SA0AZ"
+
+#string STR_GEN4_END_POINT_PRESET_LANE18_PROMPT #language x-AMI "SA0B0"
+
+#string STR_GEN4_END_POINT_PRESET_LANE19_PROMPT #language x-AMI "SA0B1"
+
+#string STR_PEG_GEN4_END_POINT_HINT_LANE0_PROMPT    #language x-AMI "SA0B2"
+
+#string STR_PEG_GEN4_END_POINT_HINT_LANE1_PROMPT    #language x-AMI "SA0B3"
+
+#string STR_PEG_GEN4_END_POINT_HINT_LANE2_PROMPT    #language x-AMI "SA0B4"
+
+#string STR_PEG_GEN4_END_POINT_HINT_LANE3_PROMPT    #language x-AMI "SA0B5"
+
+#string STR_GEN4_END_POINT_HINT_LANE4_PROMPT    #language x-AMI "SA0B6"
+
+#string STR_GEN4_END_POINT_HINT_LANE5_PROMPT    #language x-AMI "SA0B7"
+
+#string STR_GEN4_END_POINT_HINT_LANE6_PROMPT    #language x-AMI "SA0B8"
+
+#string STR_GEN4_END_POINT_HINT_LANE7_PROMPT    #language x-AMI "SA0B9"
+
+#string STR_GEN4_END_POINT_HINT_LANE8_PROMPT    #language x-AMI "SA0BA"
+
+#string STR_GEN4_END_POINT_HINT_LANE9_PROMPT    #language x-AMI "SA0BB"
+
+#string STR_GEN4_END_POINT_HINT_LANE10_PROMPT   #language x-AMI "SA0BC"
+
+#string STR_GEN4_END_POINT_HINT_LANE11_PROMPT   #language x-AMI "SA0BD"
+
+#string STR_GEN4_END_POINT_HINT_LANE12_PROMPT   #language x-AMI "SA0BE"
+
+#string STR_GEN4_END_POINT_HINT_LANE13_PROMPT   #language x-AMI "SA0BF"
+
+#string STR_GEN4_END_POINT_HINT_LANE14_PROMPT   #language x-AMI "SA0BG"
+
+#string STR_GEN4_END_POINT_HINT_LANE15_PROMPT   #language x-AMI "SA0BH"
+
+#string STR_GEN4_END_POINT_HINT_LANE16_PROMPT   #language x-AMI "SA0BI"
+
+#string STR_GEN4_END_POINT_HINT_LANE17_PROMPT   #language x-AMI "SA0BJ"
+
+#string STR_GEN4_END_POINT_HINT_LANE18_PROMPT   #language x-AMI "SA0BK"
+
+#string STR_GEN4_END_POINT_HINT_LANE19_PROMPT   #language x-AMI "SA0BL"
+
+#string STR_VBT_SELECT_PROMPT                   #language x-AMI "SA05K"
+
+#string STR_PCIE_ASPM_AFTER_OPROM_PROMPT        #language x-AMI "SA081"
+
+#string STR_IUER_SUPPORT_STRING                 #language x-AMI "SA05N"
+
+#string STR_SLATE_INDICATOR_RT                  #language x-AMI "SA0BV"
+
+#string STR_DOCK_INDICATOR_RT                   #language x-AMI "SA0BY"
+
+#string STR_SLATE_INDICATOR_SX                  #language x-AMI "SA0BW"
+
+#string STR_DOCK_INDICATOR_SX                   #language x-AMI "SA0BZ"
+
+#string STR_IUER_SLATE_ENABLE                   #language x-AMI "SA0BU"
+
+#string STR_IUER_DOCK_ENABLE                    #language x-AMI "SA0BX"
+
+#string STR_IUER_BUTTON_ENABLE                  #language x-AMI "SA05L"
+
+#string STR_EDRAMWA_PROMPT                      #language x-AMI "SA04C"
+
+#string STR_DYNAMIC_MEMORY_CHANGE_PROMPT                        #language x-AMI "SA14R"
+
+#string STR_BDAT_TEST_TYPE_PROMPT               #language x-AMI "SA03J"
+
+#string STR_RMT_LOOPCOUNT_PROMPT                #language x-AMI "SA03K"
+
+#string STR_VDDQ_VOLTAGE_PROMPT                 #language x-AMI "SA14G"
+
+#string STR_IED_MEMORY_ENABLE_PROMPT            #language x-AMI "SA01Z"
+
+#string STR_CPU_PCIE_MULTIPLE_SEGMENT_ENABLED       #language x-AMI "SA0UM"
+
+#string STR_SA_XDCI_SUPPORT_PROMPT              #language x-AMI "SA0DF"
+
+#string STR_TCSS_ITBT_PCIE0_PROMPT              #language x-AMI "SA0UO"
+
+#string STR_TCSS_ITBT_PCIE1_PROMPT              #language x-AMI "SA0UP"
+
+#string STR_TCSS_ITBT_PCIE2_PROMPT              #language x-AMI "SA0UQ"
+
+#string STR_TCSS_ITBT_PCIE3_PROMPT              #language x-AMI "SA0UR"
+
+#string STR_PCIE_OPTIONS_FORM_TITLE             #language x-AMI "SA03T"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT0             #language x-AMI "SA0XH"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT1             #language x-AMI "SA0XJ"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT2             #language x-AMI "SA0XL"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT3             #language x-AMI "SA0XN"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT4             #language x-AMI "SA0XP"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT5             #language x-AMI "SA0XR"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT6             #language x-AMI "SA0XT"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT7             #language x-AMI "SA0XV"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT8             #language x-AMI "SA0XX"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT9             #language x-AMI "SA0XZ"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT10            #language x-AMI "SA0Y1"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT11            #language x-AMI "SA0Y3"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT12            #language x-AMI "SA0Y5"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT13            #language x-AMI "SA0Y7"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT14            #language x-AMI "SA0Y9"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT15            #language x-AMI "SA0YB"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT16            #language x-AMI "SA0YD"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT17            #language x-AMI "SA0YF"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT18            #language x-AMI "SA0YH"
+
+#string STR_CPU_PCIE_LANE_CM_PROMPT19            #language x-AMI "SA0YJ"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT0             #language x-AMI "SA0XI"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT1             #language x-AMI "SA0XK"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT2             #language x-AMI "SA0XM"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT3             #language x-AMI "SA0XO"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT4             #language x-AMI "SA0XQ"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT5             #language x-AMI "SA0XS"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT6             #language x-AMI "SA0XU"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT7             #language x-AMI "SA0XW"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT8             #language x-AMI "SA0XY"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT9             #language x-AMI "SA0Y0"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT10            #language x-AMI "SA0Y2"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT11            #language x-AMI "SA0Y4"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT12            #language x-AMI "SA0Y6"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT13            #language x-AMI "SA0Y8"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT14            #language x-AMI "SA0YA"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT15            #language x-AMI "SA0YC"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT16            #language x-AMI "SA0YE"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT17            #language x-AMI "SA0YG"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT18            #language x-AMI "SA0YI"
+
+#string STR_CPU_PCIE_LANE_CP_PROMPT19            #language x-AMI "SA0YK"
+
+#string STR_CPU_PCIE_FIA_PROGRAMMING_PROMPT               #language x-AMI "SA0X5"
+
+#string STR_PCIE_CKG_PROMPT                    #language x-AMI "SA0X4"
+
+#string STR_PCIE_PWG_PROMPT                    #language x-AMI "SA0X6"
+
+#string STR_PCIE_SET_SRL_PROMPT                #language x-AMI "SA14B"
+
+#string STR_CPU_PCIE_COMPLIANCETEST_PROMPT      #language x-AMI "SA0X7"
+
+#string STR_CPU_PCIE_RP_SWAP                   #language x-AMI "SA0X8"
+
+#string STR_CPU_PCIE_ROOTPORT_LINKDOWN_GPIO_PROMPT     #language x-AMI "SA0X9"
+
+#string STR_CPU_PCIE_ROOTPORT_CLKREQMSG_ENABLE_PROMPT  #language x-AMI "SA0XA"
+
+#string STR_PCIE_SLOT_SELECTION_PROMPT                 #language x-AMI "SA0XB"
+
+#string STR_PCIE_RESIZABLE_BAR_SUPPORT_PROMPT   #language x-AMI "SA151"
+
+#string STR_PCIE_PERST_GPIO_PROMPT                     #language x-AMI "SA14V"
+
+#string STR_PCIE_PERST_GPIO_DELAY_PROMPT               #language x-AMI "SA14W"
+
+#string STR_CPU_PCIE_HPE_PROMPT0                #language x-AMI "SA0Z7"
+
+#string STR_CPU_PCIE_HPE_PROMPT1                #language x-AMI "SA10F"
+
+#string STR_CPU_PCIE_HPE_PROMPT2                #language x-AMI "SA11L"
+
+#string STR_CPU_PCIE_HPE_PROMPT3                #language x-AMI "SA12R"
+
+#string STR_CPU_PCIE_PMCE_PROMPT0               #language x-AMI "SA0Z6"
+
+#string STR_CPU_PCIE_PMCE_PROMPT1               #language x-AMI "SA10E"
+
+#string STR_CPU_PCIE_PMCE_PROMPT2               #language x-AMI "SA11K"
+
+#string STR_CPU_PCIE_PMCE_PROMPT3               #language x-AMI "SA12Q"
+
+#string STR_CPU_PCIE_THS_PROMPT0                #language x-AMI "SA0ZA"
+
+#string STR_CPU_PCIE_THS_PROMPT1                #language x-AMI "SA10I"
+
+#string STR_CPU_PCIE_THS_PROMPT2                #language x-AMI "SA11O"
+
+#string STR_CPU_PCIE_THS_PROMPT3                #language x-AMI "SA12U"
+
+#string STR_CPU_PCIE_ACS_PROMPT0                    #language x-AMI "SA0YR"
+
+#string STR_CPU_PCIE_ACS_PROMPT1                    #language x-AMI "SA0ZZ"
+
+#string STR_CPU_PCIE_ACS_PROMPT2                    #language x-AMI "SA115"
+
+#string STR_CPU_PCIE_ACS_PROMPT3                    #language x-AMI "SA12B"
+
+#string STR_CPU_PCIE_AER_PROMPT0                #language x-AMI "SA0Z8"
+
+#string STR_CPU_PCIE_AER_PROMPT1                #language x-AMI "SA10G"
+
+#string STR_CPU_PCIE_AER_PROMPT2                #language x-AMI "SA11M"
+
+#string STR_CPU_PCIE_AER_PROMPT3                #language x-AMI "SA12S"
+
+#string STR_CPU_PCIE_URE_PROMPT0                #language x-AMI "SA0YY"
+
+#string STR_CPU_PCIE_URE_PROMPT1                #language x-AMI "SA106"
+
+#string STR_CPU_PCIE_URE_PROMPT2                #language x-AMI "SA11C"
+
+#string STR_CPU_PCIE_URE_PROMPT3                #language x-AMI "SA12I"
+
+#string STR_CPU_PCIE_FEE_PROMPT0                #language x-AMI "SA0YZ"
+
+#string STR_CPU_PCIE_FEE_PROMPT1                #language x-AMI "SA107"
+
+#string STR_CPU_PCIE_FEE_PROMPT2                #language x-AMI "SA11D"
+
+#string STR_CPU_PCIE_FEE_PROMPT3                #language x-AMI "SA12J"
+
+#string STR_CPU_PCIE_NFE_PROMPT0                #language x-AMI "SA0Z0"
+
+#string STR_CPU_PCIE_NFE_PROMPT1                #language x-AMI "SA108"
+
+#string STR_CPU_PCIE_NFE_PROMPT2                #language x-AMI "SA11E"
+
+#string STR_CPU_PCIE_NFE_PROMPT3                #language x-AMI "SA12K"
+
+#string STR_CPU_PCIE_CEE_PROMPT0                #language x-AMI "SA0Z1"
+
+#string STR_CPU_PCIE_CEE_PROMPT1                #language x-AMI "SA109"
+
+#string STR_CPU_PCIE_CEE_PROMPT2                #language x-AMI "SA11F"
+
+#string STR_CPU_PCIE_CEE_PROMPT3                #language x-AMI "SA12L"
+
+#string STR_CPU_PCIE_SFE_PROMPT0                #language x-AMI "SA0Z3"
+
+#string STR_CPU_PCIE_SFE_PROMPT1                #language x-AMI "SA10B"
+
+#string STR_CPU_PCIE_SFE_PROMPT2                #language x-AMI "SA11H"
+
+#string STR_CPU_PCIE_SFE_PROMPT3                #language x-AMI "SA12N"
+
+#string STR_CPU_PCIE_SNE_PROMPT0                #language x-AMI "SA0Z4"
+
+#string STR_CPU_PCIE_SNE_PROMPT1                #language x-AMI "SA10C"
+
+#string STR_CPU_PCIE_SNE_PROMPT2                #language x-AMI "SA11I"
+
+#string STR_CPU_PCIE_SNE_PROMPT3                #language x-AMI "SA12O"
+
+#string STR_CPU_PCIE_SCE_PROMPT0                #language x-AMI "SA0Z5"
+
+#string STR_CPU_PCIE_SCE_PROMPT1                #language x-AMI "SA10D"
+
+#string STR_CPU_PCIE_SCE_PROMPT2                #language x-AMI "SA11J"
+
+#string STR_CPU_PCIE_SCE_PROMPT3                #language x-AMI "SA12P"
+
+#string STR_CPU_PCIE_DPC_PROMPT0                    #language x-AMI "SA0YT"
+
+#string STR_CPU_PCIE_DPC_PROMPT1                    #language x-AMI "SA101"
+
+#string STR_CPU_PCIE_DPC_PROMPT2                    #language x-AMI "SA117"
+
+#string STR_CPU_PCIE_DPC_PROMPT3                    #language x-AMI "SA12D"
+
+#string STR_CPU_PCIE_VC_PROMPT0                    #language x-AMI "SA0YV"
+
+#string STR_CPU_PCIE_VC_PROMPT1                    #language x-AMI "SA103"
+
+#string STR_CPU_PCIE_VC_PROMPT2                    #language x-AMI "SA119"
+
+#string STR_CPU_PCIE_VC_PROMPT3                    #language x-AMI "SA12F"
+
+#string STR_CPU_PCIE_MULTIVC_PROMPT0                    #language x-AMI "SA0YW"
+
+#string STR_CPU_PCIE_MULTIVC_PROMPT1                    #language x-AMI "SA104"
+
+#string STR_CPU_PCIE_MULTIVC_PROMPT2                    #language x-AMI "SA11A"
+
+#string STR_CPU_PCIE_MULTIVC_PROMPT3                    #language x-AMI "SA12G"
+
+#string STR_CPU_PCIE_FOMSCP_PROMPT0                    #language x-AMI "SA0YU"
+
+#string STR_CPU_PCIE_FOMSCP_PROMPT1                    #language x-AMI "SA102"
+
+#string STR_CPU_PCIE_FOMSCP_PROMPT2                    #language x-AMI "SA118"
+
+#string STR_CPU_PCIE_FOMSCP_PROMPT3                    #language x-AMI "SA12E"
+
+#string STR_CPU_PCIE_EDPC_PROMPT0                   #language x-AMI "SA0YX"
+
+#string STR_CPU_PCIE_EDPC_PROMPT1                   #language x-AMI "SA105"
+
+#string STR_CPU_PCIE_EDPC_PROMPT2                   #language x-AMI "SA11B"
+
+#string STR_CPU_PCIE_EDPC_PROMPT3                   #language x-AMI "SA12H"
+
+#string STR_CPU_PCIE_SI_PROMPT0                     #language x-AMI "SA0YM"
+
+#string STR_CPU_PCIE_SI_PROMPT1                     #language x-AMI "SA0ZU"
+
+#string STR_CPU_PCIE_SI_PROMPT2                     #language x-AMI "SA110"
+
+#string STR_CPU_PCIE_SI_PROMPT3                     #language x-AMI "SA126"
+
+#string STR_CPU_PCIE_SPEED_PROMPT0                  #language x-AMI "SA0Z9"
+
+#string STR_CPU_PCIE_IOTG_MODE_PROMPT               #language x-AMI "SA152"
+
+#string STR_CPU_PCIE_IOTG_MODE_PROMPT_00            #language en-US  "IOTG Mode"
+#string STR_CPU_PCIE_IOTG_MODE_PROMPT_00            #language x-AMI "SA153"
+
+#string STR_CPU_PCIE_CDR_RELOCK_PROMPT0         #language x-AMI "SA14H"
+
+#string STR_CPU_PCIE_NEW_FOM_DISABLE_PROMPT0        #language x-AMI "SA14Z"
+
+#string STR_CPU_PCIE_SPEED_PROMPT1                  #language x-AMI "SA10H"
+
+#string STR_CPU_PCIE_IOTG_MODE_PROMPT_01            #language en-US  "IOTG Mode"
+#string STR_CPU_PCIE_IOTG_MODE_PROMPT_01            #language x-AMI "SA154"
+
+#string STR_CPU_PCIE_CDR_RELOCK_PROMPT1         #language x-AMI "SA14I"
+
+#string STR_CPU_PCIE_NEW_FOM_DISABLE_PROMPT1        #language x-AMI "SA150"
+
+#string STR_CPU_PCIE_SPEED_PROMPT2                  #language x-AMI "SA11N"
+
+#string STR_CPU_PCIE_IOTG_MODE_PROMPT_02            #language en-US  "IOTG Mode"
+#string STR_CPU_PCIE_IOTG_MODE_PROMPT_02            #language x-AMI "SA155"
+
+#string STR_CPU_PCIE_CDR_RELOCK_PROMPT2         #language x-AMI "SA14J"
+
+#string STR_CPU_PCIE_SPEED_PROMPT3                  #language x-AMI "SA12T"
+
+#string STR_CPU_PCIE_IOTG_MODE_PROMPT_03            #language en-US  "IOTG Mode"
+#string STR_CPU_PCIE_IOTG_MODE_PROMPT_03            #language x-AMI "SA156"
+
+#string STR_CPU_PCIE_CDR_RELOCK_PROMPT3         #language x-AMI "SA14K"
+
+#string STR_CPU_PCIE_ROOTPORT_EQPH3_PROMPT0         #language x-AMI "SA0YP"
+
+#string STR_CPU_PCIE_ROOTPORT_EQPH3_PROMPT1         #language x-AMI "SA0ZX"
+
+#string STR_CPU_PCIE_ROOTPORT_EQPH3_PROMPT2         #language x-AMI "SA113"
+
+#string STR_CPU_PCIE_ROOTPORT_EQPH3_PROMPT3         #language x-AMI "SA129"
+
+#string STR_CPU_PCIE_GEN4_ROOTPORT_EQPH3_PROMPT0    #language x-AMI "SA0YQ"
+
+#string STR_CPU_PCIE_GEN4_ROOTPORT_EQPH3_PROMPT1    #language x-AMI "SA0ZY"
+
+#string STR_CPU_PCIE_GEN4_ROOTPORT_EQPH3_PROMPT2    #language x-AMI "SA114"
+
+#string STR_CPU_PCIE_GEN4_ROOTPORT_EQPH3_PROMPT3    #language x-AMI "SA12A"
+
+#string STR_CPU_PCIE_ASPM_PROMPT0                                   #language x-AMI "SA0YN"
+
+#string STR_CPU_PCIE_ASPM_PROMPT1                                   #language x-AMI "SA0ZV"
+
+#string STR_CPU_PCIE_ASPM_PROMPT2                                   #language x-AMI "SA111"
+
+#string STR_CPU_PCIE_ASPM_PROMPT3                                   #language x-AMI "SA127"
+
+#string STR_CPU_PCIE_L1SUB_PROMPT0                  #language x-AMI "SA0YO"
+
+#string STR_CPU_PCIE_L1SUB_PROMPT1                  #language x-AMI "SA0ZW"
+
+#string STR_CPU_PCIE_L1SUB_PROMPT2                  #language x-AMI "SA112"
+
+#string STR_CPU_PCIE_L1SUB_PROMPT3                  #language x-AMI "SA128"
+
+#string STR_CPU_PCIE_LTR_PROMPT0                #language x-AMI "SA0ZC"
+
+#string STR_CPU_PCIE_LTR_PROMPT1                #language x-AMI "SA10K"
+
+#string STR_CPU_PCIE_LTR_PROMPT2                #language x-AMI "SA11Q"
+
+#string STR_CPU_PCIE_LTR_PROMPT3                #language x-AMI "SA12W"
+
+#string STR_CPU_PCIE_LTRLOCK_PROMPT0            #language x-AMI "SA0ZK"
+
+#string STR_CPU_PCIE_LTRLOCK_PROMPT1            #language x-AMI "SA10S"
+
+#string STR_CPU_PCIE_LTRLOCK_PROMPT2            #language x-AMI "SA11Y"
+
+#string STR_CPU_PCIE_LTRLOCK_PROMPT3            #language x-AMI "SA134"
+
+#string STR_CPU_PCIE_GEN3_HWEQ_CONFIG           #language x-AMI "SA0ZL"
+
+#string STR_CPU_PCIE_GEN3_HWEQ_CONFIG_00        #language en-US "CPU PCIe Gen3 HWEQ Config"
+#string STR_CPU_PCIE_GEN3_HWEQ_CONFIG_00        #language x-AMI "SA0ZM"
+
+#string STR_CPU_PCIE_GEN3_HWEQ_CONFIG_01        #language en-US "CPU PCIe Gen3 HWEQ Config"
+#string STR_CPU_PCIE_GEN3_HWEQ_CONFIG_01        #language x-AMI "SA10T"
+
+#string STR_CPU_PCIE_GEN3_HWEQ_CONFIG_02        #language en-US "CPU PCIe Gen3 HWEQ Config"
+#string STR_CPU_PCIE_GEN3_HWEQ_CONFIG_02        #language x-AMI "SA11Z"
+
+#string STR_CPU_PCIE_GEN3_HWEQ_CONFIG_03        #language en-US "CPU PCIe Gen3 HWEQ Config"
+#string STR_CPU_PCIE_GEN3_HWEQ_CONFIG_03        #language x-AMI "SA135"
+
+#string STR_CPU_PCIE_GEN4_HWEQ_CONFIG           #language x-AMI "SA0ZP"
+
+#string STR_CPU_PCIE_GEN4_HWEQ_CONFIG_00        #language en-US "CPU PCIe Gen4 HWEQ Config"
+#string STR_CPU_PCIE_GEN4_HWEQ_CONFIG_00        #language x-AMI "SA0ZQ"
+
+#string STR_CPU_PCIE_GEN4_HWEQ_CONFIG_01        #language en-US "CPU PCIe Gen4 HWEQ Config"
+#string STR_CPU_PCIE_GEN4_HWEQ_CONFIG_01        #language x-AMI "SA10W"
+
+#string STR_CPU_PCIE_GEN4_HWEQ_CONFIG_02        #language en-US "CPU PCIe Gen4 HWEQ Config"
+#string STR_CPU_PCIE_GEN4_HWEQ_CONFIG_02        #language x-AMI "SA122"
+
+#string STR_CPU_PCIE_GEN4_HWEQ_CONFIG_03        #language en-US "CPU PCIe Gen4 HWEQ Config"
+#string STR_CPU_PCIE_GEN4_HWEQ_CONFIG_03        #language x-AMI "SA138"
+
+#string STR_CPU_PCIE_GEN3_UPTP_PROMPT0            #language x-AMI "SA0ZN"
+
+#string STR_CPU_PCIE_GEN3_UPTP_PROMPT1            #language x-AMI "SA10U"
+
+#string STR_CPU_PCIE_GEN3_UPTP_PROMPT2            #language x-AMI "SA120"
+
+#string STR_CPU_PCIE_GEN3_UPTP_PROMPT3            #language x-AMI "SA136"
+
+#string STR_CPU_PCIE_GEN3_DPTP_PROMPT0            #language x-AMI "SA0ZO"
+
+#string STR_CPU_PCIE_GEN3_DPTP_PROMPT1            #language x-AMI "SA10V"
+
+#string STR_CPU_PCIE_GEN3_DPTP_PROMPT2            #language x-AMI "SA121"
+
+#string STR_CPU_PCIE_GEN3_DPTP_PROMPT3            #language x-AMI "SA137"
+
+#string STR_CPU_PCIE_GEN4_UPTP_PROMPT0            #language x-AMI "SA0ZR"
+
+#string STR_CPU_PCIE_GEN4_UPTP_PROMPT1            #language x-AMI "SA10X"
+
+#string STR_CPU_PCIE_GEN4_UPTP_PROMPT2            #language x-AMI "SA123"
+
+#string STR_CPU_PCIE_GEN4_UPTP_PROMPT3            #language x-AMI "SA139"
+
+#string STR_CPU_PCIE_GEN4_DPTP_PROMPT0            #language x-AMI "SA0ZS"
+
+#string STR_CPU_PCIE_GEN4_DPTP_PROMPT1            #language x-AMI "SA10Y"
+
+#string STR_CPU_PCIE_GEN4_DPTP_PROMPT2            #language x-AMI "SA124"
+
+#string STR_CPU_PCIE_GEN4_DPTP_PROMPT3            #language x-AMI "SA13A"
+
+#string STR_CPU_PCIE_PTM_PROMPT0                    #language x-AMI "SA0YS"
+
+#string STR_CPU_PCIE_PTM_PROMPT1                    #language x-AMI "SA100"
+
+#string STR_CPU_PCIE_PTM_PROMPT2                    #language x-AMI "SA116"
+
+#string STR_CPU_PCIE_PTM_PROMPT3                    #language x-AMI "SA12C"
+
+#string STR_CPU_PCIE_DETECT_TIMEOUT_PROMPT0     #language x-AMI "SA0ZB"
+
+#string STR_CPU_PCIE_ROOTPORT_PEER_TO_PEER_MODE_PROMPT0     #language x-AMI "SA14C"
+
+#string STR_CPU_PCIE_DETECT_TIMEOUT_PROMPT1     #language x-AMI "SA10J"
+
+#string STR_CPU_PCIE_ROOTPORT_PEER_TO_PEER_MODE_PROMPT1     #language x-AMI "SA14D"
+
+#string STR_CPU_PCIE_DETECT_TIMEOUT_PROMPT2     #language x-AMI "SA11P"
+
+#string STR_CPU_PCIE_ROOTPORT_PEER_TO_PEER_MODE_PROMPT2     #language x-AMI "SA14E"
+
+#string STR_CPU_PCIE_DETECT_TIMEOUT_PROMPT3     #language x-AMI "SA12V"
+
+#string STR_CPU_PCIE_ROOTPORT_PEER_TO_PEER_MODE_PROMPT3     #language x-AMI "SA14F"
+
+#string STR_CPU_PCIE_SL_OVRD_PROMPT0            #language x-AMI "SA0ZD"
+
+#string STR_CPU_PCIE_NSL_OVRD_PROMPT0           #language x-AMI "SA0ZG"
+
+#string STR_CPU_PCIE_SL_VAL_PROMPT0             #language x-AMI "SA0ZE"
+
+#string STR_CPU_PCIE_SL_SCALE_PROMPT0           #language x-AMI "SA0ZF"
+
+#string STR_CPU_PCIE_NSL_VAL_PROMPT0            #language x-AMI "SA0ZH"
+
+#string STR_CPU_PCIE_NSL_SCALE_PROMPT0          #language x-AMI "SA0ZI"
+
+#string STR_CPU_PCIE_SL_OVRD_PROMPT1            #language x-AMI "SA10L"
+
+#string STR_CPU_PCIE_NSL_OVRD_PROMPT1           #language x-AMI "SA10O"
+
+#string STR_CPU_PCIE_SL_VAL_PROMPT1             #language x-AMI "SA10M"
+
+#string STR_CPU_PCIE_SL_SCALE_PROMPT1           #language x-AMI "SA10N"
+
+#string STR_CPU_PCIE_NSL_VAL_PROMPT1            #language x-AMI "SA10P"
+
+#string STR_CPU_PCIE_NSL_SCALE_PROMPT1          #language x-AMI "SA10Q"
+
+#string STR_CPU_PCIE_SL_OVRD_PROMPT2            #language x-AMI "SA11R"
+
+#string STR_CPU_PCIE_NSL_OVRD_PROMPT2           #language x-AMI "SA11U"
+
+#string STR_CPU_PCIE_SL_VAL_PROMPT2             #language x-AMI "SA11S"
+
+#string STR_CPU_PCIE_SL_SCALE_PROMPT2           #language x-AMI "SA11T"
+
+#string STR_CPU_PCIE_NSL_VAL_PROMPT2            #language x-AMI "SA11V"
+
+#string STR_CPU_PCIE_NSL_SCALE_PROMPT2          #language x-AMI "SA11W"
+
+#string STR_CPU_PCIE_SL_OVRD_PROMPT3            #language x-AMI "SA12X"
+
+#string STR_CPU_PCIE_NSL_OVRD_PROMPT3           #language x-AMI "SA130"
+
+#string STR_CPU_PCIE_SL_VAL_PROMPT3             #language x-AMI "SA12Y"
+
+#string STR_CPU_PCIE_SL_SCALE_PROMPT3           #language x-AMI "SA12Z"
+
+#string STR_CPU_PCIE_NSL_VAL_PROMPT3            #language x-AMI "SA131"
+
+#string STR_CPU_PCIE_NSL_SCALE_PROMPT3          #language x-AMI "SA132"
+
+#string STR_CPU_PCIE_LTR_OVRD_FORCE_PROMPT0     #language x-AMI "SA0ZJ"
+
+#string STR_CPU_PCIE_LTR_OVRD_FORCE_PROMPT1     #language x-AMI "SA10R"
+
+#string STR_CPU_PCIE_LTR_OVRD_FORCE_PROMPT2     #language x-AMI "SA11X"
+
+#string STR_CPU_PCIE_LTR_OVRD_FORCE_PROMPT3     #language x-AMI "SA133"
+
+#string STR_CPU_PCIE_PROMPT0                    #language x-AMI "SA0YL"
+
+#string STR_CPU_PCIE_PROMPT1                    #language x-AMI "SA0ZT"
+
+#string STR_CPU_PCIE_PROMPT2                    #language x-AMI "SA10Z"
+
+#string STR_CPU_PCIE_PROMPT3                    #language x-AMI "SA125"
+
+#string STR_TCSS_USB_OPTIONS_FORM_TITLE         #language x-AMI "SA0UN"
+
+#string STR_TCSS_XHCI_PROMPT                    #language x-AMI "SA0UL"
+
+#string STR_TCSS_DMA0_PROMPT                    #language x-AMI "SA0US"
+
+#string STR_TCSS_DMA1_PROMPT                    #language x-AMI "SA0UT"
+
+#string STR_SA_TCSS_OPTIONS_FORM_TITLE          #language x-AMI "SA03P"
+
+#string STR_TCSS_VCCST_STATUS                   #language x-AMI "SA0UU"
+
+#string STR_USB_OVERRIDE                        #language x-AMI "SA0DE"
+
+#string STR_D3_COLD                             #language x-AMI "SA0UV"
+
+#string STR_D3_HOT                              #language x-AMI "SA0UW"
+
+#string STR_TC_CSTATE_LIMIT                     #language x-AMI "SA149"
+
+#string STR_SA_VMD_SUPPORT_PROMPT              #language x-AMI "SA0V1"
+
+#string STR_SA_VMD_GLOBAL_MAPPING_PROMPT       #language x-AMI "SA14U"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT        #language x-AMI "SA0V2"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_00     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_00     #language x-AMI "SA0V3"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_01     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_01     #language x-AMI "SA0V4"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_02     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_02     #language x-AMI "SA0V5"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_03     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_03     #language x-AMI "SA0V6"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_04     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_04     #language x-AMI "SA0V7"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_05     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_05     #language x-AMI "SA0V8"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_06     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_06     #language x-AMI "SA0V9"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_07     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_07     #language x-AMI "SA0VA"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_08     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_08     #language x-AMI "SA0VB"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_09     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_09     #language x-AMI "SA0VC"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_10     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_10     #language x-AMI "SA0VD"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_11     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_11     #language x-AMI "SA0VE"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_12     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_12     #language x-AMI "SA0VF"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_13     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_13     #language x-AMI "SA0VG"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_14     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_14     #language x-AMI "SA0VH"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_15     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_15     #language x-AMI "SA0VI"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_16     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_16     #language x-AMI "SA0VJ"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_17     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_17     #language x-AMI "SA0VK"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_18     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_18     #language x-AMI "SA0VL"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_19     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_19     #language x-AMI "SA0VM"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_20     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_20     #language x-AMI "SA0VN"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_21     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_21     #language x-AMI "SA0VO"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_22     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_22     #language x-AMI "SA0VP"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_23     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_23     #language x-AMI "SA0VQ"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_24     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_24     #language x-AMI "SA0VR"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_25     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_25     #language x-AMI "SA0VS"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_26     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_26     #language x-AMI "SA0VT"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_27     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_27     #language x-AMI "SA0VU"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_28     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_28     #language x-AMI "SA0VV"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_29     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_29     #language x-AMI "SA0VW"
+
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_30     #language en-US "Map this Root Port under VMD"
+#string STR_SA_VMDPORT_SUPPORT_PROMPT_30     #language x-AMI "SA0VX"
+
+#string STR_SA_VMD_CFGBARSIZE_PROMPT          #language x-AMI "SA0VY"
+
+#string STR_SA_VMD_CFGBARATTR_4_PROMPT         #language x-AMI "SA0VZ"
+
+#string STR_SA_VMD_MEMBARSIZE1_4_PROMPT        #language x-AMI "SA0W0"
+
+#string STR_SA_VMD_MEMBAR1ATTR_4_PROMPT        #language x-AMI "SA0W1"
+
+#string STR_SA_VMD_MEMBARSIZE2_4_PROMPT        #language x-AMI "SA0W2"
+
+#string STR_SA_VMD_MEMBAR2ATTR_4_PROMPT        #language x-AMI "SA0W3"
+
+#string STR_SA_RAID0_SUPPORT_PROMPT            #language x-AMI "SA0W4"
+
+#string STR_SA_RAID1_SUPPORT_PROMPT            #language x-AMI "SA0W5"
+
+#string STR_SA_RAID5_SUPPORT_PROMPT            #language x-AMI "SA0W6"
+
+#string STR_SA_RAID10_SUPPORT_PROMPT           #language x-AMI "SA0W7"
+
+#string STR_SA_RRT_PROMPT                      #language x-AMI "SA0W8"
+
+#string STR_SA_RRTONLYESATA_PROMPT             #language x-AMI "SA0W9"
+
+#string STR_SA_OPTANE_ACCEL_PROMPT             #language x-AMI "SA0WA"
+
+#string STR_SA_VMD_OPTIONS_FORM_TITLE          #language x-AMI "SA03Q"
+
+#string STR_ITBT_PCIERP0_OPTIONS_FORM_TITLE     #language x-AMI "SA0UX"
+
+#string STR_ITBT_PCIERP1_OPTIONS_FORM_TITLE     #language x-AMI "SA0UY"
+
+#string STR_ITBT_PCIERP2_OPTIONS_FORM_TITLE     #language x-AMI "SA0UZ"
+
+#string STR_ITBT_PCIERP3_OPTIONS_FORM_TITLE     #language x-AMI "SA0V0"
+
+#string STR_SA_ITBT_PCIE_PTM_PROMPT0                #language x-AMI "SA002"
+
+#string STR_SA_ITBT_PCIE_PTM_PROMPT1                #language x-AMI "SA00C"
+
+#string STR_SA_ITBT_PCIE_PTM_PROMPT2                #language x-AMI "SA00M"
+
+#string STR_SA_ITBT_PCIE_PTM_PROMPT3                #language x-AMI "SA00W"
+
+#string STR_SA_ITBT_PCIE_LTR_PROMPT0                #language x-AMI "SA003"
+
+#string STR_SA_ITBT_PCIE_LTR_PROMPT1                #language x-AMI "SA00D"
+
+#string STR_SA_ITBT_PCIE_LTR_PROMPT2                #language x-AMI "SA00N"
+
+#string STR_SA_ITBT_PCIE_LTR_PROMPT3                #language x-AMI "SA00X"
+
+#string STR_SA_ITBT_PCIE_SL_OVRD_PROMPT0            #language x-AMI "SA004"
+
+#string STR_SA_ITBT_PCIE_NSL_OVRD_PROMPT0           #language x-AMI "SA007"
+
+#string STR_SA_ITBT_PCIE_SL_VAL_PROMPT0             #language x-AMI "SA005"
+
+#string STR_SA_ITBT_PCIE_SL_SCALE_PROMPT0           #language x-AMI "SA006"
+
+#string STR_SA_ITBT_PCIE_NSL_VAL_PROMPT0            #language x-AMI "SA008"
+
+#string STR_SA_ITBT_PCIE_NSL_SCALE_PROMPT0          #language x-AMI "SA009"
+
+#string STR_SA_ITBT_PCIE_SL_OVRD_PROMPT1            #language x-AMI "SA00E"
+
+#string STR_SA_ITBT_PCIE_NSL_OVRD_PROMPT1           #language x-AMI "SA00H"
+
+#string STR_SA_ITBT_PCIE_SL_VAL_PROMPT1             #language x-AMI "SA00F"
+
+#string STR_SA_ITBT_PCIE_SL_SCALE_PROMPT1           #language x-AMI "SA00G"
+
+#string STR_SA_ITBT_PCIE_NSL_VAL_PROMPT1            #language x-AMI "SA00I"
+
+#string STR_SA_ITBT_PCIE_NSL_SCALE_PROMPT1          #language x-AMI "SA00J"
+
+#string STR_SA_ITBT_PCIE_SL_OVRD_PROMPT2            #language x-AMI "SA00O"
+
+#string STR_SA_ITBT_PCIE_NSL_OVRD_PROMPT2           #language x-AMI "SA00R"
+
+#string STR_SA_ITBT_PCIE_SL_VAL_PROMPT2             #language x-AMI "SA00P"
+
+#string STR_SA_ITBT_PCIE_SL_SCALE_PROMPT2           #language x-AMI "SA00Q"
+
+#string STR_SA_ITBT_PCIE_NSL_VAL_PROMPT2            #language x-AMI "SA00S"
+
+#string STR_SA_ITBT_PCIE_NSL_SCALE_PROMPT2          #language x-AMI "SA00T"
+
+#string STR_SA_ITBT_PCIE_SL_OVRD_PROMPT3            #language x-AMI "SA00Y"
+
+#string STR_SA_ITBT_PCIE_NSL_OVRD_PROMPT3           #language x-AMI "SA011"
+
+#string STR_SA_ITBT_PCIE_SL_VAL_PROMPT3             #language x-AMI "SA00Z"
+
+#string STR_SA_ITBT_PCIE_SL_SCALE_PROMPT3           #language x-AMI "SA010"
+
+#string STR_SA_ITBT_PCIE_NSL_VAL_PROMPT3            #language x-AMI "SA012"
+
+#string STR_SA_ITBT_PCIE_NSL_SCALE_PROMPT3          #language x-AMI "SA013"
+
+#string STR_SA_ITBT_PCIE_LTR_OVRD_FORCE_PROMPT0     #language x-AMI "SA00A"
+
+#string STR_SA_ITBT_PCIE_LTR_OVRD_FORCE_PROMPT1     #language x-AMI "SA00K"
+
+#string STR_SA_ITBT_PCIE_LTR_OVRD_FORCE_PROMPT2     #language x-AMI "SA00U"
+
+#string STR_SA_ITBT_PCIE_LTR_OVRD_FORCE_PROMPT3     #language x-AMI "SA014"
+
+#string STR_SA_ITBT_PCIE_LTRLOCK_PROMPT0            #language x-AMI "SA00B"
+
+#string STR_SA_ITBT_PCIE_LTRLOCK_PROMPT1            #language x-AMI "SA00L"
+
+#string STR_SA_ITBT_PCIE_LTRLOCK_PROMPT2            #language x-AMI "SA00V"
+
+#string STR_SA_ITBT_PCIE_LTRLOCK_PROMPT3            #language x-AMI "SA015"
+
+#string STR_SA_2LM_OPTIONS_FORM_TITLE          #language x-AMI "SA03R"
+
+#string STR_2LM_MEM_BOOT_MODE_SUPPORT_PROMPT   #language x-AMI "SA0WB"
+
+#string STR_2LM_BZM_SUPPORT_PROMPT             #language x-AMI "SA0WC"
+
+#string STR_2LM_DPMEM_SUPPORT_PROMPT           #language x-AMI "SA14A"
+
+#string STR_2LM_MFVC_VC_ARB_PROMPT             #language x-AMI "SA0WD"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE0_PROMPT      #language x-AMI "SA0WE"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE1_PROMPT      #language x-AMI "SA0WF"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE2_PROMPT      #language x-AMI "SA0WG"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE3_PROMPT      #language x-AMI "SA0WH"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE4_PROMPT      #language x-AMI "SA0WI"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE5_PROMPT      #language x-AMI "SA0WJ"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE6_PROMPT      #language x-AMI "SA0WK"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE7_PROMPT      #language x-AMI "SA0WL"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE8_PROMPT      #language x-AMI "SA0WM"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE9_PROMPT      #language x-AMI "SA0WN"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE10_PROMPT     #language x-AMI "SA0WO"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE11_PROMPT     #language x-AMI "SA0WP"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE12_PROMPT     #language x-AMI "SA0WQ"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE13_PROMPT     #language x-AMI "SA0WR"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE14_PROMPT     #language x-AMI "SA0WS"
+
+#string STR_2LM_MFVC_VC_ARB_TABLE15_PROMPT     #language x-AMI "SA0WT"
+
+#string STR_2LM_SETHWPARAM_PROMPT               #language x-AMI "SA0WU"
+
+#string STR_2LM_LTR_L1D2_THVALUE_PROMPT         #language x-AMI "SA0WV"
+
+#string STR_2LM_LTR_L1D2_THSCALE_PROMPT         #language x-AMI "SA0WW"
+
+#string STR_2LM_SYSPWRSTATE_PROMPT              #language x-AMI "SA0WX"
+
+#string STR_2LM_MEDIA_DEATH_NOTI_PROMPT         #language x-AMI "SA0WY"
+
+#string STR_2LM_HEALTH_LOG_NOTI_PROMPT          #language x-AMI "SA0WZ"
+
+#string STR_2LM_TEMP_BELOW_THROTTLE_NOTI_PROMPT #language x-AMI "SA0X0"
+
+#string STR_2LM_TEMP_ABOVE_THROTTLE_NOTI_PROMPT #language x-AMI "SA0X1"
+
+#string STR_2LM_MISSING_COMMIT_BIT_NOTI_PROMPT  #language x-AMI "SA0X2"
+
+#string STR_SA_2LM_NVMEHOLDDISABLEBIT_PROMPT    #language x-AMI "SA0X3"
+
+#string STR_SA_DISPLAY_OPTIONS_FORM_TITLE       #language x-AMI "SA03S"
+
+#string STR_WEAKLOCK_SUPPORT_PROMPT             #language x-AMI "SA03E"
+
+
+// ***Don't modify this line, its automatically generated.?#15B#!***

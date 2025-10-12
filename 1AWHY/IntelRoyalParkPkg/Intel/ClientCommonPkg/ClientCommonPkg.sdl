@@ -1,0 +1,93 @@
+TOKEN
+    Name = "IntelClientCommonPkg_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable IntelClientCommonPkgsupport in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "INTEL_CLIENT_COMMON_PKG_DIR"
+End
+
+TOKEN
+    Name  = "====== Intel Trace Hub Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name = "TRACE_HUB_STATUS_CODE_SUPPORT"
+    Value = "$(DEBUG_MODE)"
+    Help  = "Enables/Disables Trace Hub Status Code support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "TRACEHUB_CHECKPOINT_ENABLE"
+    Value = "0"
+    Help = "Enables/Disables print POST code message through Intel Trace Hub."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CMOS_CONTROL_TRACEHUB_MESSAGE"
+    Value  = "0"
+    Help  = "Use CMOS to control Trace Hub status code enable/disable."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CMOS_CONTROL_TRACEHUB_MESSAGE"
+    Value  = "1"
+    Help  = "Use CMOS to control Trace Hub status code enable/disable."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "TRACE_HUB_STATUS_CODE_SUPPORT" "|" "$(TRACEHUB_CHECKPOINT_ENABLE)"    
+End
+
+TOKEN
+    Name  = "TRACE_HUB_ENABLE_REG"
+    Value  = "0x83"
+    Help  = "Select CMOS offset for Trace Hub"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CMOS_CONTROL_TRACEHUB_MESSAGE" "=" "1"
+End
+
+ELINK
+    Name  = "$(INTEL_CLIENT_COMMON_PKG_DIR)/ClientCommonPkg.ssp"
+    Parent  = "ADDON_SSP_FILES"
+    Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+    Token = "CMOS_CONTROL_TRACEHUB_MESSAGE" "=" "1"    
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-D TRACE_HUB_DEBUGLIB_USAGE"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "CMOS_CONTROL_TRACEHUB_MESSAGE" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+PcdMapping
+    Name  = "PcdStatusCodeUseSerialPortPlatform"
+    GuidSpace  = "gClientCommonModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    TOKEN = "DEBUG_MODE" "=" "1"
+End

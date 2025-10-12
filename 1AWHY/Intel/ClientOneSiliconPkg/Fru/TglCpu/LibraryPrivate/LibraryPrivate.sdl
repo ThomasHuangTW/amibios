@@ -1,0 +1,41 @@
+TOKEN
+	Name  = "TglCpu_LibraryPrivate_RC_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling TglCpu LibraryPrivate support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+	Name  = "BaseCpuInfoFruLib"
+	File  = "BaseCpuInfoFruLib/BaseCpuInfoFruLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "CpuInfoFruLib"
+	Instance  = "ClientOneSiliconPkg.BaseCpuInfoFruLib"
+End
+
+INFComponent
+	Name  = "BaseMsrFruLib"
+	File  = "BaseMsrFruLib/BaseMsrFruLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "MsrFruLib"
+	Instance  = "ClientOneSiliconPkg.BaseMsrFruLib"
+End
+
+INFComponent
+	Name  = "PeiCpuInitFruLib"
+	File  = "PeiCpuInitFruLib/PeiCpuInitFruLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "PeiCpuInitFruLib"
+	Instance  = "ClientOneSiliconPkg.PeiCpuInitFruLib"
+	ModuleTypes  = "PEIM"
+End

@@ -1,0 +1,2 @@
+This FSP supports the following:
+Tiger Lake processor and Tiger Lake PCH

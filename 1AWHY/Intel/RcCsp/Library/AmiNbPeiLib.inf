@@ -1,0 +1,65 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiNbPeiLib
+  FILE_GUID                      = 3f56f3f2-e0ec-4fd7-a0d6-d7b824466317  
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiNbPeiLib
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  AmiNbPeiLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  Build/ChipsetReference.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  TigerLakePlatSamplePkg/PlatformPkg.dec
+  IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec
+  #AMI_OVERRIDE_START >>> For Linux build
+  CryptoPkg/CryptoPkg.dec
+  #AMI_OVERRIDE_End   <<< For Linux build
+  TigerLakeFspBinPkg/TigerLakeFspBinPkg.dec
+  IntelFsp2Pkg/IntelFsp2Pkg.dec
+
+[LibraryClasses]
+  ConfigBlockLib
+  PmcPrivateLib
+  SiPolicyLib
+  PeiServicesLib
+  PeiServicesTablePointerLib
+  DebugLib
+  NbGetSetupData
+  PchInfoLib
+  AmiChipsetIoLib
+  AmiSbMiscLib
+  AmiNbMiscLib
+
+[Guids]
+  gSaMiscPeiPreMemConfigGuid
+  gCpuPciePeiPreMemConfigGuid
+  gCpuSetupVariableGuid
+  gSaSetupVariableGuid
+  gS3MemoryVariableGuid
+  gAmiNbPegInfoGuid
+
+[Ppis]
+  gSiPreMemPolicyPpiGuid
+  gSiPolicyPpiGuid
+  gWdtPpiGuid
+  gAmiPeiBeforeMrcGuid
+
+[Pcd]
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspModeSelection    ## CONSUMES
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspmUpdDataAddress  ## CONSUMES
+

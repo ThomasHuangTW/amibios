@@ -1,0 +1,25 @@
+<component>
+    name = "TigerLakeBoardPkg"
+    category = eChipset
+    LocalRoot = "Intel\TigerLakeBoardPkg\"
+    RefName = "TigerLakeBoardPkg"
+[files]
+"TigerLakeBoardPkg.sdl"	
+"BoardPkg.dec"	
+"TigerLakeBoardPkg.chm"	
+"BoardFdfRules.txt"	
+"BiosId.env"	
+[parts]
+"TigerLakeBoardPkg.Acpi"
+"TigerLakeBoardPkg.Binaries"
+"TigerLakeBoardPkg.BootMediaInfo"
+"TigerLakeBoardPkg.Features"
+"TigerLakeBoardPkg.FspWrapper"
+"TigerLakeBoardPkg.Include"
+"TigerLakeBoardPkg.Library"
+"TigerLakeBoardPkg.Policy"
+"TigerLakeBoardPkg.TigerLakeHBoards"
+"TigerLakeBoardPkg.TigerLakeUBoards"
+"TigerLakeBoardPkg.TigerLakeYBoards"
+"TigerLakeBoardPkg.Wrapper"
+<endComponent>

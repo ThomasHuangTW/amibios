@@ -1,0 +1,15 @@
+TOKEN
+	Name  = "TigerLakeFspBinPkg_Library_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable TigerLakeFspBinPkg Library support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+INFComponent
+	Name  = "FspPcdListLibNull"
+	File  = "FspPcdListLib/FspPcdListLibNull.inf"
+	Package  = "TigerLakeFspBinPkg"
+End

@@ -1,0 +1,18 @@
+<component>
+	name = "Include"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\MemoryInit\Tgl\Include\"
+	RefName = "ClientOneSiliconPkg.IpBlock.MemoryInit.Tgl.Include"
+[files]
+"MemoryInit.h"
+"MemoryTest.h"
+"MrcCommonTypes.h"
+"MrcDebugHook.h"
+"MrcInterface.h"
+"MrcRmtData.h"
+"MrcSpdData.h"
+"MrcSpdDataDdr5.h"
+"MrcTypes.h"
+[parts]
+"ClientOneSiliconPkg.IpBlock.MemoryInit.Tgl.Include.Library"
+<endComponent>

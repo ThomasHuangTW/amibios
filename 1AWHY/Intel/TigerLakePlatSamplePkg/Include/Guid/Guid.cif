@@ -1,0 +1,17 @@
+<component>
+	name = "Guid"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Include\Guid\"
+	RefName = "TigerLakePlatSamplePkg.Include.Guid"
+[files]
+"AcpiVariable.h"
+"CrashLog.h"
+"TcoWdtHob.h"	
+"PlatformEmmcHs400Info.h"	
+"PttInstance.h"	
+"SystemNvDataGuid.h"	
+"PlatformGlobalVariable.h"	
+"S3MemoryVariable.h"	
+"TxtOneTouch.h"	
+"WifiConnectionManagerConfigHii.h"
+<endComponent>

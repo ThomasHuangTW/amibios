@@ -1,0 +1,10 @@
+<component>
+	name = "MemoryInit"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\MemoryInit\"
+	RefName = "ClientOneSiliconPkg.IpBlock.MemoryInit"
+[files]
+"MemoryInit.sdl"
+[parts]
+"ClientOneSiliconPkg.IpBlock.MemoryInit.Tgl"
+<endComponent>

@@ -1,0 +1,7 @@
+TOKEN
+	Name  = "HeciTransport_ENABLE"
+	Value  = "0"
+	Help  = "Main switch to enable HeciTransport support in Project, refer to JHI_ENABLE in PlatformPkgConfig.dsc."
+	TokenType = Boolean
+	Master = Yes
+End

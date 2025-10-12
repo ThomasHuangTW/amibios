@@ -1,0 +1,10 @@
+<component>
+	name = "Sata"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Sata\"
+	RefName = "TigerLakePlatSamplePkg.Features.Sata"
+[INF]
+"SataController\SataController.inf"
+[files]
+"Sata.sdl"
+<endComponent>

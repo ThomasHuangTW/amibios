@@ -1,0 +1,71 @@
+TOKEN
+	Name  = "MeudFwCapsuleHdr_INF_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable FwCapsule2Hdr support in Project"
+	TokenType = Boolean
+	Master = Yes
+	Token = "NonBIOS_Validation" "=" "1"
+End
+
+TOKEN
+    Name  = "MEUD_FWCAP_HDR_BASE"
+    Value  = "0"
+    Help  = "Base Address of the MEUD_FWCAP_HDR, if needed please change it."
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+INFComponent
+	Name  = "MeudFwCapsuleHdr"
+	File  = "MeudFwCapsuleHdr.inf"
+	Package  = "AmiModulePkg"
+	ModuleTypes  = "USER_DEFINED"
+	Token = "MEUD_FWCAP_HDR_BASE" "=" "0"
+End
+
+INFComponent
+    Name  = "MeudFwCapsuleHdr"
+    File  = "MeudFwCapsuleHdr.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+    Skip_Packaging = Yes
+    Token = "MEUD_FWCAP_HDR_BASE" "!=" "0"
+End
+
+FFS_FILE
+    Name  = "MeudFwCapsuleHdr"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "AmiModulePkg.MeudFwCapsuleHdr"
+    Rule_Override  = "SubtypeGuidUncompressedNoChecksum"
+    Token = "NESTED_FV_MAIN" "=" "0"
+    Token = "MEUD_FWCAP_HDR_BASE" "=" "0"
+End
+
+FFS_FILE
+    Name  = "MeudFwCapsuleHdr"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    INFComponent  = "AmiModulePkg.MeudFwCapsuleHdr"
+    Rule_Override  = "SubtypeGuidUncompressedNoChecksum"
+    Token = "NESTED_FV_MAIN" "=" "1"
+    Token = "MEUD_FWCAP_HDR_BASE" "=" "0"
+End
+
+FFS_FILE
+    Name  = "MeudFwCapsuleHdr"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "AmiModulePkg/Ofbd/Meud/MeudFwCapsuleHdr/MeudFwCapsuleHdr_FdfFileStatement.txt"
+    Rule_Override  = "SubtypeGuidUncompressedNoChecksum"
+    Token = "NESTED_FV_MAIN" "=" "0"
+    Token = "MEUD_FWCAP_HDR_BASE" "!=" "0"
+End
+
+FFS_FILE
+    Name  = "MeudFwCapsuleHdr"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    FILE_Stmt  = "AmiModulePkg/Ofbd/Meud/MeudFwCapsuleHdr/MeudFwCapsuleHdr_FdfFileStatement.txt"
+    Rule_Override  = "SubtypeGuidUncompressedNoChecksum"
+    Token = "NESTED_FV_MAIN" "=" "1"
+    Token = "MEUD_FWCAP_HDR_BASE" "!=" "0"
+End

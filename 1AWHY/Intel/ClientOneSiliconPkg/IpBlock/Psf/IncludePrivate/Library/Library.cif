@@ -1,0 +1,11 @@
+<component>
+	name = "Library"
+	category = ModulePart
+	LocalRoot = "Intel\ClientOneSiliconPkg\IpBlock\Psf\IncludePrivate\Library\"
+	RefName = "ClientOneSiliconPkg.IpBlock.Psf.IncludePrivate.Library"
+[files]
+"PeiCpuPsfInitLib.h"
+"PeiPsfLib.h"
+"PeiPsfPolicyLib.h"
+"PsfLib.h"
+<endComponent>

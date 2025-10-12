@@ -1,0 +1,22 @@
+<component>
+	name = "Protocol"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Include\Protocol\"
+	RefName = "TigerLakePlatSamplePkg.Include.Protocol"
+[files]
+"DxePolicyUpdateProtocol.h"
+"EcAccess.h"
+"EfiUsbFnIo.h"
+"EmmcDriverStrengthProtocol.h"
+"I2cBusConfigurationManagement.h"
+"I2cMaster.h"
+"IccOverClocking.h"
+"LifeCycleState.h"
+"RetimerCapsuleUpdate.h"
+"RstLegacyBootDisabledProtocol.h"
+"SmmCpuSaveState.h"
+"SystemMonitor.h"
+"TrustedDeviceSetupMainProtocol.h"
+"TxtOneTouchOp.h"
+"UsbDeviceModeProtocol.h"
+<endComponent>

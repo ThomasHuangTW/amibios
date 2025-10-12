@@ -1,0 +1,9 @@
+<component>
+    name = "Library"
+    category = ModulePart
+    LocalRoot = "Intel\ClientOneSiliconPkg\Fru\TglCpu\Include\Library\"
+    RefName = "ClientOneSiliconPkg.Fru.TglCpu.Include.Library"
+[files]
+"CpuDmiInfoFruLib.h"	
+"CpuPcieInfoFruLib.h"	
+<endComponent>

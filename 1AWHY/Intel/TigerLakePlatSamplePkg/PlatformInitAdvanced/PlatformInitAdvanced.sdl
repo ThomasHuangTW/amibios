@@ -1,0 +1,145 @@
+TOKEN
+    Name  = "PlatformInitAdvanced_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable PlatformInitAdvanced support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PlatformInitAdvancedPostMem"
+    File  = "PlatformInitAdvancedPei/PlatformInitAdvancedPostMem.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "PlatformInitAdvancedPostMem"
+    File  = "PlatformInitAdvancedPei/PlatformInitAdvancedPostMemFsp.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "PlatformInitAdvancedSmm"
+    File  = "PlatformInitAdvancedSmm/PlatformInitAdvancedSmm.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.AmiUpdatePeiPolicyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "TigerLakePlatSamplePkg.PlatformInitAdvancedPostMem"
+End
+
+INFComponent
+    Name  = "PlatformInitAdvancedPreMem"
+    File  = "PlatformInitAdvancedPei/PlatformInitAdvancedPreMem.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.AmiUpdatePeiPolicyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "TigerLakePlatSamplePkg.PlatformInitAdvancedPreMem"
+End
+
+INFComponent
+    Name  = "PlatformInitAdvancedDxe"
+    File  = "PlatformInitAdvancedDxe/PlatformInitAdvancedDxe.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.AmiSetupValueHookPeiLib"
+    ModuleTypes  = "PEIM"
+    Override  = "TigerLakePlatSamplePkg.PlatformInitAdvancedPreMem"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.AmiSetupValueHookPeiLib"
+    ModuleTypes  = "PEIM"
+    Override  = "TigerLakePlatSamplePkg.PlatformInitAdvancedPostMem"
+End
+
+FFS_FILE
+    Name  = "PlatformInitAdvancedPreMem"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "TigerLakePlatSamplePkg.PlatformInitAdvancedPreMem"
+    Index  = '"AFTER" "PlatformInitPreMem"'
+    Apriori_Index  = "7"
+End
+
+#FFS_FILE
+#	Name  = "PlatformInitAdvancedPreMem"
+#	FD_AREA  = "FV_BB"
+#	INFComponent  = "TigerLakePlatSamplePkg.PlatformInitAdvancedPreMem"
+#	Token = "FSP_WRAPPER_ENABLE" "=" "1"
+#End
+
+FFS_FILE
+    Name  = "PlatformInitAdvancedPostMem"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "TigerLakePlatSamplePkg.PlatformInitAdvancedPostMem"
+    Index  = '"AFTER" "BiosGuardCpuPolicyOverride"'
+    Token = "BiosGuard_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdSinitAcmBinEnable"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdIntelGopEnable"
+    GuidSpace  = "gBoardModuleTokenSpaceGuid"
+    PcdType  = "PcdsFeatureFlag"
+    Value  = "TRUE"
+    TargetDSC = Yes
+End
+
+# AMI_OVERRIDE_START >>> EIP512347:Fault Tolerance feature support through TopSwap
+PcdMapping
+    Name  = "PcdFvAfterMemorybaseAddress"
+    GuidSpace  = "gCrbPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT32"
+    Value  = "$(FV_BB_AFTER_MEMORY_BASE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFvAfterMemorysize"
+    GuidSpace  = "gCrbPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT32"
+    Value  = "$(FV_BB_AFTER_MEMORY_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+# AMI_OVERRIDE_END <<< EIP512347:Fault Tolerance feature support through TopSwap
+
+ELINK
+    Name  = "-D DOCK_ENABLE"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End

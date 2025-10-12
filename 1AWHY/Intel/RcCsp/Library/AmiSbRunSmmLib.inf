@@ -1,0 +1,31 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiSbRunSmmLib
+  FILE_GUID                      = 691dd84b-ffbc-4705-a2ee-fd7200084834  
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiSbRunSmmLib
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  Dummy.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  TigerLakePlatSamplePkg/PlatformPkg.dec
+
+[LibraryClasses]
+  PchInfoLib
+  TopSwapLib # EIP512347
+
+[Guids]
+  gMeSetupVariableGuid
+
