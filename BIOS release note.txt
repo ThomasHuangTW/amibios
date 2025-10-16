@@ -1,0 +1,45 @@
+********************************************************************************
+*                                                                              *
+*     Intel Tiger Lake-U                                                       *
+*          	                                                                   *
+********************************************************************************
+--------------------------------------------------------------------------------
+Version  : NUCTL
+Checksum :
+Date     :
+GOP      :
+Author   :
+
+File :
+	1.
+        new file:   ../.gitignore
+        new file:   ../BIOS release note.txt
+
+BIOS Update :
+	1.
+
+ME Update :
+	None
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
+Version  : 1AWHY045
+Checksum :
+Date     :
+GOP      :
+Author   :
+
+File :
+    1.
+
+BIOS Update :
+    1.
+
+ME Update :
+    None
+
+Note :
+    None
+
