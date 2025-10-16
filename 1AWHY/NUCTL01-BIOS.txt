@@ -4,6 +4,26 @@
 *          	                                                               *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : U0T04E
+Checksum : 0xB51B61B5
+Date     : 2022/01/22
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+
+BIOS Update:
+
+	  1. Set B22 as GPI from booting for SD card unavailable.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
 Version  : U0T04D
 Checksum : 0xB51AFA84
 Date     : 2022/01/22

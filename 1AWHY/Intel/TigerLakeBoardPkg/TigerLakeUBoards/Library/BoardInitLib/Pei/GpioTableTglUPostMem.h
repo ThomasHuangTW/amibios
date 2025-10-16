@@ -37,7 +37,7 @@ GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTableTglUp3Ddr4[] =
 //  {GPIO_VER2_LP_GPP_A14, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirDefault,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // NA
 //  {GPIO_VER2_LP_GPP_A15, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirDefault,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // NA
 
-  {GPIO_VER2_LP_GPP_B22, {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,  GpioOutHigh,   GpioIntDis,GpioPlatformReset,  GpioTermNone}},  //DISP_AUX_P_BIAS_GPIO
+  {GPIO_VER2_LP_GPP_B22, {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,  GpioOutDefault,   GpioIntDis,GpioPlatformReset,  GpioTermNone}},  //DISP_AUX_P_BIAS_GPIO
 
   {GPIO_VER2_LP_GPP_H16, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_H16/DDPB_CTRLCLK/PCIE_LNK_DOWN
   {GPIO_VER2_LP_GPP_H17, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_H17/DDPB_CTRLDATA
