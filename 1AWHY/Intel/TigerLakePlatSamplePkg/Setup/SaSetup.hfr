@@ -78,6 +78,7 @@
     form formid = AUTO_ID(MEMORY_FORM_ID),
     title = STRING_TOKEN(STR_MEMORY_FORM);
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       goto MEMORY_THERMAL_CONFIG_FORM_ID,
         prompt = STRING_TOKEN(STR_MEMORY_THERMAL_CONFIG_FORM_TITLE),
         help = STRING_TOKEN(STR_MEMORY_THERMAL_CONFIG_FORM_HELP);
@@ -89,17 +90,19 @@
       goto MEMORY_CONFIG_FORM_ID,
         prompt  = STRING_TOKEN(STR_MEMORY_CONFIGURATION),
         help    = STRING_TOKEN(STR_MEMORY_CONFIGURATION_HELP);
-
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
       SUBTITLE(STRING_TOKEN(STR_MEMORY_FORM))
       SEPARATOR
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       text
         help   = STRING_TOKEN(STR_MRC_REV_HELP),
         text   = STRING_TOKEN(STR_MRC_REV_NAME),
         text   = STRING_TOKEN(STR_MRC_REV_VALUE),
         flags  = 0,
         key    = 0;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
       text
         help   = STRING_TOKEN(STR_MEMORY_FREQ_HELP),
@@ -108,12 +111,14 @@
         flags  = 0,
         key    = 0;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       text
         help   = STRING_TOKEN(STR_MEMORY_TIMINGS_HELP),
         text   = STRING_TOKEN(STR_MEMORY_TIMINGS_NAME),
         text   = STRING_TOKEN(STR_MEMORY_TIMINGS_VALUE),
         flags  = 0,
         key    = 0;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
       text
         help   = STRING_TOKEN(STR_DIMM_MC_CH_SLT_SUBTITLE_HELP),
         text   = STRING_TOKEN(STR_DIMM_MC0_CH0_SLT0_FORM_SUBTITLE),
@@ -122,6 +127,7 @@
         key    = 0;
 
       suppressif ideqval SETUP_VOLATILE_DATA.DimmPresent[OFFSET_0] == 0x0;
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
         text
           help   = STRING_TOKEN(STR_DIMM_SIZE_HELP),
           text   = STRING_TOKEN(STR_DIMM_SIZE_NAME),
@@ -141,6 +147,7 @@
           flags  = 0,
           key    = 0;
       endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
       suppressif ideqvallist SETUP_VOLATILE_DATA.MemoryType == 1 2 3; // Expose only for DDR4 Memory Type
         text
@@ -1717,6 +1724,7 @@
         help = STRING_TOKEN(STR_MEMORY_FORM_HELP);
 // AMI_OVERRIDE_END <<< For AMI setup style
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       goto IGFX_FORM_ID,
         prompt  = STRING_TOKEN(STR_IGFX),
         help    = STRING_TOKEN(STR_IGFX);
@@ -1724,6 +1732,7 @@
       goto COMMON_NB_OPTIONS_FORM_ID,
         prompt = STRING_TOKEN(STR_NB_OPTIONS_FORM_TITLE),
         help = STRING_TOKEN(STR_NB_OPTIONS_FORM_HELP);
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
       suppressif NOT ideqval SETUP_VOLATILE_DATA.PlatformType == TypeTrad;
         goto PEG_FORM_ID,
@@ -1741,12 +1750,13 @@
 #endif
 //AMI_OVERRIDE_END <<< Adjust TBT Token due to RC restructuring TBT code base
 
-
+    suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items. 
     suppressif  ideqval SA_SETUP.VmdSupported == 0;
       goto SA_VMD_OPTIONS_FORM_ID,
         prompt  = STRING_TOKEN(STR_SA_VMD_OPTIONS_FORM_TITLE),
         help    = STRING_TOKEN(STR_SA_VMD_OPTIONS_FORM_HELP);
     endif;
+    endif; //suppressif ideqval SETUP_DATA.MenuShow == 0;   
 //
 // 2LM
 //
@@ -1756,6 +1766,7 @@
         help    = STRING_TOKEN(STR_SA_2LM_OPTIONS_FORM_HELP);
     endif;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items. 
       goto SA_DISPLAY_OPTIONS_FORM_ID,
         prompt  = STRING_TOKEN(STR_SA_DISPLAY_OPTIONS_FORM_TITLE),
         help    = STRING_TOKEN(STR_SA_DISPLAY_OPTIONS_FORM_HELP);
@@ -1763,9 +1774,10 @@
       goto CPU_PCIE_DEVICE_OPTIONS_FORM_ID,
          prompt = STRING_TOKEN(STR_PCIE_OPTIONS_FORM_TITLE),
          help = STRING_TOKEN(STR_PCIE_OPTIONS_FORM_HELP);
-
+endif; //suppressif ideqval SETUP_DATA.MenuShow == 0; 
       SEPARATOR
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       oneof varid     = SA_SETUP.AutoNsg,
         prompt      = STRING_TOKEN(STR_AUTO_NSG_PROMPT),
         help        = STRING_TOKEN(STR_AUTO_NSG_HELP),
@@ -1908,6 +1920,7 @@
           option text = STRING_TOKEN(STR_EDRAM_HW_MODE), value = 2, flags = DEFAULT | RESET_REQUIRED;
         endoneof;
       endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
     endform;
 
     form formid = AUTO_ID(MEMORY_CONFIG_FORM_ID),
@@ -2262,6 +2275,7 @@
       SUBTITLE(STRING_TOKEN(STR_IGFX))
       SEPARATOR
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     suppressif ideqval SETUP_VOLATILE_DATA.PlatformFlavor == FlavorUpServer;
         //
         // Graphics Turbo IMON Current setup option
@@ -2285,6 +2299,7 @@
         endoneof;
 
       SEPARATOR
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
       //
       // Primary Display setup option
@@ -3188,6 +3203,7 @@
         endoneof;
       endif;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       suppressif NOT ideqval SA_SETUP.PegRootPortHPE[0] == 1;
         numeric varid = SA_SETUP.PegExtraBusRsvd[0],
           prompt      = STRING_TOKEN (STR_PEG0_RBUS_PROMPT),
@@ -3216,7 +3232,9 @@
           default     = 4,    // Default 4K IO Reserved
         endnumeric;
       endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       text
         help   = STRING_TOKEN(STR_PEG1_INFO_HELP),
         text   = STRING_TOKEN(STR_PEG1_INFO_NAME),
@@ -3258,6 +3276,7 @@
           option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
           option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
         endoneof;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
       endif;
       //
       // PEG1 Hotplug resource allocation
@@ -3271,6 +3290,7 @@
         endoneof;
       endif;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       suppressif NOT ideqval SA_SETUP.PegRootPortHPE[1] == 1;
         numeric varid = SA_SETUP.PegExtraBusRsvd[1],
           prompt      = STRING_TOKEN (STR_PEG1_RBUS_PROMPT),
@@ -3299,7 +3319,9 @@
           default     = 4,    // Default 4K IO Reserved
         endnumeric;
       endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       suppressif ideqval SETUP_VOLATILE_DATA.PlatformFlavor == FlavorUpServer;
         text
           help   = STRING_TOKEN(STR_PEG2_INFO_HELP),
@@ -3322,6 +3344,7 @@
           option text = STRING_TOKEN(STR_DISABLED_STRING),       value = 0, flags = RESET_REQUIRED;
           option text = STRING_TOKEN(STR_AUTO_STRING),           value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
         endoneof;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
         oneof varid   = SA_SETUP.PegAspm[2],
           prompt      = STRING_TOKEN(STR_PEG2_ASPM_PROMPT),
           help        = STRING_TOKEN(STR_PEG2_ASPM_HELP),
@@ -3356,6 +3379,7 @@
         endoneof;
       endif;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       suppressif NOT ideqval SA_SETUP.PegRootPortHPE[2] == 1;
         numeric varid = SA_SETUP.PegExtraBusRsvd[2],
           prompt      = STRING_TOKEN (STR_PEG2_RBUS_PROMPT),
@@ -3384,7 +3408,9 @@
           default     = 4,    // Default 4K IO Reserved
         endnumeric;
       endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       suppressif ideqval SETUP_VOLATILE_DATA.PlatformFlavor == FlavorUpServer;
         text
           help   = STRING_TOKEN(STR_PEG3_INFO_HELP),
@@ -3506,10 +3532,12 @@
           option text = STRING_TOKEN(STR_256), value = 1, flags = RESET_REQUIRED;
         endoneof;
       endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
       SEPARATOR
 
 // AMI_OVERRIDE_START >>> depend on NB_SETUP_SUPPORT token
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
 #if defined(NB_SETUP_SUPPORT) && (NB_SETUP_SUPPORT == 1)
       goto NB_PEG_PORTING_CONFIGURATION_FORM_ID,
         prompt = STRING_TOKEN(STR_NB_PEG_PORTING_CONFIGURATION_FORM),
@@ -3523,6 +3551,7 @@
           option text = STRING_TOKEN(STR_DISABLED),    value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
           option text = STRING_TOKEN(STR_ENABLED),     value = 1, flags = RESET_REQUIRED;
       endoneof;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
     endform;
 

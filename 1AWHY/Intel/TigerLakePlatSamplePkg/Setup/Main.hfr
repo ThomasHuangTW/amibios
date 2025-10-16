@@ -94,6 +94,7 @@ formset guid = MAIN_FORM_SET_GUID,
     //
     // FSP INFORMATION
     //
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     SEPARATOR
     SUBTITLE(STRING_TOKEN(STR_FSP_INFO))
 
@@ -124,11 +125,13 @@ formset guid = MAIN_FORM_SET_GUID,
       text  = STRING_TOKEN(STR_FSP_MODE_VALUE),
       flags = 0,
       key   = 0;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.      
 #endif
 
     //
     // BOARD INFORMATION
     //
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     SEPARATOR
     SUBTITLE(STRING_TOKEN(STR_BOARD_FORM_SUBTITLE))
 
@@ -237,6 +240,8 @@ formset guid = MAIN_FORM_SET_GUID,
       key   = 0;
 
     SEPARATOR
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     suppressif ideqval SETUP_VOLATILE_DATA.PlatformFlavor == FlavorUpServer;
       text
         help  = STRING_TOKEN(STR_CHIP_IGFX_VBIOS_REV_HELP),
@@ -440,7 +445,7 @@ formset guid = MAIN_FORM_SET_GUID,
       text  = STRING_TOKEN(STR_PMC_FW_REV_VALUE),
       flags = 0,
       key   = 0;
-
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 // AMI_OVERRIDE_START >>> take care by AMI module
 #if 0
     // TIME

@@ -118,7 +118,9 @@
 
   #ifdef FORM_SET_GOTO
   // Define goto commands for the forms defined in this file
+  suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.  
     SG_GOTO_SWITCHABLEGRAPHICS
+  endif; //suppressif ideqval SETUP_DATA.MenuShow == 0;  
   #endif
 
   #ifdef FORM_SET_FORM

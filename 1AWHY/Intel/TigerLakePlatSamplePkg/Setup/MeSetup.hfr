@@ -48,9 +48,11 @@
 
 #ifdef FORM_SET_GOTO
   // Define goto commands for the forms defined in this file
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.  
   goto ME_FORM_ID,
     prompt  = STRING_TOKEN(STR_ME_FORM),
     help    = STRING_TOKEN(STR_ME_FORM_HELP);
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.    
 #endif // End of FORM_SET_GOTO
 
 #ifdef FORM_SET_FORM
@@ -101,6 +103,7 @@ form formid = AUTO_ID(ME_FORM_ID),
     flags = 0,
     key   = 0;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;                   //[U0T00#01]++ Hid unused setup menus and items.
   text
     help  = STRING_TOKEN(STR_ME_FW_STATUS_1_HELP),
     text  = STRING_TOKEN(STR_ME_FW_STATUS_1_PROMPT),
@@ -229,6 +232,7 @@ form formid = AUTO_ID(ME_FORM_ID),
       help   = STRING_TOKEN(STR_ARB_SVN_FORM_HELP);
 
   endif; //suppressif ideqval ME_SETUP_STORAGE.MeStateControl == 0;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;         //[U0T00#01]++ Hid unused setup menus and items.
 
 // APTIOV_OVERRIDE_RC_START : Not use the flag and items
 //#if FixedPcdGetBool (PcdTpmEnable) == 1

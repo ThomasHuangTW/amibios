@@ -4,6 +4,52 @@
 *          	                                                                   *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : MenuShow
+Checksum :
+Date     :
+GOP      :
+Author   :
+
+File :
+	1.
+        modified:   AmiChipsetModulePkg/NB/GOP/IntelSaGopSetup/IntelSaGopSetup.sd
+        modified:   AmiChipsetModulePkg/ThirdPartyVideo/Setup/ThirdPartyVideo.sd
+        modified:   AmiCompatibilityPkg/Setup/AmiBiosInfo.sd
+        modified:   AmiCompatibilityPkg/Setup/AmiTse.sd
+        modified:   AmiCompatibilityPkg/Setup/Setup.vfr
+        modified:   AmiCpuModulePkg/Dxe/AmiTxtDxe/AmiTxtInfoSetup.sd
+        modified:   AmiModulePkg/AMISetupNVLock/AMISetupNVLockSetup.sd
+        modified:   AmiModulePkg/AmiGopPolicy/AmiGopPolicy.sd
+        modified:   AmiModulePkg/CSM/CsmPolicy/Csm.sd
+        modified:   AmiModulePkg/FastBoot/FastBoot.sd
+        modified:   AmiModulePkg/GenericSio/GenericSio.sd
+        modified:   AmiModulePkg/OptionRomPolicy/OptionRomPolicy.sd
+        modified:   AmiModulePkg/PCI/PciDynamicSetup.sd
+        modified:   AmiModulePkg/TCG2/Common/Setup/TcgSetup.sd
+        modified:   AmiModulePkg/Usb/Setup/Usb.sd
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/AcpiSetup.hfr
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/AmtSetup.hfr
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/ConnectivitySetup.hfr
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/CpuSetup.hfr
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/DebugSetup.hfr
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/Main.hfr
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/MeSetup.hfr
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/PchSetup.hfr
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/PcieSetup.hfr
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/PlatformSetup.hfr
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/SaSetup.hfr
+        modified:   Intel/TigerLakePlatSamplePkg/Setup/StatusCodeSetup.hfr
+
+BIOS Update :
+	1. [U0T00#01]++ Hid unused setup menus and items.
+
+ME Update :
+	None
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
 Version  : TseEDKIIPkg
 Checksum :
 Date     :

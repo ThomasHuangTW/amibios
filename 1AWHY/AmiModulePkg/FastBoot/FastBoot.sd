@@ -145,9 +145,12 @@
 
 #ifdef FORM_SET_ITEM
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     FB_ONEOF_FASTBOOT
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0; 
        
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     suppressif ideqval SETUP_DATA.FastBoot == 0;
     grayoutif ideqval SETUP_DATA.FastBoot == 0;    
         FB_ONEOF_FBSATA
@@ -189,6 +192,7 @@
     suppressif ideqval SETUP_DATA.FastBoot == 0;        
         FB_ONEOF_FBSERIAL
     endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0; 
 
 #endif ///#ifdef FORM_SET_ITEM
 

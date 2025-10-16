@@ -62,9 +62,11 @@
     prompt = STRING_TOKEN(STR_CPU_FORM),
     help = STRING_TOKEN(STR_CPU_FORM_HELP);
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
   goto POWER_CONFIG_FORM_ID,
     prompt = STRING_TOKEN(STR_POWER_CONFIGURATION),
     help = STRING_TOKEN(STR_POWER_CONFIGURATION_HELP);
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 #endif // End of FORM_SET_GOTO
 
 #ifdef FORM_SET_FORM
@@ -148,6 +150,7 @@
 
   SEPARATOR
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
   suppressif ideqval SETUP_CPU_FEATURES.C6DramSupported == 0;
     oneof varid   = CPU_SETUP.EnableC6Dram,
       prompt      = STRING_TOKEN (STR_C6DRAM_PROMPT),
@@ -196,6 +199,7 @@
     option text = STRING_TOKEN (STR_DISABLED), value = 0, flags = RESET_REQUIRED;
     option text = STRING_TOKEN (STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
   endoneof;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
   suppressif ideqval SETUP_CPU_FEATURES.VTAvailable == 0;
     grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
@@ -208,6 +212,7 @@
         endoneof;
   SUPPRESS_GRAYOUT_ENDIF
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
   oneof varid   = CPU_SETUP.Peci,
     prompt      = STRING_TOKEN (STR_PROCESSOR_PECI_PROMPT),
     help        = STRING_TOKEN (STR_PROCESSOR_PECI_HELP),
@@ -290,6 +295,7 @@
     endoneof;
   endif; // suppressif
 // AMI_OVERRIDE_END <<< Intel need to use the Setup item
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
   suppressif ideqval SETUP_CPU_FEATURES.HTAvailable == 0;
     grayoutif ideqval CPU_SETUP.Txt == 1;
@@ -304,6 +310,7 @@
       EMBEDDED_ENDIF
   SUPPRESS_GRAYOUT_ENDIF
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
   oneof varid   = CPU_SETUP.BistOnReset,
     prompt      = STRING_TOKEN (STR_BIST_PROMPT),
     help        = STRING_TOKEN (STR_BIST_PROMPT_HELP),
@@ -421,19 +428,25 @@
         option text = STRING_TOKEN (STR_NO), value=0, flags=DEFAULT | MANUFACTURING | RESET_REQUIRED;
       endoneof;
       SUPPRESS_GRAYOUT_ENDIF
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
 #if FixedPcdGetBool(PcdBiosGuardEnable) == 1
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       goto CPU_BIOS_GUARD_FORM_ID,
         prompt = STRING_TOKEN (STR_BIOS_GUARD_PROMPT),
         help = STRING_TOKEN (STR_BIOS_GUARD_PROMPT);
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.	
 #endif
 
       suppressif ideqval SETUP_CPU_FEATURES.SmmEnhancementSupported == 0;
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
         goto CPU_SMM_CONFIG_FORM_ID,
           prompt = STRING_TOKEN (STR_CPU_SMM_CONFIG_FORM_TITLE),
           help = STRING_TOKEN (STR_CPU_SMM_CONFIG_FORM_HELP);
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
       endif;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     suppressif ideqval SETUP_CPU_FEATURES.FclkSupported == 0;
       oneof varid   = CPU_SETUP.EpocFclkFreq,
         prompt      = STRING_TOKEN (STR_EPOC_FCLK_PROMPT),
@@ -470,6 +483,7 @@
       option text = STRING_TOKEN (STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
       option text = STRING_TOKEN (STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
     endoneof;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
   endform; // CPU_FORM_ID
 

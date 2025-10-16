@@ -46,6 +46,7 @@
 #endif // End of FORM_SET_VARSTORE
 
 #ifdef FORM_SET_GOTO
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
   // Define goto commands for the forms defined in this file
   suppressif NOT ideqval ME_SETUP.MeFirmwareInfo == NORMAL_MODE;
   grayoutif ideqval SETUP_AMT_FEATURES.GrayOut == 1;
@@ -54,6 +55,7 @@
         help    = STRING_TOKEN(STR_AMT_FORM_HELP);
   endif;
   endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;   
 #endif // End of FORM_SET_GOTO
 
 #ifdef FORM_SET_FORM

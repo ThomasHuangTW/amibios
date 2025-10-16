@@ -74,6 +74,7 @@
          prompt = STRING_TOKEN(STR_SATA_DEVICE_OPTIONS_FORM_TITLE),
          help = STRING_TOKEN(STR_SATA_DEVICE_OPTIONS_FORM_HELP);
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     goto USB_OPTIONS_FORM_ID,
          prompt = STRING_TOKEN(STR_USB_OPTIONS_FORM_TITLE),
          help = STRING_TOKEN(STR_USB_OPTIONS_FORM_HELP);
@@ -122,6 +123,7 @@
 #endif
 
     SEPARATOR
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
     suppressif ideqval SETUP_VOLATILE_DATA.GbeSupportByPch == 0;
       //
@@ -138,12 +140,14 @@
 
       suppressif ideqval PCH_SETUP.PchLan == 0 OR ideqval SETUP_VOLATILE_DATA.GbeAvailable == 0;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
         oneof varid = PCH_SETUP.LanWakeFromDeepSx,
           prompt   = STRING_TOKEN(STR_GBE_WAKE_WFDSX_PROMPT),
           help     = STRING_TOKEN(STR_GBE_WAKE_WFDSX_HELP),
           option text = STRING_TOKEN(STR_ENABLED), value = 1, flags =  DEFAULT | MANUFACTURING | RESET_REQUIRED;
           option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
         endoneof;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
         oneof varid = PCH_SETUP.PchWakeOnLan,
           prompt   = STRING_TOKEN(STR_GBE_WOL_PROMPT),
@@ -156,6 +160,7 @@
           option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
         endoneof;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
         oneof varid = PCH_SETUP.SlpLanLowDc,
           prompt   = STRING_TOKEN(STR_PCH_SLP_LAN_LOW_DC_PROMPT),
           help     = STRING_TOKEN(STR_PCH_SLP_LAN_LOW_DC_HELP),
@@ -176,6 +181,7 @@
           key    = 0;
       endif;
     endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
     //
     // Network Driver support is required for Wifi/BT and GbE
@@ -193,6 +199,7 @@
 #endif
 // AMI_OVERRIDE_END <<< Take care by AMI module
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
      suppressif NOT ideqval SETUP_VOLATILE_DATA.PlatformFlavor == FlavorMobile AND
                 NOT ideqval SETUP_VOLATILE_DATA.PlatformFlavor == FlavorEmbedded;
       oneof varid = SETUP_DATA.SensorHubType,
@@ -275,6 +282,7 @@
       option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
     endoneof;
     endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
     oneof varid  = PCH_SETUP.StateAfterG3,
       questionid  = AUTO_ID(KEY_PCH_STATE_AFTER_G3),
@@ -284,6 +292,7 @@
       option text   = STRING_TOKEN(STR_S5_AFTER_G3_STRING), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
     endoneof;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     oneof varid = PCH_SETUP.IchPort80Route,
       prompt   = STRING_TOKEN(PORT_80_REDIRECT),
       help     = STRING_TOKEN(PORT_80_REDIRECT_HELP),
@@ -582,6 +591,7 @@
       option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
 #endif
     endoneof;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
     endform;
 
   form formid   = AUTO_ID(PCIE_DEVICE_OPTIONS_FORM_ID),
@@ -589,6 +599,7 @@
 
     SUBTITLE(STRING_TOKEN(STR_PCIE_OPTIONS_FORM_TITLE))
     SEPARATOR
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
 
     EMBEDDED_GRAYOUT(SETUP_DATA.TccMode)
       oneof varid     = PCH_SETUP.PchDmiAspm,
@@ -602,7 +613,9 @@
           option text = STRING_TOKEN(STR_AUTO_STRING), value = 4, flags = RESET_REQUIRED;
       endoneof;
     EMBEDDED_ENDIF
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     oneof varid   = PCH_SETUP.PcieRootPort8xhDecode,
       prompt      = STRING_TOKEN(STR_PCH_PCIE_PORT8XH_PROMPT),
       help        = STRING_TOKEN(STR_PCH_PCIE_PORT8XH_HELP),
@@ -648,6 +661,7 @@
       prompt = STRING_TOKEN(STR_PCIE_EQ_SETTINGS_FORM_TITLE),
       help   = STRING_TOKEN(STR_PCIE_EQ_SETTINGS_FORM_HELP);
     SEPARATOR
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
 //
 // All strings used for PCIE are given as C preprocessor macros that concatenate string name and rootport number
@@ -656,6 +670,7 @@
 //
 #include "PchPcieStringPool.hfr"
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
 #define PORT_INDEX 0
 #include "PchPcieSetupSinglePortMenu.hfr"
 #undef PORT_INDEX
@@ -728,11 +743,14 @@
 #define PORT_INDEX 23
 #include "PchPcieSetupSinglePortMenu.hfr"
 #undef PORT_INDEX
+endif; //suppressif ideqval SETUP_DATA.MenuShow == 0;      //[U0T00#01]++ Hid unused setup menus and items.
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
   SEPARATOR
   goto PCH_PCIE_CLOCK_FORM_ID,
     prompt = STRING_TOKEN(STR_PCIE_CLOCK_FORM_TITLE),
     help   = STRING_TOKEN(STR_PCIE_CLOCK_FORM_HELP);
+endif; //suppressif ideqval SETUP_DATA.MenuShow == 0;        //[U0T00#01]++ Hid unused setup menus and items.
 
   endform; //End of PCIE_DEVICE_OPTIONS_FORM_ID
 
@@ -928,6 +946,7 @@
         option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
     endoneof;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     suppressif ideqval PCH_SETUP.PchSata == 0;
       oneof varid       = PCH_SETUP.SataInterfaceMode,
         prompt   = STRING_TOKEN(STR_SATA_MODE_SELECTION_PROMPT),
@@ -938,7 +957,9 @@
           option text = STRING_TOKEN(STR_SATA_RAID),  value = SATA_MODE_RAID, flags = RESET_REQUIRED;
         endif
       endoneof;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       suppressif NOT ideqval PCH_SETUP.SataInterfaceMode == SATA_MODE_RAID;
 
         oneof varid = PCH_SETUP.SataRstInterrupt,
@@ -976,7 +997,9 @@
         #undef CR_INDEX
 
       endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
       oneof varid       = PCH_SETUP.SataTestMode,
         prompt   = STRING_TOKEN(STR_SATA_TEST_MODE_PROMPT),
         help     = STRING_TOKEN(STR_SATA_TEST_MODE_HELP),
@@ -995,7 +1018,9 @@
         endif;
       endoneof;
     endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     suppressif ideqvallist  PCH_SETUP.SataTestMode ==  SATA_TEST_MODE_ENABLE;
       goto PCH_SATA_SFMS_OPTIONS_FORM_ID,
         prompt = STRING_TOKEN(STR_SATA_SFMS_OPTIONS_FORM_TITLE),
@@ -1127,6 +1152,7 @@ endoneof;
         default     = 15,    // 15 by default
       endnumeric;
     endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
     text
       help   = STRING_TOKEN(STR_EMPTY_STRING),
@@ -1135,12 +1161,14 @@ endoneof;
       flags  = 0,
       key    = 0;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     text
       help   = STRING_TOKEN(STR_EMPTY_STRING),
       text   = STRING_TOKEN(STR_SOFT_PRESERVE),
       text   = STRING_TOKEN(STR_SATA1_SOFT_PRESERVE_STATUS),
       flags  = 0,
       key    = 0;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
     suppressif ideqvallist  PCH_SETUP.SataTestMode ==  SATA_TEST_MODE_ENABLE;
       oneof varid   = PCH_SETUP.SataPort[1],
@@ -1151,6 +1179,7 @@ endoneof;
       endoneof;
     endif;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     suppressif ideqval PCH_SETUP.SataExternal[1] == 1;
       oneof varid   = PCH_SETUP.SataHotPlug[1],
         prompt      = STRING_TOKEN(STR_SATA_HOTPLUG1),
@@ -1245,6 +1274,7 @@ endoneof;
         default     = 15,   // 15 by default
       endnumeric;
     endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
     text
       help   = STRING_TOKEN(STR_EMPTY_STRING),
@@ -1253,12 +1283,14 @@ endoneof;
       flags  = 0,
       key    = 0;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     text
       help   = STRING_TOKEN(STR_EMPTY_STRING),
       text   = STRING_TOKEN(STR_SOFT_PRESERVE),
       text   = STRING_TOKEN(STR_SATA2_SOFT_PRESERVE_STATUS),
       flags  = 0,
       key    = 0;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
     suppressif ideqvallist  PCH_SETUP.SataTestMode ==  SATA_TEST_MODE_ENABLE;
       oneof varid   = PCH_SETUP.SataPort[2],
@@ -1269,6 +1301,7 @@ endoneof;
       endoneof;
     endif;
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     suppressif ideqval PCH_SETUP.SataExternal[2] == 1;
       oneof varid   = PCH_SETUP.SataHotPlug[2],
         prompt      = STRING_TOKEN(STR_SATA_HOTPLUG2),
@@ -1363,10 +1396,12 @@ endoneof;
         default     = 15,   // 15 by default
       endnumeric;
     endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
     //
     // Port 3 to 7 only in Traditional
     //
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     suppressif NOT ideqval SETUP_VOLATILE_DATA.PlatformType == TypeTrad;
       text
         help   = STRING_TOKEN(STR_EMPTY_STRING),
@@ -1949,6 +1984,7 @@ endoneof;
           default     = 15,   // 15 by default
         endnumeric;
       endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
     endif; //suppressif NOT ideqval SETUP_VOLATILE_DATA.PlatformType == TypeTrad;
     endif; //suppressif ideqval PCH_SETUP.PchSata == 0;
 #if ACOUSTIC_MANAGEMENT_SUPPORT
@@ -3284,6 +3320,7 @@ form formid = 122,
     title     = STRING_TOKEN(STR_SERIAL_IO_OPTIONS_FORM_TITLE);
 
     SUBTITLE(STRING_TOKEN(STR_SERIAL_IO_OPTIONS_FORM_TITLE))
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
 
     //
     // I2C1-3 would be undetectable by OS if I2C0 is disabled, because it's Function0 of their PCIE device
@@ -3616,6 +3653,7 @@ form formid = 122,
       help          = STRING_TOKEN(STR_SERIAL_IO_TIMING_HELP),
       flags         = RESET_REQUIRED, key = 0,
     endcheckbox;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
 endform; //End of SerialIo Options Form ID
 

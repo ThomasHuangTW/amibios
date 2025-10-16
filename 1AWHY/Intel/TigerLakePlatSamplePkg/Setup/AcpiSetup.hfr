@@ -35,9 +35,11 @@
 #ifdef ADVANCED_FORM_SET
 
 #ifdef FORM_SET_GOTO
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
   goto RC_ACPI_FORM_ID, 
     prompt = STRING_TOKEN(STR_RC_ACPI_FORM),
     help = STRING_TOKEN(STR_ACPI_FORM_HELP);
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 #endif // End of FORM_SET_GOTO
 
 #ifdef FORM_SET_FORM

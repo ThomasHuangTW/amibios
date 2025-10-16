@@ -239,6 +239,7 @@ formset guid  = SETUP_FORM_SET_GUID,
 
         SUBTITLE(STRING_TOKEN(STR_BOOT_CFG))
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
         numeric varid = TIMEOUT.Value,
             prompt = STRING_TOKEN(STR_BOOT_TIMEOUT),
             help = STRING_TOKEN(STR_BOOT_TIMEOUT_HELP),
@@ -253,6 +254,7 @@ formset guid  = SETUP_FORM_SET_GUID,
             default = DEFAULT_BOOT_TIMEOUT,
             default = DEFAULT_BOOT_TIMEOUT, defaultstore = AmiMfgDefault,
         endnumeric;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
         oneof varid = SETUP_DATA.Numlock,
             prompt = STRING_TOKEN(STR_CSM_BOOTUP_NUMLOCK),

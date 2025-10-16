@@ -27,9 +27,11 @@
     endoneof;
     
 #ifdef FORM_SET_GOTO
+    suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items. 
     goto AMISETUPNVLOCK_CONTROL_FORM_ID,
     prompt = STRING_TOKEN(AMISETUPNVLOCK_CONTROL_FORM),
     help = STRING_TOKEN(AMISETUPNVLOCK_CONTROL_FORM_HELP);
+    endif; //suppressif ideqval SETUP_DATA.MenuShow == 0;  
 #endif 
 
 #ifdef FORM_SET_FORM

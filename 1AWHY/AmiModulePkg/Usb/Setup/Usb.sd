@@ -1217,6 +1217,7 @@ USB_ONEOF_USBEMU32 // UINT8  UsbEmu32;  //[Auto] \ Floppy \ Forced FDD \ Hard Di
         endif;
 #endif
 
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
 // UINT8    UsbLegacySupport;   //[Enable]\ Disable \ Auto
 #if USB_RUNTIME_DRIVER_IN_SMM
         suppressif ideqval USB_SUPPORT_SETUP.UsbMainSupport == 0;
@@ -1380,6 +1381,7 @@ USB_ONEOF_USBEMU32 // UINT8  UsbEmu32;  //[Auto] \ Floppy \ Forced FDD \ Hard Di
         SUPPRESS_GRAYOUT_ENDIF
 
         SEPARATOR
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 
         suppressif ideqval USB_SUPPORT_SETUP.UsbMainSupport == 0 OR ideqval USB_MASS_DEV_NUM.UsbMassDevNum == 0;
         text
