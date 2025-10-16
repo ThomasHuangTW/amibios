@@ -55,8 +55,6 @@ EFI_STATUS GetOemGpioTable (
   //
 #if ((CRB_BOARD & 0x10) == 0x10) //UP3 Series is 1X
     case BoardIdTglUDdr4:
-      *PreMemGpioTable = mGpioTablePreMemTglUDdr4;
-      *PreMemTableSize = sizeof(mGpioTablePreMemTglUDdr4) / sizeof(GPIO_INIT_CONFIG);
       //U0T01#1
       *PostMemGpioTable = mGpioTableTglUp3Ddr4;
       *PostMemTableSize = sizeof(mGpioTableTglUp3Ddr4) / sizeof(GPIO_INIT_CONFIG);
@@ -64,13 +62,7 @@ EFI_STATUS GetOemGpioTable (
       // MmioWrite32(0xFD6A0AF0, MmioRead32(0xFD6A0AF0) | BIT10); //GPP_E8 - SATA_LED#
       // //MmioWrite32(0xFD6E0860, (MmioRead32(0xFD6E0860) | BIT31 | BIT0) & ~BIT30); //GPP_B22 - Out high
       // MmioWrite32(0xFD6E0740, (MmioRead32(0xFD6E0740) | BIT8 ) & ~BIT9); //GPP_B4 - Intput mode
-      if (IsSimicsEnvironment()) {
-        *PostMemGpioTable = mGpioTableTglUDdr4Simics;
-        *PostMemTableSize = sizeof(mGpioTableTglUDdr4Simics) / sizeof(GPIO_INIT_CONFIG);
-        *PreMemGpioTable = mGpioTablePreMemTglUDdr4Simics;
-        *PreMemTableSize = sizeof(mGpioTablePreMemTglUDdr4Simics) / sizeof(GPIO_INIT_CONFIG);
-      }
-      break;
+
     case BoardIdTglULp4Type4:
     case BoardIdTglULp4Exs:
     case BoardIdTglULp5Type3:
@@ -78,8 +70,8 @@ EFI_STATUS GetOemGpioTable (
       *PreMemGpioTable = mGpioTablePreMemTglUDdr4;
       *PreMemTableSize = sizeof(mGpioTablePreMemTglUDdr4) / sizeof(GPIO_INIT_CONFIG);
       //U0T01#1
-      *PostMemGpioTable = mGpioTableTglUDdr4;
-      *PostMemTableSize = sizeof(mGpioTableTglUDdr4) / sizeof(GPIO_INIT_CONFIG);
+      //*PostMemGpioTable = mGpioTableTglUDdr4;
+      //*PostMemTableSize = sizeof(mGpioTableTglUDdr4) / sizeof(GPIO_INIT_CONFIG);
       if (IsSimicsEnvironment()) {
         *PostMemGpioTable = mGpioTableTglUDdr4Simics;
         *PostMemTableSize = sizeof(mGpioTableTglUDdr4Simics) / sizeof(GPIO_INIT_CONFIG);

@@ -115,6 +115,8 @@
           default     = 0,
         endnumeric;
 
+      SEPARATOR
+
         numeric varid = SETUP_DATA.Sata0HsioTxGen1DeEmph,
           prompt      = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN1DE),
           help        = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN1DE),
@@ -144,10 +146,12 @@
           step        = 0,
           default     = 0,
         endnumeric;
+
+      SEPARATOR
         
         numeric varid = SETUP_DATA.Sata1HsioTxGen1DeEmph,
-          prompt      = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN1DE),
-          help        = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN1DE),
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN1DE),
+          help        = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN1DE),
           flags       = RESET_REQUIRED,
           minimum     = 0,
           maximum     = 63,
@@ -156,8 +160,8 @@
         endnumeric;
 
         numeric varid = SETUP_DATA.Sata1HsioTxGen2DeEmph,
-          prompt      = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN2DE),
-          help        = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN2DE),
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN2DE),
+          help        = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN2DE),
           flags       = RESET_REQUIRED,
           minimum     = 0,
           maximum     = 63,
@@ -166,8 +170,8 @@
         endnumeric;
 
         numeric varid = SETUP_DATA.Sata1HsioTxGen3DeEmph,
-          prompt      = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN3DE),
-          help        = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN3DE),
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN3DE),
+          help        = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN3DE),
           flags       = RESET_REQUIRED,
           minimum     = 0,
           maximum     = 63,

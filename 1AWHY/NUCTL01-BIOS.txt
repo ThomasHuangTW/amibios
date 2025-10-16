@@ -4,6 +4,56 @@
 *          	                                                               *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : U0T04B
+Checksum : 0xB51D85A2 
+Date     : 2022/01/21
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\BoardPchInitPreMemLib.c
+	     \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+	     \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\PeiInitPostMemLib.c
+	     \Intel\TigerLakePlatSamplePkg\Wrapper\Library\AmiOemGpioLibSample\AmiOemGpioLibSample.c
+	     \1AWHY\MaitaPkg\GPIO\GpioTableNUCTL01.h
+	     \MaitaPkg\MaitaPkg.sdl
+
+          2. \Intel\ClientOneSiliconPkg\Pch\Library\PeiPchPolicyLib\PchPreMemPrintPolicy.c
+	     \MaitaPkg\MenuShow\MenuShow.sd
+
+BIOS Update:
+
+	  1. Rolled back some files from U0T03C to U0T03 to try to fix S4 return failed.
+          2. Fixed typos for SATA SI test items.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T04A
+Checksum : 
+Date     : 2022/01/19
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \1AWHY\AmiModulePkg\NVRAM\NVRAM.sdl
+
+BIOS Update:
+
+          1. Fixed System UUID/SN cnnnot be clear by flashing BIOS with FPT tool.
+          1. Fixed System UUID/SN cannot be kept in NVRAM if RTC lost.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
 Version  : U0T04
 Checksum : 
 Date     : 2022/01/17

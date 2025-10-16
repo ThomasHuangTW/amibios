@@ -257,11 +257,11 @@ PchPreMemPrintPolicyPpi (
     HsioSataPreMemConfig->PortLane[0].HsioTxGen3DeEmph              = SetupData.Sata0HsioTxGen3DeEmph;
 
     HsioSataPreMemConfig->PortLane[1].HsioTxGen1DeEmphEnable        = 1;
-    HsioSataPreMemConfig->PortLane[1].HsioTxGen1DeEmph              = SetupData.Sata0HsioTxGen1DeEmph;
+    HsioSataPreMemConfig->PortLane[1].HsioTxGen1DeEmph              = SetupData.Sata1HsioTxGen1DeEmph;
     HsioSataPreMemConfig->PortLane[1].HsioTxGen2DeEmphEnable        = 1;
-    HsioSataPreMemConfig->PortLane[1].HsioTxGen2DeEmph              = SetupData.Sata0HsioTxGen2DeEmph;
+    HsioSataPreMemConfig->PortLane[1].HsioTxGen2DeEmph              = SetupData.Sata1HsioTxGen2DeEmph;
     HsioSataPreMemConfig->PortLane[1].HsioTxGen3DeEmphEnable        = 1;
-    HsioSataPreMemConfig->PortLane[1].HsioTxGen3DeEmph              = SetupData.Sata0HsioTxGen3DeEmph;
+    HsioSataPreMemConfig->PortLane[1].HsioTxGen3DeEmph              = SetupData.Sata1HsioTxGen3DeEmph;
 
   DEBUG ((DEBUG_INFO, "------------------------ PCH Print PreMemPolicy Start ------------------------\n"));
   DEBUG ((DEBUG_INFO, " Revision= %x\n", SiPreMemPolicyPpi->TableHeader.Header.Revision));

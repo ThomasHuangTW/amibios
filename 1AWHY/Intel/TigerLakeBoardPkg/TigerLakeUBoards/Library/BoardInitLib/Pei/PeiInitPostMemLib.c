@@ -48,13 +48,6 @@
 #include <PlatformBoardConfig.h>
 #include <UsbTypeC.h>
 
-//GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTableTglUp3Ddr4[];
-
-//#include <AmiLib.h>
-//#include <AmiPreMemGpioTable.h>
-//#include <AmiGpioTable.h>
-//#include <PlatformBoardId.h>
-//#include <Library/PreSiliconEnvDetectLib.h>
 /**
   Tigerlake U boards configuration init function for PEI post memory phase.
 
@@ -82,11 +75,6 @@ TglUGpioTableInit (
   switch (BoardId) {
     case BoardIdTglUDdr4:
       GpioTable = mGpioTableTglUp3Ddr4;
-      if (IsSimicsEnvironment()) {
-        DEBUG ((DEBUG_INFO, "Simics Environment : GpioTableTglUDdr4Simics Update\n"));
-        GpioTable = mGpioTableTglUDdr4Simics;
-      }
-      break;
     case BoardIdTglULp4Type4:
     case BoardIdTglULp4Exs:
     case BoardIdTglULp5Type3:

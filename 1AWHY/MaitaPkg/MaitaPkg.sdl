@@ -39,7 +39,7 @@ End
 
 TOKEN
     Name  = "BIOS_VERSION"
-    Value  = "U0T04A"
+    Value  = "U0T04B"
     TokenType = Expression
     TargetEQU = Yes
     TargetMAK = Yes
@@ -875,13 +875,13 @@ End
 #    InvokeOrder = AfterParent
 #End
 
-OUTPUTREGISTER
-    Name  = "AmiGpioTable"
-    Help  = "TGL U Series is [1X]"
-    Path  = "Build"
-    File  = "AmiGpioTable.h"
-    Template  = "../MaitaPkg/GPIO/GpioTableNUCTL01.h"
-End
+#OUTPUTREGISTER
+#    Name  = "AmiGpioTable"
+#    Help  = "TGL U Series is [1X]"
+#    Path  = "Build"
+#    File  = "AmiGpioTable.h"
+#    Template  = "../MaitaPkg/GPIO/GpioTableNUCTL01.h"
+#End
 
 #=======================================================================#
 #               Debug Mode and MRC Configuration                   #
