@@ -39,7 +39,7 @@ End
 
 TOKEN
     Name  = "BIOS_VERSION"
-    Value  = "U0T03C"
+    Value  = "U0T03D"
     TokenType = Expression
     TargetEQU = Yes
     TargetMAK = Yes

@@ -197,6 +197,8 @@ PchPreMemPrintPolicyPpi (
   ASSERT_EFI_ERROR (Status);
   Status = GetConfigBlock ((VOID *) SiPreMemPolicyPpi, &gPcieRpPreMemConfigGuid, (VOID *) &PcieRpPreMemConfig);
   ASSERT_EFI_ERROR (Status);
+  Status = GetConfigBlock ((VOID *) SiPreMemPolicyPpi, &gHsioSataPreMemConfigGuid, (VOID *) &HsioSataPreMemConfig);
+  ASSERT_EFI_ERROR (Status);
 
   //U0T03#SI-S
     Status = PeiServicesLocatePpi (
@@ -241,6 +243,25 @@ PchPreMemPrintPolicyPpi (
     HsioPciePreMemConfig->Lane[3].HsioTxGen2DeEmph6p0Enable     = 1;
 	  HsioPciePreMemConfig->Lane[3].HsioTxGen2DeEmph6p0		        = SetupData.HsioTxGen2DeEmph6p0;
 //U0T03#SI-E
+    // HsioSataPreMemConfig->PortLane[Index].HsioTxGen1DeEmphEnable        = FspmUpd->FspmConfig.PchSataHsioTxGen1DeEmphEnable[Index];
+    // HsioSataPreMemConfig->PortLane[Index].HsioTxGen1DeEmph              = FspmUpd->FspmConfig.PchSataHsioTxGen1DeEmph[Index];
+    // HsioSataPreMemConfig->PortLane[Index].HsioTxGen2DeEmphEnable        = FspmUpd->FspmConfig.PchSataHsioTxGen2DeEmphEnable[Index];
+    // HsioSataPreMemConfig->PortLane[Index].HsioTxGen2DeEmph              = FspmUpd->FspmConfig.PchSataHsioTxGen2DeEmph[Index];
+    // HsioSataPreMemConfig->PortLane[Index].HsioTxGen3DeEmphEnable        = FspmUpd->FspmConfig.PchSataHsioTxGen3DeEmphEnable[Index];
+    // HsioSataPreMemConfig->PortLane[Index].HsioTxGen3DeEmph              = FspmUpd->FspmConfig.PchSataHsioTxGen3DeEmph[Index];
+    HsioSataPreMemConfig->PortLane[0].HsioTxGen1DeEmphEnable        = 1;
+    HsioSataPreMemConfig->PortLane[0].HsioTxGen1DeEmph              = SetupData.Sata0HsioTxGen1DeEmph;
+    HsioSataPreMemConfig->PortLane[0].HsioTxGen2DeEmphEnable        = 1;
+    HsioSataPreMemConfig->PortLane[0].HsioTxGen2DeEmph              = SetupData.Sata0HsioTxGen2DeEmph;
+    HsioSataPreMemConfig->PortLane[0].HsioTxGen3DeEmphEnable        = 1;
+    HsioSataPreMemConfig->PortLane[0].HsioTxGen3DeEmph              = SetupData.Sata0HsioTxGen3DeEmph;
+
+    HsioSataPreMemConfig->PortLane[1].HsioTxGen1DeEmphEnable        = 1;
+    HsioSataPreMemConfig->PortLane[1].HsioTxGen1DeEmph              = SetupData.Sata0HsioTxGen1DeEmph;
+    HsioSataPreMemConfig->PortLane[1].HsioTxGen2DeEmphEnable        = 1;
+    HsioSataPreMemConfig->PortLane[1].HsioTxGen2DeEmph              = SetupData.Sata0HsioTxGen2DeEmph;
+    HsioSataPreMemConfig->PortLane[1].HsioTxGen3DeEmphEnable        = 1;
+    HsioSataPreMemConfig->PortLane[1].HsioTxGen3DeEmph              = SetupData.Sata0HsioTxGen3DeEmph;
 
   DEBUG ((DEBUG_INFO, "------------------------ PCH Print PreMemPolicy Start ------------------------\n"));
   DEBUG ((DEBUG_INFO, " Revision= %x\n", SiPreMemPolicyPpi->TableHeader.Header.Revision));
