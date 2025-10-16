@@ -4,6 +4,27 @@
 *          	                                                                   *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : NTFS
+Checksum :
+Date     :
+GOP      :
+Author   :
+
+File :
+	1.
+        new file:   AmiModulePkg/NTFS/
+        modified:   TigerLake.veb
+
+BIOS Update :
+	1. Add NTFS Module.
+	
+ME Update :
+	None
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
 Version  : NUCTL
 Checksum :
 Date     :

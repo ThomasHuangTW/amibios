@@ -1125,6 +1125,7 @@
 "IntelGigabitLanPkg\IntelGigabitLan.cif"= "SS: AptioV;$/AptioV/Binary/Hardware/Network/Intel/IntelGigabitLanPkg;IntelGigabitLan_09"
 "MdeModulePkg\Universal\EsrtDxe\Esrt.cif"= "SS: AptioV;$/AptioV/Source/Modules/Esrt;Esrt_03"
 "MdeModulePkg\Universal\Disk\RamDiskDxe\RamDisk.cif"= "SS: AptioV;$/AptioV/Source/Modules/RamDisk;RamDisk_06"
+"AmiModulePkg\NTFS\NTFS.cif"= "file:\D:\Project_MDG\TigerLake_U\TGL_NUCTL01\AmiModulePkg\NTFS\NTFS.cif"
 "AmiModulePkg\Nvme\Nvme.cif"= "SS: AptioV;$/AptioV/Source/Modules/NVMe;Nvme_26"
 "AmiModulePkg\Nvme\NvmeInt13\NvmeInt13.cif"= "SS: AptioV;$/AptioV/Source/Modules/NVMe;Nvme_26"
 "AmiModulePkg\Nvme\NvmeInt13\NvmeI13.cif"= "SS: AptioV;$/AptioV/Source/Modules/NVMe;Nvme_26"
