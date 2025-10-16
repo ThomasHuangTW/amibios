@@ -39,7 +39,7 @@ End
 
 TOKEN
     Name  = "BIOS_VERSION"
-    Value  = "U0T03"
+    Value  = "U0T03C"
     TokenType = Expression
     TargetEQU = Yes
     TargetMAK = Yes
@@ -1199,4 +1199,13 @@ TOKEN
     TokenType = Boolean
     TargetMAK = Yes
 #    Master = Yes
+End
+
+TOKEN
+    Name = "PCD_EMBEDDED_ENABLE"
+    Value = "0"
+    Help  = "Main switch to enable PCD Embedded in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
 End

@@ -90,6 +90,7 @@ TglURootPortClkInfoInit (
       Clock[4].PcieClock.ClockUsage = PCIE_PCH + 6; //WIFI PEX4_100M_N
       Clock[5].PcieClock.ClockUsage = PCIE_PCH + 5; //SD PEX5_100M_N
       Clock[6].PcieClock.ClockUsage = NOT_USED;
+      break;
     //U0T00#1 - E
     case BoardIdTglULp4Type4:
     case BoardIdTglULp4Exs:

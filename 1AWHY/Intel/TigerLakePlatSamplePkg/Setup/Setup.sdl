@@ -777,35 +777,35 @@ ELINK
 	Name  = "$(RC_SETUP_DIR)/TccSetup.hfr"
 	Parent  = "SETUP_DEFINITIONS"
 	InvokeOrder = AfterParent
-	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
+#	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
 End
 
 ELINK
 	Name  = "$(RC_SETUP_DIR)/TccSetup.uni"
 	Parent  = "SetupStringFiles"
 	InvokeOrder = AfterParent
-	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
+#	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
 End
 
 ELINK
 	Name  = "$(RC_SETUP_DIR)/TccSetupxAmi.uni"
 	Parent  = "SetupStringFiles"
 	InvokeOrder = AfterParent
-	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
+#	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
 End
 
 ELINK
 	Name  = "$(RC_SETUP_DIR)/TccSetup.c"
 	Parent  = "SetupCallbackFiles"
 	InvokeOrder = AfterParent
-	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
+#	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
 End
 
 ELINK
 	Name  = "InitTccSetupCallback,"
 	Parent  = "SetupStringInit"
 	InvokeOrder = AfterParent
-	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
+#	Token = "PCD_EMBEDDED_ENABLE" "=" "1"
 End
 
 # Fusa Setup
