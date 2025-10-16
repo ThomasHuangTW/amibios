@@ -4,6 +4,27 @@
 *          	                                                                   *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : IT5571
+Checksum :
+Date     :
+GOP      :
+Author   :
+
+File :
+	1.
+        new file:   AmiModulePkg/IO/IT5571/
+        modified:   TigerLake.veb
+
+BIOS Update :
+	1. Add IT5571 Module.
+
+ME Update :
+	None
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
 Version  : FixedBootOrder
 Checksum :
 Date     :
@@ -17,7 +38,7 @@ File :
 
 BIOS Update :
 	1. Add FixedBootOrder Module.
-	
+
 ME Update :
 	None
 
@@ -38,7 +59,7 @@ File :
 
 BIOS Update :
 	1. Add NTFS Module.
-	
+
 ME Update :
 	None
 

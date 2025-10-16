@@ -1,0 +1,11 @@
+<component>
+	name = "IT5571Includes"
+	category = ModulePart
+	LocalRoot = "AmiModulePkg\IO\IT5571\"
+	RefName = "IT5571Includes"
+[files]
+"IT5571InitLib.h"
+"OemInitDataTable.h"
+<endComponent>
+
+

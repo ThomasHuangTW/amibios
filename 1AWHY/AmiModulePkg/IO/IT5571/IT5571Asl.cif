@@ -1,0 +1,12 @@
+<component>
+	name = "IT5571Asl"
+	category = ModulePart
+	LocalRoot = "AmiModulePkg\IO\IT5571\"
+	RefName = "IT5571Asl"
+[files]
+"Cir.asl"
+"IT5571Evt.asl"
+"IT5571Dev.asl"
+<endComponent>
+
+

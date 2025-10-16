@@ -1,0 +1,13 @@
+<component>
+	name = "IT5571Setup"
+	category = ModulePart
+	LocalRoot = "AmiModulePkg\IO\IT5571\"
+	RefName = "IT5571Setup"
+[files]
+"IT5571Setup.sd"
+"IT5571Setup.uni"
+"IT5571Setup.c"
+"IT5571Setup.h"
+<endComponent>
+
+

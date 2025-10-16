@@ -1,0 +1,11 @@
+<component>
+    name = "IT5571AmiSioCommonLib"
+    category = ModulePart
+    LocalRoot = "AmiModulePkg\IO\IT5571\"
+    RefName = "IT5571AmiSioCommonLib"
+[files]
+"IT5571AmiSioCommonLib.sdl"	
+"IT5571AmiSioCommonLib.c"	
+<endComponent>
+
+
