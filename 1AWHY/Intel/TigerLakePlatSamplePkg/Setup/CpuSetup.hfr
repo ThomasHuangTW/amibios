@@ -779,8 +779,8 @@ endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid un
         oneof varid  = CPU_SETUP.TurboMode,
             prompt   = STRING_TOKEN (STR_TURBO_MODE_ENABLE),
             help     = STRING_TOKEN (STR_TURBO_MODE_ENABLE_HELP),
-            option text = STRING_TOKEN (STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
-            option text = STRING_TOKEN (STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN (STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN (STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
           endoneof;
       endif;
 //U0T00#1
@@ -803,8 +803,8 @@ endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid un
     oneof varid  = CPU_SETUP.PlatformPowerLimit1Enable,
         prompt   = STRING_TOKEN (STR_PLAT_PWR_LIMIT_1_ENABLE),
         help     = STRING_TOKEN (STR_PLAT_PWR_LIMIT_1_ENABLE_HELP),
-        option text = STRING_TOKEN (STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
-        option text = STRING_TOKEN (STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
     endoneof;
 
     suppressif ideqval CPU_SETUP.PlatformPowerLimit1Enable == 0;
@@ -816,7 +816,7 @@ endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid un
           maximum  = 4095875,
           step     = 125,        // Stepping of 0 equates to a manual entering of a value,
                                  // otherwise it will auto-increment with a left/right arrow
-          default = 0,
+          default = 30000,
       endnumeric;
 
       oneof varid   = CPU_SETUP.PlatformPowerLimit1Time,
@@ -854,8 +854,8 @@ endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid un
     oneof varid  = CPU_SETUP.PlatformPowerLimit2Enable,
         prompt   = STRING_TOKEN (STR_PLAT_PWR_LIMIT_2_ENABLE),
         help     = STRING_TOKEN (STR_PLAT_PWR_LIMIT_2_ENABLE_HELP),
-        option text = STRING_TOKEN (STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
-        option text = STRING_TOKEN (STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
     endoneof;
 
   suppressif ideqval CPU_SETUP.PlatformPowerLimit2Enable == 0;
@@ -867,7 +867,7 @@ endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid un
         maximum  = 4095875,
         step     = 125,        // Stepping of 0 equates to a manual entering of a value,
                                // otherwise it will auto-increment with a left/right arrow
-        default = 0,
+        default = 64000,
     endnumeric;
   endif;
 

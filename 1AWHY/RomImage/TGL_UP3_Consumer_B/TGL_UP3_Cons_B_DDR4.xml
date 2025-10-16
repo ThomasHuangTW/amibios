@@ -607,9 +607,9 @@
             <USB2Prt1ConTypeSel value="Type A / Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 1 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 1." />
             <USB2Prt2ConTypeSel value="Type A / Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 2 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 2." />
             <USB2Prt3ConTypeSel value="Type A / Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 3 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 3." />
-            <USB2Prt4ConTypeSel value="Type A / Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 4 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 4." />
-            <USB2Prt5ConTypeSel value="Type A / Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 5 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 5." />
-            <USB2Prt6ConTypeSel value="Type A / Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 6 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 6." />
+            <USB2Prt4ConTypeSel value="Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 4 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 4." />
+            <USB2Prt5ConTypeSel value="Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 5 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 5." />
+            <USB2Prt6ConTypeSel value="Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 6 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 6." />
             <USB2Prt7ConTypeSel value="Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 7 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 7." />
             <USB2Prt8ConTypeSel value="Type A / Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 8 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 8." />
             <USB2Prt9ConTypeSel value="Type A / Type C" value_list="Type A / Type C,,Express Card / M.2 S2" label="USB2 Port 9 Connector Type Select" help_text="This setting configures the physical connector type to be used for USB2 Port 9." />
@@ -625,10 +625,10 @@
             <TbtLength value="0x4C000" label="Thunderbolt(TM)/USB4(TM) Binary file Length" help_text="Set the length of Thunderbolt(TM) sub partition." />
             <TcssPartialUpdateEn value="Disabled" value_list="Disabled,,Enabled" label="Tcss - Partial Update Enabled" help_text="This setting enables partial update for TCSS partitions" />
             <TcssPortEnMask value="0x0000000F" label="Type-C Subsystem Port Enable Mask" help_text="This setting determines the Type-C Subsystem Port Enable Mask." />
-            <TypeCPort1Config value="DP Fixed Connection" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 1 Configuration" help_text="This setting determines the configuration of Type-C Port 1." />
+            <TypeCPort1Config value="No Restrictions" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 1 Configuration" help_text="This setting determines the configuration of Type-C Port 1." />
             <TypeCPort2Config value="No Restrictions" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 2 Configuration" help_text="This setting determines the configuration of Type-C Port 2." />
             <TypeCPort3Config value="DP Fixed Connection" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 3 Configuration" help_text="This setting determines the configuration of Type-C Port 3." />
-            <TypeCPort4Config value="No Thunderbolt" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 4 Configuration" help_text="This setting determines the configuration of Type-C Port 4." />
+            <TypeCPort4Config value="No Restrictions" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 4 Configuration" help_text="This setting determines the configuration of Type-C Port 4." />
             <TypecPort1SpdCap value="USB 3.1 Gen2" value_list="USB 3.1 Gen1,,USB 3.1 Gen2" label="Type-C Port 1 Speed Capability" help_text="This setting determines the Type-C Port 1 speed capabilities." />
             <TypecPort2SpdCap value="USB 3.1 Gen2" value_list="USB 3.1 Gen1,,USB 3.1 Gen2" label="Type-C Port 2 Speed Capability" help_text="This setting determines the Type-C Port 2 speed capabilities." />
             <TypecPort3SpdCap value="USB 3.1 Gen2" value_list="USB 3.1 Gen1,,USB 3.1 Gen2" label="Type-C Port 3 Speed Capability" help_text="This setting determines the Type-C Port 3 speed capabilities." />
@@ -651,35 +651,35 @@
             <TboltEnable value="Yes" value_list="No,,Yes" label="Thunderbolt(TM)/USB4(TM) Enable" help_text="This setting determines if the Thunderbolt interface is enabled on the platform." />
         </ThunderboltConfiguration>
         <PowerDelivery_PdControllerConfiguration label="Power Delivery PD Controller Configuration">
-            <RetimerPg value="No" value_list="No,,Yes" label="Re-timer Power Gating Enabled" help_text="Indicates whether platform Re-timer power gating is enabled." />
+            <RetimerPg value="Yes" value_list="No,,Yes" label="Re-timer Power Gating Enabled" help_text="Indicates whether platform Re-timer power gating is enabled." />
             <TypeCPort1Mode value="Yes" value_list="No,,Yes" label="Type-C port 1 Enabled" help_text="Indicates whether the associated Type-C port is enabled." />
             <USB2PortForTypeCPort1 value="USB2 Port 7" value_list="USB2 Port 1,,USB2 Port 2,,USB2 Port 3,,USB2 Port 4,,USB2 Port 5,,USB2 Port 6,,USB2 Port 7,,USB2 Port 8,,USB2 Port 9,,USB2 Port 10" label="USB2 Port Number associated for Type-C Port 1" help_text="USB2 port number for the associated Type-C port" />
             <USB3PortForTypeCPort1 value="Type-C Port 1" value_list="Type-C Port 1,,Type-C Port 2,,Type-C Port 3,,Type-C Port 4" label="USB3 Port Number associated for Type-C Port 1" help_text="USB3 port number for the associated Type-C port" />
             <TypeCPort1RetimerEnabled value="Yes" value_list="No,,Yes" label="Type-C Port 1 Re-Timer Present" help_text="Indicates whether a re-timer is present for the associated Type-C port." />
             <TypeCPort1RetimerConfig value="No" value_list="No,,Yes" label="Type-C Port 1 Re-timer Configuration Enabled" help_text="Indicates whether the associated re-timer requires configuration. Enabled = configuration done via PMC; Disable = configuration done via PD Controller." />
             <TypeCPort1RetimerSmbusAddr value="0x40" label="Type-C Port 1 Re-timer SMBus Address" help_text="SMBus address for the associated re-timer." />
-            <TypeCPort1SmbusAddr value="0x50" label="Type C Port 1 SMBus Address" help_text="SMBus address for the associated type C port" />
-            <TypeCPort2Mode value="No" value_list="No,,Yes" label="Type-C port 2 Enabled" help_text="Indicates whether the associated Type-C port is enabled" />
-            <USB2PortForTypeCPort2 value="USB2 Port 5" value_list="USB2 Port 1,,USB2 Port 2,,USB2 Port 3,,USB2 Port 4,,USB2 Port 5,,USB2 Port 6,,USB2 Port 7,,USB2 Port 8,,USB2 Port 9,,USB2 Port 10" label="USB2 Port Number associated for Type-C Port 2" help_text="USB2 port number for the associated Type-C port" />
+            <TypeCPort1SmbusAddr value="0x55" label="Type C Port 1 SMBus Address" help_text="SMBus address for the associated type C port" />
+            <TypeCPort2Mode value="Yes" value_list="No,,Yes" label="Type-C port 2 Enabled" help_text="Indicates whether the associated Type-C port is enabled" />
+            <USB2PortForTypeCPort2 value="USB2 Port 6" value_list="USB2 Port 1,,USB2 Port 2,,USB2 Port 3,,USB2 Port 4,,USB2 Port 5,,USB2 Port 6,,USB2 Port 7,,USB2 Port 8,,USB2 Port 9,,USB2 Port 10" label="USB2 Port Number associated for Type-C Port 2" help_text="USB2 port number for the associated Type-C port" />
             <USB3PortForTypeCPort2 value="Type-C Port 2" value_list="Type-C Port 1,,Type-C Port 2,,Type-C Port 3,,Type-C Port 4" label="USB3 Port Number associated for Type-C Port 2" help_text="USB3 port number for the associated Type-C port" />
-            <TypeCPort2RetimerEnabled value="No" value_list="No,,Yes" label="Type-C Port 2 Re-Timer Present" help_text="Indicates whether a re-timer is present for the associated Type-C port." />
+            <TypeCPort2RetimerEnabled value="Yes" value_list="No,,Yes" label="Type-C Port 2 Re-Timer Present" help_text="Indicates whether a re-timer is present for the associated Type-C port." />
             <TypeCPort2RetimerConfig value="No" value_list="No,,Yes" label="Type-C Port 2 Re-timer Configuration Enabled" help_text="Indicates whether the associated re-timer requires configuration. Enabled = configuration done via PMC; Disable = configuration done via PD Controller" />
-            <TypeCPort2RetimerSMBusAddr value="0x0" label="Type-C Port 2 Re-timer SMBus Address" help_text="SMBus address for the associated re-timer" />
-            <TypeCPort2SMBusAddr value="0x0" label="Type-C Port 2 SMBus Address" help_text="SMBus address for the associated Type-C port" />
-            <TypeCPort3Mode value="No" value_list="No,,Yes" label="Type-C port 3 Enabled" help_text="Indicates whether the associated Type-C port is enabled" />
-            <USB2PortForTypeCPort3 value="USB2 Port 6" value_list="USB2 Port 1,,USB2 Port 2,,USB2 Port 3,,USB2 Port 4,,USB2 Port 5,,USB2 Port 6,,USB2 Port 7,,USB2 Port 8,,USB2 Port 9,,USB2 Port 10" label="USB2 Port Number associated for Type-C Port 3" help_text="USB2 port number for the associated Type-C port" />
+            <TypeCPort2RetimerSMBusAddr value="0x41" label="Type-C Port 2 Re-timer SMBus Address" help_text="SMBus address for the associated re-timer" />
+            <TypeCPort2SMBusAddr value="0x56" label="Type-C Port 2 SMBus Address" help_text="SMBus address for the associated Type-C port" />
+            <TypeCPort3Mode value="Yes" value_list="No,,Yes" label="Type-C port 3 Enabled" help_text="Indicates whether the associated Type-C port is enabled" />
+            <USB2PortForTypeCPort3 value="USB2 Port 4" value_list="USB2 Port 1,,USB2 Port 2,,USB2 Port 3,,USB2 Port 4,,USB2 Port 5,,USB2 Port 6,,USB2 Port 7,,USB2 Port 8,,USB2 Port 9,,USB2 Port 10" label="USB2 Port Number associated for Type-C Port 3" help_text="USB2 port number for the associated Type-C port" />
             <USB3PortForTypeCPort3 value="Type-C Port 3" value_list="Type-C Port 1,,Type-C Port 2,,Type-C Port 3,,Type-C Port 4" label="USB3 Port Number associated for Type-C Port 3" help_text="USB3 port number for the associated Type-C port" />
             <TypeCPort3RetimerEnabled value="No" value_list="No,,Yes" label="Type-C Port 3 Re-Timer Present" help_text="Indicates whether a re-timer is present for the associated Type-C port." />
             <TypeCPort3RetimerConfig value="No" value_list="No,,Yes" label="Type-C Port 3 Re-timer Configuration Enabled" help_text="Indicates whether the associated re-timer requires configuration. Enabled = configuration done via PMC; Disable = configuration done via PD Controller" />
             <TypeCPort3RetimerSmbusAddr value="0x0" label="Type-C Port 3 Re-timer SMBus Address" help_text="SMBus address for the associated re-timer" />
-            <TypeCPort3SmbusAddr value="0x0" label="Type-C Port 3 SMBus Address" help_text="SMBus address for the associated Type-C port" />
-            <TypeCPort4Mode value="No" value_list="No,,Yes" label="Type-C port 4 Enabled" help_text="Indicates whether the associated Type-C port is enabled" />
-            <USB2PortForTypeCPort4 value="USB2 Port 7" value_list="USB2 Port 1,,USB2 Port 2,,USB2 Port 3,,USB2 Port 4,,USB2 Port 5,,USB2 Port 6,,USB2 Port 7,,USB2 Port 8,,USB2 Port 9,,USB2 Port 10" label="USB2 Port Number associated for Type-C Port 4" help_text="USB2 port number for the associated Type-C port" />
+            <TypeCPort3SmbusAddr value="0x57" label="Type-C Port 3 SMBus Address" help_text="SMBus address for the associated Type-C port" />
+            <TypeCPort4Mode value="Yes" value_list="No,,Yes" label="Type-C port 4 Enabled" help_text="Indicates whether the associated Type-C port is enabled" />
+            <USB2PortForTypeCPort4 value="USB2 Port 5" value_list="USB2 Port 1,,USB2 Port 2,,USB2 Port 3,,USB2 Port 4,,USB2 Port 5,,USB2 Port 6,,USB2 Port 7,,USB2 Port 8,,USB2 Port 9,,USB2 Port 10" label="USB2 Port Number associated for Type-C Port 4" help_text="USB2 port number for the associated Type-C port" />
             <USB3PortForTypeCPort4 value="Type-C Port 4" value_list="Type-C Port 1,,Type-C Port 2,,Type-C Port 3,,Type-C Port 4" label="USB3 Port Number associated for Type-C Port 4" help_text="USB3 port number for the associated Type-C port" />
             <TypeCPort4RetimerEnabled value="No" value_list="No,,Yes" label="Type-C Port 4 Re-Timer Present" help_text="Indicates whether a re-timer is present for the associated Type-C port." />
             <TypeCPort4RetimerConfig value="No" value_list="No,,Yes" label="Type-C Port 4 Re-timer Configuration Enabled" help_text="Indicates whether the associated re-timer requires configuration. Enabled = configuration done via PMC; Disable = configuration done via PD Controller" />
             <TypeCPort4RetimerSmbusAddr value="0x0" label="Type-C Port 4 Re-timer SMBus Address" help_text="SMBus address for the associated re-timer" />
-            <TypeCPort4SmbusAddr value="0x0" label="Type-C Port 4 SMBus Address" help_text="SMBus address for the associated Type-C port" />
+            <TypeCPort4SmbusAddr value="0x58" label="Type-C Port 4 SMBus Address" help_text="SMBus address for the associated Type-C port" />
             <TypeCPort1RetimerConfigType value="1 Re-Timer" value_list="1 Re-Timer,,2 Re-Timers" label="Type-C Port 1 Re-Timer Configuration Type" help_text="This setting determines the number of Re-Timers being use for Type-C Port 1." />
             <TypeCPort2RetimerConfigType value="1 Re-Timer" value_list="1 Re-Timer,,2 Re-Timers" label="Type-C Port 2 Re-Timer Configuration Type" help_text="This setting determines the number of Re-Timers being use for Type-C Port 2." />
             <TypeCPort3RetimerConfigType value="1 Re-Timer" value_list="1 Re-Timer,,2 Re-Timers" label="Type-C Port 3 Re-Timer Configuration Type" help_text="This setting determines the number of Re-Timers being use for Type-C Port 3." />
@@ -859,7 +859,7 @@
             <HdaVoltSelect value="1.8Volts" value_list="3.3Volts,,1.8Volts" label="Intel(R) HD Audio Voltage Select" help_text="This setting controls configures the VCCIO voltage for all of the Intel(R) HD Audio GPIO pins." />
         </GpioVccioVoltageControl>
         <ThunderboltLsxBssb-LsConfiguration label="Thunderbolt LSx/BSSB-LS Configuration">
-            <TbltLsxBssbLs0Cfg value="Legacy VCCIO" value_list="TX VCCIO,,Legacy VCCIO" label="Thunderbolt LSx/BSSB-LS 0 VCCIO" help_text="This setting configures Thunderbolt LSx/BSSB-LS 0 VCCIO" />
+            <TbltLsxBssbLs0Cfg value="TX VCCIO" value_list="TX VCCIO,,Legacy VCCIO" label="Thunderbolt LSx/BSSB-LS 0 VCCIO" help_text="This setting configures Thunderbolt LSx/BSSB-LS 0 VCCIO" />
             <TbltLsxBssbLs1Cfg value="TX VCCIO" value_list="TX VCCIO,,Legacy VCCIO" label="Thunderbolt LSx/BSSB-LS 1 VCCIO" help_text="This setting configures Thunderbolt LSx/BSSB-LS 1 VCCIO" />
             <TbltLsxBssbLs2Cfg value="Legacy VCCIO" value_list="TX VCCIO,,Legacy VCCIO" label="Thunderbolt LSx/BSSB-LS 2 VCCIO" help_text="This setting configures Thunderbolt LSx/BSSB-LS 2 VCCIO" />
             <TbltLsxBssbLs3Cfg value="TX VCCIO" value_list="TX VCCIO,,Legacy VCCIO" label="Thunderbolt LSx/BSSB-LS 3 VCCIO" help_text="This setting configures Thunderbolt LSx/BSSB-LS 3 VCCIO" />

@@ -4,6 +4,33 @@
 *          	                                                               *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : U0T04F
+Checksum : 0xB51AAB71
+Date     : 2022/01/28
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\TigerLakePlatSamplePkg\Setup\CpuSetup.hfr
+	  2. \MaitaPkg\GOP\17_0_1070\VBT\GOP_NUCTL01.bin
+	  3. \RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml
+	  4. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+	  
+
+BIOS Update:
+
+	  1. Enable both CPU turbo mode and power limit as default.
+	  2. Fix DP to HDMI issue.
+	  3. Modify settings for TBT.
+	  4. Config GPP_A14 as HPD, GPP_A20 as GPI and B22 as GPI.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
 Version  : U0T04E
 Checksum : 0xB51B61B5
 Date     : 2022/01/22
