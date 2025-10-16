@@ -370,7 +370,7 @@ PcdMapping
     Name  = "AmiPcdNvramResetPropertyMask"
     GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
     PcdType  = "PcdsFixedAtBuild"
-    Value  = "0"
+    Value  = "3"
     Offset  = 00h
     Length  = 00h
     Help  = "Bit mask that defines NVRAM reset behavior.\if Bit 0 is set - Preserve variables that have no default value during NVRAM reset\if Bit 1 is set - Preserve persistent variables during NVRAM reset\All other bits are reserved."
