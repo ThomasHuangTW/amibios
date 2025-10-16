@@ -1358,4 +1358,7 @@
 "Intel\TigerLakeFspPkg\Rebuild\ReBuild.cif"= "SS: AptioV;$/AptioV/Source/Hardware/Chipset/Intel/TigerLake/TigerLakeFspPkg/RebuildFsp;TigerLakeFspPkg_0A.00.54.31_044"
 "Intel\TigerLakeFspPkg\Tools\Tools.cif"= "SS: AptioV;$/AptioV/Source/Hardware/Chipset/Intel/TigerLake/TigerLakeFspPkg/Tools;TigerLakeFspPkg_0A.00.54.31_044"
 "Intel\TigerLakeFspPkg\Tools\GenPartialHeader\GenPartialHeader.cif"= "SS: AptioV;$/AptioV/Source/Hardware/Chipset/Intel/TigerLake/TigerLakeFspPkg/Tools/GenPartialHeader;TigerLakeFspPkg_0A.00.54.31_044"
+"MaitaPkg\MaitaPkg.cif"= "file:\D:\Project_MDG\TigerLake_U\NUCTL01\MaitaPkg\MaitaPkg.cif"
+"MaitaPkg\MenuShow\MenuShow.cif"= "file:\D:\Project_MDG\TigerLake_U\NUCTL01\MaitaPkg\MenuShow\MenuShow.cif"
+"MaitaPkg\EC\MaitaEC.cif"= "file:\D:\Project_MDG\TigerLake_U\NUCTL01\MaitaPkg\EC\MaitaEC.cif"
 "TigerLake.cif"= Private

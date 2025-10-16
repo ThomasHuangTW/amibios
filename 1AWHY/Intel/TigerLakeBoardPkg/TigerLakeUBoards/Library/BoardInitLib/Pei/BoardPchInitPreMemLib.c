@@ -82,6 +82,15 @@ TglURootPortClkInfoInit (
 
   switch (BoardId) {
     case BoardIdTglUDdr4:
+    //U0T00#2 - S
+      Clock[0].PcieClock.ClockUsage = PCIE_PEG;     //M.2 PEX0_100M_P
+      Clock[1].PcieClock.ClockUsage = NOT_USED;     
+      Clock[2].PcieClock.ClockUsage = PCIE_PCH + 8; //LAN GLAN_CLK_P
+      Clock[3].PcieClock.ClockUsage = NOT_USED;
+      Clock[4].PcieClock.ClockUsage = PCIE_PCH + 6; //WIFI PEX4_100M_N
+      Clock[5].PcieClock.ClockUsage = PCIE_PCH + 5; //SD PEX5_100M_N
+      Clock[6].PcieClock.ClockUsage = NOT_USED;
+    //U0T00#2 - E
     case BoardIdTglULp4Type4:
     case BoardIdTglULp4Exs:
     case BoardIdTglULp5Type3:

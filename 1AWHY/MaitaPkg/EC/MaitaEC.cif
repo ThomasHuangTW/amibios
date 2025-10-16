@@ -1,0 +1,12 @@
+<component>
+    name = "MaitaEC"
+    category = ModulePart
+    LocalRoot = "MaitaPkg\EC\"
+    RefName = "MaitaEC"
+[INF]
+"OemEcLib\OemEcLib.inf"
+[files]
+"MaitaEC.sdl"	
+"MaitaEC.ASL"	
+"OemEcLib\OemEcLib.h"	
+<endComponent>
