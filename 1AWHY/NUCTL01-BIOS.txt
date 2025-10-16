@@ -4,6 +4,29 @@
 *          	                                                               *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : U0T04D
+Checksum : 0xB51AFA84
+Date     : 2022/01/22
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+	     \MaitaPkg\GOP\17_0_1070\VBT\GOP_NUCTL01.bin
+	     \RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml
+
+BIOS Update:
+
+	  1. To fix miniDP convert to HDMI issue.
+	  2. Set B22 as GPIO always on from booting.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
 Version  : U0T04C
 Checksum : 0xB51CD18C 
 Date     : 2022/01/22
@@ -12,7 +35,7 @@ Author   : Thomas Huang
 
 File     :
           1. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
-	     \MaitaPkg\GOP\17_0_1070\VBT\GOP_NUCTL01.bin
+	     \MaitaPkg\GOP\17_0_1070\VBT\GOP_NUCTL01.bin(0C not kept, swap TCP1/TCP2)
 	     \RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml(0C not kept, missuse default to edit not from 0B)
 
 BIOS Update:
