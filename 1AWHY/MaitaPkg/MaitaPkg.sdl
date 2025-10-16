@@ -39,7 +39,7 @@ End
 
 TOKEN
     Name  = "BIOS_VERSION"
-    Value  = "U0T04F"
+    Value  = "U0T04G"
     TokenType = Expression
     TargetEQU = Yes
     TargetMAK = Yes
@@ -295,6 +295,17 @@ End
 #    TargetH = Yes
 #    Token = "HOTPLUG_SUPPORT" "=" "1"
 #End
+
+TOKEN
+    Name  = "Thunderbolt_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Thunderbolt support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+#    Token = "HOTPLUG_SUPPORT" "=" "1"
+End
 
 TOKEN
     Name  = "Terminal_SUPPORT"

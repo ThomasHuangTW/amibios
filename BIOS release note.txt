@@ -1,0 +1,457 @@
+********************************************************************************
+*                                                                              *
+*     Intel Tiger Lake-U                                                       *
+*          	                                                                   *
+********************************************************************************
+--------------------------------------------------------------------------------
+Version  : U0T04F
+Checksum : 0xB51AAB71
+Date     : 2022/01/28
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\TigerLakePlatSamplePkg\Setup\CpuSetup.hfr
+	  2. \MaitaPkg\GOP\17_0_1070\VBT\GOP_NUCTL01.bin
+	  3. \RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml
+	  4. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+	  
+
+BIOS Update:
+
+	  1. Enable both CPU turbo mode and power limit as default.
+	  2. Fix DP to HDMI issue.
+	  3. Modify settings for TBT.
+	  4. Config GPP_A14 as HPD, GPP_A20 as GPI and B22 as GPI.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T04E
+Checksum : 0xB51B61B5
+Date     : 2022/01/22
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+
+BIOS Update:
+
+	  1. Set B22 as GPI from booting for SD card unavailable.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T04D
+Checksum : 0xB51AFA84
+Date     : 2022/01/22
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+	     \MaitaPkg\GOP\17_0_1070\VBT\GOP_NUCTL01.bin
+	     \RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml
+
+BIOS Update:
+
+	  1. To fix miniDP convert to HDMI issue.
+	  2. Set B22 as GPIO always on from booting.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T04C
+Checksum : 0xB51CD18C 
+Date     : 2022/01/22
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+	     \MaitaPkg\GOP\17_0_1070\VBT\GOP_NUCTL01.bin(0C not kept, swap TCP1/TCP2)
+	     \RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml(0C not kept, missuse default to edit not from 0B)
+
+BIOS Update:
+
+	  1. Modify display configurations to fit the board design.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T04B
+Checksum : 0xB51D85A2 
+Date     : 2022/01/21
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\BoardPchInitPreMemLib.c
+	     \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+	     \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\PeiInitPostMemLib.c
+	     \Intel\TigerLakePlatSamplePkg\Wrapper\Library\AmiOemGpioLibSample\AmiOemGpioLibSample.c
+	     \1AWHY\MaitaPkg\GPIO\GpioTableNUCTL01.h
+	     \MaitaPkg\MaitaPkg.sdl
+
+          2. \Intel\ClientOneSiliconPkg\Pch\Library\PeiPchPolicyLib\PchPreMemPrintPolicy.c
+	     \MaitaPkg\MenuShow\MenuShow.sd
+
+BIOS Update:
+
+	  1. Rolled back some files from U0T03C to U0T03 to try to fix S4 return failed.
+          2. Fixed typos for SATA SI test items.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T04A
+Checksum : 
+Date     : 2022/01/19
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \1AWHY\AmiModulePkg\NVRAM\NVRAM.sdl
+
+BIOS Update:
+
+          1. Fixed System UUID/SN cnnnot be clear by flashing BIOS with FPT tool.
+          2. Fixed System UUID/SN cannot be kept in NVRAM if RTC lost.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T04
+Checksum : 
+Date     : 2022/01/17
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+
+BIOS Update:
+
+          1. Modify setting to swap TCP1 and TCP2.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T03D
+Checksum : 
+Date     : 2022/01/14
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\ClientOneSiliconPkg\Pch\Library\PeiPchPolicyLib\PchPreMemPrintPolicy.c
+	     \MaitaPkg\MenuShow\MenuShow.sd
+	     \MaitaPkg\MenuShow\MenuShow.uni
+
+BIOS Update:
+
+          1. Add setup item for SATA SI to modify value.
+
+ 
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T03C
+Checksum : 0xB51DCA90
+Date     : 2022/01/12
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\TigerLakePlatSamplePkg\Setup\Setup.sdl
+
+          2. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\BoardPchInitPreMemLib.c
+	     \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+	     \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\PeiInitPostMemLib.c
+	     \Intel\TigerLakePlatSamplePkg\Wrapper\Library\AmiOemGpioLibSample\AmiOemGpioLibSample.c
+
+BIOS Update:
+
+          1. Add TCC setup item to 'Advanced->Intel(R) Time Coordinated Computing'
+          2. Fix SATA LED not blinking.
+ 
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T03
+Checksum : None
+Date     : 2021/12/31
+GOP      : 17.0.1070
+Author   : Mark
+
+File     :
+          1. AmiModulePkg\AHCI\Ahci.inf
+              AmiModulePkg\AHCI\AhciBus.c
+              Intel\ClientOneSiliconPkg\Pch\Library\PeiPchPolicyLib\PchPreMemPrintPolicy.c
+              Intel\ClientOneSiliconPkg\Pch\Library\PeiPchPolicyLib\PeiPchPolicyLib.inf
+              Intel\TigerLakeFspPkg\Library\PeiPolicyUpdateLib\PeiPchPolicyUpdate.c
+              Intel\TigerLakePlatSamplePkg\Include\SetupVariable.h
+              Intel\TigerLakePlatSamplePkg\Library\PeiPolicyUpdateLib\PeiPchPolicyUpdate.c
+
+          2. MaitaPkg\MaitaPkg.sdl
+
+BIOS Update:
+
+          1. Added SI test items.
+
+          2. Enable used features.
+	-SecureBoot_SUPPORT = "1"
+	-Thunderbolt_SUPPORT
+	-PlatSamplePkg_UsbTypeC_SUPPORT
+
+          3. Hide some options.
+ 
+ME Update:
+          RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml
+	TypeCPort1Config value="No Thunderbolt"
+	TypeCPort3Mode value="No"
+	TypeCPort3RetimerEnabled value="No"
+	TypeCPort4Mode value="No"
+	TypeCPort4RetimerEnabled value="No"
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T02
+Checksum : B6CA1158
+Date     : 2021/11/20
+GOP      : 17.0.1070
+Author   : Mark
+
+File     :
+          1. AmiCompatibilityPkg\Smbios\SmbiosBoard\SmbiosBoard.c[U0T02#1]
+			 Intel\TigerLakePlatSamplePkg\Setup\PlatformSetup.hfr[U0T02#1]
+             Intel\TigerLakePlatSamplePkg\Setup\PlatformSetup.c[U0T02#4]
+          2. AmiModulePkg\EcPs2Kbd\EcPs2Kb.asl
+             AmiModulePkg\EcPs2Kbd\EcPs2Ms.asl
+             Intel\TigerLakeBoardPkg\Acpi\AcpiTables\Dsdt\SerialIoDevices.asl
+             Intel\TigerLakePlatSamplePkg\Features\Dptf\AcpiTables\Dptf.asl
+             Intel\TigerLakeBoardPkg\TigerLakeUBoards\Include\TigerLakeUBoardConfigPatchTable.h
+             Intel\TigerLakePlatSamplePkg\Setup\SaSetup.hfr
+          3. AmiModulePkg\Flash\SPI\SpiFlash.h
+             AmiModulePkg\Flash\SPI\SpiIdentify.c
+          4. AmiModulePkg\IO\IT5571\
+             AmiModulePkg\GenericSio\GenericSio.sdl
+          5. Intel\TigerLakePlatSamplePkg\Setup\AcpiSetup.hfr
+          6. Intel\TigerLakePlatSamplePkg\Setup\PchSetup.hfr
+          7. Intel\TigerLakePlatSamplePkg\Setup\PlatformSetup.hfr
+
+BIOS Update:
+
+          1. Show the EC version on Main page of Setup Menu.[U0T02#1]
+             Update "EC FW Version" from 66/62 EC space.[U0T02#4]
+
+          2. Delete multiple yellow alarm from device Manager
+
+          3. Added SPI Flash Device ID = MX25L25645G_DEVICE_ID - 0x18C2.[U0T02#2]
+ 
+          4. Added CIR function and Setup item SIO_SETUP_USE_APTIO_4_STYLE.[U0T02#6]
+
+          5. Low power S0 idle is switched to S3.[U0T02#3]
+
+          6. Configuration PCIE clock.
+
+          7. Disable ISH Controller[U0T02#]
+
+          10. EFP4->Display Port E - Device Type -> Integrated DisplayPort with HDMI/DVI Compatible
+
+ME Update:
+
+Note     :
+          None
+
+--------------------------------------------------------------------------------
+Version  : U0T01A
+Checksum : 
+Date     : 
+GOP      : 
+Author   : 
+
+File :
+	1. 
+        new files:  AmiModulePkg/FixedBootOrder/
+        new files:  AmiModulePkg/IO/IT5571/
+        new files:  AmiModulePkg/NTFS/
+        new file:   MaitaPkg/ReleaseTool/
+        modified:   TigerLake.veb
+
+	2.
+        update files:   AmiTsePkg/EDK/MiniSetup/
+        update files:   AmiTsePkg/TseEDKIIPkg/
+        modified:   TigerLake.veb
+
+	3.
+
+BIOS Update :
+	1. Add Modules.
+	2. Update Modues.
+
+ME Update :
+	None
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
+Version  : U0T01
+Checksum : B6CA1158
+Date     : 2021/10/12
+GOP      : 17.0.1070
+Author   : Mark
+
+File     :
+          1. Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\BoardPchInitPreMemLib.c
+          2. MaitaPkg\MaitaPkg.sdl
+          3. MaitaPkg\MaitaPkg.sdl
+          4. RomImage\RomImage.mak
+
+BIOS Update:
+          1. Set PCIE Clock to right port.
+
+          2. Added ALC269 Verb table
+              -INSTALL_OEM_HDA_VERB_TABLE = "1"
+              AMI_OEM_HDA_VERB_TABLES = "../MaitaPkg/VerbTable/NUCTL01VerbTableList.h"
+
+          3. Disabled unused features.
+              -Thunderbolt_SUPPORT = "0"
+              -Terminal_SUPPORT
+              -OVER_CLOCK_SUPPORT = "0"
+              -SDIO_DRIVER_SUPPORT = "0"
+              -ACOUSTIC_MANAGEMENT_DRIVER_SUPPORT = "0"
+              -STRING_STATUS_SUPPORT = "0"
+              -ULT_SUPPORT = "0"
+              -HddSmart_Support = "0"
+              -TPV_SUPPORT = "0"
+              -PlatSamplePkg_UsbTypeC_SUPPORT = "0"
+              -AMITSE_SUPPRESS_DYNAMIC_FORMSET = "1"
+              -DRIVER_HEALTH_SUPPORT = "0"
+              -RamDisk_SUPPORT = "0"
+              -WIFI_BOOT_SUPPORT = "0"
+              -VLanConfigDxe_SUPPORT = "0"
+              -NWSTACK_CONFIGURE_IP = "0"
+              -NvmeDynamicSetup_SUPPORT = "0"
+              -DEFAULT_SECURE_BOOT_ENABLE = "0"
+	
+          4. Modified ME autobuild parameters and create custom xml file. Added to support TGL-U sku.
+
+ME Update:
+          RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml
+
+Note     :
+          None
+
+File :
+	1. 
+        new files:  MaitaPkg/
+        modified:   TigerLake.veb
+
+	2.
+        modified:   Intel/TigerLakeBoardPkg/TigerLakeUBoards/Library/BoardInitLib/Pei/BoardPchInitPreMemLib.c
+
+	3.
+        modified:   RomImage/RomImage.mak
+	4.
+        new file:   RomImage/AmiCrbKeys/ami_crb_priv_key.pem
+        new file:   RomImage/AmiCrbKeys/ami_crb_pub_key.pem
+        modified:   RomImage/TGL_UP3_Consumer_B/Components/AmiCrbOEMP.bin
+        modified:   RomImage/TGL_UP3_Consumer_B/Components/ISHC.bin
+        modified:   RomImage/TGL_UP3_Consumer_B/Components/ami_crb_pub_key.bin
+        modified:   RomImage/TGL_UP3_Consumer_B/Components/ami_crb_pub_key.txt
+	5.
+        modified:   RomImage/TGL_UP3_Consumer_B/TGL_UP3_Cons_B_DDR4.xml
+
+BIOS Update :
+	1. Add Maita Module.
+	2. Set PCIE Clock to right port.[U0T00#2]
+	3. Modified ME autobuild parameters and create custom xml file. Added to support TGL-U sku
+	4. Key Changed.
+
+ME Update :
+	RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
+Version  : NUCTL01
+Checksum : 
+Date     : 
+GOP      : 
+Author   : 
+
+File :
+	1. 
+        new file:   ../.gitignore
+        new file:   ../BIOS release note.txt
+
+BIOS Update :
+	1. 
+
+ME Update :
+	None
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
+Version  : 1AWHY045
+Checksum : 
+Date     : 
+GOP      : 
+Author   : 
+
+File :
+	1. 
+
+BIOS Update :
+	1. 
+
+ME Update :
+	None
+
+Note :
+	None
+

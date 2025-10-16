@@ -283,6 +283,17 @@ FspUpdatePeiSaPolicy (
   }
 
   if (TcssPeiConfig != NULL) {
+#if 1
+    TcssPeiConfig->IomConfig.IomInterface.UsbOverride        = FspsConfig->UsbOverride;
+    TcssPeiConfig->IomConfig.IomInterface.VccSt              = FspsConfig->VccSt;
+    TcssPeiConfig->IomConfig.IomInterface.D3HotEnable        = FspsConfig->D3HotEnable;
+    TcssPeiConfig->IomConfig.IomInterface.D3ColdEnable       = 1;
+    TcssPeiConfig->IomConfig.TcStateLimit                    = FspsConfig->TcCstateLimit;
+    TcssPeiConfig->IomConfig.PmcInterface.PmcPdEnable        = 1;
+    TcssPeiConfig->IomConfig.DisableTccoldOnUsbConnected     = FspsConfig->DisableTccoldOnUsbConnected;
+    TcssPeiConfig->MiscConfig.IomStayInTCColdeSeconds        = FspsConfig->IomStayInTCColdeSeconds;
+    TcssPeiConfig->MiscConfig.IomBeforeEnteringTCCodeSeconds = FspsConfig->IomBeforeEnteringTCCodeSeconds;
+#else
     TcssPeiConfig->IomConfig.IomInterface.UsbOverride        = FspsConfig->UsbOverride;
     TcssPeiConfig->IomConfig.IomInterface.VccSt              = FspsConfig->VccSt;
     TcssPeiConfig->IomConfig.IomInterface.D3HotEnable        = FspsConfig->D3HotEnable;
@@ -292,7 +303,7 @@ FspUpdatePeiSaPolicy (
     TcssPeiConfig->IomConfig.DisableTccoldOnUsbConnected     = FspsConfig->DisableTccoldOnUsbConnected;
     TcssPeiConfig->MiscConfig.IomStayInTCColdeSeconds        = FspsConfig->IomStayInTCColdeSeconds;
     TcssPeiConfig->MiscConfig.IomBeforeEnteringTCCodeSeconds = FspsConfig->IomBeforeEnteringTCCodeSeconds;
-
+#ndif
     TcssPeiConfig->IomConfig.IomAuxPortPad[0].GpioPullN = FspsConfig->IomTypeCPortPadCfg[0];
     TcssPeiConfig->IomConfig.IomAuxPortPad[0].GpioPullP = FspsConfig->IomTypeCPortPadCfg[1];
     TcssPeiConfig->IomConfig.IomAuxPortPad[1].GpioPullN = FspsConfig->IomTypeCPortPadCfg[2];

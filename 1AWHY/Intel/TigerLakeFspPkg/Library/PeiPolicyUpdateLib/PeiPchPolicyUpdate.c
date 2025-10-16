@@ -458,6 +458,14 @@ FspUpdateUsbPolicy (
     UsbConfig->PortUsb20[Index].OverCurrentPin         = FspsUpd->FspsConfig.Usb2OverCurrentPin[Index];
     UsbConfig->PortUsb20[Index].PortResetMessageEnable = FspsUpd->FspsConfig.PortResetMessageEnable [Index];
   }
+#if 1
+    UsbConfig->PortUsb20[5].Enable                 = TRUE;
+//    UsbConfig->PortUsb20[Index].OverCurrentPin         = FspsUpd->FspsConfig.Usb2OverCurrentPin[Index];
+    UsbConfig->PortUsb20[5].PortResetMessageEnable = TRUE;
+    UsbConfig->PortUsb20[6].Enable                 = TRUE;
+//    UsbConfig->PortUsb20[Index].OverCurrentPin         = FspsUpd->FspsConfig.Usb2OverCurrentPin[Index];
+    UsbConfig->PortUsb20[6].PortResetMessageEnable = TRUE;
+#endif
   for (Index = 0; Index < GetPchXhciMaxUsb3PortNum (); Index++) {
     UsbConfig->PortUsb30[Index].Enable         = FspsUpd->FspsConfig.PortUsb30Enable[Index];
     UsbConfig->PortUsb30[Index].OverCurrentPin = FspsUpd->FspsConfig.Usb3OverCurrentPin[Index];

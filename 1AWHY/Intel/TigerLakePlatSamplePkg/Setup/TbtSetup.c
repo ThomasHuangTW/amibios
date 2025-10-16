@@ -173,6 +173,8 @@ TbtFormCallBackFunction (
         SetupData->TbtVtdBaseSecurity = 0;
         SetupData->ITbtRtd3 = 0;
       }
+        SetupData->TbtVtdBaseSecurity = 1;
+        SetupData->ITbtRtd3 = 1;
       RequestString = HiiConstructRequestString (RequestString, OFFSET_OF (SETUP_DATA, TbtVtdBaseSecurity), sizeof (SetupData->TbtVtdBaseSecurity));
       RequestString = HiiConstructRequestString (RequestString, OFFSET_OF (SETUP_DATA, ITbtRtd3), sizeof (SetupData->ITbtRtd3));
    break;
