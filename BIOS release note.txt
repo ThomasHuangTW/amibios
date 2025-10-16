@@ -4,6 +4,27 @@
 *          	                                                                   *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : FixedBootOrder
+Checksum :
+Date     :
+GOP      :
+Author   :
+
+File :
+	1.
+        new file:   AmiModulePkg/FixedBootOrder/
+        modified:   TigerLake.veb
+
+BIOS Update :
+	1. Add FixedBootOrder Module.
+	
+ME Update :
+	None
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
 Version  : NTFS
 Checksum :
 Date     :
