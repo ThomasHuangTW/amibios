@@ -4,6 +4,28 @@
 *          	                                                               *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : U0T04C
+Checksum : 0xB51CD18C 
+Date     : 2022/01/22
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+	     \MaitaPkg\GOP\17_0_1070\VBT\GOP_NUCTL01.bin
+	     \RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml(0C not kept, missuse default to edit not from 0B)
+
+BIOS Update:
+
+	  1. Modify display configurations to fit the board design.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
 Version  : U0T04B
 Checksum : 0xB51D85A2 
 Date     : 2022/01/21
@@ -45,7 +67,7 @@ File     :
 BIOS Update:
 
           1. Fixed System UUID/SN cnnnot be clear by flashing BIOS with FPT tool.
-          1. Fixed System UUID/SN cannot be kept in NVRAM if RTC lost.
+          2. Fixed System UUID/SN cannot be kept in NVRAM if RTC lost.
 
 ME Update:
           None

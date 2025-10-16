@@ -625,10 +625,10 @@
             <TbtLength value="0x4C000" label="Thunderbolt(TM)/USB4(TM) Binary file Length" help_text="Set the length of Thunderbolt(TM) sub partition." />
             <TcssPartialUpdateEn value="Disabled" value_list="Disabled,,Enabled" label="Tcss - Partial Update Enabled" help_text="This setting enables partial update for TCSS partitions" />
             <TcssPortEnMask value="0x0000000F" label="Type-C Subsystem Port Enable Mask" help_text="This setting determines the Type-C Subsystem Port Enable Mask." />
-            <TypeCPort1Config value="No Thunderbolt" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 1 Configuration" help_text="This setting determines the configuration of Type-C Port 1." />
-            <TypeCPort2Config value="DP Fixed Connection" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 2 Configuration" help_text="This setting determines the configuration of Type-C Port 2." />
-            <TypeCPort3Config value="No Restrictions" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 3 Configuration" help_text="This setting determines the configuration of Type-C Port 3." />
-            <TypeCPort4Config value="No Restrictions" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 4 Configuration" help_text="This setting determines the configuration of Type-C Port 4." />
+            <TypeCPort1Config value="No Restrictions" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 1 Configuration" help_text="This setting determines the configuration of Type-C Port 1." />
+            <TypeCPort2Config value="No Restrictions" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 2 Configuration" help_text="This setting determines the configuration of Type-C Port 2." />
+            <TypeCPort3Config value="DP Fixed Connection" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 3 Configuration" help_text="This setting determines the configuration of Type-C Port 3." />
+            <TypeCPort4Config value="No Thunderbolt" value_list="No Restrictions,,DP Fixed Connection,,No Thunderbolt" label="Type-C Port 4 Configuration" help_text="This setting determines the configuration of Type-C Port 4." />
             <TypecPort1SpdCap value="USB 3.1 Gen2" value_list="USB 3.1 Gen1,,USB 3.1 Gen2" label="Type-C Port 1 Speed Capability" help_text="This setting determines the Type-C Port 1 speed capabilities." />
             <TypecPort2SpdCap value="USB 3.1 Gen2" value_list="USB 3.1 Gen1,,USB 3.1 Gen2" label="Type-C Port 2 Speed Capability" help_text="This setting determines the Type-C Port 2 speed capabilities." />
             <TypecPort3SpdCap value="USB 3.1 Gen2" value_list="USB 3.1 Gen1,,USB 3.1 Gen2" label="Type-C Port 3 Speed Capability" help_text="This setting determines the Type-C Port 3 speed capabilities." />
@@ -861,7 +861,7 @@
         <ThunderboltLsxBssb-LsConfiguration label="Thunderbolt LSx/BSSB-LS Configuration">
             <TbltLsxBssbLs0Cfg value="TX VCCIO" value_list="TX VCCIO,,Legacy VCCIO" label="Thunderbolt LSx/BSSB-LS 0 VCCIO" help_text="This setting configures Thunderbolt LSx/BSSB-LS 0 VCCIO" />
             <TbltLsxBssbLs1Cfg value="TX VCCIO" value_list="TX VCCIO,,Legacy VCCIO" label="Thunderbolt LSx/BSSB-LS 1 VCCIO" help_text="This setting configures Thunderbolt LSx/BSSB-LS 1 VCCIO" />
-            <TbltLsxBssbLs2Cfg value="TX VCCIO" value_list="TX VCCIO,,Legacy VCCIO" label="Thunderbolt LSx/BSSB-LS 2 VCCIO" help_text="This setting configures Thunderbolt LSx/BSSB-LS 2 VCCIO" />
+            <TbltLsxBssbLs2Cfg value="Legacy VCCIO" value_list="TX VCCIO,,Legacy VCCIO" label="Thunderbolt LSx/BSSB-LS 2 VCCIO" help_text="This setting configures Thunderbolt LSx/BSSB-LS 2 VCCIO" />
             <TbltLsxBssbLs3Cfg value="TX VCCIO" value_list="TX VCCIO,,Legacy VCCIO" label="Thunderbolt LSx/BSSB-LS 3 VCCIO" help_text="This setting configures Thunderbolt LSx/BSSB-LS 3 VCCIO" />
         </ThunderboltLsxBssb-LsConfiguration>
     </Gpio>
