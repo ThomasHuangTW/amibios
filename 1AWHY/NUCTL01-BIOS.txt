@@ -4,6 +4,26 @@
 *          	                                                               *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : U0T04
+Checksum : 
+Date     : 2022/01/17
+GOP      : 17.0.1070
+Author   : Thomas Huang
+
+File     :
+          1. \Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\GpioTableTglUPostMem.h
+
+BIOS Update:
+
+          1. Modify setting to swap TCP1 and TCP2.
+
+ME Update:
+          None
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
 Version  : U0T03D
 Checksum : 
 Date     : 2022/01/14
