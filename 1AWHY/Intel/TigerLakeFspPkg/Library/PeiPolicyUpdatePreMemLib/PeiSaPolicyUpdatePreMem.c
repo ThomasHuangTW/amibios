@@ -541,14 +541,14 @@ FspUpdatePeiSaPolicyPreMem (
     GtPreMemConfig->DdiConfiguration.DdiPortCHpd = FspmUpd->FspmConfig.DdiPortCHpd;
     GtPreMemConfig->DdiConfiguration.DdiPort1Hpd = FspmUpd->FspmConfig.DdiPort1Hpd;
     GtPreMemConfig->DdiConfiguration.DdiPort2Hpd = FspmUpd->FspmConfig.DdiPort2Hpd;
-    GtPreMemConfig->DdiConfiguration.DdiPort3Hpd = FspmUpd->FspmConfig.DdiPort3Hpd;
+    GtPreMemConfig->DdiConfiguration.DdiPort3Hpd = 1;//FspmUpd->FspmConfig.DdiPort3Hpd;
     GtPreMemConfig->DdiConfiguration.DdiPort4Hpd = FspmUpd->FspmConfig.DdiPort4Hpd;
     GtPreMemConfig->DdiConfiguration.DdiPortADdc = FspmUpd->FspmConfig.DdiPortADdc;
     GtPreMemConfig->DdiConfiguration.DdiPortBDdc = FspmUpd->FspmConfig.DdiPortBDdc;
     GtPreMemConfig->DdiConfiguration.DdiPortCDdc = FspmUpd->FspmConfig.DdiPortCDdc;
     GtPreMemConfig->DdiConfiguration.DdiPort1Ddc = FspmUpd->FspmConfig.DdiPort1Ddc;
     GtPreMemConfig->DdiConfiguration.DdiPort2Ddc = FspmUpd->FspmConfig.DdiPort2Ddc;
-    GtPreMemConfig->DdiConfiguration.DdiPort3Ddc = FspmUpd->FspmConfig.DdiPort3Ddc;
+    GtPreMemConfig->DdiConfiguration.DdiPort3Ddc = 1;//FspmUpd->FspmConfig.DdiPort3Ddc;
     GtPreMemConfig->DdiConfiguration.DdiPort4Ddc = FspmUpd->FspmConfig.DdiPort4Ddc;
   }
 
@@ -728,6 +728,18 @@ FspUpdatePeiSaPolicyPreMem (
   // TCSS pre-mem configuration
   //
   if(TcssPeiPreMemConfig != NULL) {
+#if 1
+    TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssItbtPcie0En = 1;
+    TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssItbtPcie1En = 1;
+    TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssItbtPcie2En = 1;//0
+    TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssItbtPcie3En = 1;//0
+    TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssXhciEn      = 1;
+    TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssXdciEn      = FspmUpd->FspmConfig.TcssXdciEn;
+    TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssDma0En      = 1;
+    TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssDma1En      = 1;//0
+    TcssPeiPreMemConfig->MiscConfig.PcieMultipleSegmentEnabled    = FspmUpd->FspmConfig.PcieMultipleSegmentEnabled;
+    TcssPeiPreMemConfig->UsbTcConfig.UsbTcPortEn                  = 0xF;//0x3
+#else
     TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssItbtPcie0En = FspmUpd->FspmConfig.TcssItbtPcie0En;
     TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssItbtPcie1En = FspmUpd->FspmConfig.TcssItbtPcie1En;
     TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssItbtPcie2En = FspmUpd->FspmConfig.TcssItbtPcie2En;
@@ -738,6 +750,7 @@ FspUpdatePeiSaPolicyPreMem (
     TcssPeiPreMemConfig->DevEnConfig.TcssDevEnBit.TcssDma1En      = FspmUpd->FspmConfig.TcssDma1En;
     TcssPeiPreMemConfig->MiscConfig.PcieMultipleSegmentEnabled    = FspmUpd->FspmConfig.PcieMultipleSegmentEnabled;
     TcssPeiPreMemConfig->UsbTcConfig.UsbTcPortEn                  = FspmUpd->FspmConfig.UsbTcPortEnPreMem;
+#endif
   }
 
   //

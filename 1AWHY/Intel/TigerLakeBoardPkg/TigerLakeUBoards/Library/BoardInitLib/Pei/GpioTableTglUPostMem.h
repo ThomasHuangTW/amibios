@@ -31,6 +31,7 @@
 
 GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTableTglUp3Ddr4[] =
 {
+#if 0
 // USB OC 1-2
   {GPIO_VER2_LP_GPP_A14, {GpioPadModeNative2, GpioHostOwnDefault, GpioDirIn,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // NA
 //  {GPIO_VER2_LP_GPP_A14, {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,  GpioOutLow,   GpioIntDis,GpioPlatformReset,  GpioTermNone}},  //ONBOARD_X4_PCIE_SLOT1_PWREN_N
@@ -53,6 +54,261 @@ GLOBAL_REMOVE_IF_UNREFERENCED GPIO_INIT_CONFIG mGpioTableTglUp3Ddr4[] =
   {GPIO_VER2_LP_GPP_B22, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,  GpioOutDefault, GpioIntDis, GpioResetDefault,  GpioTermNone}},// SD_PWR_EN
 
   {GPIO_VER2_LP_GPP_B4,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,  GpioOutDefault,   GpioIntDis,GpioPlatformReset,  GpioTermNone}}, // GPP_B4/CPU_GP3
+#endif
+
+//  {GPIO_VER2_LP_GPP_A0,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A1,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A2,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A3,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A4,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A5,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A6,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A7,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_A7,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirInOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // NA
+//  {GPIO_VER2_LP_GPP_A8,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A9,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A10, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_A10, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirIn,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // NA
+  {GPIO_VER2_LP_GPP_A11, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A12, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_A12, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,                GpioHostDeepReset,  GpioTermWpu20K,GpioPadConfigUnlock}},  //
+//  {GPIO_VER2_LP_GPP_A13, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_A13, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,                GpioHostDeepReset,  GpioTermWpu20K,GpioPadConfigUnlock}},  //
+//  {GPIO_VER2_LP_GPP_A14, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A15, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_A14, {GpioPadModeNative2, GpioHostOwnDefault, GpioDirIn,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // NA
+  {GPIO_VER2_LP_GPP_A15, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirIn,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // NA
+//  {GPIO_VER2_LP_GPP_A16, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_A17, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A18, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_A18, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirIn,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // NA
+  {GPIO_VER2_LP_GPP_A19, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A20, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_A20, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirIn,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // NA
+  {GPIO_VER2_LP_GPP_A21, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_A22, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_A23, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_A23, {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,  GpioOutLow,   GpioIntDis,GpioPlatformReset,  GpioTermNone}},  //TC_RETIMER_FORCE_PWR
+
+//  {GPIO_VER2_LP_GPP_B0, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_B1, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_B2, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B2, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirIn,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_B3, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_B4, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B4,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault,    GpioIntDis,              GpioPlatformReset,  GpioTermNone}}, // GPP_B4/CPU_GP3
+  {GPIO_VER2_LP_GPP_B5, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B6, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B7, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B8, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B9, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B10, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_B11, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B11, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirDefault,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_B12, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_B13, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_B14, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B14, {GpioPadModeNative1, GpioHostOwnGpio, GpioDirOut,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_B15, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B15,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,                GpioHostDeepReset,  GpioTermWpu20K,GpioPadConfigUnlock}},  //TCH_RST_N WM2008+  
+//  {GPIO_VER2_LP_GPP_B16, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B16,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,                GpioHostDeepReset,  GpioTermWpu20K,GpioPadConfigUnlock}},  //TCH_RST_N WM2008+  
+  {GPIO_VER2_LP_GPP_B17, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B18, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B19, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_B20, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B20,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,                GpioHostDeepReset,  GpioTermWpu20K,GpioPadConfigUnlock}},  //TCH_RST_N WM2008+  
+  {GPIO_VER2_LP_GPP_B21, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_B22, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_B22, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,    GpioOutHigh,       GpioIntDis,              GpioHostDeepReset,  GpioTermWpu20K,GpioPadConfigUnlock}},  // SD_PWR_EN
+  {GPIO_VER2_LP_GPP_B23, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+
+//  {GPIO_VER2_LP_GPP_C0,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_C1,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C2,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_C3,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_C4,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C5,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_C6,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_C7,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C6,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirDefault,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C7,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirDefault,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C8,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C9,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C10,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,                GpioHostDeepReset,  GpioTermWpu20K,GpioPadConfigUnlock}},  //TCH_RST_N WM2008+  
+  {GPIO_VER2_LP_GPP_C11,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,                GpioHostDeepReset,  GpioTermWpu20K}},  //TCH_RST_N WM2008+
+  {GPIO_VER2_LP_GPP_C12,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C13,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_C14,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C15,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C16,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C17,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C18,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C19,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_C20,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_C21,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // Disable WLAN wake function
+  {GPIO_VER2_LP_GPP_C20,  {GpioPadModeNative1, GpioHostOwnGpio, GpioDirIn,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C21,  {GpioPadModeNative1, GpioHostOwnGpio, GpioDirOut,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, //
+  {GPIO_VER2_LP_GPP_C22,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_C23,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, //
+  {GPIO_VER2_LP_GPP_D0,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D1,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D2,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D3,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D4,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_D5,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D5,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirDefault,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D6,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_D7,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D7,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirDefault,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D8,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_D9,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_D10,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D9,  {GpioPadModeNative2, GpioHostOwnDefault, GpioDirInOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_D9/ISH_SPI_CS#/DDP3_CTRLCLK/TBT_LSX2_TXD/GSPI2_CS0#
+  {GPIO_VER2_LP_GPP_D10, {GpioPadModeNative2, GpioHostOwnDefault, GpioDirInOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_D10/ISH_SPI_CLK/DDP3_CTRLDATA/TBT_LSX2_RXD/GSPI2_CLK
+  {GPIO_VER2_LP_GPP_D11, {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D12, {GpioPadModeNative4, GpioHostOwnDefault, GpioDirInOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_D12/ISH_SPI_MOSI/DDP4_CTRLDATA/TBT_LSX3_RXD/GSPI2_MOSI
+  {GPIO_VER2_LP_GPP_D13,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D14,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D15,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_D16,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D17,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D18,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_D19,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+
+//  {GPIO_VER2_LP_GPP_E0,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_E1,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_E2,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E0,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,    GpioOutHigh,       GpioIntDis,              GpioResetDefault,  GpioTermNone,}},//
+  {GPIO_VER2_LP_GPP_E1,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,    GpioOutLow,        GpioIntDis,              GpioResetDefault,  GpioTermNone,}},//
+  {GPIO_VER2_LP_GPP_E2,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,    GpioOutLow,        GpioIntDis,              GpioResetDefault,  GpioTermNone,}},//
+  {GPIO_VER2_LP_GPP_E3,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_E4,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E4,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirDefault,  GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  //DEVSLP1
+//  {GPIO_VER2_LP_GPP_E5,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E5,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirDefault,  GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  //DEVSLP1
+//  {GPIO_VER2_LP_GPP_E6,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E6, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_H16/DDPB_CTRLCLK/PCIE_LNK_DOWN
+//  {GPIO_VER2_LP_GPP_E7,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E7,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,    GpioOutHigh,       GpioIntDis,              GpioResetDefault,  GpioTermNone,}},//
+//  {GPIO_VER2_LP_GPP_E8,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E8,  {GpioPadModeNative2, GpioHostOwnDefault, GpioDirOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // SATA_LED#
+//  {GPIO_VER2_LP_GPP_E9,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E9,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirIn,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_E10,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E10,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_H16/DDPB_CTRLCLK/PCIE_LNK_DOWN
+//  {GPIO_VER2_LP_GPP_E11,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E11,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_H16/DDPB_CTRLCLK/PCIE_LNK_DOWN
+  {GPIO_VER2_LP_GPP_E12,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E13,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E14,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E15,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E16,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E17,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_E18,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_E19,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_E20,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_E21,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E18, {GpioPadModeNative4, GpioHostOwnDefault, GpioDirInOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_A18/DDSP_HPDB/DISP_MISCB/I2S4_RXD
+  {GPIO_VER2_LP_GPP_E19, {GpioPadModeNative4, GpioHostOwnDefault, GpioDirInOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_E19/DDP1_CTRLDATA/TBT_LSX0_RXD
+  {GPIO_VER2_LP_GPP_E20, {GpioPadModeNative4, GpioHostOwnDefault, GpioDirInOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_E20/DDP2_CTRLCLK/TBT_LSX1_TXD
+  {GPIO_VER2_LP_GPP_E21, {GpioPadModeNative4, GpioHostOwnDefault, GpioDirInOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_E21/DDP2_CTRLDATA/TBT_LSX1_RXD
+  {GPIO_VER2_LP_GPP_E22,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_E23,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+
+//  {GPIO_VER2_LP_GPP_F0,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_F1,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_F2,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_F3,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F4,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F5,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F6,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_F7,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F7,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,    GpioOutHigh,       GpioIntDis,              GpioResetDefault,  GpioTermNone,}},//
+  {GPIO_VER2_LP_GPP_F8,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F9,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F10,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F11,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F12,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F13,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F14,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F15,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F16,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F17,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F18,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F19,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F20,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F21,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_F22,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_F23,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F22,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirOut,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_F23,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirOut,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+
+//  {GPIO_VER2_LP_GPP_H0,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_H1,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_H2,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H3,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H4,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H5,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H6,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H7,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H8,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H9,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_H10,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_H11,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H10,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirDefault,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H11,  {GpioPadModeNative1, GpioHostOwnDefault, GpioDirDefault,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H12,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H13,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H14,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H15,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_H16,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_H17,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H16, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_H16/DDPB_CTRLCLK/PCIE_LNK_DOWN
+  {GPIO_VER2_LP_GPP_H17, {GpioPadModeNative1, GpioHostOwnDefault, GpioDirOut,    GpioOutDefault,   GpioIntDis, GpioResetDefault,  GpioTermNone}},  // GPP_H17/DDPB_CTRLDATA
+//  {GPIO_VER2_LP_GPP_H18, {GpioPadModeGpio, GpioHostOwnAcpi,    GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntSci, GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // WIFI_BT_WAKE_N/PCIE_WAKE_LAN_N/PCIE_SSD_WAKE_N : Not default POR
+//  {GPIO_VER2_LP_GPP_H19, {GpioPadModeGpio, GpioHostOwnAcpi,    GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntSci, GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // WIFI_BT_WAKE_N/PCIE_WAKE_LAN_N/PCIE_SSD_WAKE_N : Not default POR
+  {GPIO_VER2_LP_GPP_H20,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H21,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H22,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_H23,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+
+  {GPIO_VER2_LP_GPP_S0,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_S1,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_S2,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_S3,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_S4,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_S5,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_S6,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_S7,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_S4,  {GpioPadModeNative2, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_S5,  {GpioPadModeNative2, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_S6,  {GpioPadModeNative2, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_S7,  {GpioPadModeNative2, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+
+//  {GPIO_VER2_LP_GPP_R0,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_R1,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_R2,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_R3,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+//  {GPIO_VER2_LP_GPP_R4,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_R5,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_R6,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioOutDefault,    GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+  {GPIO_VER2_LP_GPP_R7,  {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }}, // NA
+
+//  {GPIO_VER2_LP_GPD0,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+//  {GPIO_VER2_LP_GPD1,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+//  {GPIO_VER2_LP_GPD2,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+//  {GPIO_VER2_LP_GPD3,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+//  {GPIO_VER2_LP_GPD4,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+//  {GPIO_VER2_LP_GPD5,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+//  {GPIO_VER2_LP_GPD6,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+//  {GPIO_VER2_LP_GPD7,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+  {GPIO_VER2_LP_GPD7,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,    GpioOutHigh,       GpioIntDis,              GpioDswReset,      GpioTermNone}},  //TCP_RETIMER_PERST_N
+//  {GPIO_VER2_LP_GPD8,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+//  {GPIO_VER2_LP_GPD9,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+//  {GPIO_VER2_LP_GPD10,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+//  {GPIO_VER2_LP_GPD11,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirNone,   GpioDirNone,       GpioIntDis,              GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock }},  //NA
+  {GPIO_VER2_LP_GPD11,   {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,    GpioOutHigh,       GpioIntDis,              GpioResetDefault,  GpioTermNone,}},//
   {0x0}
 };
 
