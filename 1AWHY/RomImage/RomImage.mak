@@ -59,7 +59,7 @@ ifneq ($(FIT_XML_FILES), NULL)
 #
 # Update XML and Generate CRB ME ROM
 #
-#[U0T00#00]++ Start: Modified ME autobuild parameters and create custom xml file. Added to support TGL-U sku.
+#[U0T00#04]++ Start: Modified ME autobuild parameters and create custom xml file. Added to support TGL-U sku.
 define UpdateXmlAndGenMeRomMacro
 	$(CALL) $(ROM_IMAGE_DIR)$(PATH_SLASH)ChangeDataToXml.exe \
 	-f $(1) \

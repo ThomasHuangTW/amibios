@@ -112,6 +112,33 @@ SMBIOS_OEM_UPDATE* SmbiosOemUpdate[] = {SMBIOS_OEM_UPDATE_LIST NULL};
 EFI_STATUS GetMaxRegionLimit(UINTN*);
 #endif
 
+//#U0T02#1-S 
+EFI_STATUS
+EcIbFree ()
+{
+  UINT8   Status;
+  do {
+      Status = IoRead8(0x66);
+      IoWrite8(0x80, 0xEB);
+  } while (Status & 2);
+  return EFI_SUCCESS;
+
+}
+EFI_STATUS
+
+EcObFull ()
+{
+  UINT8    Status;
+  do {
+      Status = IoRead8(0x66);
+      IoWrite8(0x80, 0xEC);
+  } while (!(Status & 1));
+
+  return EFI_SUCCESS;
+
+}
+//#U0T02#1-E
+
 /**
     ***** PORTING REQUIRED *****
     (if SMBIOS module is part of the project)
@@ -223,17 +250,18 @@ OemUpdate (VOID)
 // ECRev1 & ECRev2 NVRAM variables respectively
 //===========================================================================
 #if (defined(DYNAMIC_UPDATE_TYPE0_EC_VERSION) && (DYNAMIC_UPDATE_TYPE0_EC_VERSION == 1))
-/*
+//#U0T02#1-S
 {
     EFI_STATUS  		Status;
 	EFI_GUID    		gEfiGlobalVariableGuid = EFI_GLOBAL_VARIABLE;
 	UINT8				EcMajorVersion;
 	UINT8				EcMinorVersion;
-	UINTN				Size = sizeof(EcMajorVersion);
+	//UINTN				Size = sizeof(EcMajorVersion);
 	UINT8				Type0Data[sizeof(SMBIOS_BIOS_INFO)];
 	UINT16				Type0DataSize = sizeof(SMBIOS_BIOS_INFO);
 	UINT8				*Type0DataPtr = &Type0Data[0];
 
+/*
 	// Get EC version from ECRev1 & ECRev2 variables
     Status = pRS->GetVariable( L"ECRev1", \
                                &gEfiGlobalVariableGuid, \
@@ -248,7 +276,7 @@ OemUpdate (VOID)
                                &Size, \
                                &EcMinorVersion );
 	if (EFI_ERROR(Status)) goto exitEcVersionUpdate;
-
+*/
     Status = pBS->LocateProtocol(
 								&gAmiSmbiosProtocolGuid,
 								NULL,
@@ -256,6 +284,21 @@ OemUpdate (VOID)
     ASSERT_EFI_ERROR(Status);
 
     if (Status == EFI_SUCCESS) {
+
+        //Get EC version
+        IoWrite8 (0x66, 0x80);
+        EcIbFree();
+        IoWrite8 (0x62, 0x08);
+        EcObFull();
+        EcMajorVersion = IoRead8(0x62);
+    
+        EcIbFree();
+        IoWrite8 (0x66, 0x80);
+        EcIbFree();
+        IoWrite8 (0x62, 0x09);
+        EcObFull();
+        EcMinorVersion = IoRead8(0x62);
+
 		// Read Smbios Type 0 structure, update EC version and write it back
 		Status = gAmiSmbiosProtocol->SmbiosReadStrucByType(
 														0,
@@ -275,11 +318,11 @@ OemUpdate (VOID)
 		    ASSERT_EFI_ERROR(Status);
 		}
 	}
-
-exitEcVersionUpdate:
-	Status = EFI_SUCCESS;		// Dummy - To avoid build error in some cases
+//#U0T02#1-E
+// exitEcVersionUpdate:
+// 	Status = EFI_SUCCESS;		// Dummy - To avoid build error in some cases
 }
-*/
+
 #endif                                          // DYNAMIC_UPDATE_TYPE0_EC_VERSION
 //===========================================================================
 // 			 EC Version (Type 0 Offset 0x16-0x17) dynamic update End

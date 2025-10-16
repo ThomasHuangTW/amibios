@@ -78,7 +78,7 @@ TglUGpioTableInit (
     case BoardIdTglULp4Exs:
     case BoardIdTglULp5Type3:
     case BoardIdTglULp5Type4:
-      GpioTable = mGpioTableTglUDdr4;
+      //U0T02# GpioTable = mGpioTableTglUDdr4;
       if (IsSimicsEnvironment()) {
         DEBUG ((DEBUG_INFO, "Simics Environment : GpioTableTglUDdr4Simics Update\n"));
         GpioTable = mGpioTableTglUDdr4Simics;

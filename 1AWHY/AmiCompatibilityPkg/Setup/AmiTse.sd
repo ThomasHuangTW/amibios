@@ -134,6 +134,7 @@
 
 #ifdef MAIN_FORM_SET
     #ifdef FORM_SET_ITEM
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
         suppressif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_ADMIN;
             text
                 help   = STRING_TOKEN(STR_EMPTY),
@@ -147,10 +148,13 @@
                 text   = STRING_TOKEN(STR_ACCESS_LEVEL),
                 text   = STRING_TOKEN(STR_ACCESS_ADMIN);
         endif;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     #endif //FORM_SET_ITEM
     #ifdef FORM_SET_GOTO
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
         SEPARATOR
         LANGUAGE_SELECT
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     #endif // FORM_SET_GOTO
 #endif //MAIN_FORM_SET
 
@@ -197,7 +201,9 @@
 
 #ifdef BOOT_FORM_SET
     #ifdef FORM_SET_ITEM
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
         QUIET_BOOT
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
     #endif
 #endif
 

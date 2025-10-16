@@ -1764,4 +1764,7 @@
 // AMI_OVERRIDE_START >>> EIP533268
   Offset(2743),   E3EN, 8,  // Offset(2743),  IPCM online PCH mode Enable/Disable
 // AMI_OVERRIDE_END <<< EIP533268
+
+ //U0T02#1
+  Offset(2744),   CIRD, 8,  // Offset 2744    CirDev
   }

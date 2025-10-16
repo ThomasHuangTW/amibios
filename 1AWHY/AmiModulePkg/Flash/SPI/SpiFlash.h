@@ -78,6 +78,7 @@ SpiFlashLock(
 #define MX25L1605_DEVICE_ID         0x15C2
 #define MX25L3205_DEVICE_ID         0x16C2
 #define MX25L6405_DEVICE_ID         0x17C2
+#define MX25L25645G_DEVICE_ID       0x18C2 //U0T02#2
 #define MXIC_25Lxxxx_ID             0x20C2
 #define MXIC_25Lxx35_ID             0x24C2
 #define MXIC_25Lxx36_ID             0x5EC2

@@ -1,0 +1,3 @@
+if %errorlevel% == 13 goto :FAIL
+
+:FPT

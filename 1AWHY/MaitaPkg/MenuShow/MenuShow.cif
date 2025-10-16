@@ -7,4 +7,5 @@
 "MenuShow.sdl"	
 "MenuShow.c"	
 "MenuShow.sd"	
+"MenuShow.uni"	
 <endComponent>

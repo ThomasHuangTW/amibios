@@ -712,6 +712,12 @@ UpdatePchUsb2PhyConfig (
   USB2_PHY_TABLE    *Usb2PhyTuningTable;
   UINT8             PortIndex;
   UINT8             PortCount;
+//U0T03#SI-S
+  UINTN                            VariableSize;
+  SETUP_DATA                       SetupData;
+  EFI_PEI_READ_ONLY_VARIABLE2_PPI  *VariableServices;
+//U0T03#SI-E
+
 #if FixedPcdGet8(PcdFspModeSelection) == 0
   EFI_STATUS                      Status;
 
@@ -743,14 +749,79 @@ UpdatePchUsb2PhyConfig (
   //
   // To avoid overflow get minimum from either table size or max USB2 port count
   //
-  PortCount = MIN (Usb2PhyTuningTable->Size, GetPchUsb2MaxPhysicalPortNum ());
-  DEBUG ((DEBUG_INFO, "UpdateUsb2PhyPolicy: USB2 PHY parameters will be updated for %d USB2 ports.\n", PortCount));
+ PortCount = MIN (Usb2PhyTuningTable->Size, GetPchUsb2MaxPhysicalPortNum ());
+ DEBUG ((DEBUG_INFO, "UpdateUsb2PhyPolicy: USB2 PHY parameters will be updated for %d USB2 ports.\n", PortCount));
+
+//U0T03#SI-S
+  //
+  // Make sure ReadOnlyVariablePpi is available
+  //
+  Status = PeiServicesLocatePpi (
+             &gEfiPeiReadOnlyVariable2PpiGuid,
+             0,
+             NULL,
+             (VOID **) &VariableServices
+             );
+  ASSERT_EFI_ERROR (Status);
+  //
+  // Get Setup Variable
+  //
+  VariableSize = sizeof (SETUP_DATA);
+  Status = VariableServices->GetVariable (
+                               VariableServices,
+                               L"Setup",
+                               &gSetupVariableGuid,
+                               NULL,
+                               &VariableSize,
+                               &SetupData
+                               );
+  ASSERT_EFI_ERROR (Status);
+//U0T03#SI-E
 
   for (PortIndex = 0; PortIndex < PortCount; PortIndex++) {
-    UPDATE_POLICY (((FSPS_UPD *)FspsUpd)->FspsConfig.Usb2PhyPetxiset[PortIndex],  Usb2PhyConfig->Port[PortIndex].Petxiset , Usb2PhyTuningTable->Data[PortIndex].Petxiset);
-    UPDATE_POLICY (((FSPS_UPD *)FspsUpd)->FspsConfig.Usb2PhyTxiset[PortIndex],    Usb2PhyConfig->Port[PortIndex].Txiset   , Usb2PhyTuningTable->Data[PortIndex].Txiset);
-    UPDATE_POLICY (((FSPS_UPD *)FspsUpd)->FspsConfig.Usb2PhyPredeemp[PortIndex],  Usb2PhyConfig->Port[PortIndex].Predeemp , Usb2PhyTuningTable->Data[PortIndex].Predeemp);
-    UPDATE_POLICY (((FSPS_UPD *)FspsUpd)->FspsConfig.Usb2PhyPehalfbit[PortIndex], Usb2PhyConfig->Port[PortIndex].Pehalfbit, Usb2PhyTuningTable->Data[PortIndex].Pehalfbit);
+    // UPDATE_POLICY (((FSPS_UPD *)FspsUpd)->FspsConfig.Usb2PhyPetxiset[PortIndex],  Usb2PhyConfig->Port[PortIndex].Petxiset , Usb2PhyTuningTable->Data[PortIndex].Petxiset);
+    // UPDATE_POLICY (((FSPS_UPD *)FspsUpd)->FspsConfig.Usb2PhyTxiset[PortIndex],    Usb2PhyConfig->Port[PortIndex].Txiset   , Usb2PhyTuningTable->Data[PortIndex].Txiset);
+    // UPDATE_POLICY (((FSPS_UPD *)FspsUpd)->FspsConfig.Usb2PhyPredeemp[PortIndex],  Usb2PhyConfig->Port[PortIndex].Predeemp , Usb2PhyTuningTable->Data[PortIndex].Predeemp);
+    // UPDATE_POLICY (((FSPS_UPD *)FspsUpd)->FspsConfig.Usb2PhyPehalfbit[PortIndex], Usb2PhyConfig->Port[PortIndex].Pehalfbit, Usb2PhyTuningTable->Data[PortIndex].Pehalfbit);
+    
+    //U0T03#SI-S
+    Usb2PhyConfig->Port[PortIndex].Pehalfbit = 0; // full-bit pre-emphasis
+    /**
+      Per Port Half Bit Pre-emphasis (PERPORTTXPEHALF)
+      1b - half-bit pre-emphasis
+      0b - full-bit pre-emphasis
+    **/
+    Usb2PhyConfig->Port[PortIndex].Petxiset  = SetupData.Preemphasis; // 001b - 11.25mV
+    /** Per Port HS Preemphasis Bias (PERPORTPETXISET)
+      000b - 0mV
+      001b - 11.25mV
+      010b - 16.9mV
+      011b - 28.15mV
+      100b - 28.15mV
+      101b - 39.35mV
+      110b - 45mV
+      111b - 56.3mV
+    **/
+    Usb2PhyConfig->Port[PortIndex].Txiset    = SetupData.Transmitter; // 001b - 11.25mV
+    /** Per Port HS Transmitter Bias (PERPORTTXISET)
+      000b - 0mV
+      001b - 11.25mV
+      010b - 16.9mV
+      011b - 28.15mV
+      100b - 28.15mV
+      101b - 39.35mV
+      110b - 45mV
+      111b - 56.3mV
+    **/
+    Usb2PhyConfig->Port[PortIndex].Predeemp  = 3; // Pre-emphasis & De-emphasis ON
+    /**
+    Per Port HS Transmitter Emphasis (IUSBTXEMPHASISEN)
+    00b - Emphasis OFF
+    01b - De-emphasis ON
+    10b - Pre-emphasis ON
+    11b - Pre-emphasis & De-emphasis ON
+    **/
+    //U0T03#SI-E
   }
 }
 

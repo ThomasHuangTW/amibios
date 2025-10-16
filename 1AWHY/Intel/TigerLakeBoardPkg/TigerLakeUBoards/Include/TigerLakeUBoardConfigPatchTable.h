@@ -78,15 +78,15 @@ CONFIG_PATCH_TABLE  mTigerlakeUDdr4RvpPchSetupConfigPatchTable[] = {
   { SIZE_OF_FIELD (PCH_SETUP, PxDevSlp[0]),                        OFFSET_OF (PCH_SETUP, PxDevSlp[0]),                        1 },
   { SIZE_OF_FIELD (PCH_SETUP, PxDevSlp[1]),                        OFFSET_OF (PCH_SETUP, PxDevSlp[1]),                        1 },
   { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoSpi[SERIAL_IO_SPI0]),     OFFSET_OF (PCH_SETUP, PchSerialIoSpi[SERIAL_IO_SPI0]),     0 },
-  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoSpi[SERIAL_IO_SPI1]),     OFFSET_OF (PCH_SETUP, PchSerialIoSpi[SERIAL_IO_SPI1]),     1 },
+  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoSpi[SERIAL_IO_SPI1]),     OFFSET_OF (PCH_SETUP, PchSerialIoSpi[SERIAL_IO_SPI1]),     0 }, //U0T02#1
   { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoSpi[SERIAL_IO_SPI2]),     OFFSET_OF (PCH_SETUP, PchSerialIoSpi[SERIAL_IO_SPI2]),     0 },
   { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoUart[SERIAL_IO_UART0]),   OFFSET_OF (PCH_SETUP, PchSerialIoUart[SERIAL_IO_UART0]),   0 },
   { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoUart[SERIAL_IO_UART1]),   OFFSET_OF (PCH_SETUP, PchSerialIoUart[SERIAL_IO_UART1]),   0 },
   { SIZE_OF_FIELD (PCH_SETUP, PchUartHwFlowCtrl[2]),               OFFSET_OF (PCH_SETUP, PchUartHwFlowCtrl[2]),               0 },
-  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C2]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C2]),     1 },
-  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C3]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C3]),     1 },
-  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C4]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C4]),     1 },
-  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C5]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C5]),     1 },
+  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C2]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C2]),     0 }, //U0T02#1
+  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C3]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C3]),     0 }, //U0T02#1
+  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C4]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C4]),     0 }, //U0T02#1
+  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C5]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C5]),     0 }, //U0T02#1
 };
 
 CONFIG_PATCH_TABLE  mTigerlakeULP4xRvpGCSSetupConfigPatchTable[] = {
@@ -125,10 +125,10 @@ CONFIG_PATCH_TABLE  mTigerlakeULp4xGCSRvpPchSetupConfigPatchTable[] = {
   { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoUart[SERIAL_IO_UART0]),   OFFSET_OF (PCH_SETUP, PchSerialIoUart[SERIAL_IO_UART0]),   0 },
   { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoUart[SERIAL_IO_UART1]),   OFFSET_OF (PCH_SETUP, PchSerialIoUart[SERIAL_IO_UART1]),   0 },
   { SIZE_OF_FIELD (PCH_SETUP, PchUartHwFlowCtrl[2]),               OFFSET_OF (PCH_SETUP, PchUartHwFlowCtrl[2]),               0 },
-  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C2]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C2]),     1 },
-  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C3]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C3]),     1 },
-  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C4]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C4]),     1 },
-  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C5]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C5]),     1 },
+  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C2]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C2]),     0 }, //U0T02#1
+  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C3]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C3]),     0 }, //U0T02#1
+  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C4]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C4]),     0 }, //U0T02#1
+  { SIZE_OF_FIELD (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C5]),     OFFSET_OF (PCH_SETUP, PchSerialIoI2c[SERIAL_IO_I2C5]),     0 }, //U0T02#1
   { SIZE_OF_FIELD (PCH_SETUP, PcieRootPortPTM[0]),                 OFFSET_OF (PCH_SETUP, PcieRootPortPTM[0]),                 0 },
   { SIZE_OF_FIELD (PCH_SETUP, PcieRootPortPTM[1]),                 OFFSET_OF (PCH_SETUP, PcieRootPortPTM[1]),                 0 },
   { SIZE_OF_FIELD (PCH_SETUP, PcieRootPortPTM[2]),                 OFFSET_OF (PCH_SETUP, PcieRootPortPTM[2]),                 0 },
@@ -144,7 +144,7 @@ CONFIG_PATCH_TABLE  mTigerlakeULp4xGCSRvpPchSetupConfigPatchTable[] = {
   { SIZE_OF_FIELD (PCH_SETUP, ThcPort0Assignment),                 OFFSET_OF (PCH_SETUP, ThcPort0Assignment),                 1 },
   { SIZE_OF_FIELD (PCH_SETUP, StateAfterG3),                       OFFSET_OF (PCH_SETUP, StateAfterG3),                       0 },
   { SIZE_OF_FIELD (PCH_SETUP, PchLan),                             OFFSET_OF (PCH_SETUP, PchLan),                             0 },
-  { SIZE_OF_FIELD (PCH_SETUP, PchHdAudioHdaLinkEnable),            OFFSET_OF (PCH_SETUP, PchHdAudioHdaLinkEnable),            0 },
+  { SIZE_OF_FIELD (PCH_SETUP, PchHdAudioHdaLinkEnable),            OFFSET_OF (PCH_SETUP, PchHdAudioHdaLinkEnable),            1 }, //U0T02#1
   { SIZE_OF_FIELD (PCH_SETUP, PchHdAudioDmicLinkEnable[0]),        OFFSET_OF (PCH_SETUP, PchHdAudioDmicLinkEnable[0]),        0 },
   { SIZE_OF_FIELD (PCH_SETUP, PchHdAudioDmicLinkEnable[1]),        OFFSET_OF (PCH_SETUP, PchHdAudioDmicLinkEnable[1]),        0 },
   { SIZE_OF_FIELD (PCH_SETUP, PchHdAudioSndwLinkEnable[2]),        OFFSET_OF (PCH_SETUP, PchHdAudioSndwLinkEnable[2]),        1 },

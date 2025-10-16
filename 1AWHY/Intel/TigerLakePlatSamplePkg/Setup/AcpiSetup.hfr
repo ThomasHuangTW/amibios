@@ -35,9 +35,11 @@
 #ifdef ADVANCED_FORM_SET
 
 #ifdef FORM_SET_GOTO
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
   goto RC_ACPI_FORM_ID, 
     prompt = STRING_TOKEN(STR_RC_ACPI_FORM),
     help = STRING_TOKEN(STR_ACPI_FORM_HELP);
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 #endif // End of FORM_SET_GOTO
 
 #ifdef FORM_SET_FORM
@@ -285,7 +287,7 @@ form formid = AUTO_ID(RC_ACPI_FORM_ID),
     endoneof;
   endif; // suppressif
 #endif  //#ifdef WHEA_SUPPORT_FLAG
-
+//U0T02#3
     EMBEDDED_GRAYOUT(SETUP_DATA.TccMode)
       oneof varid   = SETUP_DATA.LowPowerS0Idle,
 //AMI_OVERRIDE_START >>> For AMI setup style
@@ -294,7 +296,7 @@ form formid = AUTO_ID(RC_ACPI_FORM_ID),
         prompt      = STRING_TOKEN(STR_LOW_POWER_S0_IDLE),
         help        = STRING_TOKEN(STR_LOW_POWER_S0_IDLE_HELP),
         flags       = INTERACTIVE,
-        default     = 1, defaultstore = MyStandardDefault,
+        default     = 0, defaultstore = MyStandardDefault,
         option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
         option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
         warningif prompt = STRING_TOKEN(STR_HID_ENABLE_WARNING_POPUP),

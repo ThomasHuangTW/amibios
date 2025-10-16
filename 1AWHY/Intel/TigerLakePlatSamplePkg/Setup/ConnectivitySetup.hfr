@@ -36,9 +36,11 @@
     
 #ifdef FORM_SET_GOTO
   // Define goto commands for the forms defined in this file
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
   goto CONNECTIVITY_OPTIONS_FORM_ID,
     prompt  = STRING_TOKEN(STR_CONNECTIVITY_CONFIGURATION),
     help    = STRING_TOKEN(STR_CONNECTIVITY_HELP);
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 #endif // End of FORM_SET_GOTO
 
 #ifdef FORM_SET_FORM

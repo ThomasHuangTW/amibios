@@ -271,6 +271,7 @@ Scope(\_SB)
       } Else {
         Return(0x00)
       }
+      Return(0x00) //U0T02#5
     }
 
     //

@@ -45,7 +45,9 @@
 #include <Library/PeiServicesLib.h>
 #include <Library/SataLib.h>
 #include <Library/PchPolicyLib.h>
-
+#include <Setup.h>//U0T03#SI
+#include <SetupVariable.h>
+#include <Ppi/ReadOnlyVariable2.h>
 /**
   Update GBE policies.
 
@@ -311,6 +313,25 @@ FspUpdateSataPolicy (
   UINTN             SataCtrlIndex;
   SATA_CONFIG       *SataConfig;
 
+  //U0T03#SI-S
+    UINTN               VariableSize;
+    PCH_SETUP           PchSetup;
+    EFI_GUID            PchSetupVariableGuid = PCH_SETUP_GUID;
+    EFI_PEI_READ_ONLY_VARIABLE2_PPI *VariableServices;
+    EFI_STATUS          Status;
+
+    VariableSize = sizeof (PCH_SETUP);
+    Status = VariableServices->GetVariable (
+                               VariableServices,
+                               L"PchSetup",
+                               &gPchSetupVariableGuid,
+                               NULL,
+                               &VariableSize,
+                               &PchSetup
+                               );
+  ASSERT_EFI_ERROR (Status);
+  //U0T03#SI-E
+
   for (SataCtrlIndex = 0; SataCtrlIndex < MaxSataControllerNum (); SataCtrlIndex++) {
     SataConfig                  = GetPchSataConfig (SiPolicy, SataCtrlIndex);
 
@@ -321,7 +342,8 @@ FspUpdateSataPolicy (
     SataConfig->EsataSpeedLimit = FspsUpd->FspsConfig.EsataSpeedLimit;
     SataConfig->LedEnable       = FspsUpd->FspsConfig.SataLedEnable;
     SataConfig->SataMode        = FspsUpd->FspsConfig.SataMode;
-    SataConfig->SpeedLimit      = FspsUpd->FspsConfig.SataSpeedLimit;
+    //SataConfig->SpeedLimit      = FspsUpd->FspsConfig.SataSpeedLimit;
+    SataConfig->SpeedLimit      = PchSetup.SataSpeedLimit; //U0T03#SI
 
     for (Index = 0; Index < MaxSataPortNum (SataCtrlIndex); Index++) {
       SataConfig->PortSettings[Index].Enable            = FspsUpd->FspsConfig.SataPortsEnable[Index];

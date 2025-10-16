@@ -90,10 +90,63 @@ formset guid = MAIN_FORM_SET_GUID,
 #ifdef FORM_SET_ITEM
 // AMI_OVERRIDE_END <<< For AMI setup style
 
+suppressif ideqval SETUP_DATA.MenuShow == 1;               //[U0T00#01]++ Modified Main page show items of Setup menu.
+      
+    text
+      help  = STRING_TOKEN(STR_CHIP_EC_REV_HELP),
+      text  = STRING_TOKEN(STR_CHIP_EC_REV_NAME),
+      text  = STRING_TOKEN(STR_CHIP_EC_REV_VALUE),
+      flags = 0,
+      key   = 0;
+      
+    text
+      help  = STRING_TOKEN(STR_ME_FW_REV_HELP),
+      text  = STRING_TOKEN(STR_ME_FW_REV_PROMPT),
+      text  = STRING_TOKEN(STR_ME_FW_REV_VALUE),
+      flags = 0,
+      key   = 0;
+      
+    text
+      help  = STRING_TOKEN(STR_BOARD_ID_HELP),
+      text  = STRING_TOKEN(STR_BOARD_ID_STRING),
+      text  = STRING_TOKEN(STR_BOARD_ID_VALUE),
+      flags = 0,
+      key   = 0;
+      
+    SEPARATOR
+    text
+      help  = STRING_TOKEN(STR_CHIP_SB_NAME_HELP),
+      text  = STRING_TOKEN(STR_CHIP_SB_NAME),
+      text  = STRING_TOKEN(STR_CHIP_SB_VALUE),
+      flags = 0,
+      key   = 0;
+      
+    text
+      help  = STRING_TOKEN(STR_PROCESSOR_VERSION_HELP),
+      text  = STRING_TOKEN(STR_PROCESSOR_VERSION_STRING),
+      text  = STRING_TOKEN(STR_PROCESSOR_VERSION_VALUE),
+      flags = 0,
+      key   = 0;
+      
+//[U0T00#08]++ Start: Add System UUID Number item to Main page.
+    text                                                  
+      help  = STRING_TOKEN(STR_SYSTEM_UUID_HELP),
+      text  = STRING_TOKEN(STR_SYSTEM_UUID_STRING),
+      text  = STRING_TOKEN(STR_SYSTEM_UUID_VALUE),
+      flags = 0,
+      key   = 0;
+//[U1T5#02]++ End
+
+//U0T02#4 2021.9.29 Add SN Number items.
+INVENTORY(STRING_TOKEN(STR_SERIAL_NUMBER_NAME),STRING_TOKEN(STR_SERIAL_NUMBER_NAME_VALUE))	//-Serial Number
+
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 1;     //[U0T00#01]++ Modified Main page show items of Setup menu.
+
 #if FixedPcdGetBool(PcdFspWrapperEnable) == 1
     //
     // FSP INFORMATION
     //
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     SEPARATOR
     SUBTITLE(STRING_TOKEN(STR_FSP_INFO))
 
@@ -124,11 +177,13 @@ formset guid = MAIN_FORM_SET_GUID,
       text  = STRING_TOKEN(STR_FSP_MODE_VALUE),
       flags = 0,
       key   = 0;
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.      
 #endif
 
     //
     // BOARD INFORMATION
     //
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     SEPARATOR
     SUBTITLE(STRING_TOKEN(STR_BOARD_FORM_SUBTITLE))
 
@@ -236,7 +291,21 @@ formset guid = MAIN_FORM_SET_GUID,
       flags = 0,
       key   = 0;
 
+
+//U0T02#1-S
+    text                                                  
+      help  = STRING_TOKEN(STR_SYSTEM_UUID_HELP),
+      text  = STRING_TOKEN(STR_SYSTEM_UUID_STRING),
+      text  = STRING_TOKEN(STR_SYSTEM_UUID_VALUE),
+      flags = 0,
+      key   = 0;
+
+INVENTORY(STRING_TOKEN(STR_SERIAL_NUMBER_NAME),STRING_TOKEN(STR_SERIAL_NUMBER_NAME_VALUE))	//-Serial Number
+//U0T02#1-E
+
     SEPARATOR
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
+suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items.
     suppressif ideqval SETUP_VOLATILE_DATA.PlatformFlavor == FlavorUpServer;
       text
         help  = STRING_TOKEN(STR_CHIP_IGFX_VBIOS_REV_HELP),
@@ -440,7 +509,7 @@ formset guid = MAIN_FORM_SET_GUID,
       text  = STRING_TOKEN(STR_PMC_FW_REV_VALUE),
       flags = 0,
       key   = 0;
-
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;     //[U0T00#01]++ Hid unused setup menus and items.
 // AMI_OVERRIDE_START >>> take care by AMI module
 #if 0
     // TIME

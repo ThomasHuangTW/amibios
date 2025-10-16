@@ -509,6 +509,12 @@ IdentifyStm_25PExx(
             gExFlashPart.FlashCapacity = StmCheckMemoryCapacity( MfgDevId );
             CopyMem( gFlashDeviceNumber, "MXIC 25L/U Series", 17 );
             break;
+        case MX25L25645G_DEVICE_ID :
+            Stm_25PE.SectorSize = SECTOR_SIZE_4KB;
+            Stm_25PE.Erase.Opcode = SPI_M25PExx_COMMAND_ERASE;
+            gExFlashPart.FlashCapacity = StmCheckMemoryCapacity( MfgDevId );
+            CopyMem( gFlashDeviceNumber, "MXIC 25L/U Series", 17 );//U0T02#2
+            break;
         case MXIC_25Rxx35_ID :
             Stm_25PE.SectorSize = SECTOR_SIZE_4KB;
             gExFlashPart.FlashCapacity = StmCheckMemoryCapacity( MfgDevId );

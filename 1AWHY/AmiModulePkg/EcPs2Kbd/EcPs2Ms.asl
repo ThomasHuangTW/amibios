@@ -30,7 +30,8 @@ Scope (ASL_ECPS2_DEVICE_NAME) {
         Name(_UID, 0x00)              // Unique ID.
 
         Method(_STA, 0) {
-            Return(0x0f)
+            //Return(0x0f)
+            Return (0) //U0T02#1
         }
 
         Name(CRS1, ResourceTemplate() {

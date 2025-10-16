@@ -25,12 +25,12 @@
 // Include this header file for SB_HDA_VERB_TABLE
 //
 #include <SbPeiInitElink.h>
-
+#include <AmiCspLib.h>
 
 //----------------------------------------------------------------------------
 // GUID Definition(s)
 //----------------------------------------------------------------------------
-
+#define OEM_HDA_VERB_TABLE2 {{0x8086, 0x280F, 0xFF, 0xFF, 18}, OemHdaVerbTableDisplayAudio}, {{0x10EC, 0x0700, 0xFF, 0xFF, 644}, OemHdaVerbTblSample}, {{0x10EC, 0x0269, 0xFF, 0xFF, 68}, NUCTL01VerbTbl2},
 //----------------------------------------------------------------------------
 // Constant, Macro and Type Definition(s)
 //----------------------------------------------------------------------------
@@ -38,7 +38,7 @@
 
 // Macro Definition(s)
 SB_HDA_VERB_TABLE            HdaVerbTbl[] = { OEM_HDA_VERB_TABLE };
-
+SB_HDA_VERB_TABLE            HdaVerbTbl2[] = { OEM_HDA_VERB_TABLE2 }; //U0T04#2
 // Type Definition(s)
 
 // Function Prototype(s)
@@ -55,6 +55,12 @@ SbHdaVerbTableOverride (
     DEBUG ((DEBUG_INFO, "SbHdaVerbTableOverride() Start\n"));
 
     *VerbTable = HdaVerbTbl;
+
+    //MmioWrite8(0xFD6E0741, 1); //GPP_B4 Set iutput mode
+    if(MmioRead8(0xFD6E0740) == 0) //GPP_B4 Low = Switch Audio Codec : ALC269-VB6
+    {
+        *VerbTable = HdaVerbTbl2;  //U0T04#2
+    }
     *TotalVerbTableNumber = sizeof(HdaVerbTbl) / sizeof(SB_HDA_VERB_TABLE);
 
     DEBUG ((DEBUG_INFO, "SbHdaVerbTableOverride() End\n"));

@@ -26,17 +26,23 @@
   MdePkg/MdePkg.dec
   AmiCompatibilityPkg/AmiCompatibilityPkg.dec
   AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  TigerLakePlatSamplePkg/PlatformPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
 
+#U0T03#SI
 [LibraryClasses]
   AmiDxeLib
   UefiDriverEntryPoint
   AhciCspLib
   DebugLib
+  AmiChipsetIoLib
   
 [Guids]
   gEfiDiskInfoIdeInterfaceGuid
   gEfiDiskInfoAhciInterfaceGuid
   gEfiGlobalVariableGuid
+  gPchSetupVariableGuid
   
 [Protocols]
   gEfiPciIoProtocolGuid

@@ -52,6 +52,7 @@
     #endif
 
 #ifdef FORM_SET_GOTO
+    suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items. 
 // Define goto commands for the forms defined in this file
 //	goto ID_OF_MY_FORM, 
 //		prompt = STRING_TOKEN(STR_FORM_TITLE),
@@ -61,6 +62,7 @@
            prompt = STRING_TOKEN(STR_TITLE),
            help = STRING_TOKEN(STR_TITLE_HELP);
 	endif; //suppressif GopDeviceCount < 1
+	endif; //suppressif ideqval SETUP_DATA.MenuShow == 0;
 #endif //FORM_SET_GOTO
 
 #ifdef FORM_SET_FORM

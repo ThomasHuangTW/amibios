@@ -19,6 +19,11 @@
 #include <Protocol/StorageSecurityCommand.h>
 //---------------------------------------------------------------------------
 
+#include <AmiSetupVariable.h>//U0T03#SI
+#include <Library/AmiChipsetIoLib.h>//U0T03#SI
+#include <Library/IoLib.h>
+#include <Library/PciLib.h>
+
 #if SBIDE_SUPPORT
 #include "SBIDE.h" 
 #endif
@@ -476,6 +481,13 @@ AhciBusStart (
     EFI_DEVICE_PATH_PROTOCOL          *DevicePath;
     BOOLEAN                           RaidDriverBlocked=FALSE;
 #endif
+    //U0T03#SI
+    UINTN                    VariableSize;
+    PCH_SETUP                PchSetup;
+    UINT32                   ABAR;
+    UINT32                   P1SCTL;
+    UINT32                   P0SCTL;
+
     PROGRESS_CODE(DXE_IDE_BEGIN);
 
 #if BOOT_SECTOR_WRITE_PROTECT
@@ -761,6 +773,62 @@ NextDevice:
         }
     }
 #endif
+
+
+    //U0T03#SI-S
+  VariableSize = sizeof (PCH_SETUP);
+  Status = pRS->GetVariable (
+                  L"PchSetup",
+                  &gPchSetupVariableGuid,
+                  NULL,
+                  &VariableSize,
+                  &PchSetup
+                  );
+
+    /* 
+     i. Memory Mapped I/O via the AHCI Base Address Register (ABAR)
+     ii. Offset = 12Ch (Port 0), 1ACh (Port 1), 22Ch (Port 2), 2ACh (Port 3), 32Ch (Port 4), 3ACh (Port 5), 42Ch (Port 6), 4ACh (Port 7)  
+     iii. Bits[7:4] = Speed Allowed (SPD): Indicates the highest allowable speed of the interface
+    − 0h = No speed negotiation restrictions (Default)
+    − 1h = Limit speed negotiation to Gen1 (1.5 GT/s)
+    − 2h = Limit speed negotiation to Gen2 (3.0 GT/s)
+    − 3h = Limit speed negotiation to Gen3 (6.0 GT/s)
+    */
+  ABAR = READ_PCI32 (0, 0x17, 0, 0x24); // (ABAR)
+  P1SCTL = ABAR + 0x1AC; // Port 1 
+  P0SCTL = ABAR + 0x12C; // Port 0
+	if(PchSetup.SataSpeedLimit == 1)
+  {
+    //MmioWrite32(0x806221AC, BIT4); // Gen1 (1.5 GT/s)
+    MmioWrite32(P1SCTL, BIT4); // Gen1 (1.5 GT/s)
+    MmioWrite32(P0SCTL, BIT4); // Gen1 (1.5 GT/s)
+  }
+  else if (PchSetup.SataSpeedLimit == 2)
+  {
+    //MmioWrite32(0x806221AC, BIT5); // Gen2 (3.0 GT/s)
+    MmioWrite32(P1SCTL, BIT5); // Gen2 (3.0 GT/s)
+    MmioWrite32(P0SCTL, BIT5); // Gen2 (3.0 GT/s)
+  }
+  else if (PchSetup.SataSpeedLimit == 3)
+  {
+    //MmioWrite32(0x806221AC, BIT4 | BIT5); // Gen3 (6.0 GT/s)
+    MmioWrite32(P1SCTL, BIT4 | BIT5); // Gen3 (6.0 GT/s)
+    MmioWrite32(P0SCTL, BIT4 | BIT5); // Gen3 (6.0 GT/s)
+  }
+  else if (PchSetup.SataSpeedLimit == 0)
+  {
+    //MmioWrite32(0x806221AC, 0); // (Default)
+    MmioWrite32(P1SCTL, 0); // (Default)
+    MmioWrite32(P0SCTL, 0); // (Default)
+  }	
+
+  if(PchSetup.SataSpeedLimit)
+  {
+    WRITE_PCI32 (0, 0x17, 0, 0x94, 0); // Disable SATA Port under Test.
+    WRITE_PCI32 (0, 0x17, 0, 0x94, 3); // Enable SATA Port under Test.
+  }
+
+//U0T03#SI-E	
     return EFI_SUCCESS;
 }
 

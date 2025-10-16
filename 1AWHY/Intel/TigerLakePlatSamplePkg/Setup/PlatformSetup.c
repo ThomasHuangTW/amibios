@@ -81,6 +81,11 @@
 // AMI_OVERRIDE_START >>> Fix building error
 #include <Library/HobLib.h>
 // AMI_OVERRIDE_END <<< Fix building error
+
+#include <Protocol\AmiSmbios.h>  //Add the Customer SMBIOS feacture
+EFI_GUID gAmiSmbiosProtocolGuid = { 0x5e90a50d, 0x6955, 0x4a49, { 0x90, 0x32, 0xda, 0x38, 0x12, 0xf8, 0xe8, 0xe5 } }; //Add the Customer SMBIOS feacture
+UINT8      *ReadSMBIOSString (UINT8* TypeStrucPtr, UINT8 StrIndex);
+
 extern BOOLEAN   mMeReset;
 extern BOOLEAN   gIccReset;
 
@@ -459,6 +464,79 @@ GetSmBiosStringByIndex (
   return EFI_SUCCESS;
 }
 
+//U0T02#4 2021.9.29-S
+//----------------------------------------------------------------------------
+//
+// Procedure:   ReadSMBIOSString
+//
+// Description: Get the SMBIOS String data by type
+//
+// Input:
+//		TypeStrucPtr - Which the SMBIOS string data you need.
+//
+//		StrIndex - Check which Offset string you need.
+//
+//		Example :
+//		System Product name
+//		Type : 0x01
+//		Offset : The Product name string is the second string so the vale is 1. ( counter start from 0)
+//
+// Output:
+//
+//----------------------------------------------------------------------------
+UINT8 *ReadSMBIOSString (UINT8* TypeStrucPtr, UINT8 StrIndex)
+{
+  UINT8  *temp;
+
+  if (StrIndex == 0) {
+    //TRACE((-1, "Invalided StrIndex = %d\n", StrIndex));
+    return NULL;
+  }
+
+  StrIndex --;  //  1 based. so minus 1.
+
+  temp = TypeStrucPtr + *(TypeStrucPtr + 0x01);  //Length offset is alway 0x01
+
+  while(StrIndex != 0){
+  //
+  // Not First String.
+  //
+    if(*temp==0){
+      //
+      //Next String.
+      //
+      StrIndex = StrIndex-1;
+    }
+    temp++;
+  }
+
+  return temp;
+}
+//U0T02#4 2021.9.29-E
+//U0T02#4+ >>
+EFI_STATUS
+EcIbFree ()
+{
+  UINT8   Status;
+  do {
+      Status = IoRead8(0x66);
+      IoWrite8(0x80, 0xEB);
+  } while (Status & 2);
+  return EFI_SUCCESS;
+}
+ 
+EFI_STATUS
+EcObFull ()
+{
+  UINT8    Status;
+  do {
+      Status = IoRead8(0x66);
+      IoWrite8(0x80, 0xEC);
+  } while (!(Status & 1));
+ 
+  return EFI_SUCCESS;
+}
+//U0T02#4+ <<
 /**
   Platform Setup Callback
 
@@ -487,7 +565,15 @@ PlatformSetupCallback (
   EFI_SMBIOS_TABLE_HEADER         *Record;
   UINTN                           Index;
   EFI_STRING                      BoardNameString;
-
+  //U0T02#4 2021.9.29-S
+  UINT8                           *SmbiosString;
+  UINT8			                      *TypeStrucPtr;
+  UINT16		                      TypeDataSize;
+  static AMI_SMBIOS_PROTOCOL *SmbiosProtocol = NULL;
+  //U0T02#4 2021.9.29-E
+  UINT8                           *UuidNum;       //[U0T02#4]++ Add System UUID Number item to Main page.
+  SMBIOS_TABLE_TYPE1              *Type1Record;    //[U0T02#4]++ Add System UUID Number item to Main page.
+  
   gBS->CloseEvent (Event);
   BoardInfo = FALSE;
   BiosInfo = FALSE;
@@ -507,6 +593,17 @@ PlatformSetupCallback (
     if (EFI_ERROR (Status)) {
       break;
     }
+
+  //[U0T02#4]++ Start: Add System UUID Number item to Main page.
+    if (Record->Type == EFI_SMBIOS_TYPE_SYSTEM_INFORMATION) {
+      Type1Record = (SMBIOS_TABLE_TYPE1 *) Record;
+      //Update UUID
+      UuidNum = (UINT8 *)&Type1Record->Uuid;
+      InitString (gPsHiiHandle,STRING_TOKEN (STR_SYSTEM_UUID_VALUE),L"%02X%02X%02X%02X-%02X%02X-%02X%02X-%02X%02X-%02X%02X%02X%02X%02X%02X",
+            UuidNum[3],UuidNum[2],UuidNum[1],UuidNum[0],UuidNum[5],UuidNum[4],UuidNum[7],UuidNum[6],
+            UuidNum[8],UuidNum[9],UuidNum[10],UuidNum[11],UuidNum[12],UuidNum[13],UuidNum[14],UuidNum[15]);
+    }
+  //[U0T02#4]++ End // Add System UUID Number item to Main page.
 
     if (Record->Type == EFI_SMBIOS_TYPE_BASEBOARD_INFORMATION) {
       Type2Record = (SMBIOS_TABLE_TYPE2 *) Record;
@@ -558,11 +655,48 @@ PlatformSetupCallback (
   } while (!(BoardInfo && BiosInfo));
 
 // AMI_OVERRIDE_START >>> show RC revision
-  RevisionHigh = PcdGet8 (PcdEcMajorRevision);
-  RevisionLow = PcdGet8 (PcdEcMinorRevision);
+//U0T02#4 >>
+  //RevisionHigh = PcdGet8 (PcdEcMajorRevision);
+  //RevisionLow = PcdGet8 (PcdEcMinorRevision);
+  IoWrite8 (0x66, 0x80);
+  EcIbFree();
+  IoWrite8 (0x62, 0x08);
+  EcObFull();
+  RevisionHigh = IoRead8(0x62);
+    
+  EcIbFree();
+  IoWrite8 (0x66, 0x80);
+  EcIbFree();
+  IoWrite8 (0x62, 0x09);
+  EcObFull();
+  RevisionLow = IoRead8(0x62);
+//U0T02#4 <<
   DEBUG ((DEBUG_INFO, "PlatformSetupCallback:: RevisionHigh = %d RevisionLow = %d \n",RevisionHigh,RevisionLow));
   InitString (gPsHiiHandle,STRING_TOKEN (STR_CHIP_EC_REV_VALUE),L"%02d%a%02d",RevisionHigh,".",RevisionLow);
 // AMI_OVERRIDE_END <<< show RC revision
+
+//U0T02#4 2021.9.29-S
+   if (SmbiosProtocol == NULL){
+      Status = gBS->LocateProtocol( &gAmiSmbiosProtocolGuid, NULL, (VOID **)&SmbiosProtocol );
+      if (EFI_ERROR(Status)){
+          return;
+      }
+    }
+  Status = SmbiosProtocol->SmbiosReadStrucByType(
+                                 1,
+                                 1,
+                                 &TypeStrucPtr,
+                                 &TypeDataSize);
+  if (EFI_ERROR(Status)) {
+  	return ;
+  }
+
+  SmbiosString = ReadSMBIOSString(TypeStrucPtr, ((SMBIOS_SYSTEM_INFO*)TypeStrucPtr)->SerialNumber);
+  if (SmbiosString != NULL) {
+    InitString(gPsHiiHandle, STRING_TOKEN(STR_SERIAL_NUMBER_NAME_VALUE), L"%a", SmbiosString);//-Serial Number
+  }                            
+//U0T02#4 2021.9.29-E
+
 }
 
 // AMI_OVERRIDE_START >>> No need to show SETUP data revision in AMI setup items

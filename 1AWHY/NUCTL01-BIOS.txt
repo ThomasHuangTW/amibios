@@ -1,0 +1,153 @@
+********************************************************************************
+*                                                                              *
+*     Intel Tiger Lake-U                                                       *
+*          	                                                               *
+********************************************************************************
+--------------------------------------------------------------------------------
+Version  : U0T03
+Checksum : None
+Date     : 2021/12/31
+GOP      : 17.0.1070
+Author   : Mark
+
+File     :
+          1. AmiModulePkg\AHCI\Ahci.inf
+              AmiModulePkg\AHCI\AhciBus.c
+              Intel\ClientOneSiliconPkg\Pch\Library\PeiPchPolicyLib\PchPreMemPrintPolicy.c
+              Intel\ClientOneSiliconPkg\Pch\Library\PeiPchPolicyLib\PeiPchPolicyLib.inf
+              Intel\TigerLakeFspPkg\Library\PeiPolicyUpdateLib\PeiPchPolicyUpdate.c
+              Intel\TigerLakePlatSamplePkg\Include\SetupVariable.h
+              Intel\TigerLakePlatSamplePkg\Library\PeiPolicyUpdateLib\PeiPchPolicyUpdate.c
+
+          2. MaitaPkg\MaitaPkg.sdl
+
+BIOS Update:
+
+          1. Added SI test items.
+
+          2. Enable used features.
+	-SecureBoot_SUPPORT = "1"
+	-Thunderbolt_SUPPORT
+	-PlatSamplePkg_UsbTypeC_SUPPORT
+
+          3. Hide some options.
+ 
+ME Update:
+          RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml
+	TypeCPort1Config value="No Thunderbolt"
+	TypeCPort3Mode value="No"
+	TypeCPort3RetimerEnabled value="No"
+	TypeCPort4Mode value="No"
+	TypeCPort4RetimerEnabled value="No"
+
+Note     :
+          None
+        
+--------------------------------------------------------------------------------
+Version  : U0T02
+Checksum : B6CA1158
+Date     : 2021/11/20
+GOP      : 17.0.1070
+Author   : Mark
+
+File     :
+          1. AmiCompatibilityPkg\Smbios\SmbiosBoard\SmbiosBoard.c
+             Intel\TigerLakePlatSamplePkg\Setup\PlatformSetup.c
+          2. AmiModulePkg\EcPs2Kbd\EcPs2Kb.asl
+             AmiModulePkg\EcPs2Kbd\EcPs2Ms.asl
+             Intel\TigerLakeBoardPkg\Acpi\AcpiTables\Dsdt\SerialIoDevices.asl
+             Intel\TigerLakePlatSamplePkg\Features\Dptf\AcpiTables\Dptf.asl
+             Intel\TigerLakeBoardPkg\TigerLakeUBoards\Include\TigerLakeUBoardConfigPatchTable.h
+             Intel\TigerLakePlatSamplePkg\Setup\SaSetup.hfr
+          3. AmiModulePkg\Flash\SPI\SpiFlash.h
+             AmiModulePkg\Flash\SPI\SpiIdentify.c
+          4. AmiModulePkg\IO\IT5571\
+             AmiModulePkg\GenericSio\GenericSio.sdl
+          5.Intel\TigerLakePlatSamplePkg\Setup\AcpiSetup.hfr
+          6. Intel\TigerLakePlatSamplePkg\Setup\PchSetup.hfr
+          7.Intel\TigerLakePlatSamplePkg\Setup\PlatformSetup.hfr
+
+BIOS Update:
+
+          1. Show the EC version on Main page of Setup Menu.
+             Update "EC FW Version" from 66/62 EC space.
+
+          2. Delete multiple yellow alarm from device Manager
+
+          3. Added SPI Flash Device ID = MX25L25645G_DEVICE_ID - 0x18C2
+ 
+          4. Added CIR function and Setup item 
+	SIO_SETUP_USE_APTIO_4_STYLE
+
+          5. Low power S0 idle is switched to S3.
+
+          6. Configuration PCIE clock.
+
+          7. Disable ISH Controller
+
+          8. Added FixedBootOrder module.
+
+          9. Added NTFSmodule.
+
+          10. EFP4->Display Port E - Device Type -> Integrated DisplayPort with HDMI/DVI Compatible
+
+ME Update:
+
+Note     :
+          None
+
+--------------------------------------------------------------------------------
+Version  : U0T01
+Checksum : B6CA1158
+Date     : 2021/10/12
+GOP      : 17.0.1070
+Author   : Mark
+
+File     :
+          1. Intel\TigerLakeBoardPkg\TigerLakeUBoards\Library\BoardInitLib\Pei\BoardPchInitPreMemLib.c
+          2. MaitaPkg\MaitaPkg.sdl
+          3. MaitaPkg\MaitaPkg.sdl
+          4. RomImage\RomImage.mak
+
+BIOS Update:
+          1. Set PCIE Clock to right port.
+
+          2. Added ALC269 Verb table
+              -INSTALL_OEM_HDA_VERB_TABLE = "1"
+              AMI_OEM_HDA_VERB_TABLES = "../MaitaPkg/VerbTable/NUCTL01VerbTableList.h"
+
+          3. Disabled unused features.
+              -Thunderbolt_SUPPORT = "0"
+              -Terminal_SUPPORT
+              -OVER_CLOCK_SUPPORT = "0"
+              -SDIO_DRIVER_SUPPORT = "0"
+              -ACOUSTIC_MANAGEMENT_DRIVER_SUPPORT = "0"
+              -STRING_STATUS_SUPPORT = "0"
+              -ULT_SUPPORT = "0"
+              -HddSmart_Support = "0"
+              -TPV_SUPPORT = "0"
+              -PlatSamplePkg_UsbTypeC_SUPPORT = "0"
+              -AMITSE_SUPPRESS_DYNAMIC_FORMSET = "1"
+              -DRIVER_HEALTH_SUPPORT = "0"
+              -RamDisk_SUPPORT = "0"
+              -WIFI_BOOT_SUPPORT = "0"
+              -VLanConfigDxe_SUPPORT = "0"
+              -NWSTACK_CONFIGURE_IP = "0"
+              -NvmeDynamicSetup_SUPPORT = "0"
+              -DEFAULT_SECURE_BOOT_ENABLE = "0"
+	
+          4. Modified ME autobuild parameters and create custom xml file. Added to support TGL-U sku.
+
+ME Update:
+          RomImage\TGL_UP3_Consumer_B\TGL_UP3_Cons_B_DDR4.xml
+
+Note     :
+          None
+
+
+
+
+
+
+
+

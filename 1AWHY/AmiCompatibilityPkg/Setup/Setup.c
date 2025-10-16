@@ -215,11 +215,17 @@ EFI_STATUS InitSystemVersionString(EFI_HII_HANDLE HiiHandle)
         STR(PROJECT_TAG), PROJECT_MAJOR_VERSION, PROJECT_MINOR_VERSION, PROJECT_BUILD
 #else //#if PROJECT_BUILD_NUMBER_IN_TITLE_SUPPORTED && defined(PROJECT_BUILD)
 #ifdef EFIx64
-        L"%s %d.%02d x64",
+//[U0T00#06]+- Start: Modify BIOS version string in Setup Menu.
+//        L"%s %d.%02d x64",
+        L"%s",
+//[U0T00#06]+- End
 #else
         L"%s %d.%02d",
 #endif
-        STR(PROJECT_TAG), PROJECT_MAJOR_VERSION, PROJECT_MINOR_VERSION
+//[U0T00#06]+- Start: Modify BIOS version string in Setup Menu.
+//        STR(PROJECT_TAG), PROJECT_MAJOR_VERSION, PROJECT_MINOR_VERSION
+        STR(BIOS_VERSION)
+//[U0T00#06]+- End
 #endif//#if PROJECT_BUILD_NUMBER_IN_TITLE_SUPPORTED && defined(PROJECT_BUILD)
     );
 

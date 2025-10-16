@@ -8,6 +8,16 @@ TOKEN
 	Help  = "Main switch to enable MenuShow support in Project"
 End
 
+TOKEN
+    Name  = "MENU_SHOW"
+    Value  = "1"
+    Help  = "0: Hide the item , 1: Show the items"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
 PATH
 	Name = "MenuShow_DIR"
 	Path  = "MaitaPkg\MenuShow"
@@ -23,6 +33,12 @@ ELINK
 	Name  = "$(MenuShow_DIR)\MenuShow.sd"
 	Parent  = "SETUP_DEFINITIONS"
 	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(MenuShow_DIR)\MenuShow.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
 End
 
 ELINK

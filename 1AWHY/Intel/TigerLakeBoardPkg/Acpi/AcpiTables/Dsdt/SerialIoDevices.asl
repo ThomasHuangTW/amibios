@@ -219,8 +219,8 @@ Scope(\_SB.PC00.I2C0) {
   Name(I2CX, 0)
   Store (SDS0, I2CN)
   Store (SERIAL_IO_I2C0, I2CX)
-  Include ("I2cTouchPad.asl")
-  Include ("I2cTouchPanel.asl")
+  //U0T02#1 Include ("I2cTouchPad.asl")
+  //U0T02#1 Include ("I2cTouchPanel.asl")
 }
 
 //-----------------------------
@@ -231,8 +231,8 @@ Scope(\_SB.PC00.I2C1) {
   Name(I2CX, 0)
   Store (SDS1, I2CN)
   Store (SERIAL_IO_I2C1, I2CX)
-  Include ("I2cTouchPad.asl")
-  Include ("I2cTouchPanel.asl")
+  //U0T02#1 Include ("I2cTouchPad.asl")
+  //U0T02#1 Include ("I2cTouchPanel.asl")
 }
 
 //-----------------------------
@@ -243,8 +243,8 @@ Scope(\_SB.PC00.I2C2) {
   Name(I2CX, 0)
   Store (SDS2, I2CN)
   Store (SERIAL_IO_I2C2, I2CX)
-  Include ("I2cTouchPad.asl")
-  Include ("I2cTouchPanel.asl")
+  //U0T02#1 Include ("I2cTouchPad.asl")
+  //U0T02#1 Include ("I2cTouchPanel.asl")
 }
 
 //-----------------------------
@@ -255,8 +255,8 @@ Scope(\_SB.PC00.I2C3) {
   Name(I2CX, 0)
   Store (SDS3, I2CN)
   Store (SERIAL_IO_I2C3, I2CX)
-  Include ("I2cTouchPad.asl")
-  Include ("I2cTouchPanel.asl")
+  //U0T02#1 Include ("I2cTouchPad.asl")
+  //U0T02#1 Include ("I2cTouchPanel.asl")
 }
 
 //-----------------------------

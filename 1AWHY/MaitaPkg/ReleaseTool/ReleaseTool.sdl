@@ -1,0 +1,90 @@
+TOKEN
+    Name        = "AUTO_GEN_RELEASE_PKG_SUPPORT"
+    Value       = "1"
+    Help        = "Auto Generate Release Package according to BIOS Spec."
+    TokenType   = Boolean
+    TargetEQU   = Yes
+    TargetH     = Yes
+    Master      = Yes
+End
+
+PATH
+   Name         = "GenReleasePkg_DIR"
+End
+
+MODULE
+    File        = "GenReleasePkg.mak"
+End
+
+TOKEN
+    Name        = "AutoGenReleasePkg"
+    Value       = "1"
+    TokenType   = Boolean
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+End
+
+
+TOKEN
+    Name        = "BuildTestBios"
+    Value       = "0"
+    TokenType   = Boolean
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+End
+
+TOKEN
+    Name        = "BuildReleaseBios"
+    Value       = "1"
+    TokenType   = Boolean
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+End
+
+TOKEN
+    Name        = "ROM_Select"
+    Value       = "1"
+    Help  =     "Build ROM folder in ReleasePkg"
+    TokenType   = Boolean
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+End
+
+TOKEN
+    Name        = "RECOVERY_Select"
+    Value       = "1"
+    Help        = "Build RECOVERY folder in ReleasePkg"
+    TokenType   = Boolean
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+End
+
+TOKEN
+    Name  = "RELEASE_PACKAGE_NAME"
+    Value  = "$(MAITA_TAG).$(BIOS_VERSION)"
+    Help  = "Shuttle Release Package  Name"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "valid file name"
+End
+
+TOKEN
+    Name  = "BIOS_BIN_NAME"
+    Value  = "$(MAITA_TAG).$(BIOS_VERSION)"
+    Help  = "Shuttle BIOS Bin File Name"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "valid file name"
+End
+# TigerLake_UP3_Cons_B_DDR4 TGL_UP3_Cons_B_DDR4 TGL_H35_Refresh_Cons_C_DDR4 SEI11003
+TOKEN
+    Name  = "OUTPUT_ROMIMAGE_NAME"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)TGL_UP3_Cons_B_DDR4.bin"
+    Help  = "Change this token value according to different platform"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "valid file name"
+End

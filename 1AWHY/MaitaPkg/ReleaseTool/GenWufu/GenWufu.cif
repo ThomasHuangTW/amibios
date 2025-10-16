@@ -1,0 +1,18 @@
+<component>
+  name = "GenWufu"
+  category = eModule
+  LocalRoot = "MaitaPkg\ReleaseTool\GenWufu"
+  RefName = "GenWufu"
+[files]
+"GenWufu.sdl"
+"GenWufu.mak"
+"SearchReplace.bat"
+"GenFirmwareUpdateInf.bat"
+"TestSign.bat"
+"Template.inf"
+"TemplateX64.inf"
+"fwu.cer"
+"fwu.pfx"
+"fwu.pvk"
+"SignTool.exe"
+<endComponent>

@@ -13,18 +13,18 @@ PATH
     Path  = "MaitaPkg"
 End
 
-#ELINK
-#    Name  = "$(Maita_DIR)\MaitaPkg.uni"
-#    Parent  = "SetupStringFiles"
-#    InvokeOrder = AfterParent
-#End
+ELINK
+    Name  = "$(Maita_DIR)\MaitaPkg.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
 
-#ELINK
-#    Name  = "$(Maita_DIR)\MaitaPkg.sd"
-#    Parent  = "SETUP_DEFINITIONS"
-#    Priority  = -9999
-#    InvokeOrder = AfterParent
-#End
+ELINK
+    Name  = "$(Maita_DIR)\MaitaPkg.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    Priority  = -9999
+    InvokeOrder = AfterParent
+End
 
    
 TOKEN
@@ -39,7 +39,7 @@ End
 
 TOKEN
     Name  = "BIOS_VERSION"
-    Value  = "U0T01"
+    Value  = "U0T03"
     TokenType = Expression
     TargetEQU = Yes
     TargetMAK = Yes
@@ -56,6 +56,14 @@ TOKEN
     TargetH = Yes
 End
 
+TOKEN
+    Name  = "PROJECT_TAG"
+    Value  = "$(MAITA_TAG)"
+    Help  = "This value should only be 5 characters max"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
 
 TOKEN
     Name  = "BIOS_TAG"
@@ -145,7 +153,7 @@ End
 
 TOKEN
     Name  = "SecureBoot_SUPPORT"
-    Value  = "0"                                #[U0T00#01]+- Disabled SecureBoot and SecureFlash. (SecureBoot.sdl)
+    Value  = "1" #U0T03#2                       #[U0T00#01]+- Disabled SecureBoot and SecureFlash. (SecureBoot.sdl)
     Help  = "Main switch to enable SecureBoot Module support in Project"
     TokenType = Boolean
     TargetH = Yes
@@ -225,33 +233,44 @@ TOKEN
     TargetH = Yes
 End
 
-#TOKEN
-#    Name  = "USB_OVER_CURRENT_MAPPING_SETTINGS"
-#    Value  = "3, 2, 3, 2, 6, 5, 6, 5, 6, 5, 3, 2, 3, 2"     #[U0T00#11]+- Adjusted USB OC settings to match the schematic. (Sb.sdl)
-#    Help  = "For PCH-Lp, there is only 10 USB2.0 port, Please modify the value to 10 items. For PCH-H, there is only 14 USB2.0 port, Please modify the value to 14 items."
-#    TokenType = Expression
-#    TargetH = Yes
-#    Token = "USB_OVERCURRENT_PIN_OVERRIDE_SUPPORT" "=" "1"
-#End
+TOKEN
+    Name  = "USB_OVERCURRENT_PIN_OVERRIDE_USE_ELINK"
+    Value  = "1"
+    Help  = "0: Direct override data.\1: Use ELINK callback function to override data."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
 
-#TOKEN
-#    Name  = "USB30_OVER_CURRENT_MAPPING_SETTINGS"
-#    Value  = "0, 1, 2, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF"            #[U0T00#01]+- Adjusted USB OC settings to match the schematic. (Sb.sdl)
-#    Help  = "For PCH-Lp, there is only 6 USB3.0 port, Please modify the value to 6 items. For PCH-H, there is only 10 USB3.0 port, Please modify the value to 10 items."
-#    TokenType = Expression
-#    TargetH = Yes
-#    Token = "USB_OVERCURRENT_PIN_OVERRIDE_SUPPORT" "=" "1"
-#End
+TOKEN
+    Name  = "USB_OVER_CURRENT_MAPPING_SETTINGS"
+    #Value  = "5, 3, 0xFF, 0xFF, 0xFF, 0, 0, 2, 2, 1, 1, 0xFF, 4, 4" #Crb Seting
+    #Value  = "1, 0, 1, 0, 2, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF,"     #[U0T00#11]+- Adjusted USB OC settings to match the schematic. (Sb.sdl)
+    Value  = "1, 0, 1, 0, 2, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF"
+    Help  = "For PCH-Lp, there is only 10 USB2.0 port, Please modify the value to 10 items. For PCH-H, there is only 14 USB2.0 port, Please modify the value to 14 items."
+    TokenType = Expression
+    TargetH = Yes
+    Token = "USB_OVERCURRENT_PIN_OVERRIDE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "USB30_OVER_CURRENT_MAPPING_SETTINGS"
+    Value  = "1, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF"            #[U0T00#01]+- Adjusted USB OC settings to match the schematic. (Sb.sdl)
+    Help  = "For PCH-Lp, there is only 6 USB3.0 port, Please modify the value to 6 items. For PCH-H, there is only 10 USB3.0 port, Please modify the value to 10 items."
+    TokenType = Expression
+    TargetH = Yes
+    Token = "USB_OVERCURRENT_PIN_OVERRIDE_SUPPORT" "=" "1"
+End
 
 TOKEN
     Name  = "INSTALL_OEM_HDA_VERB_TABLE"
-    Value  = "1"                                #[U0T00#01]+- Added ALC888 Verb table and disabled Audio DSP to prevent yellow mark issue. (Sb.sdl)
+    Value  = "1"                                #[U0T00#02]+- Added ALC888 Verb table and disabled Audio DSP to prevent yellow mark issue. (Sb.sdl)
     TokenType = Boolean
 End
 
 OUTPUTREGISTER
     Name  = "AMI_OEM_HDA_VERB_TABLES"
-    Path  = "Build"                             #[U0T00#01]+- Added ALC269 Verb table and disabled Audio DSP to prevent yellow mark issue. (Sb.sdl)
+    Path  = "Build"                             #[U0T00#02]+- Added ALC269 Verb table and disabled Audio DSP to prevent yellow mark issue. (Sb.sdl)
     File  = "AmiOemHdaVerbTables.h"
     Template  = "../MaitaPkg/VerbTable/NUCTL01VerbTableList.h"
     Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their VerbTable for meeting their H/w design."
@@ -260,22 +279,22 @@ End
 
 ELINK
     Name  = "{{0x10EC, 0x0269, 0xFF, 0xFF, 68}, NUCTL01VerbTbl},"
-    Parent  = "OEM_HDA_VERB_TABLE"              #[U0T00#01]+- Added ALC269 Verb table and disabled Audio DSP to prevent yellow mark issue.
+    Parent  = "OEM_HDA_VERB_TABLE"              #[U0T00#02]+- Added ALC269 Verb table and disabled Audio DSP to prevent yellow mark issue.
     Help  = "CRB HDA Verb Table"
     InvokeOrder = AfterParent
     Token = "INSTALL_OEM_HDA_VERB_TABLE" "=" "1"
 End
 
-TOKEN
-    Name  = "Thunderbolt_SUPPORT"
-    Value  = "0"                                #[U0T00#01]+- Disabled unused features. (Thunderbolt.sdl)
-    Help  = "Main switch to enable Thunderbolt support in Project"
-    TokenType = Boolean
-    TargetEQU = Yes
-    TargetMAK = Yes
-    TargetH = Yes
-    Token = "HOTPLUG_SUPPORT" "=" "1"
-End
+#TOKEN
+#    Name  = "Thunderbolt_SUPPORT"
+#    Value  = "0"                                #[U0T00#03]+- Disabled unused features. (Thunderbolt.sdl)
+#    Help  = "Main switch to enable Thunderbolt support in Project"
+#    TokenType = Boolean
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Token = "HOTPLUG_SUPPORT" "=" "1"
+#End
 
 TOKEN
     Name  = "Terminal_SUPPORT"
@@ -289,7 +308,7 @@ End
 
 TOKEN
     Name  = "OVER_CLOCK_SUPPORT"
-    Value  = "0"                                #[U0T00#01]+- Disabled unused features. (Overclock.sdl)
+    Value  = "0"                                #[U0T00#03]+- Disabled unused features. (Overclock.sdl)
     TokenType = Boolean
     TargetEQU = Yes
     TargetMAK = Yes
@@ -299,7 +318,7 @@ End
 
 TOKEN
     Name  = "SDIO_DRIVER_SUPPORT"
-    Value  = "0"                                #[U0T00#01]+- Disabled unused features. (SdioDriver.sdl)
+    Value  = "0"                                #[U0T00#03]+- Disabled unused features. (SdioDriver.sdl)
     Help  = "Main switch to enable SdioDriver support in Project"
     TokenType = Boolean
     TargetMAK = Yes
@@ -308,7 +327,7 @@ End
 
 TOKEN
     Name  = "ACOUSTIC_MANAGEMENT_DRIVER_SUPPORT"
-    Value  = "0"                                #[U0T00#01]+- Disabled unused features. (Acoustic.sdl)
+    Value  = "0"                                #[U0T00#03]+- Disabled unused features. (Acoustic.sdl)
     Help  = "Main switch to enable Acoustic Management support in Project"
     TokenType = Boolean
     TargetEQU = Yes
@@ -317,16 +336,16 @@ End
 
 TOKEN
     Name  = "STRING_STATUS_SUPPORT"
-    Value  = "0"                                #[U0T00#01]+- Disabled unused features. (StatusCodeAmi.sdl)
+    Value  = "0"                                #[U0T00#03]+- Disabled unused features. (StatusCodeAmi.sdl)
     Help  = "Enables/Disables all string-based status code routines \defined by the ReportStringStatus eLink"
     TokenType = Boolean
     TargetH = Yes
-    Token = "DEBUG_MODE" "=" "0"                #[U0T00#01]++ Disabled unused features. (StatusCodeAmi.sdl)
+    Token = "DEBUG_MODE" "=" "0"                #[U0T00#03]++ Disabled unused features. (StatusCodeAmi.sdl)
 End
 
 TOKEN
     Name  = "ULT_SUPPORT"
-    Value  = "0"                                #[U0T00#01]++ Disabled unused features. (Sb.sdl)
+    Value  = "0"                                #[U0T00#03]++ Disabled unused features. (Sb.sdl)
     TokenType = Boolean
     TargetMAK = Yes
     TargetH = Yes
@@ -349,12 +368,13 @@ TOKEN
     Help  = "Main switch to enable SwitchableGraphics TPV support in Project"
 End
 
-TOKEN
-    Name  = "PlatSamplePkg_UsbTypeC_SUPPORT"
-    Value  = "0"
-    Help  = "Main switch to enable Intel UsbTypeC support in Project"
-    TokenType = Boolean
-End
+#U0T03#2
+#TOKEN
+#    Name  = "PlatSamplePkg_UsbTypeC_SUPPORT"
+#    Value  = "0"
+#    Help  = "Main switch to enable Intel UsbTypeC support in Project"
+#    TokenType = Boolean
+#End
 
 TOKEN
     Name  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET"
@@ -443,6 +463,24 @@ TOKEN
     TargetH = Yes
 End
 
+TOKEN
+    Name  = "PRESERVE_PASSWORDS"
+    Value  = "1" #U0T02#2
+    Help  = "1 - Preserve passwords through flashing. 0 - Do not preserve passwords."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_BOOT_TIMEOUT"
+    Value  = "2" #U0T02#3
+    Help  = "Number of seconds that the firmware will wait before initiating the original default boot selection. \A value of 0 indicates that the default boot selection is to be initiated immediately on boot. \A value of 65535(0xFFFF) indicates that firmware will wait for user input before booting. \This means the default boot selection is not automatically started by the firmware."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-65535"
+End
+
 #======================= SMBIOS ============================================
 TOKEN
     Name  = "SMBIOS_TABLE_LOCATION"
@@ -471,6 +509,15 @@ TOKEN
 	Help  = "Embedded Controller Firmware Minor Release.\0FFh = System does not have field upgradeable embedded controller firmware."
 	TokenType = Integer
 	TargetEQU = Yes
+End
+
+TOKEN
+    Name  = "DYNAMIC_UPDATE_TYPE0_EC_VERSION"
+    Value  = "1"
+    Help  = "Enable/Disable Type 0 EC version dynamic update"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "TYPE0_STRUCTURE" "=" "1"
 End
 ##############################################################################
 #
@@ -790,7 +837,7 @@ End
 
 TOKEN
     Name  = "CSM_SUPPORT"
-    Value  = "0"
+    Value  = "1"
     Help  = "Main switch to enable AMI CSM support in Project"
     TokenType = Boolean
     TargetEQU = Yes
@@ -828,18 +875,50 @@ End
 #    InvokeOrder = AfterParent
 #End
 
-#OUTPUTREGISTER
-#    Name  = "AmiGpioTable"                      #[U0T00#01]+- Customized GPIO settings to match with HW design.
-#    Path  = "Build"
-#    File  = "AmiGpioTable.h"
-#    Template  = "../MaitaPkg/GPIO/GpioTableNUCTL01.h"
-#End
+OUTPUTREGISTER
+    Name  = "AmiGpioTable"
+    Help  = "TGL U Series is [1X]"
+    Path  = "Build"
+    File  = "AmiGpioTable.h"
+    Template  = "../MaitaPkg/GPIO/GpioTableNUCTL01.h"
+End
+
+#=======================================================================#
+#               Debug Mode and MRC Configuration                   #
+#=======================================================================#
+TOKEN
+    Name  = "DEBUG_MODE"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEBUG_MESSAGES_INTERFACE"
+    Value  = "1"
+    Help  = "0: Legacy UART.\1: Serial IO UART."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "MRC_DEBUG_PRINT_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
 
 #=================== VBIOS & GOP ============================================
 
 TOKEN
     Name  = "OEM_PLATFROM_1_INTEL_GOP_VBT_BIN_FILE"
     Value  = "MaitaPkg/GOP/17_0_1070/VBT/GOP_NUCTL01.bin"            #[U0T00#01]+- Modified VBIOS and GOP settings to match with HW design. (IntelSaGopDriver.sdl)
+    #Value  = "MaitaPkg/GOP/17_0_1045/GOP_NUCTL01.bin"
+    #Value  = "MaitaPkg/GOP/17_0_1070/VBT/Vbt2.bin"
     TokenType = Expression
     TargetMAK = Yes
     TargetFDF = Yes 
@@ -847,8 +926,19 @@ TOKEN
 End
 
 TOKEN
+    Name  = "OEM_INTEL_GOP_VBT_MIPI_BIN_FILE"
+    Value  = "MaitaPkg/GOP/17_0_1070/VBT/GOP_NUCTL01.bin"
+    #Value  = "MaitaPkg/GOP/17_0_1045/GOP_NUCTL01.bin"
+    #Value  = "MaitaPkg/GOP/17_0_1070/VBT/Vbt2.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
     Name  = "OEM_INTEL_GOP_EFI_DRIVER_FILE"
     Value  = "MaitaPkg/GOP/17_0_1070/IntelGopDriver.efi"               #[U0T00#01]+- Modified VBIOS and GOP settings to match with HW design. (IntelSaGopDriver.sdl)
+    #Value  = "MaitaPkg/GOP/17_0_1045/IntelGopDriver.efi"
     TokenType = Expression
     TargetMAK = Yes
     TargetFDF = Yes
@@ -862,6 +952,47 @@ TOKEN
     TargetH = Yes
 End
 
+#=================== Customization Logo ============================================
+
+TOKEN
+    Name  = "SETUP_JPEG_LOGO_SUPPORT"
+    Value  = "1"
+    Help  = "JPEG Logo support in Setup."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#
+#TOKEN
+#    Name  = "LOGO_FILE_NAME"
+#    #Value  = "AmiTsePkg/Core/em/AMITSE/Logo.bmp"
+#    Value  = "MaitaPkg/LOGO/GEEKOM.jpg" 
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    TargetFDF = Yes
+#    Token = "SETUP_JPEG_LOGO_SUPPORT" "=" "1"
+#End
+#
+#TOKEN
+#    Name = "LOGO_UI_FILE_NAME"
+#    Value = "GEEKOM.jpg"
+#    Help  = "Token to display the quiet boot logo name in change logo utility"
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    TargetFDF = Yes
+#    Token = "SETUP_JPEG_LOGO_SUPPORT" "=" "1"
+#End
+#
+#TOKEN
+#    Name  = "DEFAULT_QUIET_BOOT"
+#    Value  = "1"
+#    Help  = "Default value of the Quiet Boot option"
+#    TokenType = Boolean
+#    TargetH = Yes
+#    Token = "SETUP_JPEG_LOGO_SUPPORT" "=" "1"
+#End
+#=================== CSME ============================================
 TOKEN
     Name  = "TGL_UP3_Consumer_A_DDR4"
     Value  = "0"

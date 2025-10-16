@@ -1814,6 +1814,15 @@
 #string STR_SATA_TEST_MODE_PROMPT               #language en-US "SATA Test Mode "
 #string STR_SATA_TEST_MODE_HELP                 #language en-US "Test Mode Enable/Disable (Loop Back)."
 
+//U0T02#SI-S
+#string STR_SATA_SPEED                          #language eng "SATA Controller Speed"
+#string STR_SATA_SPEED_HELP                     #language eng "Indicates the maximum speed the SATA controller can support."
+#string STR_SATA_SPEED_DEFAULT                  #language eng "Default"
+#string STR_SATA_SPEED_GEN1                     #language eng "Gen1"
+#string STR_SATA_SPEED_GEN2                     #language eng "Gen2"
+#string STR_SATA_SPEED_GEN3                     #language eng "Gen3"
+//U0T02#SI-E
+
 #string STR_RAID_DEV_ID_PROMPT                  #language en-US "RAID Device ID"
 #string STR_RAID_DEV_ID_HELP                    #language en-US "Choose RAID Device ID"
 #string STR_RAID_DEV_ID_CLIENT                  #language en-US "Client"

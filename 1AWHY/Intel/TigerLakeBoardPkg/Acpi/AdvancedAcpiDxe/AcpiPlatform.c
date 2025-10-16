@@ -2776,6 +2776,8 @@ InstallAcpiPlatform (
   //
   AcpiGnvsInit((VOID **) &mPlatformNvsAreaProtocol.Area);
 
+  mPlatformNvsAreaProtocol.Area->CirDev                 = mSystemConfiguration.CirDev;//U0T02#
+
   //
   // Update global NVS area for ASL and SMM init code to use
   //

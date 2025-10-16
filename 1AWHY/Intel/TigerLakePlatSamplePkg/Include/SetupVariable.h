@@ -2682,6 +2682,7 @@ typedef struct {
   UINT8   RaidDeviceId;
   UINT8   SataSalp;
   UINT8   SataTestMode;
+  UINT8   SataSpeedLimit;//U0T03#SI
   UINT8   PxDevSlp[PCH_MAX_SATA_PORTS];
   UINT8   EnableDitoConfig[PCH_MAX_SATA_PORTS];
   UINT16  DitoVal[PCH_MAX_SATA_PORTS];

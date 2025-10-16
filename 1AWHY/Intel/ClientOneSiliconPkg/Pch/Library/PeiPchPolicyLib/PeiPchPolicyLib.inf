@@ -61,6 +61,7 @@ GpioPrivateLib
 [Packages]
 MdePkg/MdePkg.dec
 ClientOneSiliconPkg/SiPkg.dec
+TigerLakePlatSamplePkg/PlatformPkg.dec #U0T03#SI
 
 [Sources]
 PeiPchPolicyLib.c
@@ -95,3 +96,4 @@ gHsioSataPreMemConfigGuid          ## CONSUMES
 gPcieRpPreMemConfigGuid            ## CONSUMES
 gFivrConfigGuid                    ## CONSUMES
 gAdrConfigGuid                     ## CONSUMES
+gSetupVariableGuid #U0T03#SI

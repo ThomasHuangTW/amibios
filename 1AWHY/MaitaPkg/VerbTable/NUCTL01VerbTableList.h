@@ -121,6 +121,121 @@ UINT32 NUCTL01VerbTbl[] = {
 };
 //[NUCCMTL#01]++ End
 
+
+//U0T04#2-S
+UINT32 NUCTL01VerbTbl2[] = {
+    //===================================================================================================
+//
+//                               Realtek Semiconductor Corp.
+//
+//===================================================================================================
+
+//Realtek ,ig, Definition Audio Configuration - Version : 5.0.3.3
+//Realtek ,D Audio Codec : ALC269-VB6
+//PCI PnP ID : PCI\VEN_8086&DEV_2668&SUBSYS_000010EC
+//,DA Codec PnP ID : ,DAUDIO\FUNC_01&VEN_10EC&DEV_0269&SUBSYS_10EC0000
+//T,e number of verb command block : 16
+
+//    NID 0x12 : 0x90A60140
+//    NID 0x14 : 0x90170120
+//    NID 0x17 : 0x40000000
+//    NID 0x18 : 0x04A11030
+//    NID 0x19 : 0x411111F0
+//    NID 0x1A : 0x411111F0
+//    NID 0x1B : 0x411111F0
+//    NID 0x1D : 0x40E4A105
+//    NID 0x1E : 0x411111F0
+//    NID 0x21 : 0x04211010
+//    NID 0x20 : 0x0000FFFF
+
+
+//===== ,DA Codec Subsystem ID Verb-table =====
+//,DA Codec Subsystem ID  : 0x10EC0000
+0x00172000,
+0x00172100,
+0x001722EC,
+0x00172310,
+
+
+//===== Pin Widget Verb-table =====
+//Widget node 0x01 :
+0x0017FF00,
+0x0017FF00,
+0x0017FF00,
+0x0017FF00,
+//Pin widget 0x12 - DMIC
+0x01271C40,
+0x01271D01,
+0x01271EA6,
+0x01271F90,
+//Pin widget 0x14 - FRONT (Port-D)
+0x01471C20,
+0x01471D01,
+0x01471E17,
+0x01471F90,
+//Pin widget 0x17 - MONO-OUT (Port-,)
+0x01771C00,
+0x01771D00,
+0x01771E00,
+0x01771F40,
+//Pin widget 0x18 - MIC1 (Port-B)
+0x01871C30,
+0x01871D10,
+0x01871EA1,
+0x01871F04,
+//Pin widget 0x19 - MIC2 (Port-F)
+0x01971CF0,
+0x01971D11,
+0x01971E11,
+0x01971F41,
+//Pin widget 0x1A - LINE1 (Port-C)
+0x01A71CF0,
+0x01A71D11,
+0x01A71E11,
+0x01A71F41,
+//Pin widget 0x1B - LINE2 (Port-E)
+0x01B71CF0,
+0x01B71D11,
+0x01B71E11,
+0x01B71F41,
+//Pin widget 0x1D - BEEP-IN
+0x01D71C05,
+0x01D71DA1,
+0x01D71EE4,
+0x01D71F40,
+//Pin widget 0x1E - S/PDIF-OUT1
+0x01E71CF0,
+0x01E71D11,
+0x01E71E11,
+0x01E71F41,
+//Pin widget 0x21 - ,P-OUT (Port-I)
+0x02171C10,
+0x02171D10,
+0x02171E21,
+0x02171F04,
+//Widget node 0x20 :
+0x02050011,
+0x02040010,
+0x02050012,
+0x02041901,
+//Widget node 0x20 - 1 :
+0x0205000D,
+0x02044440,
+0x02050007,
+0x02040040,
+//Widget node 0x20 - 2 :
+0x02050002,
+0x0204AAB8,
+0x02050008,
+0x02040300,
+//Widget node 0x20 - 3 :
+0x02050017,
+0x020400AF,
+0x02050005,
+0x020400C0
+};
+//U0T04#2-E
+
 UINT32 OemHdaVerbTableDisplayAudio[] = {
     //
     // Display Audio Verb Table

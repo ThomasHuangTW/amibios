@@ -19,6 +19,8 @@
 #define ITBT_ROOT_PORTS_SUPPORTED         6
 
 #ifdef SETUP_DATA_DEFINITION
+
+  UINT8   CirDev;//U0T02#1 
 //
 // Intel Setup items
 //

@@ -12,9 +12,11 @@
 #endif
     #ifdef FORM_SET_GOTO
 #if (ACPI_MODULE_VER > 170)
+    suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items. 
         goto SIO_COMMON_FORM_ID,
         prompt  = STRING_TOKEN(STR_SIO_COMMON_SETTING),
-        help    = STRING_TOKEN(STR_SIO_COMMON_SETTING_HELP);            
+        help    = STRING_TOKEN(STR_SIO_COMMON_SETTING_HELP);  
+    endif; //suppressif ideqval SETUP_DATA.MenuShow == 0;               
 #endif    
 #if (SIO_SETUP_USE_APTIO_4_STYLE == 0)
         goto 

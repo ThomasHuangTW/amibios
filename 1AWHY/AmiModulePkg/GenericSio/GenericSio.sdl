@@ -59,7 +59,7 @@ End
 
 TOKEN
     Name  = "SIO_SETUP_USE_APTIO_4_STYLE"
-    Value  = "0"
+    Value  = "1"#U0T02#6
     Help  = "Main switch to enable Aptio 4.x Static Setup Screen Instead of Auto generated Setup in Aptio V."
     TokenType = Boolean
     TargetMAK = Yes

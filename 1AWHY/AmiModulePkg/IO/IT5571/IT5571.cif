@@ -1,0 +1,21 @@
+<component>
+	name = "IT5571"
+	category = IO
+	LocalRoot = "AmiModulePkg\IO\IT5571\"
+	RefName = "IT5571"
+[INF]
+"IT5571DxeInit.inf"
+"IT5571PeiInit.inf"
+"IT5571PlatformHookSerialPortLib.inf"
+"IT5571InitDataLib.inf"
+[files]
+"IT5571.sdl"	
+"IT5571.mak"	
+"IT5571.chm"	
+"IT5571InitDataTableFile.txt"	
+[parts]
+"IT5571Includes"
+"IT5571Asl"
+"IT5571Setup"
+"IT5571AmiSioCommonLib"
+<endComponent>

@@ -33,6 +33,10 @@
 @par Specification Reference:
 **/
 #include "PeiPchPolicyLibrary.h"
+//U0T03#SI-S
+#include <Setup.h>
+#include <Ppi/ReadOnlyVariable2.h>
+//U0T03#SI-E
 
 /**
   Print PCH_GENERAL_PREMEM_CONFIG and serial out.
@@ -179,6 +183,11 @@ PchPreMemPrintPolicyPpi (
   PCH_HSIO_SATA_PREMEM_CONFIG     *HsioSataPreMemConfig;
   PCH_PCIE_RP_PREMEM_CONFIG       *PcieRpPreMemConfig;
   UINT8                           SataCtrlIndex;
+//U0T03#SI-S
+  UINTN                            VariableSize;
+  SETUP_DATA                       SetupData;
+  EFI_PEI_READ_ONLY_VARIABLE2_PPI  *VariableServices;
+//U0T03#SI-E
 
   Status = GetConfigBlock ((VOID *) SiPreMemPolicyPpi, &gPchGeneralPreMemConfigGuid, (VOID *) &PchGeneralPreMemConfig);
   ASSERT_EFI_ERROR (Status);
@@ -188,6 +197,50 @@ PchPreMemPrintPolicyPpi (
   ASSERT_EFI_ERROR (Status);
   Status = GetConfigBlock ((VOID *) SiPreMemPolicyPpi, &gPcieRpPreMemConfigGuid, (VOID *) &PcieRpPreMemConfig);
   ASSERT_EFI_ERROR (Status);
+
+  //U0T03#SI-S
+    Status = PeiServicesLocatePpi (
+             &gEfiPeiReadOnlyVariable2PpiGuid,
+             0,
+             NULL,
+             (VOID **) &VariableServices
+             );
+  ASSERT_EFI_ERROR (Status);
+  //
+  // Get Setup Variable
+  //
+  VariableSize = sizeof (SETUP_DATA);
+  Status = VariableServices->GetVariable (
+                               VariableServices,
+                               L"Setup",
+                               &gSetupVariableGuid,
+                               NULL,
+                               &VariableSize,
+                               &SetupData
+                               );
+  ASSERT_EFI_ERROR (Status);
+    // HsioPciePreMemConfig->Lane[Index].HsioRxSetCtleEnable           = FspmUpd->FspmConfig.PchPcieHsioRxSetCtleEnable[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioRxSetCtle                 = FspmUpd->FspmConfig.PchPcieHsioRxSetCtle[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen1DownscaleAmpEnable  = FspmUpd->FspmConfig.PchPcieHsioTxGen1DownscaleAmpEnable[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen1DownscaleAmp        = FspmUpd->FspmConfig.PchPcieHsioTxGen1DownscaleAmp[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen2DownscaleAmpEnable  = FspmUpd->FspmConfig.PchPcieHsioTxGen2DownscaleAmpEnable[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen2DownscaleAmp        = FspmUpd->FspmConfig.PchPcieHsioTxGen2DownscaleAmp[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen3DownscaleAmpEnable  = FspmUpd->FspmConfig.PchPcieHsioTxGen3DownscaleAmpEnable[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen3DownscaleAmp        = FspmUpd->FspmConfig.PchPcieHsioTxGen3DownscaleAmp[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen1DeEmphEnable        = FspmUpd->FspmConfig.PchPcieHsioTxGen1DeEmphEnable[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen1DeEmph              = FspmUpd->FspmConfig.PchPcieHsioTxGen1DeEmph[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen2DeEmph3p5Enable     = FspmUpd->FspmConfig.PchPcieHsioTxGen2DeEmph3p5Enable[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen2DeEmph3p5           = FspmUpd->FspmConfig.PchPcieHsioTxGen2DeEmph3p5[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen2DeEmph6p0Enable     = FspmUpd->FspmConfig.PchPcieHsioTxGen2DeEmph6p0Enable[Index];
+    // HsioPciePreMemConfig->Lane[Index].HsioTxGen2DeEmph6p0           = FspmUpd->FspmConfig.PchPcieHsioTxGen2DeEmph6p0[Index];
+
+    HsioPciePreMemConfig->Lane[3].HsioTxGen1DeEmphEnable        = 1;
+	  HsioPciePreMemConfig->Lane[3].HsioTxGen1DeEmph              = SetupData.HsioTxGen1DeEmph;
+    HsioPciePreMemConfig->Lane[3].HsioTxGen2DeEmph3p5Enable     = 1;
+	  HsioPciePreMemConfig->Lane[3].HsioTxGen2DeEmph3p5	     	    = SetupData.HsioTxGen2DeEmph3p5;
+    HsioPciePreMemConfig->Lane[3].HsioTxGen2DeEmph6p0Enable     = 1;
+	  HsioPciePreMemConfig->Lane[3].HsioTxGen2DeEmph6p0		        = SetupData.HsioTxGen2DeEmph6p0;
+//U0T03#SI-E
 
   DEBUG ((DEBUG_INFO, "------------------------ PCH Print PreMemPolicy Start ------------------------\n"));
   DEBUG ((DEBUG_INFO, " Revision= %x\n", SiPreMemPolicyPpi->TableHeader.Header.Revision));

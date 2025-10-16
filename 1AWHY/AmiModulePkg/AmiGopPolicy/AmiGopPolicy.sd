@@ -132,10 +132,12 @@
 
 #ifdef FORM_SET_GOTO
     suppressif  ideqval AMI_GOP_POLICY_SETUP_DATA.GopDeviceCount == 0x0;
+    suppressif ideqval SETUP_DATA.MenuShow == 0;               //[U0T00#01]++ Hid unused setup menus and items. 
         goto AGP_FORM_ID, 
         prompt = STRING_TOKEN(STR_TITLE),
         help = STRING_TOKEN(STR_TITLE_HELP);
     endif; //suppressif GopDeviceCount < 1
+    endif; //suppressif ideqval SETUP_DATA.MenuShow == 0;
 #endif //FORM_SET_GOTO
 
 #ifdef FORM_SET_FORM
