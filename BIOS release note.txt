@@ -4,6 +4,40 @@
 *          	                                                                   *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : AmiCrbKeys
+Checksum :
+Date     :
+GOP      :
+Author   :
+
+File :
+	1.
+        new file:   RomImage/AmiCrbKeys/ami_crb_priv_key.pem
+        new file:   RomImage/AmiCrbKeys/ami_crb_pub_key.pem
+        modified:   RomImage/TGL_UP3_Consumer_B/Components/AmiCrbOEMP.bin
+        modified:   RomImage/TGL_UP3_Consumer_B/Components/ISHC.bin
+        modified:   RomImage/TGL_UP3_Consumer_B/Components/ami_crb_pub_key.bin
+        modified:   RomImage/TGL_UP3_Consumer_B/Components/ami_crb_pub_key.txt
+        new file:   RomImage/TGL_UP3_Consumer_B/FWUpdate.bin
+        new file:   RomImage/TGL_UP3_Consumer_B/Int/BIOS Region.bin
+        new file:   RomImage/TGL_UP3_Consumer_B/Int/CSE Region.bin
+        new file:   RomImage/TGL_UP3_Consumer_B/Int/EC Region.bin
+        new file:   RomImage/TGL_UP3_Consumer_B/Int/GBE Region.bin
+        modified:   RomImage/TGL_UP3_Consumer_B/TGL_UP3_Cons_B_DDR4.xml
+        new file:   RomImage/TGL_UP3_Consumer_B/TGL_UP3_Cons_B_DDR4_1F.xml
+        new file:   RomImage/TGL_UP3_Consumer_B/TGL_UP3_Cons_B_DDR4_2.xml
+        new file:   RomImage/TGL_UP3_Consumer_B/TGL_UP3_Cons_B_DDR4_Test2.xml
+
+BIOS Update:
+	1. Update RomImage Module with new AmiCrbKeys.
+
+ME Update :
+	None
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
 Version  : BiosVersion
 Checksum :
 Date     :
