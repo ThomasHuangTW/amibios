@@ -1,0 +1,32 @@
+TOKEN
+  Name        = "MaitaEC_SUPPORT"
+  Value       = "0"
+  Help        = "Main switch to enable MaitaEC support in MaitaPkg"
+  TokenType   = Boolean
+  TargetEQU   = Yes
+  TargetMAK   = Yes
+  Master      = Yes
+End
+
+LibraryMapping
+  Class       = "OemEcLib"
+  Instance    = "MaitaPkg.OemEcLib"
+End
+
+INFComponent
+  Name        = "OemEcLib"
+  File        = "OemEcLib\OemEcLib.inf"
+  Package     = "MaitaPkg"
+End
+
+ELINK
+  Name        = "OemEcLib"
+  Parent      = "AMI_CSP_LIBRARIES"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name      = "MaitaPkg\EC\OemEcLib\OemEcLib.h"
+  Parent    = "AMI_CSP_LIB_INCLUDE_FILES"
+  InvokeOrder = AfterParent
+End

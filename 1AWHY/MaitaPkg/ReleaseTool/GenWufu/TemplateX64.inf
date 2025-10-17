@@ -1,0 +1,49 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Provider    = %Provider%
+Class       = Firmware
+ClassGuid   = {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+DriverVer   = WUFUDATE,WUFUDRIVERVERSION
+CatalogFile = firmware.cat
+PnpLockdown = 1
+
+[Manufacturer]
+%MfgName% = Microsoft,NTamd64
+
+;[Firmware.NTx86]
+; %FirmwareDesc% = Firmware_Install,UEFI\RES_WUFUGUID
+
+[Microsoft.NTamd64]
+ %FirmwareDesc% = Firmware_Install,UEFI\RES_WUFUGUID
+                                            
+[Firmware_Install.NT]
+CopyFiles = Firmware_CopyFiles
+
+[Firmware_CopyFiles]
+firmware.bin
+
+[Firmware_Install.NT.Hw]
+AddReg = Firmware_AddReg
+
+[Firmware_AddReg]
+HKR,,FirmwareId,,WUFUGUID
+HKR,,FirmwareVersion,%REG_DWORD%,BIOSVERION
+HKR,,FirmwareFilename,,firmware.bin
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+firmware.bin = 1
+
+[DestinationDirs]
+DefaultDestDir = %DIRID_WINDOWS%,Firmware ; windows\Firmware
+
+[Strings]
+Provider     = "WUFU_Provider"
+MfgName      = "WUFU_MfgName"
+FirmwareDesc = "WUFU_FirmwareDesc"
+DiskName     = "Firmware Update"
+
+DIRID_WINDOWS = 10
+REG_DWORD     = 0x00010001

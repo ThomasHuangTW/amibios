@@ -1,0 +1,11 @@
+<component>
+    name = "MenuShow"
+    category = Flavor
+    LocalRoot = "MaitaPkg\MenuShow\"
+    RefName = "MenuShow"
+[files]
+"MenuShow.sdl"	
+"MenuShow.c"	
+"MenuShow.sd"	
+"MenuShow.uni"	
+<endComponent>

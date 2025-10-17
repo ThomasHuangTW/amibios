@@ -1,0 +1,16 @@
+<component>
+    name = "MaitaPkg - Flavor"
+    category = Flavor
+    LocalRoot = "MaitaPkg\"
+    RefName = "MaitaPkg"
+[files]
+"MaitaPkg.sdl"	
+"MaitaPkg.sd"	
+"MaitaPkg.uni"	
+"VerbTable\NUCTL01VerbTableList.h"	
+"GPIO\GpioTableNUCTL01.h"	
+[parts]
+"MenuShow"
+"MaitaEC"
+"ReleaseTool"
+<endComponent>

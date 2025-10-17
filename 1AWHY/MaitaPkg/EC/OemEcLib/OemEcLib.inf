@@ -1,0 +1,29 @@
+[Defines]
+ INF_VERSION                    = 0x00010005
+ BASE_NAME                      = OemEcLib
+ FILE_GUID                      = CE774A71-3F0F-48e5-9874-B1483C7C3176
+ MODULE_TYPE                    = BASE
+ VERSION_STRING                 = 1.0
+ LIBRARY_CLASS                  = OemEcLib
+ 
+ [Sources]
+    OemEcLib.c
+
+ [Sources.X64]
+    x64/AsmSmiTrigger.asm | MSFT
+
+ 
+ [Packages] 
+    MdePkg/MdePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiChipsetPkg/AmiChipsetPkg.dec
+    MaitaPkg/Maita.dec
+ 
+ 
+ [Protocols]
+ 
+ 
+ [LibraryClasses]
+	IoLib
+	

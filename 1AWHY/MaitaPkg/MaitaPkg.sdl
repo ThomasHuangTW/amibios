@@ -1,0 +1,1222 @@
+TOKEN
+    Name  = "Maita_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Maita support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "Maita_DIR"
+    Path  = "MaitaPkg"
+End
+
+ELINK
+    Name  = "$(Maita_DIR)\MaitaPkg.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Maita_DIR)\MaitaPkg.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    Priority  = -9999
+    InvokeOrder = AfterParent
+End
+
+   
+TOKEN
+    Name  = "PLATFORM_SELECT"
+    Value  = "0"
+    Help  = "0: TGL-U , 1: TGL-H, 2: ??"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BIOS_VERSION"
+    Value  = "U0T04G"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "PLATFORM_SELECT" "=" "0"
+End
+
+TOKEN
+    Name  = "MAITA_TAG"
+    Value  = "NUCTL01"                         #[U0T00#01]++ Added for BIOS naming.
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PROJECT_TAG"
+    Value  = "$(MAITA_TAG)"
+    Help  = "This value should only be 5 characters max"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BIOS_TAG"
+    Value  = "$(BIOS_VERSION)"                   #[U0T00#01]+- Added for BIOS naming. (Crb.sdl)
+    Help  = "BIOS Tag inserted into Firmware ID structure.\9 characters. \5 characters of project tag followed by 3 characters of project version and terminating zero"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMI_ROM"
+    Value  = "$(MAITA_TAG).rom"               #[U0T00#01]+- Added for BIOS naming. (Crb.sdl)
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "valid file name"
+End
+
+TOKEN
+    Name  = "BIOS_SIGNON_MESSAGE2"
+    Value  = "BIOS Date: $(TODAY) $(NOW) Ver: $(BIOS_VERSION)" #[U0T00#01]+- Disabled evaluation message. (AMITSE.sdl)
+    Help  = "BIOS Sign On Message"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_PRINT_EVAL_MSG"
+    Value  = "0"                                               #[U0T00#01]+- For BIOS bring up. (Crb.sdl, AMITSE.sdl)
+    Help  = "Enable/Disable Evaluation message in Post screen"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TSE_PRN_SCRN_EVENT_SUPPORT"
+    Value  = "0"
+    Help  = "Turn on to generate Print screen event if TSE_PRN_SCRN_KEY_SCAN key pressed."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CRB_BOARD"
+    Value  = "0x11"                             #[NUCTL01#01]+- Set Board ID for TGL UP3 DDR4 SODIMM CRB. (Crb.sdl)
+    Help  = "Select CRB Broad, [0x11]:TGL UP3 DDR4 SODIMM CRB; [0x12]:TGL UP3 LPDDR4 CRB; [0x21]:TGL UP4 LPDDR4 CRB; [0x41]:TGL H DDR4 SODIMM RVP; [0x43]:TGL-H DDR4 CONFIG4 OC RVP;"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BUILD_NON_PRODUCTION"
+    Value  = "0"                                #[U0T00#01]+- Modified ME autobuild parameters and create custom xml file. (RomImage.sdl)
+    Help  = "On/Off build Pre-production ME FW."
+    TargetMAK = Yes
+End
+
+TOKEN    
+    Name  = "OEM_ESRT_FIRMWARE_GUID"
+    Value = "{0x1c23c23f, 0x4219, 0x478b, {0xb2, 0x77, 0x68, 0xcf, 0x21, 0x3d, 0x6f, 0xf2}}"
+    Help  = "This is an invalid GUID, it can't be used for Windows Logo certification.\IT MUST BE CLONED TO OEM/ODM PROJECT AND UPDATE IT!"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+End
+
+TOKEN
+    Name  = "CRB_EC_SUPPORT"
+    Value  = "0"                                #[U0T00#01]+- Porting Note 29, disable CRB_EC_SUPPORT for the customer's board.  (Ec.sdl)
+    Help  = "Main switch to enable Platform support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SIRQ_DEFAULT_MODE"
+    Value  = "1"                                #[U0T00#01]+- Porting Note 37, If the system is DT platform and SIO support, it is recommended that please set SIRQ_DEFAULT_MODE as CONTINUOUS Mode. (PchWrap.sdl)
+    Help  = "0:QUIET Mode\ 1:CONTINUOUS Mode"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SecureBoot_SUPPORT"
+    Value  = "1" #U0T03#2                       #[U0T00#01]+- Disabled SecureBoot and SecureFlash. (SecureBoot.sdl)
+    Help  = "Main switch to enable SecureBoot Module support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SecureMod_SUPPORT"
+    Value  = "0"                                #[U0T00#01]+- Disabled SecureBoot and SecureFlash. (SecureFlash.sdl)
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "BiosGuard_SUPPORT"
+    Value = "0"                                 #[U0T00#01]++ Fixed compile error when SecureMod_SUPPORT = 0 after kernel v039 (BiosGuard.sdl)
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BOOT_FLOW_NORMAL_LAUNCH_DEFAULT_BOOTIMAGE"
+    Value  = "0"                                #[U0T00#01]+- Show boot fail message if no bootable device found and change the message. (AMITSE.sdl)
+    Help  = "Support for UEFI specification v 2.3.1 section 3.4.1.1 and 3.4.1.2 to load the default boot image (efi\boot\boot####.efi) from any of the available file system if no boot option found. 1 = Enabling default image boot and 0 = Disabling default image boot."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BOOT_FLOW_NORMAL_INFINITE_LOOP"
+    Value  = "1"                                #[U0T00#01]+- Show boot fail message if no bootable device found and change the message. (AMITSE.sdl)
+    Help  = "1 = TSE tries to loads all the boot options and all fails checks for SETUP_ENTRY keys if found then enters the setup else TSE tries to load all the boot options once again and continues the mentioned procedure infinitely and 0 = Neglects the SETUP_ENTRY key check, always tries to load all the boot options infinitely."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_QUIET_BOOT"
+    Value  = "0"                                #[U0T00#01]+- Show boot fail message if no bootable device found and change the message. (Crb.sdl, Board.sdl)
+    Help  = "Default value of the Quiet Boot option"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_NUMLOCK_STATE"
+    Value  = "1"                               #[U0T00#01]++ Turn on the Numlock key on boot up.
+    Help  = "Default value for the Numlock key on boot up. Value can be 1 or 0.\ 0 - Numlock OFF.\ 1 - Numlock ON."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+
+TOKEN
+    Name  = "USB_BEEP_ENABLE"
+    Value  = "0"                                #[U0T00#01]+- Enabled normal beeps, disabled USB beeps and fixed USB induced abnormal long beeps. (UsbSrc.sdl)
+    Help  = "Enables/disables sounds on USB devices connection or removal."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "BEEP_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "USB_PEI_KEYBOARD_SUPPORT"
+    Value  = "1"                                #[U0T00#01]+- Enabled BIOS Recovery mode (Ctrl+Home). (UsbPei.sdl)
+    Help  = "Enable/disable support for USB keyboards.\On - We always initial usb controllers and devices in PEI phase.\Off - We initial usb controllers and devices only if the system is in recovery mode."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "USB_OVERCURRENT_PIN_OVERRIDE_SUPPORT"
+    Value  = "1"                                            #[U0T00#11]+- Adjusted USB OC settings to match the schematic. (Sb.sdl)
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "USB_OVERCURRENT_PIN_OVERRIDE_USE_ELINK"
+    Value  = "1"
+    Help  = "0: Direct override data.\1: Use ELINK callback function to override data."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "USB_OVER_CURRENT_MAPPING_SETTINGS"
+    #Value  = "5, 3, 0xFF, 0xFF, 0xFF, 0, 0, 2, 2, 1, 1, 0xFF, 4, 4" #Crb Seting
+    #Value  = "1, 0, 1, 0, 2, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF,"     #[U0T00#11]+- Adjusted USB OC settings to match the schematic. (Sb.sdl)
+    Value  = "1, 0, 1, 0, 2, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF"
+    Help  = "For PCH-Lp, there is only 10 USB2.0 port, Please modify the value to 10 items. For PCH-H, there is only 14 USB2.0 port, Please modify the value to 14 items."
+    TokenType = Expression
+    TargetH = Yes
+    Token = "USB_OVERCURRENT_PIN_OVERRIDE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "USB30_OVER_CURRENT_MAPPING_SETTINGS"
+    Value  = "1, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF"            #[U0T00#01]+- Adjusted USB OC settings to match the schematic. (Sb.sdl)
+    Help  = "For PCH-Lp, there is only 6 USB3.0 port, Please modify the value to 6 items. For PCH-H, there is only 10 USB3.0 port, Please modify the value to 10 items."
+    TokenType = Expression
+    TargetH = Yes
+    Token = "USB_OVERCURRENT_PIN_OVERRIDE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "INSTALL_OEM_HDA_VERB_TABLE"
+    Value  = "1"                                #[U0T00#02]+- Added ALC888 Verb table and disabled Audio DSP to prevent yellow mark issue. (Sb.sdl)
+    TokenType = Boolean
+End
+
+OUTPUTREGISTER
+    Name  = "AMI_OEM_HDA_VERB_TABLES"
+    Path  = "Build"                             #[U0T00#02]+- Added ALC269 Verb table and disabled Audio DSP to prevent yellow mark issue. (Sb.sdl)
+    File  = "AmiOemHdaVerbTables.h"
+    Template  = "../MaitaPkg/VerbTable/NUCTL01VerbTableList.h"
+    Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their VerbTable for meeting their H/w design."
+    Token = "INSTALL_OEM_HDA_VERB_TABLE" "=" "1"
+End
+
+ELINK
+    Name  = "{{0x10EC, 0x0269, 0xFF, 0xFF, 68}, NUCTL01VerbTbl},"
+    Parent  = "OEM_HDA_VERB_TABLE"              #[U0T00#02]+- Added ALC269 Verb table and disabled Audio DSP to prevent yellow mark issue.
+    Help  = "CRB HDA Verb Table"
+    InvokeOrder = AfterParent
+    Token = "INSTALL_OEM_HDA_VERB_TABLE" "=" "1"
+End
+
+#TOKEN
+#    Name  = "Thunderbolt_SUPPORT"
+#    Value  = "0"                                #[U0T00#03]+- Disabled unused features. (Thunderbolt.sdl)
+#    Help  = "Main switch to enable Thunderbolt support in Project"
+#    TokenType = Boolean
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Token = "HOTPLUG_SUPPORT" "=" "1"
+#End
+
+TOKEN
+    Name  = "Thunderbolt_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Thunderbolt support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+#    Token = "HOTPLUG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "Terminal_SUPPORT"
+    Value  = "0"
+    Help  = "Enable/Disable 'Serial Redirection' module. \This module contains Terminal.lib/Terminalx64.lib,\the compiled binary of module 'Serial Redirection \Sources.' It also contains all setup related material\for the module.\"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVER_CLOCK_SUPPORT"
+    Value  = "0"                                #[U0T00#03]+- Disabled unused features. (Overclock.sdl)
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Main switch to enable Overclock support in Project"
+End
+
+TOKEN
+    Name  = "SDIO_DRIVER_SUPPORT"
+    Value  = "0"                                #[U0T00#03]+- Disabled unused features. (SdioDriver.sdl)
+    Help  = "Main switch to enable SdioDriver support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes    
+End
+
+TOKEN
+    Name  = "ACOUSTIC_MANAGEMENT_DRIVER_SUPPORT"
+    Value  = "0"                                #[U0T00#03]+- Disabled unused features. (Acoustic.sdl)
+    Help  = "Main switch to enable Acoustic Management support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "STRING_STATUS_SUPPORT"
+    Value  = "0"                                #[U0T00#03]+- Disabled unused features. (StatusCodeAmi.sdl)
+    Help  = "Enables/Disables all string-based status code routines \defined by the ReportStringStatus eLink"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "0"                #[U0T00#03]++ Disabled unused features. (StatusCodeAmi.sdl)
+End
+
+TOKEN
+    Name  = "ULT_SUPPORT"
+    Value  = "0"                                #[U0T00#03]++ Disabled unused features. (Sb.sdl)
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HddSmart_Support"
+    Value  = "0"
+    Help  = "Main switch to enable HddSMART support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TPV_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+    Help  = "Main switch to enable SwitchableGraphics TPV support in Project"
+End
+
+#U0T03#2
+#TOKEN
+#    Name  = "PlatSamplePkg_UsbTypeC_SUPPORT"
+#    Value  = "0"
+#    Help  = "Main switch to enable Intel UsbTypeC support in Project"
+#    TokenType = Boolean
+#End
+
+TOKEN
+    Name  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET"
+    Value  = "1"                                #[U0T00#01]+- Hid dynamic Intel Ethernet setup menus. (AMITSE.sdl)
+    Help  = "0 is Default. 1 -> To suppress dynamic formset mentioned in elink AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST and do not show in setup. 0 -> Display dynamic page and not to suppress dynamic page"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name = "{ 0x77F2EA2F, 0x4312, 0x4569, 0x85, 0xC4, 0x58, 0x3A, 0xCD, 0x8D, 0xB7, 0xE2 }, "   #[U0T00#01]+- Hid dynamic Intel Ethernet setup menus. (AMITSE.sdl)
+    Parent = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "{ 0xB0EAE4F8, 0x9A04, 0x4C6D, 0xA7, 0x48, 0x79, 0x3D, 0xAA, 0x0F, 0x65, 0xDF }, "   #[U0T00#01]++ Hid unused setup menus and items.
+    Parent = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "DRIVER_HEALTH_SUPPORT"
+    Value  = "0"                                #[U0T00#01]+- Hid unused setup menus and items. (AMITSE.sdl)
+    Help  = "1 = Enabling Driver health support in TSE and 0 = Disabling Driver health support in TSE."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "RamDisk_SUPPORT"
+    Value  = "0"                                #[U0T00#01]+- Hid unused setup menus and items. (RamDisk.sdl)
+    Help  = "Main switch to enable RamDisk support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "WIFI_BOOT_SUPPORT"
+    Value  = "0"                                #[U0T00#01]+- Hid un-used items that will be showed up when UefiNetworkStack is enabled with new BIOS kernel. (Crb.sdl, Sb.sdl)
+    Help  = "Switch for Enabling Wifi boot support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes 
+End
+
+TOKEN
+    Name  = "VLanConfigDxe_SUPPORT"
+    Value  = "0"                                #[U0T00#01]+- Hid un-used items that will be showed up when UefiNetworkStack is enabled with new BIOS kernel. (UefiNetworkStack.sdl)
+    Help  = "Main switch to enable VLanConfigDxe support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "NWSTACK_CONFIGURE_IP"
+    Value  = "0"                                #[U0T00#01]+- Hid un-used items that will be showed up when UefiNetworkStack is enabled with new BIOS kernel. (UefiNetworkStack.sdl)
+    Help  = "Token to configure IP from setup. 0 - IPv4/6 configurations pages are not shown. 1 - IPv4/6 configuration pages will be shown."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NvmeDynamicSetup_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable NvmeDynamicSetup support in Project which will disable Static Setup page control"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "NVME_SETUP" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_SECURE_BOOT_ENABLE"
+    Value  = "0"
+    Help  = "Default value of Secure Boot Enable Control.\0-Secure Boot control option will be locked Disabled unless platform in User mode with CSM disabled "
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_PROVISION_SECURE_VARS"
+    Value  = "1"
+    Help  = "Enroll Factory default Secure Variables at 1st power on after reFlash."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PRESERVE_PASSWORDS"
+    Value  = "1" #U0T02#2
+    Help  = "1 - Preserve passwords through flashing. 0 - Do not preserve passwords."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_BOOT_TIMEOUT"
+    Value  = "2" #U0T02#3
+    Help  = "Number of seconds that the firmware will wait before initiating the original default boot selection. \A value of 0 indicates that the default boot selection is to be initiated immediately on boot. \A value of 65535(0xFFFF) indicates that firmware will wait for user input before booting. \This means the default boot selection is not automatically started by the firmware."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-65535"
+End
+
+#======================= SMBIOS ============================================
+TOKEN
+    Name  = "SMBIOS_TABLE_LOCATION"
+    Value  = "1"
+    Help  = "SMBIOS Table location: \0 = Above 1MB only \1 = Auto (E000 Segment, if unable to allocate to E000, then put table above 1MB) Because PAM lock so we need put at above 1MB"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+##############################################################################
+#
+#   Embedded Controller Firmware Version information 
+#   
+##############################################################################
+TOKEN
+	Name  = "ECMA"
+	Value  = "000h"
+	Help  = "Embedded Controller Firmware Major Release.\0FFh = System does not have field upgradeable embedded controller firmware."
+	TokenType = Integer
+	TargetEQU = Yes
+End
+#U0T07
+TOKEN
+	Name  = "ECMI"
+	Value  = "000h"
+	Help  = "Embedded Controller Firmware Minor Release.\0FFh = System does not have field upgradeable embedded controller firmware."
+	TokenType = Integer
+	TargetEQU = Yes
+End
+
+TOKEN
+    Name  = "DYNAMIC_UPDATE_TYPE0_EC_VERSION"
+    Value  = "1"
+    Help  = "Enable/Disable Type 0 EC version dynamic update"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "TYPE0_STRUCTURE" "=" "1"
+End
+##############################################################################
+#
+#   TYPE 0 - BIOS INFORMATION
+#   
+##############################################################################
+
+TOKEN
+    Name  = "SYSTEM_BIOS_VERSION"
+    Value = "$(BIOS_VERSION)"
+    Help  = "Specifies system BIOS version\BIOS Version = CORE_MAJOR_VERSION.CORE_BUILD_NUMBER when 'Value' is empty\"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "BIOS_VERSION_BACKWARD_COMPATIBILITY" "=" "0"
+End
+
+##############################################################################
+#
+#   TYPE 1 - SYSTEM INFORMATION
+#
+##############################################################################
+
+TOKEN
+    Name  = "SYSTEM_MANUFACTURER"
+    Value  = "Maita"
+    Help  = "Specifies the System Manufacturer Name."
+    TokenType = Expression
+    TargetEQU = Yes
+End
+
+TOKEN
+    Name  = "SYSTEM_PRODUCT_NAME"
+    Value  = "NUCTL01"
+    Help  = "Specifies the System Product Name"
+    TokenType = Expression
+    TargetEQU = Yes
+End
+
+TOKEN
+	Name  = "SYSTEM_VERSION"
+	Value  = "$(DEFAULT_STRING)"
+	Help  = "Specifies the System Product Version."
+	TokenType = Expression
+	TargetEQU = Yes
+End
+
+#TOKEN
+#    Name  = "SMBIOS_UUID"
+#    Value  = "{0,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9}"
+#    Help  = "List of TYPE 1 UUID"
+#    TokenType = Expression
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    TargetH = Yes
+#End
+
+##############################################################################
+#
+#   TYPE 2 - BASE BOARD (or MODULE) INFORMATION
+#
+##############################################################################
+
+TOKEN
+    Name  = "BASE_BOARD_MANUFACTURER"
+    Value  = "Maita"
+    Help  = "Specifies the Board Manufacturer."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "NUMBER_OF_BASEBOARDS" "=" "1"
+End
+
+TOKEN
+    Name  = "BASE_BOARD_PRODUCT_NAME"
+    Value  = "NUCTL01"
+    Help  = "Specifies the Product Name"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "NUMBER_OF_BASEBOARDS" "=" "1"
+End
+TOKEN
+    Name  = "PORT_CONNECTOR_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 8). (SmbiosStaticData.sdl)
+    Help  = "Turn this flag Off for not generating the Type 8 structures"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SYSTEM_SLOT_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 9). (SmbiosStaticData.sdl)
+    Help  = "ON  -> System Slot Information structure will be present\OFF -> System Slot Information structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "ONBOARD_DEVICE_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 10). (SmbiosStaticData.sdl)
+    Help  = "ON  -> Onboard Device Information structure will be present\OFF -> OnBoard Device Information structure will not be present\The following information is needed only if ONBOARD_DEVICE_INFO = Present\Syntax:          ONBOARD_DEVICE_X    DEFINE  <Enabled or Disabled, Onboard Device Type, Descrition String>\                              Onboard device status  -> Describes the status(enabled/disabled) of on board device\                              On board device Type  -> Video, Audio, SCSI etc... for more detail search for On-board device Type equates in structure Type 10, refer SMB.EQU\                              Description String          -> Describes the on board device e.g.'Video', 'Audio' etc.."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_STRING_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 11). (SmbiosStaticData.sdl)
+    Help  = "ON  -> OEM String Information structure will be present\OFF -> OEM String Information structure will not be present\Enter the related information in file SMBDESC.DEF"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SYSTEM_CONFIG_OPTION_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 12). (SmbiosStaticData.sdl)
+    Help  = "ON  -> System Configuration Strings Information structure will be present\OFF -> System Configuration Strings Information structure will not be present\Please port necessary structures from file SMBDESC.DEF"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "VOLTAGE_PROBE_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 26). (Crb.sdl, SmbiosStaticData.sdl)
+    Help  = "ON  -> Voltage Probe Information (Type 26) structure will be present\OFF -> Voltage Probe Information (Type 26) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "COOLING_DEVICE_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 27). (Crb.sdl, SmbiosStaticData.sdl)
+    Help  = "ON  -> Cooling Device Information (Type 27) structure will be present\OFF -> Cooling Device Information (Type 27) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TEMPERATURE_PROBE_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 28). (Crb.sdl, SmbiosStaticData.sdl)
+    Help  = "ON  -> Temperature Probe Information (Type 28) structure will be present\OFF -> Temprature Probe Information (Type 28) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ELECTRICAL_PROBE_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 29). (Crb.sdl, SmbiosStaticData.sdl)
+    Help  = "ON  -> Electrical Probe Information (Type 29) structure will be present\OFF -> Electrical Probe Information (Type 29) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MANAGEMENT_DEVICE_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 34). (Crb.sdl, SmbiosStaticData.sdl)
+    Help  = "ON  -> Management Device Information (Type 34) structure will be present\OFF -> Management Device Information (Type 34) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SYSTEM_POWER_SUPPLY_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 39). (Crb.sdl, SmbiosStaticData.sdl)
+    Help  = "Type 39 - System Power Supply\OFF -> System Power Supply will not be Present\ON  -> System Power Supply will be Present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ONBOARD_DEVICE_EXTENDED_INFO"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 41). (SmbiosStaticData.sdl)
+    Help  = "ON  -> Onboard Devices Extended Information (Type 41) will be Present.\OFF -> Onboard Devices Extended Information (Type 41) will not be Present."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name      = "UPDATE_SMBIOS_TYPE_41_SUPPORT"
+    Value  = "0"                                #[U0T00#01]+- Removed unused SMBIOS information (Type 41). (UpdateSmbiosType41.sdl)
+    Help      = "Main switch to enable updating Smbios Type 41 support automatically in Project"
+    TokenType = Boolean
+    TargetH   = Yes
+End
+
+TOKEN
+    Name  = "ACPI_PM_PROFILE"
+    Value  = "1"                                #[U0T00#01]+- Set ACPI PM Profile to Desktop and disabled unused flag to match with the scenario. (Crb.sdl, ACPI.sdl)
+    Help  = "Power Management Profile ACPI 2.0\See acpi20.h"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-6 0 = Unspecified; 1 = Desktop; 2 = Modile; 3 = Workstation; 4 = Enterprise Server; 5 = SOHO Server; 6 = Application PC"
+    Token = "ACPI_BUILD_TABLES_2_0" "=" "1"
+End
+
+TOKEN
+    Name  = "LOW_POWER_S0_IDLE_CAPABLE"
+    Value  = "0"                                #[U0T00#01]+- Set ACPI PM Profile to Desktop and disabled unused flag to match with the scenario. (Crb.sdl, ACPI.sdl)
+    Help  = "A one informs OSPM that the platform is able to \achieve power savings in S0 similar to or better \than those typically achieved in S3. In effect, when \this bit is set it indicates that the system will \achieve no power benefit by making a sleep transition to S3."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FACP_FLAG_DCK_CAP"
+    Value  = "0"                                #[U0T00#01]+- Set ACPI PM Profile to Desktop and disabled unused flag to match with the scenario. (Crb.sdl, ACPI.sdl)
+    Help  = "A zero indicates that the system cannot support \docking. A one indicates that the system can \support docking. Notice that this flag does not \indicate whether or not a docking station is \currently present; it only indicates that the system \is capable of docking."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "INTEL_BOOT_GUARD_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable Intel Boot Guard in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "DEFAULT_BIOS_GUARD_STATE"
+    Value  = "0"                                #[U0T00#01]+- Disabed BiosGuard support for BIOS flash procedure backware compatibility. (BiosGuardSetup.sdl)
+    Help = "1:Enable Bios Guard or  0:Disable Bios Guard by defautlt setting."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BIOS_LOCK_ENABLE"
+    Value  = "0"                                #[U0T00#01]+- Disabled BIOS Lock function to make Intel FPT workable. (BiosGuard.sdl)
+    Help  = "1:Enable BIOS Lock.\0:Disable BIOS Lock.\Only read cycles result in Firmware Hub I/F cycles."
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+End
+
+#TOKEN
+#    Name  = "POST_TIME_TUNING_SUPPORT"
+#    Value  = "0"
+#    Help  = "Main switch to enable FastBoot (Post Time Tuning) module in Project"
+#    TokenType = Boolean
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    TargetH = Yes
+#End
+
+TOKEN
+    Name  = "IGNORE_IMAGE_ROLLBACK"
+    Value  = "1"
+    Help  = "When set, FW Capsule Validate logic will skip image Revision check"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMI_OEM_SSID_SUPPORT"
+    Value  = "0"
+    Help  = "1: Enable OEM SSID Program, 0: Disable."
+    TokenType = Boolean
+End
+
+#TOKEN
+#    Name  = "Maita_SSID"
+#        Value  = "0x21012105"   
+#    Help  = "PL20N"
+#    TokenType = Integer
+#    TargetH = Yes
+#End
+
+TOKEN
+    Name = "DEFAULT_FPRR_ENABLE_OPTION"
+    Value = "0"                                #[U0T00#01]+- Disabled Flash Protection Range Registers (FPRR) function to make Runtime flashing BIOS work. (Setup.sdl)
+    Help = "Default value of Flash Protection Range Registers (FPRR) option. 0:Disabled/ 1:Enabled"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NON_FW_ORPHAN_BOOT_OPTIONS_POLICY"
+    Value  = "ORPHAN_BOOT_OPTIONS_POLICY_DELETE" #[U0T00#01]+- Fixed no bootable device hint will disappear if system has booted into Win10 OS. (Bds.sdl) (AMI EIP: 409404)
+    Help  = "Defines handling of the non-firmware (third party) boot options not associated with the device.\The supported policies are: \ORPHAN_BOOT_OPTIONS_POLICY_KEEP\ORPHAN_BOOT_OPTIONS_POLICY_DELETE\ORPHAN_BOOT_OPTIONS_POLICY_DISABLE\ORPHAN_BOOT_OPTIONS_POLICY_HIDE\"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "ORPHAN_BOOT_OPTIONS_POLICY_KEEP"
+End
+
+TOKEN
+    Name  = "DETECT_SA_PEG_VGA"
+    Value  = "0"
+    Help  = "0: Skip External Gfx Device Scan under SA; 1: Scan for external graphics devices under SA."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CONOUT_CHECKPOINTS_SUPPORT"
+    Value  = "0"
+    Help  = "Enables/Disables checkpoint display on the ConOut devices\(right bottom corner)"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CSM_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AMI CSM support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_FBO_BOOTMODE"
+    Value  = "1"
+    Help  = "0 = legacy mode, 1 = Uefi mode, 2 = dual mode"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+#PCIDEVICE
+#        Title  = "Maita EC"
+#        Parent  = "PciHost (Virtual)"
+#        Attribute  = "0x0"
+#        Dev_type  = "Container"
+#        Dev  = 00h
+#        Fun  = 00h
+#        SleepNum  = 01h
+#        ASLfile  = "'MaitaPkg\EC\MaitaEC.ASL;After Pci Tree'"
+#        DeviceType = OnBoard
+#        PCIBusSize = 32bit
+#        ROMMain = No
+#        Virtual = Yes
+#End
+
+#ELINK
+#    Name  = "MaitaPkg/EC/MaitaEC.asl" 
+#    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+#    Help  = "Link the ASL file into DSDT.asl."
+#    InvokeOrder = AfterParent
+#End
+
+#OUTPUTREGISTER
+#    Name  = "AmiGpioTable"
+#    Help  = "TGL U Series is [1X]"
+#    Path  = "Build"
+#    File  = "AmiGpioTable.h"
+#    Template  = "../MaitaPkg/GPIO/GpioTableNUCTL01.h"
+#End
+
+#=======================================================================#
+#               Debug Mode and MRC Configuration                   #
+#=======================================================================#
+TOKEN
+    Name  = "DEBUG_MODE"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEBUG_MESSAGES_INTERFACE"
+    Value  = "1"
+    Help  = "0: Legacy UART.\1: Serial IO UART."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "MRC_DEBUG_PRINT_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+#=================== VBIOS & GOP ============================================
+
+TOKEN
+    Name  = "OEM_PLATFROM_1_INTEL_GOP_VBT_BIN_FILE"
+    Value  = "MaitaPkg/GOP/17_0_1070/VBT/GOP_NUCTL01.bin"            #[U0T00#01]+- Modified VBIOS and GOP settings to match with HW design. (IntelSaGopDriver.sdl)
+    #Value  = "MaitaPkg/GOP/17_0_1045/GOP_NUCTL01.bin"
+    #Value  = "MaitaPkg/GOP/17_0_1070/VBT/Vbt2.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+    Token = "MULTIPLE_VBIOS_AND_VBT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_INTEL_GOP_VBT_MIPI_BIN_FILE"
+    Value  = "MaitaPkg/GOP/17_0_1070/VBT/GOP_NUCTL01.bin"
+    #Value  = "MaitaPkg/GOP/17_0_1045/GOP_NUCTL01.bin"
+    #Value  = "MaitaPkg/GOP/17_0_1070/VBT/Vbt2.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "OEM_INTEL_GOP_EFI_DRIVER_FILE"
+    Value  = "MaitaPkg/GOP/17_0_1070/IntelGopDriver.efi"               #[U0T00#01]+- Modified VBIOS and GOP settings to match with HW design. (IntelSaGopDriver.sdl)
+    #Value  = "MaitaPkg/GOP/17_0_1045/IntelGopDriver.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "ENABLE_CLEAR_IGFX_FRAME_BUFFER"
+    Value  = "1"
+    Help  = "Enable or disable Clear Legacy IGFX FrameBuffer for Intel high resolution workaround."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+#=================== Customization Logo ============================================
+
+TOKEN
+    Name  = "SETUP_JPEG_LOGO_SUPPORT"
+    Value  = "1"
+    Help  = "JPEG Logo support in Setup."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#
+#TOKEN
+#    Name  = "LOGO_FILE_NAME"
+#    #Value  = "AmiTsePkg/Core/em/AMITSE/Logo.bmp"
+#    Value  = "MaitaPkg/LOGO/GEEKOM.jpg" 
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    TargetFDF = Yes
+#    Token = "SETUP_JPEG_LOGO_SUPPORT" "=" "1"
+#End
+#
+#TOKEN
+#    Name = "LOGO_UI_FILE_NAME"
+#    Value = "GEEKOM.jpg"
+#    Help  = "Token to display the quiet boot logo name in change logo utility"
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    TargetFDF = Yes
+#    Token = "SETUP_JPEG_LOGO_SUPPORT" "=" "1"
+#End
+#
+#TOKEN
+#    Name  = "DEFAULT_QUIET_BOOT"
+#    Value  = "1"
+#    Help  = "Default value of the Quiet Boot option"
+#    TokenType = Boolean
+#    TargetH = Yes
+#    Token = "SETUP_JPEG_LOGO_SUPPORT" "=" "1"
+#End
+#=================== CSME ============================================
+TOKEN
+    Name  = "TGL_UP3_Consumer_A_DDR4"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "TGL_UP3_Consumer_A_LP4x"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "TGL_UP3_Consumer_A_ES2_DDR4"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "TGL_UP3_Consumer_A_ES2_LP4x"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "TGL_UP3_Corporate_A_ES2_DDR4"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "TGL_UP3_Corporate_A_ES2_LP4x"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "TGL_UP3_Consumer_B_DDR4"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "TGL_UP3_Consumer_B_LP4x"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "TGL_UP3_Corporate_B_DDR4"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "TGL_UP3_Corporate_B_LP4x"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "TGL_UP4_Consumer_A"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x20"
+End
+
+TOKEN
+    Name  = "TGL_UP4_Consumer_A_ES2"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x20"
+End
+
+TOKEN
+    Name  = "TGL_UP4_Corporate_A_ES2"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x20"
+End
+
+TOKEN
+    Name  = "TGL_UP4_Consumer_B"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x20"
+End
+
+TOKEN
+    Name  = "TGL_UP4_Corporate_B"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x20"
+End
+
+TOKEN
+    Name  = "TGL_H_Consumer"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x40"
+End
+
+TOKEN
+    Name  = "TGL_H_Corporate"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x40"
+End
+
+TOKEN
+    Name  = "TGL_UP4_Consumer_B_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+#    Master = Yes
+End
+
+TOKEN
+    Name  = "TGL_UP3_Refresh_Consumer_C_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+#    Master = Yes
+End
+
+TOKEN
+    Name  = "TGL_H35_Refresh_Consumer_C_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+#    Master = Yes
+End
+
+TOKEN
+    Name  = "TGL_H_Consumer_B_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+#    Master = Yes
+End
+
+TOKEN
+    Name  = "TGL_UP3_Consumer_B_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+#    Master = Yes
+End
+
+TOKEN
+    Name  = "TGL_UP3_Corporate_B_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+#    Master = Yes
+End
+
+TOKEN
+    Name  = "TGL_UP4_Corporate_B_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+#    Master = Yes
+End
+
+TOKEN
+    Name  = "TGL_H_Corporate_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+#    Master = Yes
+End
+
+TOKEN
+    Name  = "TGL_H_Corporate_B_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+#    Master = Yes
+End
+
+TOKEN
+    Name = "PCD_EMBEDDED_ENABLE"
+    Value = "0"
+    Help  = "Main switch to enable PCD Embedded in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End

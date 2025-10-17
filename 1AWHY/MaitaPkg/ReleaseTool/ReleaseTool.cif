@@ -1,0 +1,12 @@
+<component>
+	name = "MDG ReleaseTool"
+	category = eModule
+	LocalRoot = "MaitaPkg\ReleaseTool\"
+	RefName = "ReleaseTool"
+[files]
+"ReleaseTool.sdl"	
+"GenReleasePkg.mak"	
+"GenReleasePkg.bat"	
+[parts]
+"GenWufu"
+<endComponent>

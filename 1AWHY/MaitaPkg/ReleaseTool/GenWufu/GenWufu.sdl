@@ -1,0 +1,256 @@
+TOKEN
+    Name        = "AUTO_GEN_WUFU_INF"
+    Value       = "1"
+    Help        = "Auto Generate Release Package according to BIOS Spec."
+    TokenType   = Boolean
+    TargetEQU   = Yes
+    TargetH     = Yes
+    Master      = Yes
+End
+
+PATH
+   Name         = "GenWufu_DIR"
+End
+
+MODULE
+    File        = "GenWufu.mak"
+End
+
+TOKEN
+    Name        = "GenWufuFile"
+    Value       = "0"
+    TokenType   = Boolean
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+End
+
+TOKEN
+    Name        = "GenWufuInfFile"
+    Value       = "0"
+    TokenType   = Boolean
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+End
+
+####BIOS Version : X.YZ.NN   >>>>>>>>>
+TOKEN
+    Name      = "ST_BIOS_PHASE"
+    Value     = "N"
+    Help      = "Range: A,B,N / 1~9"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH   = Yes
+End
+
+TOKEN
+    Name      = "ST_BIOS_BOARD_VER"
+    Value     = "0"
+    Help      = "Range: 0/1/2/3"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH   = Yes
+End
+
+TOKEN
+    Name      = "ST_BIOS_FORMAL_VER"
+    Value     = "1"
+    Help      = "Range: 0~F  ,For formal release version"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH   = Yes
+End
+####### A/B #######
+TOKEN
+    Name  = "WUFU_BIOS_VERSION_INF"
+    Value  = "0x0000$(ST_BIOS_PHASE)0$(ST_BIOS_BOARD_VER)$(ST_BIOS_FORMAL_VER)"
+    Help  = "WUFU BIOS VERSION A/B Phase"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+
+End
+####### NPI Phase ######
+TOKEN
+    Name  = "WUFU_BIOS_VERSION_INF"
+   Value  = "0x0000C0$(ST_BIOS_BOARD_VER)$(ST_BIOS_FORMAL_VER)"
+    Help  = "WUFU BIOS VERSION NPI "
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token     = "ST_BIOS_PHASE" "=" "N"
+End
+
+####### Formal  1~9 #######
+TOKEN
+    Name  = "WUFU_BIOS_VERSION_INF"
+    Value  = "0x000$(ST_BIOS_PHASE)$(ST_BIOS_BOARD_VER)$(ST_BIOS_FORMAL_VER)$(ST_BIOS_TEST_VER)"
+    Help  = "WUFU BIOS VERSION "
+    TokenType = Expression
+    TargetH = Yes
+    TargetMAK = Yes
+    Token     = "ST_BIOS_PHASE" "<=" "9"
+End
+
+
+TOKEN
+    Name  = "WUFU_BIOS_GUID_INF"
+    Value  = "$(OEM_ESRT_FIRMWARE_GUID)"
+    Help  = "WUFU GUID for inf format"
+    TokenType = Expression
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+#TOKEN
+#    Name        = "WUFU_DRIVER_VERSION"
+#    Value       = "4.0.0.2"
+#    TokenType   = Expression
+#    TargetEQU   = Yes
+#    TargetMAK   = Yes
+#    TargetH     = Yes
+#End
+
+TOKEN
+    Name        = "WUFU_DRIVER_VERSION"
+    Value       = "0.1.$(ST_BIOS_BOARD_VER).$(ST_BIOS_FORMAL_VER_DECIMAL)"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+    Token       = "ST_BIOS_PHASE" "=" "A"
+End
+
+TOKEN
+    Name        = "WUFU_DRIVER_VERSION"
+    Value       = "0.2.$(ST_BIOS_BOARD_VER).$(ST_BIOS_FORMAL_VER_DECIMAL)"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+    Token       = "ST_BIOS_PHASE" "=" "B"
+End
+
+TOKEN
+    Name        = "WUFU_DRIVER_VERSION"
+    Value       = "0.3.$(ST_BIOS_BOARD_VER).$(ST_BIOS_FORMAL_VER_DECIMAL)"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+    Token       = "ST_BIOS_PHASE" "=" "N"
+End
+
+TOKEN
+    Name        = "WUFU_DRIVER_VERSION"
+    Value       = "$(ST_BIOS_PHASE).0.$(ST_BIOS_BOARD_VER).$(ST_BIOS_FORMAL_VER_DECIMAL)"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+    Token       = "ST_BIOS_PHASE" "<=" "9"
+End
+
+TOKEN
+    Name        = "ST_BIOS_FORMAL_VER_DECIMAL"
+    Value       = "$(ST_BIOS_FORMAL_VER)"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+End
+
+TOKEN
+    Name        = "ST_BIOS_FORMAL_VER_DECIMAL"
+    Value       = "10"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+    Token       = "ST_BIOS_FORMAL_VER" "=" "A"
+End
+
+TOKEN
+    Name        = "ST_BIOS_FORMAL_VER_DECIMAL"
+    Value       = "11"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+    Token       = "ST_BIOS_FORMAL_VER" "=" "B"
+End
+TOKEN
+    Name        = "ST_BIOS_FORMAL_VER_DECIMAL"
+    Value       = "12"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+    Token       = "ST_BIOS_FORMAL_VER" "=" "C"
+End
+TOKEN
+    Name        = "ST_BIOS_FORMAL_VER_DECIMAL"
+    Value       = "13"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+    Token       = "ST_BIOS_FORMAL_VER" "=" "D"
+End
+TOKEN
+    Name        = "ST_BIOS_FORMAL_VER_DECIMAL"
+    Value       = "14"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+    Token       = "ST_BIOS_FORMAL_VER" "=" "E"
+End
+
+TOKEN
+    Name        = "ST_BIOS_FORMAL_VER_DECIMAL"
+    Value       = "15"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+    Token       = "ST_BIOS_FORMAL_VER" "=" "F"
+End
+
+TOKEN
+    Name        = "WUFU_TEMPLATE_NAME"
+    Value       = "Template"
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+End
+
+TOKEN
+    Name        = "WUFU_Provider"
+    Value       = '"Shuttle Ltd."'
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+End
+
+TOKEN
+    Name        = "WUFU_MfgName"
+    Value       = '"Shuttle Inc."'
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+End
+
+TOKEN
+    Name        = "WUFU_FirmwareDesc"
+    Value       = '"Shuttle System Firmware 3.0"'
+    TokenType   = Expression
+    TargetEQU   = Yes
+    TargetMAK   = Yes
+    TargetH     = Yes
+End

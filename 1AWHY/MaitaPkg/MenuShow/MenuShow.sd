@@ -1,0 +1,206 @@
+//**********************************************************************
+//**********************************************************************
+//**                                                                  **
+//**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+//**                                                                  **
+//**                       All Rights Reserved.                       **
+//**                                                                  **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+//**                                                                  **
+//**                       Phone: (770)-246-8600                      **
+//**                                                                  **
+//**********************************************************************
+//**********************************************************************
+// Revision History
+// ----------------
+// $Log: /Maita/MenuShow/MenuShow.sd $
+// 
+// 
+//**********************************************************************
+//
+// Name:  MenuShow.sd
+//
+// Description:	
+//	Declare a variable "MenuShow" for control the suppressif in all the sd files through tool.
+//**********************************************************************
+
+#ifdef SETUP_DATA_DEFINITION
+// Put NVRAM data definitions here.
+// For example:	UINT8 Data1;
+// These definitions will be converted by the build process
+// to a definitions of SETUP_DATA fields.
+	UINT8	MenuShow;
+    UINT8   Preemphasis;
+    UINT8   Transmitter;
+    UINT8   HsioTxGen1DeEmph;
+    UINT8   HsioTxGen2DeEmph3p5;
+    UINT8   HsioTxGen2DeEmph6p0;
+
+    UINT8   Sata0HsioTxGen1DeEmph;
+    UINT8   Sata0HsioTxGen2DeEmph;
+    UINT8   Sata0HsioTxGen3DeEmph;
+
+    UINT8   Sata1HsioTxGen1DeEmph;
+    UINT8   Sata1HsioTxGen2DeEmph;
+    UINT8   Sata1HsioTxGen3DeEmph;
+#endif
+
+//---------------------------------------------------------------------------
+//                ADVANCED -  Configuration Form
+//---------------------------------------------------------------------------
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_ITEM // Define controls to be added to the main page of the formset
+
+      checkbox varid = SETUP_DATA.MenuShow,
+        prompt       = STRING_TOKEN(STR_OEM_SETUP_ITEM_HIDE),
+        help         = STRING_TOKEN(STR_OEM_SETUP_ITEM_HIDE_HELP),
+        flags        = CHECKBOX_DEFAULT | RESET_REQUIRED,
+        key          = 0,
+      endcheckbox;
+  
+      suppressif NOT ideqval SETUP_DATA.MenuShow ==  1;
+      
+      oneof varid       = SETUP_DATA.Preemphasis,
+        prompt   = STRING_TOKEN(STR_OEM_SETUP_PERPORTPETXISET),
+        help     = STRING_TOKEN(STR_OEM_SETUP_PERPORTPETXISET),
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS0), value = 0, flags = RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS1), value = 1, flags = RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS2), value = 2, flags = RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS3), value = 3, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS5), value = 5, flags = RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS6), value = 6, flags = RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS7), value = 7, flags = RESET_REQUIRED;
+      endoneof;
+      
+       oneof varid       = SETUP_DATA.Transmitter,
+        prompt   = STRING_TOKEN(STR_OEM_SETUP_PERPORTTXISET),
+        help     = STRING_TOKEN(STR_OEM_SETUP_PERPORTTXISET),
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS0), value = 0, flags = RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS1), value = 1, flags = RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS2), value = 2, flags = RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS3), value = 3, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS5), value = 5, flags = RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS6), value = 6, flags = RESET_REQUIRED;
+        option text  = STRING_TOKEN (STR_OEM_SETUP_HS7), value = 7, flags = RESET_REQUIRED;
+      endoneof;
+      
+         numeric varid = SETUP_DATA.HsioTxGen1DeEmph,
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_HSTXGEN1),
+          help        = STRING_TOKEN (STR_OEM_SETUP_HSTXGEN1),
+          flags       = RESET_REQUIRED,
+          minimum     = 0,
+          maximum     = 255,
+          step        = 0,
+          default     = 0,
+        endnumeric;
+        
+        numeric varid = SETUP_DATA.HsioTxGen2DeEmph3p5,
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_HSTXGEN13P5),
+          help        = STRING_TOKEN (STR_OEM_SETUP_HSTXGEN13P5),
+          flags       = RESET_REQUIRED,
+          minimum     = 0,
+          maximum     = 255,
+          step        = 0,
+          default     = 0,
+        endnumeric;
+        
+        numeric varid = SETUP_DATA.HsioTxGen2DeEmph6p0,
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_HSTXGEN16P0),
+          help        = STRING_TOKEN (STR_OEM_SETUP_HSTXGEN16P0),
+          flags       = RESET_REQUIRED,
+          minimum     = 0,
+          maximum     = 255,
+          step        = 0,
+          default     = 0,
+        endnumeric;
+
+      SEPARATOR
+
+        numeric varid = SETUP_DATA.Sata0HsioTxGen1DeEmph,
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN1DE),
+          help        = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN1DE),
+          flags       = RESET_REQUIRED,
+          minimum     = 0,
+          maximum     = 63,
+          step        = 0,
+          default     = 0,
+        endnumeric;
+
+        numeric varid = SETUP_DATA.Sata0HsioTxGen2DeEmph,
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN2DE),
+          help        = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN2DE),
+          flags       = RESET_REQUIRED,
+          minimum     = 0,
+          maximum     = 63,
+          step        = 0,
+          default     = 0,
+        endnumeric;
+
+        numeric varid = SETUP_DATA.Sata0HsioTxGen3DeEmph,
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN3DE),
+          help        = STRING_TOKEN (STR_OEM_SETUP_S0HSTXGEN3DE),
+          flags       = RESET_REQUIRED,
+          minimum     = 0,
+          maximum     = 63,
+          step        = 0,
+          default     = 0,
+        endnumeric;
+
+      SEPARATOR
+        
+        numeric varid = SETUP_DATA.Sata1HsioTxGen1DeEmph,
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN1DE),
+          help        = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN1DE),
+          flags       = RESET_REQUIRED,
+          minimum     = 0,
+          maximum     = 63,
+          step        = 0,
+          default     = 0,
+        endnumeric;
+
+        numeric varid = SETUP_DATA.Sata1HsioTxGen2DeEmph,
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN2DE),
+          help        = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN2DE),
+          flags       = RESET_REQUIRED,
+          minimum     = 0,
+          maximum     = 63,
+          step        = 0,
+          default     = 0,
+        endnumeric;
+
+        numeric varid = SETUP_DATA.Sata1HsioTxGen3DeEmph,
+          prompt      = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN3DE),
+          help        = STRING_TOKEN (STR_OEM_SETUP_S1HSTXGEN3DE),
+          flags       = RESET_REQUIRED,
+          minimum     = 0,
+          maximum     = 63,
+          step        = 0,
+          default     = 0,
+        endnumeric;
+        
+      endif; //suppressif NOT ideqval SETUP_DATA.MenuShow ==  1;
+      
+      SEPARATOR
+      
+#endif  //FORM_SET_ITEM
+
+#ifdef FORM_SET_GOTO // Define goto commands for the forms defined in this file
+#endif // FORM_SET_GOTO
+
+#ifdef FORM_SET_FORM // Define forms
+#endif  // FORM_SET_FORM
+#endif  // ADVANCED_FORM_SET
+//**********************************************************************
+//**********************************************************************
+//**                                                                  **
+//**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+//**                                                                  **
+//**                       All Rights Reserved.                       **
+//**                                                                  **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+//**                                                                  **
+//**                       Phone: (770)-246-8600                      **
+//**                                                                  **
+//**********************************************************************
+//**********************************************************************

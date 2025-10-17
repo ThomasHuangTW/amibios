@@ -4,6 +4,27 @@
 *          	                                                                   *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : MaitaPkg
+Checksum :
+Date     :
+GOP      :
+Author   :
+
+File :
+	1.
+        new file:   MaitaPkg/
+        modified:   TigerLake.veb
+
+BIOS Update:
+	1. Add MaitaPkg Module.
+
+ME Update :
+	None
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
 Version  : MenuShow
 Checksum :
 Date     :

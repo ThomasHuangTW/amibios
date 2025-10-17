@@ -1,0 +1,7 @@
+;!@Install@!UTF-8!
+;Title="Update BIOS"
+;BeginPrompt="Do you want to update the BIOS?"
+RunProgram="f.bat"
+GUIMode="2"
+Progress="no"
+;!@InstallEnd@!

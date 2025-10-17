@@ -1,0 +1,25 @@
+if %errorlevel% neq 0 goto :FPT
+shutdown -r -t 5
+goto PASS
+
+:FAIL
+@echo Please insert adapter and try again!
+PAUSE
+goto START
+
+:PASS
+@echo ---------------------------------------------------------- 
+@echo  ** * **           *            ********      ********
+@echo  **    **         ***          ***    ***    ***    ***
+@echo  **     **       ** **        ***      ***  ***      ***
+@echo  **     **      **   **        ***      **   ***      **
+@echo  **    **      **     **        ***           *** 
+@echo  ** * **      **  ***  **          ***           ***
+@echo  **          **         **    **      ***   **      ***
+@echo  **         **           **   ***      ***  ***      ***
+@echo  **        **             **   ***    ***    ***    ***
+@echo  **       **               **   ********      ********
+@echo ----------------------------------------------------------
+
+@echo Update Susscefully, System will restart in 5 second!                                                                 
+timeout /T 5
