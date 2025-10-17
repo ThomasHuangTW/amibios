@@ -4,6 +4,32 @@
 *          	                                                                   *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : U0T01
+Checksum :
+Date     :
+GOP      :
+Author   :
+
+File :
+	1.
+        modified:   AmiModulePkg/NVRAM/NVRAM.sdl
+        modified:   Intel/TigerLakeBoardPkg/TigerLakeUBoards/Library/BoardInitLib/Pei/BoardPchInitPreMemLib.c
+        modified:   RomImage/RomImage.mak
+        modified:   RomImage/TGL_UP3_Consumer_B/TGL_UP3_Cons_B_DDR4.xml
+
+BIOS Update:
+	1. AmiPcdNvramResetPropertyMask = 3.
+	2. Configure PCIE clock.
+	3. U0T00#00.
+	4. Configure with FITC tool.
+
+ME Update :
+	None
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
 Version  : AmiCrbKeys
 Checksum :
 Date     :
