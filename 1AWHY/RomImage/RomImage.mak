@@ -59,6 +59,7 @@ ifneq ($(FIT_XML_FILES), NULL)
 #
 # Update XML and Generate CRB ME ROM
 #
+#[U0T00#04]++ Start: Modified ME autobuild parameters and create custom xml file. Added to support TGL-U sku.
 define UpdateXmlAndGenMeRomMacro
 	$(CALL) $(ROM_IMAGE_DIR)$(PATH_SLASH)ChangeDataToXml.exe \
 	-f $(1) \
@@ -69,7 +70,8 @@ define UpdateXmlAndGenMeRomMacro
 	-r $(IfwiRedundancyEnabled_Setting) \
 	--fwid "$(ME_FW_OEM_ID)"
 	$(CALL) $(ROM_IMAGE_DIR)$(PATH_SLASH)GenBiosBinary.bat $(1)
-
+	
+	$(CP) $(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)TGL_UP3_Cons_B_DDR4.bin $(MAITA_TAG).$(BIOS_VERSION)
 endef
 endif #ifneq ($(FIT_XML_FILES), NULL)
 

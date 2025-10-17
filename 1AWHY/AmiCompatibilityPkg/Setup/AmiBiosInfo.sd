@@ -56,6 +56,13 @@ endif; // suppressif ideqval SETUP_DATA.MenuShow == 0;
           help  = STRING_TOKEN(STR_EMPTY),
           text  = STRING_TOKEN(STR_BIOS_DATE_NAME),
           text  = STRING_TOKEN(STR_BIOS_DATE_VALUE);
+
+suppressif ideqval SETUP_DATA.MenuShow == 1;               //[U0T00#01]++ Hid unused setup menus and items.
+        text
+          help  = STRING_TOKEN(STR_EMPTY),
+          text  = STRING_TOKEN(STR_BIOS_VERSION_NAME),
+          text  = STRING_TOKEN(STR_BIOS_VERSION_VALUE);
+endif; // suppressif ideqval SETUP_DATA.MenuShow == 1; 
     #endif
 #endif
 //**********************************************************************

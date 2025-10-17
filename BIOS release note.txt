@@ -4,6 +4,27 @@
 *          	                                                                   *
 ********************************************************************************
 --------------------------------------------------------------------------------
+Version  : BiosVersion
+Checksum :
+Date     :
+GOP      :
+Author   :
+
+File :
+	1.
+        modified:   AmiCompatibilityPkg/Setup/AmiBiosInfo.sd
+        modified:   RomImage/RomImage.mak
+
+BIOS Update:
+	1. Add a token for BIOS Version.
+
+ME Update :
+	None
+
+Note :
+	None
+
+--------------------------------------------------------------------------------
 Version  : MaitaPkg
 Checksum :
 Date     :
