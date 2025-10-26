@@ -62,7 +62,9 @@ DebugLib
 [Packages]
 MdePkg/MdePkg.dec
 ClientOneSiliconPkg/SiPkg.dec
-
+#APTIOV_OVERRIDE_RC_START : EIP613253 [ThirdPartyVideo-TGL] ITBM support on TGL-H
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+#APTIOV_OVERRIDE_RC_END
 
 [Pcd]
 gSiPkgTokenSpaceGuid.PcdSiPciExpressBaseAddress

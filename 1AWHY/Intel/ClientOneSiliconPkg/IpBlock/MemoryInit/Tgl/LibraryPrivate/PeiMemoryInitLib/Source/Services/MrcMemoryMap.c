@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 1999 - 2020 Intel Corporation.
+  Copyright 1999 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -165,7 +165,6 @@ MrcSetMemoryMap (
   Offset   = Inputs->PciEBaseAddress + MrcCall->MrcGetPcieDeviceAddress (0, 0, 0, GGC_0_0_0_PCI_REG);
   Ggc.Data = (UINT16) MrcCall->MrcMmioRead32 (Offset);
 
-  Ggc.Bits.VAMEN= (Inputs->GfxIsVersatileAcceleration == TRUE) ? 1 : 0;
   if (Outputs->GraphicsGttSize > 0) {
     Ggc.Bits.GGMS = MIN (GGC_0_0_0_PCI_GGMS_MAX, MrcLog2 (Outputs->GraphicsGttSize) - 1);
   } else {

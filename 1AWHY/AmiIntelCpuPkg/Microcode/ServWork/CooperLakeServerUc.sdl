@@ -29,7 +29,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_SERVWORK_DIR)/MBF5065B_07000020.pdb"
+    Name  = "$(MICROCODE_SERVWORK_DIR)/MBF5065B_07002302.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Server Cooper Lake A-1 Stepping(5065B)"
     Token = "SERVWORK_MBF5065B" "=" "1"

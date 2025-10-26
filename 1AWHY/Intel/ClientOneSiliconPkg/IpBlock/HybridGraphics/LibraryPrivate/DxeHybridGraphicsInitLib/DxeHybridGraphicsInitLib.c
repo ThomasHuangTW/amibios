@@ -535,7 +535,6 @@ FindPcieEpCapId (
   )
 {
   SYSTEM_AGENT_NVS_AREA_PROTOCOL  *SaNvsAreaProtocol;
-  UINT8                           Index;
   UINT8                           PcieCapOffset;
   EFI_STATUS                      Status;
 
@@ -566,34 +565,6 @@ FindPcieEpCapId (
   ///
   EndpointBus = PciSegmentRead8 (mRootBaseAddress + PCI_BRIDGE_SECONDARY_BUS_REGISTER_OFFSET);
 
-  if (PciSegmentRead8 (PCI_SEGMENT_LIB_ADDRESS(SA_SEG_NUM, EndpointBus, SA_TEMP_DGPU_DEV, SA_TEMP_DGPU_FUN, R_PCI_BCC_OFFSET)) == PCI_CLASS_BRIDGE) {
-    if (PciePortDev == SA_PEG_DEV_NUM) {
-      switch (PciePortFun) {
-
-        case 0:
-          SaNvsAreaProtocol->Area->IsBridgeDeviceBehindPeg1 = TRUE;
-          break;
-
-        case 1:
-          SaNvsAreaProtocol->Area->IsBridgeDeviceBehindPeg2 = TRUE;
-          break;
-
-        case 2:
-          SaNvsAreaProtocol->Area->IsBridgeDeviceBehindPeg3 = TRUE;
-          break;
-
-        default:
-          SaNvsAreaProtocol->Area->IsBridgeDeviceBehindPeg1 = TRUE;
-
-      }
-    }
-    for (Index = EndpointBus; Index < 0xFF; Index++) {
-      EndpointBus = PciSegmentRead8 (PCI_SEGMENT_LIB_ADDRESS(SA_SEG_NUM, EndpointBus, SA_TEMP_DGPU_DEV, SA_TEMP_DGPU_FUN, PCI_BRIDGE_SECONDARY_BUS_REGISTER_OFFSET));
-      if (EndpointBus == 0x00) {
-        break;
-      }
-    }
-  }
   ///
   /// Check if End Point is prensent or not on Pcie device..
   ///

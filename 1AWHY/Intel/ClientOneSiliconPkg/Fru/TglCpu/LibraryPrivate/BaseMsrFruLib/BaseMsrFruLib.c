@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2020 Intel Corporation.
+  Copyright 2020 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -731,4 +731,172 @@ MsrSetAvx3 (
   BiosAvxDisableMsr.Uint64 = AsmReadMsr64 (TGL_MSR_BIOS_AVX_DIS);
   BiosAvxDisableMsr.Bits.Avx3Dis = (Avx3Disable == TRUE ? 1 : 0);
   AsmWriteMsr64 (TGL_MSR_BIOS_AVX_DIS, BiosAvxDisableMsr.Uint64);
+}
+
+/**
+  This function return MkTmeMaxKeyidBits value
+
+  @retval MkTmeMaxKeyidBits value
+**/
+UINT32
+MsrGetMkTmeMaxKeyidBits (
+  VOID
+  )
+{
+  MSR_TME_CAPABILITY_REGISTER    TmeCapability;
+
+  ///
+  /// TME MSRs can only be accessed when hardware
+  /// supports it.  Otherwise, system will throw exception.
+  ///
+  if (IsTmeSupported () == TRUE) {
+    TmeCapability.Uint64 = 0;
+    TmeCapability.Uint64 = AsmReadMsr64 (MSR_TME_CAPABILITY);
+    return (UINT32) TmeCapability.Bits.MkTmeMaxKeyidBits;
+  }
+
+  return 0;
+}
+
+/**
+  This function return MkTmeMaxKey value
+
+  @retval MkTmeMaxKey value
+**/
+UINT32
+MsrGetMkTmeMaxKey (
+  VOID
+  )
+{
+  MSR_TME_CAPABILITY_REGISTER    TmeCapability;
+
+  ///
+  /// TME MSRs can only be accessed when hardware
+  /// supports it.  Otherwise, system will throw exception.
+  ///
+  if (IsTmeSupported () == TRUE) {
+    TmeCapability.Uint64 = 0;
+    TmeCapability.Uint64 = AsmReadMsr64 (MSR_TME_CAPABILITY);
+    return (UINT32) TmeCapability.Bits.MkTmeMaxKeys;
+  }
+
+  return 0;
+}
+
+/**
+  This function is to configure TME Activate MSR.
+
+  @param[in]  TmeEnable
+  @param[in]  KeySelect
+  @param[in]  SaveKeyForStandby
+  @param[in]  TmePolicy
+  @param[in]  MkTmeKeyIdBits
+  @param[in]  MkTmeCryptoAlgs
+**/
+VOID
+MsrConfigureTmeActivate (
+  IN UINT8   TmeEnable,
+  IN UINT8   KeySelect,
+  IN UINT8   SaveKeyForStandby,
+  IN UINT8   TmePolicy,
+  IN UINT8   MkTmeKeyIdBits,
+  IN UINT16  MkTmeCryptoAlgs
+  )
+{
+  MSR_TME_ACTIVATE_REGISTER      TmeActivate;
+
+  ///
+  /// TME MSRs can only be accessed when hardware
+  /// supports it.  Otherwise, system will throw exception.
+  ///
+  if (IsTmeSupported () == TRUE) {
+    TmeActivate.Uint64                 = 0;
+    TmeActivate.Bits.TmeEnable         = TmeEnable;
+    TmeActivate.Bits.KeySelect         = KeySelect;
+    TmeActivate.Bits.SaveKey           = SaveKeyForStandby;
+    TmeActivate.Bits.TmePolicy         = TmePolicy;
+    TmeActivate.Bits.MkTmeKeyidBits    = MkTmeKeyIdBits;
+    TmeActivate.Bits.MkTmeCryptoAlgs   = MkTmeCryptoAlgs;
+
+    AsmWriteMsr64 (MSR_TME_ACTIVATE, TmeActivate.Uint64);
+  }
+}
+
+/**
+  This function write-lock the TME Activate MSR.
+
+  @param[in]  TmeEnable
+**/
+VOID
+MsrLockTmeActivate (
+  IN UINT32  TmeEnable
+  )
+{
+  MSR_TME_ACTIVATE_REGISTER      TmeActivate;
+
+  ///
+  /// TME MSRs can only be accessed when hardware
+  /// supports it.  Otherwise, system will throw exception.
+  ///
+  if (IsTmeSupported () == TRUE) {
+    TmeActivate.Uint64                 = 0;
+    TmeActivate.Bits.TmeEnable         = TmeEnable;
+    AsmWriteMsr64 (MSR_TME_ACTIVATE, TmeActivate.Uint64);
+  }
+}
+
+/**
+  Return if Lock bit in TME Activate MSR is set
+
+  @retval TRUE             If lock bit is set
+  @retval FALSE            If lock bit is not set
+**/
+BOOLEAN
+MsrIsTmeActivateLockSet (
+  VOID
+  )
+{
+  MSR_TME_ACTIVATE_REGISTER      TmeActivate;
+
+  ///
+  /// TME MSRs can only be accessed when hardware
+  /// supports it.  Otherwise, system will throw exception.
+  ///
+  if (IsTmeSupported () == TRUE) {
+    TmeActivate.Uint64 = 0;
+    TmeActivate.Uint64 = AsmReadMsr64 (MSR_TME_ACTIVATE);
+    return TmeActivate.Bits.Lock != 0;
+  }
+
+  return 0;
+}
+
+/**
+  Return if TME is enabled
+
+  @retval TRUE             If TME enable & lock bit is set
+  @retval FALSE            If TME enable & lock bit is not set
+**/
+BOOLEAN
+MsrIsTmeEnabled (
+  VOID
+  )
+{
+  MSR_TME_ACTIVATE_REGISTER      TmeActivate;
+
+  ///
+  /// TME MSRs can only be accessed when hardware
+  /// supports it.  Otherwise, system will throw exception.
+  ///
+  if (IsTmeSupported () == TRUE) {
+    TmeActivate.Uint64 = 0;
+    TmeActivate.Uint64 = AsmReadMsr64 (MSR_TME_ACTIVATE);
+
+    if ((TmeActivate.Bits.Lock == 1) &&
+        (TmeActivate.Bits.TmeEnable == 1)) {
+      return TRUE;
+    }
+  }
+
+  return FALSE;
 }

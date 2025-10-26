@@ -921,7 +921,7 @@
   # !BSF OPTION:{0:Disable, 1:Enable}
   # !HDR STRUCT:{UINT8}
   # !BSF HELP:{ITBT Root Port Enable, 0:Disable, 1:Enable}
-  gPlatformFspPkgTokenSpaceGuid.ITbtPcieRootPortEn          | * | 0x4 | {0, 0, 0, 0}
+  gPlatformFspPkgTokenSpaceGuid.ITbtPcieRootPortEn          | * | 0x4 | {1, 1, 1, 1}
 
   # !BSF NAME:{ITBTForcePowerOn Timeout value} TYPE:{EditNum, HEX, (0x00, 0xFFFF)}
   # !BSF HELP:{ITBTForcePowerOn value. Specified increment values in miliseconds. Range is 0-1000. 100 = 100 ms.}
@@ -933,7 +933,7 @@
 
   # !BSF NAME:{VCCST request for IOM } TYPE:{Combo} OPTION:{$EN_DIS}
   # !BSF HELP:{This policy will enable/disable VCCST and also decides if message would be replayed in S4/S5}
-  gPlatformFspPkgTokenSpaceGuid.VccSt                       | * | 0x01 | 0x00
+  gPlatformFspPkgTokenSpaceGuid.VccSt                       | * | 0x01 | 0x01
 
   # !BSF NAME:{TCSS Usb3 Compliance Mode Enable } TYPE:{Combo} OPTION:{$EN_DIS}
   # !BSF HELP:{Used by IOM FW to skip powering down the PHY at the end of disconnect flow}
@@ -3060,12 +3060,12 @@
   # !BSF NAME:{PCIE RP Ltr Max Snoop Latency} TYPE:{EditNum, HEX, (0x00,0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF)}
   # !HDR STRUCT:{UINT16}
   # !BSF HELP:{Latency Tolerance Reporting, Max Snoop Latency.}
-  gPlatformFspPkgTokenSpaceGuid.CpuPcieRpLtrMaxSnoopLatency    | * | 0x8 | { 0x0000, 0x0000, 0x0000, 0x0000 }
+  gPlatformFspPkgTokenSpaceGuid.CpuPcieRpLtrMaxSnoopLatency    | * | 0x8 | { 0x100F, 0x100F, 0x100F, 0x100F }
 
   # !BSF NAME:{PCIE RP Ltr Max No Snoop Latency} TYPE:{EditNum, HEX, (0x00,0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF)}
   # !HDR STRUCT:{UINT16}
   # !BSF HELP:{Latency Tolerance Reporting, Max Non-Snoop Latency.}
-  gPlatformFspPkgTokenSpaceGuid.CpuPcieRpLtrMaxNoSnoopLatency  | * | 0x8 | { 0x0000, 0x0000, 0x0000, 0x0000 }
+  gPlatformFspPkgTokenSpaceGuid.CpuPcieRpLtrMaxNoSnoopLatency  | * | 0x8 | { 0x100F, 0x100F, 0x100F, 0x100F }
 
   # !BSF NAME:{PCIE RP Snoop Latency Override Mode} TYPE:{EditNum, HEX, (0x00,0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF)}
   # !BSF HELP:{Latency Tolerance Reporting, Snoop Latency Override Mode.}

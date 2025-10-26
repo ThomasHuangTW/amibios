@@ -37,6 +37,7 @@
 "RomImage.TGL_Iotg_UP3_Corporate_B"
 "RomImage.TGL_H_Consumer_A_Prod"
 "RomImage.TGL_Iotg_H_Consumer_B"
+"RomImage.TGL_Iotg_H_Corporate_B"
 "RomImage.Mebx"
 "RomImage.openssl"
 <endComponent>

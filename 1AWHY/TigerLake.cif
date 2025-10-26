@@ -35,4 +35,6 @@
 "AmiModulePkg\PCI\PciStaticSetup.uni"
 "AmiModulePkg\TCG2\Common\AmiTcgPlatformPei\AmiTcgPlatformPeiBeforeMem.c"
 "AmiModulePkg\Usb\Rt\UsbKbd.c"
+"MdePkg\Include\Protocol\SerialIo.h"
+"MdePkg\MdePkg.dec"
 <endComponent>

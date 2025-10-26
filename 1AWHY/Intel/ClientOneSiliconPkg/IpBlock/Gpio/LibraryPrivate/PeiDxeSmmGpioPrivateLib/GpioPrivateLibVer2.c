@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2017 - 2020 Intel Corporation.
+  Copyright 2017 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -551,39 +551,55 @@ GpioIomAuxOriSetting (
           // VW Index 10h
           //
           case 0x0:  // GPP_A
-          case 0x7:  // GPP_G
-          case 0xA:  // GPP_E
-          case 0x10: // GPP_I
+          case 0x4:  // GPP_D
+          case 0xD:  // GPP_H
              RegSetting.Bits.VwIndex = ((PadRegValue & 0xff) / 8) + 0x10;
             break;
           //
-          // VW Index 12h
+          // VW Index 11h
           //
-          case 0x4:  // GPP_D
-          case 0xB:  // GPP_F
-          case 0xD:  // GPP_H
-             RegSetting.Bits.VwIndex = ((PadRegValue & 0xff) / 8) + 0x12;
+          case 0x1: // GPP_R
+             RegSetting.Bits.VwIndex = (((PadRegValue & 0xff) + 0x7) / 8) + 0x11;
             break;
           //
           // VW Index 13h
           //
-          case 0x2:  // GPP_B
+          case 0x5:  // GPP_C
+          case 0xE:  // GPP_J
              RegSetting.Bits.VwIndex = ((PadRegValue & 0xff) / 8) + 0x13;
             break;
           //
           // VW Index 14h
           //
-          case 0x5:  // GPP_C
-             RegSetting.Bits.VwIndex = ((PadRegValue & 0xff) / 8) + 0x14;
+          case 0x2:  // GPP_B
+             RegSetting.Bits.VwIndex = (((PadRegValue & 0xff) + 0x3) / 8) + 0x14;
             break;
           case 0xF:  // GPP_K
-             RegSetting.Bits.VwIndex = ((PadRegValue & 0xff) / 8) + 0x15;
+             RegSetting.Bits.VwIndex = (((PadRegValue & 0xff) + 0x2) / 8) + 0x14;
             break;
           //
-          // VW Index 17h
+          // VW Index 15h
           //
-          case 0xE: // GPP_J
-             RegSetting.Bits.VwIndex = ((PadRegValue & 0xff) / 8) + 0x17;
+          case 0x10: // GPP_I
+             RegSetting.Bits.VwIndex = (((PadRegValue & 0xff) + 0x6) / 8) + 0x15;
+            break;
+          //
+          // VW Index 16h
+          //
+          case 0x7:  // GPP_G
+             RegSetting.Bits.VwIndex = ((PadRegValue & 0xff) / 8) + 0x16;
+            break;
+          //
+          // VW Index 18h
+          //
+          case 0xA:  // GPP_E
+             RegSetting.Bits.VwIndex = ((PadRegValue & 0xff) / 8) + 0x18;
+            break;
+          //
+          // VW Index 19h
+          //
+          case 0xB:  // GPP_F
+             RegSetting.Bits.VwIndex = (((PadRegValue & 0xff) + 0x5) / 8) + 0x19;
             break;
 
           default:

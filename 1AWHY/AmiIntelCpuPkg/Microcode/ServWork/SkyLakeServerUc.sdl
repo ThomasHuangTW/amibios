@@ -122,7 +122,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_SERVWORK_DIR)/MBF50656_04003102.pdb"
+    Name  = "$(MICROCODE_SERVWORK_DIR)/MBF50656_04003103.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Server Cascade Lake B-0 Stepping(50656)"
     Token = "SERVWORK_MBF50656" "=" "1"
@@ -130,7 +130,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_SERVWORK_DIR)/MBF50657_05003102.pdb"
+    Name  = "$(MICROCODE_SERVWORK_DIR)/MBF50657_05003103.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Server Cascade Lake B-1 Stepping(50657)"
     Token = "SERVWORK_MBF50657" "=" "1"

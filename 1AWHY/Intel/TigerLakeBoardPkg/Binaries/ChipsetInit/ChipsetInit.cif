@@ -1,0 +1,10 @@
+<component>
+	name = "ChipsetInit"
+	category = ModulePart
+	LocalRoot = "Intel/TigerLakeBoardPkg/Binaries/ChipsetInit"
+	RefName = "TigerLakeBoardPkg.Binaries.ChipsetInit"
+[files]
+"ChipsetInit.sdl"
+"ChipsetInitFdfFileStatements.txt"
+"TglPchLpChipsetInitTable_Bx.bin"
+<endComponent>

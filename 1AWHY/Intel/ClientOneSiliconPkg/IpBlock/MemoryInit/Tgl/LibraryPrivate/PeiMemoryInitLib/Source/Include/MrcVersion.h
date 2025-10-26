@@ -40,5 +40,5 @@
 //  Major Minor Rev Build
 //  ----- ----- --- -----
 {
-2,0,2,6//TGL version
+2,0,2,7//TGL version
 }

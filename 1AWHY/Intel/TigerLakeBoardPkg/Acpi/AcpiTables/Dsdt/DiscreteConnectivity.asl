@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2017 - 2020 Intel Corporation.
+  Copyright 2017 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -32,11 +32,13 @@
 @par Specification Reference:
 **/
 
-OperationRegion(RPXX, SystemMemory, GMIO(PCIE_ROOT_PORT._ADR, PCIE_ROOT_PORT.PXSX._ADR), 0x10)
+OperationRegion(RPXX, SystemMemory, GMIO(PCIE_ROOT_PORT._ADR, PCIE_ROOT_PORT.PXSX._ADR), 0x30)
 Field(RPXX, AnyAcc, NoLock, Preserve)
 {
   Offset(0),     // Vendor-Device ID
   VDID, 32,
+  Offset(0x2C),  // SVID
+  SVID, 16,
 }
 
 OperationRegion (FLDR, SystemMemory, Add(GMIO(PCIE_ROOT_PORT._ADR, PCIE_ROOT_PORT.PXSX._ADR), 0x44), 0x06)

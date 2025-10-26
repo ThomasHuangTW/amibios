@@ -751,11 +751,16 @@ SerialIoStart (
         goto SerialTest;
     }
 
-    Status = pBS->OpenProtocol(Controller, &gEfiDevicePathProtocolGuid,
-                                (VOID**)&tmpdp, This->DriverBindingHandle,
-                                Controller, EFI_OPEN_PROTOCOL_GET_PROTOCOL);
-    if ( EFI_ERROR( Status )) {
-        goto Error;
+    Status = pBS->OpenProtocol(
+                    Controller, 
+                    &gEfiDevicePathProtocolGuid,
+                    (VOID**)&tmpdp, 
+                    This->DriverBindingHandle,
+                    Controller, 
+                    EFI_OPEN_PROTOCOL_GET_PROTOCOL);
+    
+    if (EFI_ERROR(Status)) {
+        goto ErrorEnd;
     }
 
     //1. Make a copy of the device path of the UART Parent 
@@ -853,7 +858,7 @@ SerialIoStart (
                       );
         if (EFI_ERROR (Status)) {
             Parameters->PciIo = NULL;
-            goto Error;
+            goto ErrorEnd;
         }
 
         Parameters->PciIo = PciIo;
@@ -947,11 +952,6 @@ SerialTest:
         goto Error;
     }
     
-    // Check for the LoopBack device or Serial device in the Port
-    if(CheckForLoopbackDevice(Parameters)){
-        goto Error;
-    }
-
     SetUartType(Parameters);
     if ( !Parameters->UartClock ) {
         // Set the default value((24000000/13)MHz input clock) if the Uart Clock is not set.
@@ -973,7 +973,7 @@ SerialTest:
     //
     // Initialize Serial I/O
     //
-    Parameters->SerialIo.Revision       = EFI_SERIAL_IO_PROTOCOL_REVISION;
+    Parameters->SerialIo.Revision       = EFI_SERIAL_IO_PROTOCOL_REVISION1p1;
     Parameters->SerialIo.Reset          = EfiSerialReset;
     Parameters->SerialIo.SetAttributes  = EfiSerialSetAttributes;
     Parameters->SerialIo.SetControl     = EfiSerialSetControl;
@@ -981,6 +981,7 @@ SerialTest:
     Parameters->SerialIo.Write          = EfiSerialWrite;
     Parameters->SerialIo.Read           = EfiSerialRead;
     Parameters->SerialIo.Mode           = &(Parameters->SerialMode);
+    Parameters->SerialIo.DeviceTypeGuid = NULL;
     //
     //  Initialize the SerialIo driver Signature 
     //
@@ -1005,6 +1006,11 @@ SerialTest:
                     DefaultStopBits); //Parameters->SerialMode.StopBits
 
     if ( EFI_ERROR( Status )) {
+        goto Error;
+    }
+    
+    // Check for the LoopBack device or Serial device in the Port
+    if(CheckForLoopbackDevice(Parameters)){
         goto Error;
     }
 
@@ -1117,30 +1123,31 @@ Error:
                        This->DriverBindingHandle,
                        Controller
                        );
-    ASSERT_EFI_ERROR(Status);
 #else
     Status = pBS->CloseProtocol(Controller,
                        &gEfiAmiSioProtocolGuid,
                        This->DriverBindingHandle,
                        Controller
                        );
-    ASSERT_EFI_ERROR(Status);
 #endif
-    Status = pBS->CloseProtocol(Controller,
+    if (EFI_ERROR(Status)) {
+        Status = pBS->CloseProtocol(Controller,
                        &gEfiPciIoProtocolGuid,
                        This->DriverBindingHandle,
                        Controller
                        );
-    ASSERT_EFI_ERROR(Status);
-
-    Status = pBS->CloseProtocol(Controller,
+        if (EFI_ERROR(Status)) {
+            Status = pBS->CloseProtocol(Controller,
                        &gAmiSerialProtocolGuid,
                        This->DriverBindingHandle,
                        Controller
                        );
-    ASSERT_EFI_ERROR(Status);
+        }
+    }
+    DEBUG((DEBUG_INFO,"SerialIo: Close Protocol Status : %r\n",Status));
+ErrorEnd:
 
-    if ( Parameters ) {
+    if (Parameters) {
         pBS->FreePool(Parameters);
     }
 
@@ -1517,7 +1524,7 @@ EfiSerialSetAttributes (
     //
     // Do not allow OneFiveStopBits for 6, 7, or 8 data bits.
     //
-    if ((DataBits >=6) && (DataBits <=8) && (StopBits == OneFiveStopBits)) {
+    if ((DataBits >=6) && (StopBits == OneFiveStopBits)) {
         return EFI_INVALID_PARAMETER;
     }
 
@@ -2037,7 +2044,6 @@ EfiSerialWrite (
                         // Redirection will be enabled again once CTS is set.
                         //
                         Parameters->FlowCtrlCTSnotSet = TRUE;
-                        Handshaking = FALSE;
                         Status = EFI_DEVICE_ERROR;
                         goto ReleaseSemaphore;
                     }

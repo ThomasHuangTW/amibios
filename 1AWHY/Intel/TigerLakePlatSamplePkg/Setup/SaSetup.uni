@@ -1251,27 +1251,6 @@
 #string STR_PEG_ASPM_PROMPT                     #language en-US "PEG ASPM"
 #string STR_PEG_ASPM_HELP                       #language en-US "Control ASPM support for the PEG Device.  This has no effect if PEG is not the currently active device."
 
-#string STR_PEG0_ASPM_PROMPT                    #language en-US "  ASPM"
-#string STR_PEG0_ASPM_HELP                      #language en-US "Control ASPM support for the PEG 0.  This has no effect if PEG is not the currently active device."
-#string STR_PEG1_ASPM_PROMPT                    #language en-US "  ASPM"
-#string STR_PEG1_ASPM_HELP                      #language en-US "Control ASPM support for the PEG 1.  This has no effect if PEG is not the currently active device."
-#string STR_PEG2_ASPM_PROMPT                    #language en-US "  ASPM"
-#string STR_PEG2_ASPM_HELP                      #language en-US "Control ASPM support for the PEG 2.  This has no effect if PEG is not the currently active device."
-#string STR_PEG3_ASPM_PROMPT                    #language en-US "  ASPM"
-#string STR_PEG3_ASPM_HELP                      #language en-US "Control ASPM support for the PEG 3.  This has no effect if PEG is not the currently active device."
-
-
-#string STR_PEG0_PWRDN_UNUSED_BUNDLES_PROMPT    #language en-US "  Power Down Unused Lanes"
-#string STR_PEG0_PWRDN_UNUSED_BUNDLES_HELP      #language en-US "Power Down Unused Lanes.\nDisabled: No power saving\nAuto: Bios will power down unused lanes based on the max possible link width"
-
-#string STR_PEG1_PWRDN_UNUSED_BUNDLES_PROMPT    #language en-US "  Power Down Unused Lanes"
-#string STR_PEG1_PWRDN_UNUSED_BUNDLES_HELP      #language en-US "Power Down Unused Lanes.\nDisabled: No power saving\nAuto: Bios will power down unused lanes based on the max possible link width"
-
-#string STR_PEG2_PWRDN_UNUSED_BUNDLES_PROMPT    #language en-US "  Power Down Unused Lanes"
-#string STR_PEG2_PWRDN_UNUSED_BUNDLES_HELP      #language en-US "Power Down Unused Lanes.\nDisabled: No power saving\nAuto: Bios will power down unused lanes based on the max possible link width"
-#string STR_PEG3_PWRDN_UNUSED_BUNDLES_PROMPT    #language en-US "  Power Down Unused Lanes"
-#string STR_PEG3_PWRDN_UNUSED_BUNDLES_HELP      #language en-US "Power Down Unused Lanes.\nDisabled: No power saving\nAuto: Bios will power down unused lanes based on the max possible link width"
-
 #string STR_1_BUNDLE_STRING                     #language en-US "1 Bundle"
 #string STR_2_BUNDLE_STRING                     #language en-US "2 Bundles"
 #string STR_3_BUNDLE_STRING                     #language en-US "3 Bundles"
@@ -1282,31 +1261,6 @@
 #string STR_8_BUNDLE_STRING                     #language en-US "8 Bundles"
 
 #string STR_PEG_SLOT_NUMBER_INCONSISTENT_PROMPT #language en-US "The selected slot number conflicts with other PEG."
-
-#string STR_PEG0_HPE_PROMPT                     #language en-US "PEG0 Hotplug"
-#string STR_PEG1_HPE_PROMPT                     #language en-US "PEG1 Hotplug"
-#string STR_PEG2_HPE_PROMPT                     #language en-US "PEG2 Hotplug"
-#string STR_PEG3_HPE_PROMPT                     #language en-US "PEG3 Hotplug"
-#string STR_PEG_HPE_HELP                        #language en-US "PCI Express Hot Plug Enable/Disable"
-
-#string STR_PEG0_RBUS_PROMPT                    #language en-US "Extra Bus Reserved"
-#string STR_PEG1_RBUS_PROMPT                    #language en-US "Extra Bus Reserved"
-#string STR_PEG2_RBUS_PROMPT                    #language en-US "Extra Bus Reserved"
-#string STR_PEG3_RBUS_PROMPT                    #language en-US "Extra Bus Reserved"
-#string STR_PEG_RBUS_HELP                       #language en-US "Extra Bus Reserved (0-7) for bridges behind this Root Bridge."
-
-#string STR_PEG0_RMEM_PROMPT                    #language en-US "Reseved Memory"
-#string STR_PEG1_RMEM_PROMPT                    #language en-US "Reseved Memory"
-#string STR_PEG2_RMEM_PROMPT                    #language en-US "Reseved Memory"
-#string STR_PEG3_RMEM_PROMPT                    #language en-US "Reseved Memory"
-#string STR_PEG_RMEM_HELP                       #language en-US "Reserved Memory for this Root Bridge (1-4096) MB"
-
-#string STR_PEG0_RVIO_PROMPT                    #language en-US "Reserved I/O"
-#string STR_PEG1_RVIO_PROMPT                    #language en-US "Reserved I/O"
-#string STR_PEG2_RVIO_PROMPT                    #language en-US "Reserved I/O"
-#string STR_PEG3_RVIO_PROMPT                    #language en-US "Reserved I/O"
-#string STR_PEG_RVIO_HELP                       #language en-US "Reserved I/O (4K/8K/12K/16K/20K) Range for this Root Bridge."
-
 
 
 #string STR_GTT_SIZE                            #language en-US "GTT Size"
@@ -1395,25 +1349,6 @@
 #string STR_CD_CLOCK_PLAT_MAX                   #language en-US "Max CdClock freq based on Reference Clk"
 #string STR_SKIP_CD_CLK_INIT                    #language en-US "Skip Full CD Clock Init"
 #string STR_SKIP_CD_CLK_INIT_HELP               #language en-US "Enabled: Skip Full CD clock initializaton.\nDisabled: Initialize the full CD clock if not initialized by Gfx PEIM"
-
-#string STR_PEG_ROOTPORT_PROMPT                 #language en-US "PEG Port Configuration"
-#string STR_PEG_ROOTPORT_HELP                   #language en-US "PEG Port Options"
-
-#string STR_PEG0_INFO_HELP                      #language en-US "PEG 0:1:0 Link and Speed Information"
-#string STR_PEG0_INFO_NAME                      #language en-US "PEG 0:1:0"
-#string STR_PEG0_INFO_VALUE                     #language en-US "Not Present"
-
-#string STR_PEG1_INFO_HELP                      #language en-US "PEG 0:1:1 Link and Speed Information"
-#string STR_PEG1_INFO_NAME                      #language en-US "PEG 0:1:1"
-#string STR_PEG1_INFO_VALUE                     #language en-US "Not Present"
-
-#string STR_PEG2_INFO_HELP                      #language en-US "PEG 0:1:2 Link and Speed Information"
-#string STR_PEG2_INFO_NAME                      #language en-US "PEG 0:1:2"
-#string STR_PEG2_INFO_VALUE                     #language en-US "Not Present"
-
-#string STR_PEG3_INFO_HELP                      #language en-US "PEG 0:6:0 Link and Speed Information"
-#string STR_PEG3_INFO_NAME                      #language en-US "PEG 0:6:0"
-#string STR_PEG3_INFO_VALUE                     #language en-US "Not Present"
 
 #string STR_PCIE_ASPM_EN_PROMPT                 #language en-US "  ASPM"
 #string STR_PCIE_ASPM_EN_HELP                   #language en-US "Enable PCI Express Active State Power Management settings."
@@ -2239,12 +2174,6 @@
 #string STR_PCIE_ASPM_L1_PROMPT                 #language en-US "ASPM L1"
 #string STR_PCIE_ASPM_L1_HELP                   #language en-US "Enable PCIe ASPM L1."
 
-#string STR_PEG0_ENABLE_PROMPT                  #language en-US  "  Enable Root Port"
-#string STR_PEG1_ENABLE_PROMPT                  #language en-US  "  Enable Root Port"
-#string STR_PEG2_ENABLE_PROMPT                  #language en-US  "  Enable Root Port"
-#string STR_PEG3_ENABLE_PROMPT                  #language en-US  "  Enable Root Port"
-#string STR_PCIE_ENABLE_HELP                    #language en-US  "Enable or Disable the Root Port"
-
 #string STR_DMI_ASPM_L1_HELP                    #language en-US "Enable DMI ASPM L1."
 #string STR_DMI_ASPM_L0S_HELP                   #language en-US "Enable DMI ASPM L0s."
 
@@ -2260,14 +2189,6 @@
 #string STR_6DB_STRING                          #language en-US "-6 dB"
 #string STR_35DB_STRING                         #language en-US "-3.5 dB"
 
-#string STR_PEG0_MAX_PAYLOAD_PROMPT             #language en-US "PEG0 Max Payload size"
-#string STR_PEG0_MAX_PAYLOAD_HELP               #language en-US "Select PEG0 Max Payload Size; Choose Auto(Default Device Capability) or force to 128/256 Bytes"
-#string STR_PEG1_MAX_PAYLOAD_PROMPT             #language en-US "PEG1 Max Payload size"
-#string STR_PEG1_MAX_PAYLOAD_HELP               #language en-US "Select PEG1 Max Payload Size; Choose Auto(Default Device Capability) or force to 128/256 Bytes"
-#string STR_PEG2_MAX_PAYLOAD_PROMPT             #language en-US "PEG2 Max Payload size"
-#string STR_PEG2_MAX_PAYLOAD_HELP               #language en-US "Select PEG2 Max Payload Size; Choose Auto(Default Device Capability) or force to 128/256 Bytes"
-#string STR_PEG3_MAX_PAYLOAD_PROMPT             #language en-US "PEG3 Max Payload size"
-#string STR_PEG3_MAX_PAYLOAD_HELP               #language en-US "Select PEG3 Max Payload Size; Choose Auto(Default Device Capability) or force to 128/256 Bytes"
 #string STR_128                                 #language en-US "128 TLP"
 #string STR_256                                 #language en-US "256 TLP"
 
@@ -2301,9 +2222,6 @@
 #string STR_PEG_GEN3_PRESET_SEARCH_START_VMARGIN_HELP   #language en-US "The starting value [4..255] for the backward margin search"
 
 
-
-
-
 #string STR_GEN3_RX_CTLE_CONTROL_PROMPT         #language en-US "Gen3 RxCTLE Control"
 #string STR_GEN3_RX_CTLE_CONTROL_HELP           #language en-US "Gen3 RxCTLE Control per Bundle"
 
@@ -2319,26 +2237,6 @@
 
 #string STR_DMI_GEN3_RX_CTLE_BUNDLE3_PROMPT     #language en-US "Bundle3"
 #string STR_GEN3_RX_CTLE_BUNDLE3_HELP           #language en-US "Gen3 RxCTLE setting for Bundle3 (Lane6, Lane7)"
-
-
-
-#string STR_PEG0_LTR_PROMPT                     #language en-US  "  LTR"
-#string STR_PEG0_LTR_HELP                       #language en-US  "CPU PEG0 (0,1,0) Latency Reporting Enable/Disable"
-#string STR_PEG1_LTR_PROMPT                     #language en-US  "  LTR"
-#string STR_PEG1_LTR_HELP                       #language en-US  "CPU PEG1 (0,1,1) Latency Reporting Enable/Disable"
-#string STR_PEG2_LTR_PROMPT                     #language en-US  "  LTR"
-#string STR_PEG2_LTR_HELP                       #language en-US  "CPU PEG2 (0,1,2) Latency Reporting Enable/Disable"
-#string STR_PEG3_LTR_PROMPT                     #language en-US  "  LTR"
-#string STR_PEG3_LTR_HELP                       #language en-US  "CPU PEG3 (0,6,0) Latency Reporting Enable/Disable"
-
-#string STR_PEG0_OBFF_PROMPT                    #language en-US  "  OBFF"
-#string STR_PEG0_OBFF_HELP                      #language en-US  "CPU PEG0 (0,1,0) OBFF Enable/Disable"
-#string STR_PEG1_OBFF_PROMPT                    #language en-US  "  OBFF"
-#string STR_PEG1_OBFF_HELP                      #language en-US  "CPU PEG1 (0,1,1) OBFF Enable/Disable"
-#string STR_PEG2_OBFF_PROMPT                    #language en-US  "  OBFF"
-#string STR_PEG2_OBFF_HELP                      #language en-US  "CPU PEG2 (0,1,2) OBFF Enable/Disable"
-#string STR_PEG3_OBFF_PROMPT                    #language en-US  "  OBFF"
-#string STR_PEG3_OBFF_HELP                      #language en-US  "CPU PEG3 (0,6,0) OBFF Enable/Disable"
 
 #string STR_SWING_CONTROL_PROMPT                #language en-US "Swing Control"
 #string STR_SWING_CONTROL_HELP                  #language en-US "Adjust PEG Swing Control"
@@ -2761,10 +2659,6 @@
 #string STR_VBT_EDP                             #language en-US "eDP"
 #string STR_VBT_MIPI                            #language en-US "MIPI"
 #string STR_VBT_EDP_HDMI                        #language en-US "eDP & HDMI"
-
-#string STR_PCIE_ASPM_AFTER_OPROM_PROMPT        #language en-US "Program PCIe ASPM after OpROM"
-#string STR_PCIE_ASPM_AFTER_OPROM_HELP          #language en-US "Enabled: PCIe ASPM will be programmed after OpROM.\nDisabled: PCIe ASPM will be programmed before OpROM."
-
 
 //---------------------------------------------------------------------------
 // IUER Configuration

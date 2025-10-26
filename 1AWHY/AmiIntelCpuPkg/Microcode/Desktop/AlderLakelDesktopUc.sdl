@@ -21,6 +21,13 @@ TOKEN
     TokenType = Boolean
 End
 
+TOKEN
+    Name  = "DESKTOP_M0190674"
+    Value  = "1"
+    Help  = "Intel(R) Desktop Alder Lake-S G-0 Stepping(90674)"
+    TokenType = Boolean
+End
+
 ELINK
     Name  = "$(MICROCODE_DESKTOP_DIR)/M0290670_00000019.pdb"
     Parent  = "MICROCODE_FILES"
@@ -33,7 +40,15 @@ ELINK
     Name  = "$(MICROCODE_DESKTOP_DIR)/M8290671_00000019.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Desktop Alder Lake-S B-0 Stepping(90671)"
-    Token = "DESKTOP_M0290670" "=" "1"
+    Token = "DESKTOP_M8290671" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(MICROCODE_DESKTOP_DIR)/M0190674_00000219.pdb"
+    Parent  = "MICROCODE_FILES"
+    Help  = "Intel(R) Desktop Alder Lake-S G-0 Stepping(90674)"
+    Token = "DESKTOP_M0190674" "=" "1"
     InvokeOrder = AfterParent
 End
 

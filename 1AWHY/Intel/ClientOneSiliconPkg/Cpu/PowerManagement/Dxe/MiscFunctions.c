@@ -45,8 +45,9 @@
 #if FixedPcdGetBool(PcdBiosGuardEnable) == 1
 #include <Protocol/BiosGuardNvsArea.h>
 #endif
-
-
+//APTIOV_OVERRIDE_RC_START : EIP613253 [ThirdPartyVideo-TGL] ITBM support on TGL-H
+#include <Token.h>
+//APTIOV_OVERRIDE_RC_END
 /**
   This will perform Miscellaneous Power Management related programming.
 **/
@@ -390,10 +391,14 @@ InitCpuAcpiTable (
             ///
             /// Patch the native _CPC package with the lowest of highest performance values
             ///
+//APTIOV_OVERRIDE_RC_START : EIP613253 [ThirdPartyVideo-TGL] ITBM support on TGL-H
+#if (!defined(NV_NVOP_SUPPORT) || NV_NVOP_SUPPORT == 0)
             Status = AcpiPatchCpc ();
             if (EFI_ERROR (Status)) {
               return Status;
             }
+#endif
+//APTIOV_OVERRIDE_RC_END
           }
           break;
         case (SIGNATURE_64 ('A', 'p', 'H', 'w', 'p', 0, 0, 0)) :

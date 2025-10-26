@@ -96,7 +96,13 @@ Scope(\_SB.PR00)
     //
     // Describe processor capabilities
     //
+//APTIOV_OVERRIDE_RC_START : EIP613253 [ThirdPartyVideo-TGL] ITBM support on TGL-H
+#if defined(ASL_NV_NVOP_SUPPORT) && (ASL_NV_NVOP_SUPPORT == 1) 
+    ResourceTemplate() {Register(SystemIO, 8, 0, ASL_NV_IO_PORT)}, // HighestPerformance
+#else
     255, // HighestPerformance fix ratio in integer for OC (255) or ITBM disable with Turbo Boost Max 3.0 supported
+#endif
+//APTIOV_OVERRIDE_RC_END
     ResourceTemplate() {Register(FFixedHW, 8, 8, 0xCE, 4)},  // Nominal Performance - Maximum Non Turbo Ratio
     ResourceTemplate() {Register(FFixedHW, 8, 16, 0x771, 4)},//Lowest nonlinear Performance
     ResourceTemplate() {Register(FFixedHW, 8, 24, 0x771, 4)}, // LowestPerformance

@@ -2692,3 +2692,13 @@ TOKEN
     TargetMAK = Yes
     TargetH = Yes
 End
+
+TOKEN
+	Name  = "FlashRestorePeiPolicyData_SUPPORT"
+	Value  = "0"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Main switch to enable RestorePeiPolicyData support in Project"
+End

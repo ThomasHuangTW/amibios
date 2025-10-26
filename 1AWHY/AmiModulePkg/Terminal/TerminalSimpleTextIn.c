@@ -1446,7 +1446,6 @@ TerminalCheckKeyNotify (
         LogoKeyMatch=FALSE;
         MenuKeyMatch=FALSE;
         SysRqKeyMatch=FALSE;
-        KeyShiftCodeMatch=FALSE;
         KeyToggleKeyMatch=FALSE;
         KeyNotify=FALSE;
         

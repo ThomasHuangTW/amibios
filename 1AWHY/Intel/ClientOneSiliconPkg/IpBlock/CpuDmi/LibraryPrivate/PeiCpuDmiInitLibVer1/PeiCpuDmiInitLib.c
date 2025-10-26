@@ -793,8 +793,7 @@ DmiConfigureMaxSpeed (
     MaxDmiSpeed = DMI_GEN3;
   }
 
-  if ((PciePeiPreMemConfig->DmiMaxLinkSpeed != DMI_AUTO) &&
-      (PciePeiPreMemConfig->DmiMaxLinkSpeed < MaxDmiSpeed)) {
+  if (PciePeiPreMemConfig->DmiMaxLinkSpeed < MaxDmiSpeed) {
     DEBUG ((DEBUG_INFO, "Limiting DMI speed to Gen%d based on SA Policy\n", PciePeiPreMemConfig->DmiMaxLinkSpeed));
     MaxDmiSpeed = (UINT8) PciePeiPreMemConfig->DmiMaxLinkSpeed;
   }

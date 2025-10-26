@@ -4,6 +4,7 @@ TOKEN
     TokenType = Boolean
     TargetMAK = Yes
     Master = Yes
+    Token = "PCD_EMBEDDED_ENABLE" "=" "1"
 End
 
 PATH

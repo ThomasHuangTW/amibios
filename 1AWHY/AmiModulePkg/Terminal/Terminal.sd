@@ -225,7 +225,6 @@ STRING_TOKEN(STR_PUTTYFUNCTION_KEYPAD_PORT0xd)
 #ifdef FORM_SET_VARSTORE
 
     varstore TERMINAL_PORTS_ENABLED,
-        key     = AUTO_ID(SERIAL_PORTS_ENABLED_VAR_KEY),
         name    = TerminalPortsEnableVar,
         guid    = TERMINAL_PORTS_VAR_GUID;
 

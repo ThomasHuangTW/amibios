@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 1999 - 2020 Intel Corporation.
+  Copyright 1999 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -386,10 +386,10 @@ GraphicsInit (
       ///
       /// If IGD is forced to be enabled, but is a secondary display, disable IGD VGA Decode
       ///
-      PciSegmentOr16 (McD0BaseAddress + R_SA_GGC, B_SA_GGC_IVD_MASK);
+      PciSegmentOr16 (McD0BaseAddress + R_SA_GGC, (UINT16) (B_SA_GGC_IVD_MASK | B_SA_GGC_VAMEN_MASK));
       DEBUG ((DEBUG_INFO, "IGD VGA Decode is disabled because it's not a primary display.\n"));
     } else {
-      PciSegmentAnd16 (McD0BaseAddress + R_SA_GGC, (UINT16) ~(B_SA_GGC_IVD_MASK));
+      PciSegmentAnd16 (McD0BaseAddress + R_SA_GGC, (UINT16) ~(B_SA_GGC_IVD_MASK | B_SA_GGC_VAMEN_MASK));
     }
     if (!GraphicsGen9Enable) {
       if ((GtPreMemConfig->PanelPowerEnable == 1) && (BootMode != BOOT_ON_S3_RESUME)) {

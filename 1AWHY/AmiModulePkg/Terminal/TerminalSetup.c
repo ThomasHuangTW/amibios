@@ -390,6 +390,9 @@ InitSerialPortsEnabledVar (VOID)
 
     if (EFI_ERROR(Status)) {
         // When variable is not found in NVRam Clearing the Global buffer
+		// Assigning Size again to actual size as to accomplish for structure change
+		// that would happen with previous label update (EFI_BUFFER_TOO_SMALL in this case)
+		gTerminalSerialSupportVarSize = sizeof(TERMINAL_SERIAL_SUPPORT);
         pBS->SetMem(&gTerminalSerialSupport,
                     sizeof(TERMINAL_SERIAL_SUPPORT),
                     0);
@@ -638,7 +641,10 @@ ValidatePciSerial (
                     if (PciRootBridgeFound == TRUE)
                         break;
                 }
-                    
+                 
+                if (PciRootBridgeIo == NULL) {
+                    continue;
+                }
                 //
                 //Get the Class Code
                 //
@@ -648,21 +654,17 @@ ValidatePciSerial (
                                             PciAddress,
                                             1,
                                             &RevisionId);
-                if (EFI_ERROR(Status)) {
-                    pBS->FreePool(HandleBuffer);
-                    ASSERT_EFI_ERROR(Status);
-                    return Status;
-                }
-                //
+
                 //Check for the presence of the PCI Serial device
-                //
-                if ((RevisionId[3] == PCI_CL_COMM) &&
+                if (!EFI_ERROR(Status) &&
+                    (RevisionId[3] == PCI_CL_COMM) &&
                     ((RevisionId[2] == PCI_CL_COMM_CSL_SERIAL) ||
                     (RevisionId[2] == PCI_CL_COMM_CSL_OTHER)) ) {
                     continue;
-                }
+                }  
                 //
-                //Its not PCI serial Device, Initialise Bus,Dev,func,AmiPciSerialPresent,Port to Zero and set variable to represent that device is not present.
+                //Its not PCI serial Device, Initialise Bus,Dev,func,AmiPciSerialPresent,
+                //Port to Zero and set variable to represent that device is not present.
                 //
                 gTerminalSerialSupport.PciSerialPortsLocationVar.Bus[Index] = 0;
                 gTerminalSerialSupport.PciSerialPortsLocationVar.Device[Index] = 0;

@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2019-2020 Intel Corporation.
+  Copyright 2019-2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -63,7 +63,6 @@ LoadTwoLmPreMemDefault (
   DEBUG ((DEBUG_INFO, "TwoLmPreMemConfig->Header.GuidHob.Name = %g\n", &TwoLmPreMemConfig->Header.GuidHob.Name));
   DEBUG ((DEBUG_INFO, "TwoLmPreMemConfig->Header.GuidHob.Header.HobLength = 0x%x\n", TwoLmPreMemConfig->Header.GuidHob.Header.HobLength));
   DEBUG ((DEBUG_INFO, "Updating default 2LM policy\n"));
-  TwoLmPreMemConfig->Peg3Aspm = CpuPcieAspmL0sL1; // Enable L0L1 ASPM
   TwoLmPreMemConfig->PMemSize = 0; // Default PMemSize is zero
 }
 

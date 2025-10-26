@@ -287,18 +287,27 @@ TerminalSupported (
                     (VOID **)&SerialIo,
                     This->DriverBindingHandle,
                     Controller,
-                    EFI_OPEN_PROTOCOL_BY_DRIVER 
-                    );
+                    EFI_OPEN_PROTOCOL_BY_DRIVER);
     if(EFI_ERROR(Status)) {
         goto Error;
     }
-
+    
+    if ((SerialIo->Revision >= EFI_SERIAL_IO_PROTOCOL_REVISION1p1) && (SerialIo->DeviceTypeGuid != NULL)) {
+        if (!CompareGuid(SerialIo->DeviceTypeGuid, &gEfiSerialTerminalDeviceTypeGuid)) {
+            pBS->CloseProtocol(
+                        Controller,
+                        &gEfiSerialIoProtocolGuid,
+                        This->DriverBindingHandle,
+                        Controller);
+            return EFI_UNSUPPORTED; 
+        }
+    }
+    
     Status = pBS->CloseProtocol(
                     Controller,
                     &gEfiSerialIoProtocolGuid,
                     This->DriverBindingHandle,
-                    Controller
-                    );
+                    Controller);
     if(EFI_ERROR(Status)) {
         goto Error;
     }
@@ -312,11 +321,6 @@ TerminalSupported (
                     EFI_OPEN_PROTOCOL_TEST_PROTOCOL);
 
     if(EFI_ERROR(Status)) {
-        pBS->CloseProtocol(Controller,
-                           &gEfiSerialIoProtocolGuid,
-                           This->DriverBindingHandle,
-                           Controller
-                           );
         goto Error;
     }
 
@@ -391,7 +395,9 @@ TerminalStart (
 
     Status = GetComPortNumber(This, Controller, &ComPort,
                                 &IsPciSerialInterface);
-    if (EFI_ERROR(Status)) goto Error;
+    if (EFI_ERROR(Status)) {
+        return EFI_DEVICE_ERROR;
+    }
 
     if (ComPort != (UINT8)-1) {
         //
@@ -416,9 +422,13 @@ TerminalStart (
                                 &TerminalType,&SupportExRes,&VtUtf8,&RecorderMode,
                                 &PuttyKeyPad,&Disable_Terminal_For_SCT_Test);
 
-    if (!ConsoleRedirectionEnable) goto Error;
+    if (!ConsoleRedirectionEnable) {
+        return EFI_DEVICE_ERROR;
+    }
 
-    if (Disable_Terminal_For_SCT_Test) goto Error;
+    if (Disable_Terminal_For_SCT_Test) {
+        return EFI_DEVICE_ERROR;
+    }
 
     TerminalDev = MallocZ(sizeof(TERMINAL_DEV));
     if (!TerminalDev){
@@ -438,7 +448,8 @@ TerminalStart (
                     );
 
     if(EFI_ERROR(Status)) {
-        goto Error;
+        pBS->FreePool(TerminalDev);
+        return EFI_DEVICE_ERROR;
     }
 
     DListInit(&mTerminalKeyboardData);
@@ -667,7 +678,10 @@ TerminalStart (
                 &gEfiSimpleTextOutProtocolGuid, &TerminalDev->SimpleTextOutput,
                 NULL
                 );
-    return EFI_SUCCESS;
+    
+    if(!EFI_ERROR(Status)) {
+        return EFI_SUCCESS;
+    }
 
 SerialIoError:
 
@@ -1388,10 +1402,13 @@ CreateSpcrAcpiTable (
     spcr_tbl->BaseAddress.Address = SpcrInfo->BaseAddress;
 
     spcr_tbl->Irq = SpcrInfo->Irq;
-    spcr_tbl->GlobalSystemInt = SpcrInfo->Irq;
+    if(spcr_global_system_int == MAX_UINT32) {
+        spcr_tbl->GlobalSystemInt = SpcrInfo->Irq;
+    } else {
+        spcr_tbl->GlobalSystemInt = spcr_global_system_int;
+    }
     //InterruptType: We've support PIC and SAPIC modes
     spcr_tbl->InterruptType = SpcrInterruptType;
-
     spcr_tbl->BaudRate = SpcrInfo->BaudRate;
     spcr_tbl->Parity = SpcrParity;
     spcr_tbl->StopBits = SpcrStopBits;

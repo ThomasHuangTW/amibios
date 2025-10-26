@@ -273,6 +273,10 @@ form formid = AUTO_ID(ME_PTT_CONFIGURATION_FORM_ID),
 
   SEPARATOR
 
+// APTIOV_OVERRIDE_RC_START : [TGL] Gray out TPM Device Selection if AfterEoP is set
+// EIP#620302
+  grayoutif ideqval ME_SETUP_STORAGE.AfterEoP == 0x1;
+// APTIOV_OVERRIDE_RC_END
 // AMI_OVERRIDE_START >>> Intel need to use the Setup item
   oneof varid  = AMI_WRAPPER_SETUP.TpmDeviceSelection,
     prompt   = STRING_TOKEN(STR_TPMDEVICE_SELECTION_PROMPT),
@@ -283,6 +287,10 @@ form formid = AUTO_ID(ME_PTT_CONFIGURATION_FORM_ID),
 // AMI_OVERRIDE_END <<< EIP493572: Fix could not restore TPM device to PTT after doing recovery or capsule
   endoneof;
 // AMI_OVERRIDE_END <<< Intel need to use the Setup item
+// APTIOV_OVERRIDE_RC_START : [TGL] Gray out TPM Device Selection if AfterEoP is set
+// EIP#620302
+  endif; // grayoutif
+// APTIOV_OVERRIDE_RC_END
 
   grayoutif ideqval ME_SETUP_STORAGE.AfterEoP == 0x1;
 

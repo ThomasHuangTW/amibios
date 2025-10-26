@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2008 - 2020 Intel Corporation.
+  Copyright 2008 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -237,7 +237,6 @@ BinaryToHexString (
   UINTN   Index;
   UINT8   Byte;
 
-
   for (Index = 0; Index < Length; Index++) {
 
     if ((Index % 2 == 0) && (Index != 0)) {
@@ -380,6 +379,7 @@ InitMeInfo (
   );
 
   if ((MeInfoSetupData.MeFirmwareInfo & ME_MODE_MASK) < sizeof (MeMode) / sizeof (EFI_STRING_ID)) {
+    StringLength = sizeof (String);
 // AMI_OVERRIDE_START >>> Input parameter is not correct
 #if 0
   Status = HiiLibGetString (mHiiHandle, MeMode[(MeInfoSetupData.MeFirmwareInfo & ME_MODE_MASK)], String, &StringLength);
@@ -979,7 +979,8 @@ Done:
                   &MeSetupStorage
                   );
 
-  DEBUG ((DEBUG_INFO, "MeExtractConfig %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d\n",
+  // Since DEBUG() only allow max 12 format parameters, so call it twice.
+  DEBUG ((DEBUG_INFO, "MeExtractConfig %d %d %d %d %d %d %d %d %d %d %d %d",
     MeSetupStorage.MngState,
     MeSetupStorage.FwUpdEnabled,
     MeSetupStorage.MeStateControl,
@@ -991,7 +992,9 @@ Done:
     MeSetupStorage.TpmDeactivate,
     MeSetupStorage.DelayedAuthenticationMode,
     MeSetupStorage.FipsModeSelect,
-    MeSetupStorage.AmtState,
+    MeSetupStorage.AmtState
+    ));
+  DEBUG ((DEBUG_INFO, " %d %d %d\n",
     MeSetupStorage.UpidSupport,
     MeSetupStorage.UpidState,
     MeSetupStorage.UpidOsControlState

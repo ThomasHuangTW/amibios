@@ -22,7 +22,7 @@
 "Terminal Setup Includes"
 [dependency]
 AmiCompatibilityPkg.Setup >= "SS: AptioV;$/AptioV/Source/Modules/Setup;Setup_04"
-MdePkg >= "SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_10"
+MdePkg >= "SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_25"
 [dependency.optional]
 AmiModulePkg.LegacySerialRedirection >= "SS: AptioV;$/AptioV/Source/Modules/Legacy Serial Redirection;LegacySreDir_14"
 AmiSerial >= "SS: AptioV;$/AptioV/Source/Modules/AmiSerial;AmiSerial_02"

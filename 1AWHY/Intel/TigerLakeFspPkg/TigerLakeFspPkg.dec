@@ -71,8 +71,8 @@ gTigerLakeFspPkgTokenSpaceGuid.PcdFspComponentAttributes|0x0000|UINT16|0x0000001
 ##
 ## FSP Binary versions
 ##
-gTigerLakeFspPkgTokenSpaceGuid.PcdFspVersionRevision        |0x54|UINT8|0x00000015
-gTigerLakeFspPkgTokenSpaceGuid.PcdFspVersionBuild           |0x31|UINT8|0x00000016
+gTigerLakeFspPkgTokenSpaceGuid.PcdFspVersionRevision        |0x59|UINT8|0x00000015
+gTigerLakeFspPkgTokenSpaceGuid.PcdFspVersionBuild           |0x21|UINT8|0x00000016
 gTigerLakeFspPkgTokenSpaceGuid.PcdStatusCodeFlags           |0x82|UINT8|0x00000017
 gTigerLakeFspPkgTokenSpaceGuid.PcdFspVersionMinor           |0x00|UINT8|0x00000022
 

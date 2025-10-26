@@ -82,13 +82,6 @@ static SETUP_VOLATILE_DATA      mSetupVolatileData;
 UINT64 gMemorySize;  // Used for SA setup callback function.
 // AMI_OVERRIDE_END <<< Build error
 
-
-VOID
-UpdatePegInfo (
-  EFI_HII_HANDLE HiiHandle,
-  UINT16         Class
-  );
-
 VOID
 UpdateDmiInfo (
   EFI_HII_HANDLE HiiHandle,
@@ -178,13 +171,6 @@ EFI_STRING_ID  DimmStatusString[SLOT_NUM] = {
   STRING_TOKEN (STR_DIMM_MC1_CH2_SLT1_STATUS),
   STRING_TOKEN (STR_DIMM_MC1_CH3_SLT0_STATUS),
   STRING_TOKEN (STR_DIMM_MC1_CH3_SLT1_STATUS)
-};
-
-EFI_STRING_ID  PegInfo[4] = {
-  STRING_TOKEN (STR_PEG0_INFO_VALUE),
-  STRING_TOKEN (STR_PEG1_INFO_VALUE),
-  STRING_TOKEN (STR_PEG2_INFO_VALUE),
-  STRING_TOKEN (STR_PEG3_INFO_VALUE)
 };
 
 // AMI_OVERRIDE_START >>> Created SA setup callback function for some SA features and mistake-proofing.
@@ -776,7 +762,6 @@ InitSaStrings (
   // Locate Platform Info Protocol.
   //
   if (PcdGet8 (PcdPlatformType) == TypeTrad) {
-    UpdatePegInfo (HiiHandle, Class);
     UpdateDmiInfo (HiiHandle, Class);
   }
 
@@ -840,106 +825,6 @@ InitSaStrings (
   }
 #endif
 
-}
-
-VOID
-UpdatePegInfo (
-  EFI_HII_HANDLE HiiHandle,
-  UINT16         Class
-  )
-{
-  UINT16              Data16;
-  UINT8               Index;
-  UINT8               PegDeviceNumber;
-  UINT8               PegFunctionNumber;
-  UINTN               SetupVolVariableSize;
-  UINT32              SetupVolAttributes;
-  EFI_STATUS          Status;
-
-  Data16 = 0;
-
-// AMI_OVERRIDE_START >>> For AMI setup style
-//  if (Class == ADVANCED_FORM_SET_CLASS) {
-  if (Class == CHIPSET_FORM_SET_CLASS) {
-// AMI_OVERRIDE_END <<< For AMI setup style
-
-    SetupVolVariableSize = sizeof (SETUP_VOLATILE_DATA);
-    Status = gRT->GetVariable (
-                    L"SetupVolatileData",
-                    &gSetupVariableGuid,
-                    &SetupVolAttributes,
-                    &SetupVolVariableSize,
-                    &mSetupVolatileData
-                    );
-    ASSERT_EFI_ERROR (Status);
-
-    for (Index = 0; Index < 4; Index++) {
-
-      if (Index == 3) { // PEG 3 is at 0.6.0
-        PegDeviceNumber   = SA_PEG3_DEV_NUM;
-        PegFunctionNumber = SA_PEG3_FUN_NUM;
-      } else {
-        PegDeviceNumber   = SA_PEG0_DEV_NUM;
-        PegFunctionNumber = Index;
-      }
-
-      //
-      // Initialize PegPresent = 0 (Not Present)
-      //
-      mSetupVolatileData.PegPresent[Index] = 0;
-
-      //
-      // Check for DID VID to check Root Port is present
-      //
-      Data16 = PciSegmentRead16 (PCI_SEGMENT_LIB_ADDRESS (SA_SEG_NUM, SA_PEG_BUS_NUM, PegDeviceNumber, PegFunctionNumber, 0x0));
-
-      if (Data16 != 0xFFFF) {
-        //
-        // Read Slot Status register
-        //
-        Data16 = PciSegmentRead16 (PCI_SEGMENT_LIB_ADDRESS (SA_SEG_NUM, SA_PEG_BUS_NUM, PegDeviceNumber, PegFunctionNumber, R_SA_PEG_SLOTSTS_OFFSET));
-
-        //
-        // Check for Presence Detect State SlotStatus 0xba[6]
-        //
-        if (Data16 & 0x40) {
-          //
-          // Read LinkStatus 0xb2[3-0]-Current Link Speed, [9-4]-Negotiated Link Width.
-          //
-          Data16 = PciSegmentRead16 (PCI_SEGMENT_LIB_ADDRESS (SA_SEG_NUM, SA_PEG_BUS_NUM, PegDeviceNumber, PegFunctionNumber, R_SA_PEG_LSTS_OFFSET));
-
-          InitString (
-            HiiHandle,
-            PegInfo[Index],
-            L"x%d  Gen%1d",
-            ((Data16 & 0x3f0) >> 4),
-            (Data16 & 0xf)
-            );
-
-          //
-          // Initialize PegPresent = 1 (Present)
-          //
-          mSetupVolatileData.PegPresent[Index] = 1;
-
-        }
-      }
-    }
-    //
-    // for loop
-    //
-    Status = gRT->SetVariable (
-                    L"SetupVolatileData",
-                    &gSetupVariableGuid,
-                    SetupVolAttributes,
-                    SetupVolVariableSize,
-                    &mSetupVolatileData
-                    );
-    ASSERT_EFI_ERROR (Status);
-
-  }
-  //
-  // ADVANCED_FORM_SET_CLASS
-  //
 }
 
 VOID

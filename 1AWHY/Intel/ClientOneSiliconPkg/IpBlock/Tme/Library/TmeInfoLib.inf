@@ -3,7 +3,7 @@
 #
 # @copyright
 #  INTEL CONFIDENTIAL
-#  Copyright 2020 Intel Corporation.
+#  Copyright 2020 - 2021 Intel Corporation.
 #
 #  The source code contained or described herein and all documents related to the
 #  source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -39,13 +39,14 @@ INF_VERSION = 0x00010017
 BASE_NAME = TmeInfoLib
 FILE_GUID = 6A5566BC-4A5E-42C3-9A79-2AD43BADBF2F
 VERSION_STRING = 1.0
-MODULE_TYPE = PEIM
+MODULE_TYPE = BASE
 LIBRARY_CLASS = TmeInfoLib
 
 [LibraryClasses]
-PeiServicesLib
+BaseLib
 BaseMemoryLib
 MsrFruLib
+DebugLib
 
 [Packages]
 MdePkg/MdePkg.dec

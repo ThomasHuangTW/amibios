@@ -446,6 +446,16 @@ TOKEN
 End
 
 TOKEN
+    Name = "spcr_global_system_int"
+    Value = "0xFFFFFFFF"
+    Help = "I/O APIC mode IRQ #."
+    TokenType = Integer
+    TargetH = Yes
+    Range = "0 - ?: Depends on how many INTINs APIC has. A value of 0xFFFFFFFF is invalid GSI #."
+    Token = "ACPI_BUILD_TABLES_2_0" "=" "1"
+End
+
+TOKEN
     Name  = "spcr_parity"
     Value  = "0"
     Help  = "Specifies the UART parity check value, which is to be updated in SPCR table"

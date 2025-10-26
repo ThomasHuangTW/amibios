@@ -67,6 +67,7 @@
   gEfiVT100PlusGuid
   gEfiVTUTF8Guid
   gEfiUartDevicePathGuid
+  gEfiSerialTerminalDeviceTypeGuid
   
 [Depex]
   TRUE  

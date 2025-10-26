@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -115,7 +115,7 @@ Scope(ASL_DGPU_SCOPE)
     {
       Return (Package (0x01)
       {
-        0x8000A410
+        0x8000A450
       }) 
     }
 //
@@ -125,7 +125,7 @@ Device(EDP1)
 {
   Method (_ADR, 0, Serialized)  // _ADR: Address
   {
-    Return (0x8000A410)
+    Return (0x8000A450)
   }
   
   Method(_DCS,0)
@@ -388,16 +388,6 @@ Device(EDP1)
                 Return(Buffer(0x04)
                 ASL_NBCI20_SUPPORT_FUNCTION                     
                 )
-            }
-            If(LEqual(Arg2, One))               // NBCI_FUNC_PLATCAPS
-            {
-                Name(TEMP, Buffer(0x04)
-                {
-                    0x00, 0x00, 0x00, 0x00
-                })
-                CreateDWordField(TEMP, Zero, STS0)
-                Or(STS0, Zero, STS0)
-                Return(TEMP)
             }
             If(LEqual(Arg2, 0x10))              // NBCI_FUNC_GETOBJBYTYE
             {

@@ -194,9 +194,10 @@
   <b>Revision 27</b>: - Added TccoldOnUsbConnected
   <b>Revision 28</b>: - Deprecated TccoldOnUsbConnected
   <b>Revision 29</b>: - Added WwanTPer2ResDelayMs
+  <b>Revision 30</b>: - Added WwanOemSvid and WwanSvidTimeout
 **/
 
-#define SETUP_DATA_REVISION 29
+#define SETUP_DATA_REVISION 30
 
 // AMI_OVERRIDE_START >>> For AMI Setup.
 #if 0
@@ -1351,6 +1352,8 @@ typedef struct {
   UINT8   TccoldOnUsbConnected;  // This member deprecated for TGL and should be deleted in next generation
   UINT8   PepPcieDg2;
   UINT8   Dg2PlatformSupport;
+  UINT16  WwanOemSvid;
+  UINT16  WwanSvidTimeout;
 } SETUP_DATA;
 #endif
 // AMI_OVERRIDE_END <<< For AMI Setup.
@@ -2065,29 +2068,29 @@ typedef struct {
   //
   // PEG
   //
-  UINT8   PegAspm[4];
-  UINT8   Peg0Enable;
-  UINT8   Peg1Enable;
-  UINT8   Peg2Enable;
-  UINT8   Peg3Enable;
-  UINT8   Peg0PowerDownUnusedLanes;
-  UINT8   Peg1PowerDownUnusedLanes;
-  UINT8   Peg2PowerDownUnusedLanes;
-  UINT8   Peg3PowerDownUnusedLanes;
+  UINT8   PegAspm[4]; //@ Deprecated Policy
+  UINT8   Peg0Enable; //@ Deprecated Policy
+  UINT8   Peg1Enable; //@ Deprecated Policy
+  UINT8   Peg2Enable; //@ Deprecated Policy
+  UINT8   Peg3Enable; //@ Deprecated Policy
+  UINT8   Peg0PowerDownUnusedLanes; //@ Deprecated Policy
+  UINT8   Peg1PowerDownUnusedLanes; //@ Deprecated Policy
+  UINT8   Peg2PowerDownUnusedLanes; //@ Deprecated Policy
+  UINT8   Peg3PowerDownUnusedLanes; //@ Deprecated Policy
 
 
 
-  UINT8   PegMaxPayload[4];
-  UINT8   Peg0LtrEnable;
-  UINT8   Peg1LtrEnable;
-  UINT8   Peg2LtrEnable;
-  UINT8   Peg3LtrEnable;
-  UINT8   Peg0ObffEnable;
-  UINT8   Peg1ObffEnable;
-  UINT8   Peg2ObffEnable;
-  UINT8   Peg3ObffEnable;
-  UINT8   InitAspmAfterOprom;
-  UINT8   PegRootPortHPE[4];
+  UINT8   PegMaxPayload[4]; //@ Deprecated Policy
+  UINT8   Peg0LtrEnable; //@ Deprecated Policy
+  UINT8   Peg1LtrEnable; //@ Deprecated Policy
+  UINT8   Peg2LtrEnable; //@ Deprecated Policy
+  UINT8   Peg3LtrEnable; //@ Deprecated Policy
+  UINT8   Peg0ObffEnable; //@ Deprecated Policy
+  UINT8   Peg1ObffEnable; //@ Deprecated Policy
+  UINT8   Peg2ObffEnable; //@ Deprecated Policy
+  UINT8   Peg3ObffEnable; //@ Deprecated Policy
+  UINT8   InitAspmAfterOprom; //@ Deprecated Policy
+  UINT8   PegRootPortHPE[4]; //@ Deprecated Policy
 
 
 
@@ -2095,13 +2098,13 @@ typedef struct {
   // PEG Hotplug Resources
   //
 #ifndef CPU_CFL
-  UINT8   PegExtraBusRsvd[4];
-  UINT16  PegMemRsvd[4];
-  UINT8   PegIoRsvd[4];
+  UINT8   PegExtraBusRsvd[4]; //@ Deprecated Policy
+  UINT16  PegMemRsvd[4]; //@ Deprecated Policy
+  UINT8   PegIoRsvd[4]; //@ Deprecated Policy
 #else
-  UINT8   PegExtraBusRsvd[3];
-  UINT16  PegMemRsvd[3];
-  UINT8   PegIoRsvd[3];
+  UINT8   PegExtraBusRsvd[3]; //@ Deprecated Policy
+  UINT16  PegMemRsvd[3]; //@ Deprecated Policy
+  UINT8   PegIoRsvd[3]; //@ Deprecated Policy
 #endif // CPU_CFL
 
   UINT8   EpgEnable;

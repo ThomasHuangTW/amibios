@@ -217,7 +217,12 @@ UpdateBiosGuardModulePtr (
 // AMI_OVERRIDE_START
 #ifdef FlashFvFirmwareBinariesBpBase
   if (IsTopSwapOn()) {
-    FvHeader = (EFI_FIRMWARE_VOLUME_HEADER *) (UINTN) FlashFvFirmwareBinariesBpBase;
+    EFI_FIRMWARE_VOLUME_HEADER  *FvHeader2;
+
+    FvHeader2 = (EFI_FIRMWARE_VOLUME_HEADER*)FV_FSP_S_BACKUP_ADDRESS;
+    if((FvHeader2->Signature == EFI_FVH_SIGNATURE) && (FvHeader2->FvLength == (UINT64)FV_FSP_S_BACKUP_SIZE)) {
+      FvHeader = (EFI_FIRMWARE_VOLUME_HEADER *) (UINTN) FlashFvFirmwareBinariesBpBase;
+    }
   }
 #endif
 // AMI_OVERRIDE_END

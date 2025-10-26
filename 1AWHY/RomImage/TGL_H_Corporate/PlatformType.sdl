@@ -5,6 +5,7 @@ TOKEN
     TargetMAK = Yes
     Master = Yes
     Token = "BUILD_NON_PRODUCTION" "=" "1"
+    Token = "PCD_EMBEDDED_ENABLE" "=" "0"
 End
 
 PATH

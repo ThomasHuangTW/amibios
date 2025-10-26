@@ -1,0 +1,47 @@
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = X64
+#
+#
+
+
+[Defines]
+    INF_VERSION                    = 0x00010017
+    BASE_NAME                      = FlashUcAcmSmmLib
+    FILE_GUID                      = 5d1540c8-eff2-4cb7-8d05-6df0ba0c22b4
+    MODULE_TYPE                    = DXE_SMM_DRIVER
+    VERSION_STRING                 = 1.0
+    LIBRARY_CLASS                  = FlashUcAcmSmmLib|DXE_SMM_DRIVER
+
+[Sources]
+    FlashUcAcmSmmLib.c
+
+[Packages]
+    MdeModulePkg/MdeModulePkg.dec
+    MdePkg/MdePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiCpuModulePkg/AmiCpuModulePkg.dec
+    AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+
+[LibraryClasses]
+    UefiRuntimeServicesTableLib
+    UefiBootServicesTableLib
+    BaseMemoryLib
+    BaseLib
+    DebugLib
+    CpuCspLib
+    AmiCspFlashLib
+
+[Protocols]
+    gAmiFlashUcAcmProtocolGuid
+    gEfiSmmCommunicationProtocolGuid
+
+[Guids]
+    gAmiFlashUcAcmSmmHandlerGuid
+
+[Pcd]
+
+[Depex]
+    gEfiVariableArchProtocolGuid AND
+    gEfiVariableWriteArchProtocolGuid

@@ -883,10 +883,10 @@ StructDef
         $gPlatformFspPkgTokenSpaceGuid_TcssHslOri                      2 bytes    $_DEFAULT_ = 0x0000
         $gPlatformFspPkgTokenSpaceGuid_UsbOverride                     1 bytes    $_DEFAULT_ = 0x00
         $gPlatformFspPkgTokenSpaceGuid_UsbTcPortEn                     1 bytes    $_DEFAULT_ = 0x00
-        $gPlatformFspPkgTokenSpaceGuid_ITbtPcieRootPortEn              4 bytes    $_DEFAULT_ = 0x00,0x00,0x00,0x00
+        $gPlatformFspPkgTokenSpaceGuid_ITbtPcieRootPortEn              4 bytes    $_DEFAULT_ = 0x01,0x01,0x01,0x01
         $gPlatformFspPkgTokenSpaceGuid_ITbtForcePowerOnTimeoutInMs     2 bytes    $_DEFAULT_ = 0x1F4
         $gPlatformFspPkgTokenSpaceGuid_ITbtConnectTopologyTimeoutInMs   2 bytes    $_DEFAULT_ = 0x1388
-        $gPlatformFspPkgTokenSpaceGuid_VccSt                           1 bytes    $_DEFAULT_ = 0x00
+        $gPlatformFspPkgTokenSpaceGuid_VccSt                           1 bytes    $_DEFAULT_ = 0x01
         $gPlatformFspPkgTokenSpaceGuid_Usb3ComplModeEnable             1 bytes    $_DEFAULT_ = 0x00
         $gPlatformFspPkgTokenSpaceGuid_ITbtDmaLtr                      4 bytes    $_DEFAULT_ = 0xFF,0x97,0xFF,0x97
         $gPlatformFspPkgTokenSpaceGuid_DeprecatedCpuCrashLogEnable     1 bytes    $_DEFAULT_ = 0x1
@@ -1355,8 +1355,8 @@ StructDef
         $gPlatformFspPkgTokenSpaceGuid_PmcLpmS0ixSubStateEnableMask    1 bytes    $_DEFAULT_ = 0xFF
         $gPlatformFspPkgTokenSpaceGuid_MctpBroadcastCycle              1 bytes    $_DEFAULT_ = 0x0
         Skip 1 bytes
-        $gPlatformFspPkgTokenSpaceGuid_CpuPcieRpLtrMaxSnoopLatency     8 bytes    $_DEFAULT_ = 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-        $gPlatformFspPkgTokenSpaceGuid_CpuPcieRpLtrMaxNoSnoopLatency   8 bytes    $_DEFAULT_ = 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+        $gPlatformFspPkgTokenSpaceGuid_CpuPcieRpLtrMaxSnoopLatency     8 bytes    $_DEFAULT_ = 0x0F,0x10,0x0F,0x10,0x0F,0x10,0x0F,0x10
+        $gPlatformFspPkgTokenSpaceGuid_CpuPcieRpLtrMaxNoSnoopLatency   8 bytes    $_DEFAULT_ = 0x0F,0x10,0x0F,0x10,0x0F,0x10,0x0F,0x10
         $gPlatformFspPkgTokenSpaceGuid_CpuPcieRpSnoopLatencyOverrideMode   4 bytes    $_DEFAULT_ = 0x02, 0x02, 0x02, 0x02
         $gPlatformFspPkgTokenSpaceGuid_CpuPcieRpSnoopLatencyOverrideMultiplier   4 bytes    $_DEFAULT_ = 0x02, 0x02, 0x02, 0x02
         $gPlatformFspPkgTokenSpaceGuid_CpuPcieRpSnoopLatencyOverrideValue   8 bytes    $_DEFAULT_ = 0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00
@@ -1861,7 +1861,6 @@ List &gPlatformFspPkgTokenSpaceGuid_DdiPortBConfig
 EndList
 
 List &gPlatformFspPkgTokenSpaceGuid_DmiMaxLinkSpeed
-    Selection 0 , "Auto"
     Selection 1 , "Gen1"
     Selection 2 , "Gen2"
     Selection 3 , "Gen3"
@@ -3831,7 +3830,7 @@ Page "System Agent (Pre-Mem)"
         Help "Positive number means increasing MMIO size, Negative value means decreasing MMIO size: 0 (Default)=no change to AUTO mode MMIO size"
              "Valid range: 0 ~ 0xFFFF"
     Combo $gPlatformFspPkgTokenSpaceGuid_InitPcieAspmAfterOprom, "PCIe ASPM programming will happen in relation to the Oprom", &gPlatformFspPkgTokenSpaceGuid_InitPcieAspmAfterOprom,
-        Help "Select when PCIe ASPM programming will happen in relation to the Oprom. Before(0x0)(Default): Do PCIe ASPM programming before Oprom, After(0x1): Do PCIe ASPM programming after Oprom, requires an SMI handler to save/restore ASPM settings during S3 resume"
+        Help "(DEPRECATED)"
     Combo $gPlatformFspPkgTokenSpaceGuid_PrimaryDisplay, "Selection of the primary display device", &gPlatformFspPkgTokenSpaceGuid_PrimaryDisplay,
         Help "0=iGFX, 1=PEG, 2=PCIe Graphics on PCH, 3(Default)=AUTO, 4=Hybrid Graphics"
     Combo $gPlatformFspPkgTokenSpaceGuid_PsmiRegionSize, "Selection of PSMI Region size", &gPlatformFspPkgTokenSpaceGuid_PsmiRegionSize,
@@ -3958,7 +3957,7 @@ Page "System Agent (Pre-Mem)"
     Combo $gPlatformFspPkgTokenSpaceGuid_SaPreMemProductionRsvd, "SaPreMemProductionRsvd", &EN_DIS,
         Help "Reserved for SA Pre-Mem Production"
     Combo $gPlatformFspPkgTokenSpaceGuid_DmiMaxLinkSpeed, "DMI Max Link Speed", &gPlatformFspPkgTokenSpaceGuid_DmiMaxLinkSpeed,
-        Help "Auto (0x0): Maximum possible link speed, Gen1(0x1): Limit Link to Gen1 Speed, Gen2(0x2): Limit Link to Gen2 Speed, (Default) Gen3(0x3):Limit Link to Gen3 Speed"
+        Help "Gen1(0x1): Limit Link to Gen1 Speed, Gen2(0x2): Limit Link to Gen2 Speed, (Default) Gen3(0x3):Limit Link to Gen3 Speed"
     Combo $gPlatformFspPkgTokenSpaceGuid_DmiGen3EqPh2Enable, "DMI Equalization Phase 2", &gPlatformFspPkgTokenSpaceGuid_DmiGen3EqPh2Enable,
         Help "DMI Equalization Phase 2. (0x0): Disable phase 2, (0x1): Enable phase 2, (0x2)(Default): AUTO - Use the current default method"
     Combo $gPlatformFspPkgTokenSpaceGuid_DmiGen3EqPh3Method, "DMI Gen3 Equalization Phase3", &gPlatformFspPkgTokenSpaceGuid_DmiGen3EqPh3Method,
@@ -4006,7 +4005,7 @@ Page "System Agent (Pre-Mem)"
         Help "Root port number for IMR.If PCieImrRpLocation is PCH PCIe then select root port from 0 to 23 and if it is SA PCIe then select root port from 0 to 3"
              "Valid range: 0x00 ~ 0x17"
     Combo $gPlatformFspPkgTokenSpaceGuid_Peg3Aspm, "PCIe ASPM programming will happen in relation to the Oprom", &gPlatformFspPkgTokenSpaceGuid_Peg3Aspm,
-        Help "This option is specifically needed for ASPM configuration in 2LM feature"
+        Help "(DEPRECATED)"
     Combo $gPlatformFspPkgTokenSpaceGuid_SkipExtGfxScan, "Skip external display device scanning", &EN_DIS,
         Help "Enable: Do not scan for external display device, Disable (Default): Scan external display devices"
     Combo $gPlatformFspPkgTokenSpaceGuid_ScanExtGfxForLegacyOpRom, "Detect External Graphics device for LegacyOpROM", &EN_DIS,

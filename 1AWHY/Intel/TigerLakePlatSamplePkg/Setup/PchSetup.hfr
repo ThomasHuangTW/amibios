@@ -2497,20 +2497,24 @@ endoneof;
 #endif
 
     suppressif ideqval PCH_SETUP.PchHdAudio == 0x0;
-      oneof varid  = PCH_SETUP.PchHdAudioDsp,
-        prompt   = STRING_TOKEN(STR_PCH_HDA_ADSP_PROMPT),
-        help     = STRING_TOKEN(STR_PCH_HDA_ADSP_HELP),
-        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
-        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
-      endoneof;
+      grayoutif ideqval SETUP_VOLATILE_DATA.AudioDspFusedOut == 0x1;
+        oneof varid  = PCH_SETUP.PchHdAudioDsp,
+          prompt   = STRING_TOKEN(STR_PCH_HDA_ADSP_PROMPT),
+          help     = STRING_TOKEN(STR_PCH_HDA_ADSP_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+      endif;
 
       suppressif ideqval PCH_SETUP.PchHdAudioDsp == 0x0;
-        oneof varid  = PCH_SETUP.PchHdAudioDspUaaCompliance,
-          prompt   = STRING_TOKEN(STR_PCH_HDA_ADSP_UAA_COMP_PROMPT),
-          help     = STRING_TOKEN(STR_PCH_HDA_ADSP_UAA_COMP_HELP),
-          option text = STRING_TOKEN(STR_PCH_HDA_NON_UAA), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
-          option text = STRING_TOKEN(STR_PCH_HDA_UAA), value = 1, flags = RESET_REQUIRED;
-        endoneof;
+        grayoutif ideqval SETUP_VOLATILE_DATA.AudioDspFusedOut == 0x1;
+          oneof varid  = PCH_SETUP.PchHdAudioDspUaaCompliance,
+            prompt   = STRING_TOKEN(STR_PCH_HDA_ADSP_UAA_COMP_PROMPT),
+            help     = STRING_TOKEN(STR_PCH_HDA_ADSP_UAA_COMP_HELP),
+            option text = STRING_TOKEN(STR_PCH_HDA_NON_UAA), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_PCH_HDA_UAA), value = 1, flags = RESET_REQUIRED;
+          endoneof;
+        endif; // SETUP_VOLATILE_DATA.AudioDspFusedOut == 0x1;
       endif; // PCH_SETUP.PchHdAudioDsp == 0x0;
 
       // HDA-Link
@@ -2699,9 +2703,11 @@ endoneof;
       help = STRING_TOKEN(STR_HDAUDIO_ADVANCED_OPTIONS_FORM_HELP);
 
     suppressif ideqval PCH_SETUP.PchHdAudioDsp == 0x0;
-      goto PCH_HDAUDIO_FEATURES_FORM_ID,
-        prompt = STRING_TOKEN(STR_HDAUDIO_FEATURES_FORM_TITLE),
-        help = STRING_TOKEN(STR_HDAUDIO_FEATURES_FORM_HELP);
+      grayoutif ideqval SETUP_VOLATILE_DATA.AudioDspFusedOut == 0x1;
+        goto PCH_HDAUDIO_FEATURES_FORM_ID,
+          prompt = STRING_TOKEN(STR_HDAUDIO_FEATURES_FORM_TITLE),
+          help = STRING_TOKEN(STR_HDAUDIO_FEATURES_FORM_HELP);
+      endif; // SETUP_VOLATILE_DATA.AudioDspFusedOut == 0x1;
     endif; //  PCH_SETUP.PchHdAudioDsp == 0x0;
     endif; // PCH_SETUP.PchHdAudio == 0x0;
 

@@ -1,16 +1,10 @@
-//*************************************************************************
-//*************************************************************************
-//**                                                                     **
-//**        (C)Copyright 1985-2019, American Megatrends, Inc.            **
-//**                                                                     **
-//**                       All Rights Reserved.                          **
-//**                                                                     **
-//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
-//**                                                                     **
-//**                       Phone: (770)-246-8600                         **
-//**                                                                     **
-//*************************************************************************
-//*************************************************************************
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
 
 /** @file BiosGuardPolicyOverride.c
     Code listing file for BiosGuardPolicyOverride
@@ -29,6 +23,12 @@ static EFI_PEI_NOTIFY_DESCRIPTOR  mBiosGuardPolicyOverrideNotifyDesc = {
     BiosGuardPolicyOverride
 };
 
+#if OEM_PROGRAM_SFAM_SUPPORT
+VOID 
+OemProgramSfam (
+    IN SFAM_DATA            *SfamData
+);
+#endif
 
 /**
     Loads binary from RAW section of X firwmare volume
@@ -297,6 +297,9 @@ BiosGuardPolicyOverride (
     BiosGuardSfamCount = 0;
     BiosGuardHobPtr->Bgpdt.SfamData[BiosGuardSfamCount].FirstByte = 0;
     BiosGuardHobPtr->Bgpdt.SfamData[BiosGuardSfamCount].LastByte  = BiosGuardBiosStartRomAddress - 1;
+#if OEM_PROGRAM_SFAM_SUPPORT
+    OemProgramSfam (AmiSfamOemData);
+#endif
 
     //
     // SfamData auto Protect range setting for BiosGuardSfamRangeMapList
@@ -413,16 +416,3 @@ BiosGuardPolicyOverrideEntryPoint (
     return Status;
 }
 
-//*************************************************************************
-//*************************************************************************
-//**                                                                     **
-//**        (C)Copyright 1985-2019, American Megatrends, Inc.            **
-//**                                                                     **
-//**                       All Rights Reserved.                          **
-//**                                                                     **
-//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
-//**                                                                     **
-//**                       Phone: (770)-246-8600                         **
-//**                                                                     **
-//*************************************************************************
-//*************************************************************************

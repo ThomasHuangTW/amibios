@@ -7,6 +7,7 @@
 "Binaries.sdl"
 [parts]
 "TigerLakeBoardPkg.Binaries.Bluetooth"
+"TigerLakeBoardPkg.Binaries.ChipsetInit"
 "TigerLakeBoardPkg.Binaries.FWUpdate"
 "TigerLakeBoardPkg.Binaries.IntelSaGopDriver"
 "TigerLakeBoardPkg.Binaries.NiftyRock"

@@ -3388,6 +3388,8 @@ InstallAcpiPlatform (
   mPlatformNvsAreaProtocol.Area->WwanTResTogDelayMs = PcdGet16 (PcdBoardWwanTResTogDelayMs);
   mPlatformNvsAreaProtocol.Area->WwanTRes2PdsDelayMs = PcdGet16 (PcdBoardWwanTRes2PdsDelayMs);
   mPlatformNvsAreaProtocol.Area->WwanTPer2ResDelayMs = PcdGet16 (PcdBoardWwanTPer2ResDelayMs);
+  mPlatformNvsAreaProtocol.Area->WwanOemSvid         = mSystemConfiguration.WwanOemSvid;
+  mPlatformNvsAreaProtocol.Area->WwanSvidTimeout     = mSystemConfiguration.WwanSvidTimeout;
 
   //
   // PCH/CPU PCIe x4 Slot 1 GPIO pin configuration

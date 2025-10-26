@@ -414,3 +414,5 @@
   gTraceHubConfigVariableGuid                   ## CONSUMES
   gEfiVmdFeatureVariableGuid                    ## CONSUMES
   gDpInPreMemConfigGuid                         ## CONSUMES
+  gTglPchLpChipsetInitTableBxGuid               ## CONSUMES
+  gTglPchHChipsetInitTableBxGuid                ## CONSUMES

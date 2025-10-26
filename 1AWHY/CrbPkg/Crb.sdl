@@ -18,7 +18,7 @@ End
 
 TOKEN
     Name  = "CRB_PROJECT_MINOR_VERSION"
-    Value  = "45"
+    Value  = "46"
     TokenType = Integer
     TargetMAK = Yes
     TargetH = Yes
@@ -3902,6 +3902,41 @@ TOKEN
 End
 
 TOKEN
+    Name  = "TGL_H_Consumer_B_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x40"
+    Token = "BUILD_NON_PRODUCTION" "=" "1"
+End
+
+TOKEN
+    Name  = "TGL_H_Corporate_B_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x40"
+    Token = "BUILD_NON_PRODUCTION" "=" "1"
+End
+
+TOKEN
+    Name  = "TGL_UP3_Refresh_Consumer_C_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)TGL_UP3_Refresh_Cons_C_DDR4_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "=" "0x11"
+End
+
+TOKEN
     Name  = " "
     TokenType = Integer
 End
@@ -4832,40 +4867,6 @@ TOKEN
     Range  = "ON or OFF default is OFF"
 End
 
-TOKEN
-    Name  = "TGL_H_Consumer_B_SUPPORT"
-    Value  = "0"
-    TokenType = Boolean
-    TargetMAK = Yes
-    Token = "CRB_BOARD" "&" "0x40"
-    Token = "BUILD_NON_PRODUCTION" "=" "1"
-End
-
-TOKEN
-    Name  = "TGL_H_Corporate_B_SUPPORT"
-    Value  = "0"
-    TokenType = Boolean
-    TargetMAK = Yes
-    Token = "CRB_BOARD" "&" "0x40"
-    Token = "BUILD_NON_PRODUCTION" "=" "1"
-End
-
-TOKEN
-    Name  = "TGL_UP3_Refresh_Consumer_C_SUPPORT"
-    Value  = "1"
-    TokenType = Boolean
-    TargetMAK = Yes
-    Token = "CRB_BOARD" "&" "0x10"
-End
-
-TOKEN
-    Name  = "TGL_H_Consumer_A_Prod_SUPPORT"
-    Value  = "0"
-    TokenType = Boolean
-    TargetMAK = Yes
-    Help = "This is for IOTG TGL, disable it in the CCG TGL project"
-End
-
 FFS_FILE
     Name  = "IsRecovery"
     FD_AREA  = "FV_BB"
@@ -4881,25 +4882,4 @@ TOKEN
 	TokenType = Integer
 	TargetMAK = Yes
 	TargetH = Yes
-End
-
-TOKEN
-    Name  = "TGL_Iotg_UP3_Consumer_B_SUPPORT"
-    Value  = "0"
-    TokenType = Boolean
-    TargetMAK = Yes
-End
-
-TOKEN
-    Name  = "TGL_Iotg_UP3_Corporate_B_SUPPORT"
-    Value  = "0"
-    TokenType = Boolean
-    TargetMAK = Yes
-End
-
-TOKEN
-    Name  = "TGL_Iotg_H_Consumer_B_SUPPORT"
-    Value  = "0"
-    TokenType = Boolean
-    TargetMAK = Yes
 End

@@ -616,7 +616,7 @@
 
   # !BSF NAME:{PCIe ASPM programming will happen in relation to the Oprom} TYPE:{Combo}
   # !BSF OPTION:{0:Before, 1:After}
-  # !BSF HELP:{Select when PCIe ASPM programming will happen in relation to the Oprom. Before(0x0)(Default): Do PCIe ASPM programming before Oprom, After(0x1): Do PCIe ASPM programming after Oprom, requires an SMI handler to save/restore ASPM settings during S3 resume}
+  # !BSF HELP:{(DEPRECATED)}{Select when PCIe ASPM programming will happen in relation to the Oprom. Before(0x0)(Default): Do PCIe ASPM programming before Oprom, After(0x1): Do PCIe ASPM programming after Oprom, requires an SMI handler to save/restore ASPM settings during S3 resume}
   gPlatformFspPkgTokenSpaceGuid.InitPcieAspmAfterOprom      | * | 0x01 | 0x0
 
   # !BSF NAME:{Selection of the primary display device} TYPE:{Combo}
@@ -871,8 +871,8 @@
 #
 
   # !BSF NAME:{DMI Max Link Speed} TYPE:{Combo}
-  # !BSF OPTION:{0:Auto, 1:Gen1, 2:Gen2, 3:Gen3}
-  # !BSF HELP:{Auto (0x0): Maximum possible link speed, Gen1(0x1): Limit Link to Gen1 Speed, Gen2(0x2): Limit Link to Gen2 Speed, (Default) Gen3(0x3):Limit Link to Gen3 Speed}
+  # !BSF OPTION:{1:Gen1, 2:Gen2, 3:Gen3}
+  # !BSF HELP:{Gen1(0x1): Limit Link to Gen1 Speed, Gen2(0x2): Limit Link to Gen2 Speed, (Default) Gen3(0x3):Limit Link to Gen3 Speed}
   gPlatformFspPkgTokenSpaceGuid.DmiMaxLinkSpeed             | * | 0x01 | 0x03
 
   # !BSF NAME:{DMI Equalization Phase 2} TYPE:{Combo}
@@ -2218,7 +2218,7 @@
   # !BSF PAGE:{SA1}
   # !BSF NAME:{PCIe ASPM programming will happen in relation to the Oprom} TYPE:{Combo}
   # !BSF OPTION:{0:Disabled, 1:L0, 2:L1, 3:L0L1, 4:Auto}
-  # !BSF HELP:{This option is specifically needed for ASPM configuration in 2LM feature}
+  # !BSF HELP:{(DEPRECATED)}{This option is specifically needed for ASPM configuration in 2LM feature}
   gPlatformFspPkgTokenSpaceGuid.Peg3Aspm                    | * | 0x01 | 0x3
 
   # !BSF PAGE:{MRC}

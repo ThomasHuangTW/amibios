@@ -52,6 +52,8 @@ BaseMemoryLib
 UefiBootServicesTableLib
 UefiLib
 HobLib
+CpuPcieInitCommonLib
+PcdLib
 
 [Packages]
 MdePkg/MdePkg.dec
@@ -62,6 +64,9 @@ DxeCpuPcieRpLib.c
 
 [Guids]
 gPcieDxeConfigGuid
+
+[Pcd]
+gSiPkgTokenSpaceGuid.PcdSiliconInitTempPciBusMin
 
 [Protocols]
 gSaPolicyProtocolGuid                  ## CONSUMES

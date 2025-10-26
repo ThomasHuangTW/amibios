@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2016 - 2019 Intel Corporation.
+  Copyright 2016 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -69,10 +69,10 @@ AdditionalStepsForDisablingIgfx (
   McD0BaseAddress   = PCI_SEGMENT_LIB_ADDRESS (SA_SEG_NUM, SA_MC_BUS, SA_MC_DEV, SA_MC_FUN, 0);
   GttMmAdr = GtPreMemConfig->GttMmAdr;
   if(PciSegmentRead16 (PCI_SEGMENT_LIB_ADDRESS (SA_SEG_NUM, IGD_BUS_NUM, IGD_DEV_NUM, IGD_FUN_NUM, PCI_VENDOR_ID_OFFSET)) != 0xFFFF) {
-  MmioAndThenOr16 (GttMmAdr + R_SA_GTTMMADR_GGC_OFFSET, (UINT16)~(B_SA_GGC_GGMS_MASK | B_SA_GGC_GMS_MASK), B_SA_GGC_IVD_MASK);
+  MmioAndThenOr16 (GttMmAdr + R_SA_GTTMMADR_GGC_OFFSET, (UINT16)~(B_SA_GGC_GGMS_MASK | B_SA_GGC_GMS_MASK), (UINT16)(B_SA_GGC_IVD_MASK | B_SA_GGC_VAMEN_MASK));
   }
 
-  PciSegmentAndThenOr16 (McD0BaseAddress + R_SA_GGC, (UINT16) ~(B_SA_GGC_GGMS_MASK | B_SA_GGC_GMS_MASK), B_SA_GGC_IVD_MASK);
+  PciSegmentAndThenOr16 (McD0BaseAddress + R_SA_GGC, (UINT16) ~(B_SA_GGC_GGMS_MASK | B_SA_GGC_GMS_MASK), (UINT16)(B_SA_GGC_IVD_MASK | B_SA_GGC_VAMEN_MASK));
 
   GtPreMemConfig->GttSize            = 0;
   GtPreMemConfig->IgdDvmt50PreAlloc  = 0;

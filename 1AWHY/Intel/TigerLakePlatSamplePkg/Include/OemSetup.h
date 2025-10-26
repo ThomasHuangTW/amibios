@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2011 - 2020 Intel Corporation.
+  Copyright 2011 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -79,9 +79,10 @@ extern "C" {
   <b>Revision 4</b>:  - Move Board related variables to SETUP_DATA
   <b>Revision 5</b>:  - Added TcssPdType
   <b>Revision 6</b>:  - Added OcrBootHttpsSupported, OcrBootPbaSupported, OcrBootWinReSupported, and OcrAmtDisSecBootSupported
+  <b>Revision 7</b>:  - Added AudioDspFusedOut
 **/
 
-#define SETUP_VOLATILE_DATA_REVISION 6
+#define SETUP_VOLATILE_DATA_REVISION 7
 
 typedef struct _SETUP_VOLATILE_DATA
 {
@@ -103,7 +104,7 @@ typedef struct _SETUP_VOLATILE_DATA
   UINT8  PchUsb3PortCount;
   UINT8  CpuPciePortCfg[CPU_PCIE_MAX_ROOT_PORTS];
   UINT32 AcpiDebugAddress;
-  UINT8  PegPresent[4];
+  UINT8  PegPresent[4]; //@ Deprecated
   UINT8  RstAvailable;
   UINT8  RsteAvailable;
   UINT8  SataMpsPresent[8];
@@ -128,6 +129,7 @@ typedef struct _SETUP_VOLATILE_DATA
   UINT8  OcrBootPbaSupported;
   UINT8  OcrBootWinReSupported;
   UINT8  OcrAmtDisSecBootSupported;
+  UINT8  AudioDspFusedOut;
 } SETUP_VOLATILE_DATA;
 
 /**

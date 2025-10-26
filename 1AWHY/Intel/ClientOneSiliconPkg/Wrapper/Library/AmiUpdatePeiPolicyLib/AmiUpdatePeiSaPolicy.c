@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -22,6 +22,11 @@
 #if FixedPcdGetBool(PcdFspModeSelection) == 1
 #include <FspsUpd.h>
 #endif
+#include <AmiFlashRestorePolicyData.h>
+#include <VmdPeiConfig.h>
+#include <SetupVariable.h>
+#include <Ppi/ReadOnlyVariable2.h>
+#include <Library/PeiServicesLib.h>
 
 //----------------------------------------------------------------------------
 // Constant, Macro and Type Definition(s)
@@ -32,6 +37,68 @@
 //----------------------------------------------------------------------------
 
 //----------------------------------------------------------------------------
+
+VOID
+AmiRestoreVmdPeiConfig(
+    IN OUT VOID *SiPolicyPpiPtr
+) {
+    EFI_STATUS                      Status;
+    UINTN                           VariableSize;
+    UINTN                           Index;
+    EFI_PEI_READ_ONLY_VARIABLE2_PPI *VariableServices;
+    VMD_PEI_CONFIG                  *VmdPeiConfig = NULL;
+    FLASH_RESTORE_SETUP_POLICY      FlashRestoreSetupPolicy;
+    EFI_GUID                        FlashRestoreSetupPolicyGuid = FLASH_RESTORE_SETUP_POLICY_GUID;
+
+    DEBUG ((DEBUG_INFO, "AmiRestoreVmdPeiConfig Entry\n"));
+    Status = PeiServicesLocatePpi(
+        &gEfiPeiReadOnlyVariable2PpiGuid,
+        0,
+        NULL,
+        (VOID **)&VariableServices
+    );
+    ASSERT_EFI_ERROR(Status);
+    if (EFI_ERROR(Status)) {
+        return;
+    }
+
+
+#if FixedPcdGetBool(PcdFspModeSelection) == 0
+    Status = GetConfigBlock((VOID *)SiPolicyPpiPtr, &gVmdPeiConfigGuid, (VOID *)&VmdPeiConfig);
+    ASSERT_EFI_ERROR(Status);
+    if (EFI_ERROR(Status)) {
+        return;
+    }
+#endif
+
+
+    VariableSize = sizeof(FLASH_RESTORE_SETUP_POLICY);
+    Status = VariableServices->GetVariable(
+        VariableServices,
+        FLASH_RESTORE_SETUP_POLICY_NAME,
+        &FlashRestoreSetupPolicyGuid,
+        NULL,
+        &VariableSize,
+        &FlashRestoreSetupPolicy
+    );
+    if (Status == EFI_NOT_FOUND) {
+        DEBUG ((DEBUG_INFO, "AmiRestoreVmdPeiConfig: FlashRestoreSetupPolicyGuid not found, leaving\n"));
+        return;
+    }
+    ASSERT_EFI_ERROR (Status);
+    if (EFI_ERROR(Status)) {
+        return;
+    }
+    UPDATE_POLICY (((FSPS_UPD *) FspsUpd)->FspsConfig.VmdEnable, VmdPeiConfig->VmdEnable, FlashRestoreSetupPolicy.VmdEnable);
+    UPDATE_POLICY (((FSPS_UPD *) FspsUpd)->FspsConfig.VmdGlobalMapping, VmdPeiConfig->VmdGlobalMapping, FlashRestoreSetupPolicy.VmdGlobalMapping);
+    for (Index = 0; Index < VMD_MAX_DEVICES; Index++)
+    {
+        UPDATE_POLICY (((FSPS_UPD *) FspsUpd)->FspsConfig.VmdPort[Index], VmdPeiConfig->VmdPortEnable[Index].RpEnable, FlashRestoreSetupPolicy.VmdPort[Index]);
+        UPDATE_POLICY (((FSPS_UPD *) FspsUpd)->FspsConfig.VmdPortDev[Index], VmdPeiConfig->VmdPortEnable[Index].RpDevice, FlashRestoreSetupPolicy.VmdPortDev[Index]);
+        UPDATE_POLICY (((FSPS_UPD *) FspsUpd)->FspsConfig.VmdPortFunc[Index], VmdPeiConfig->VmdPortEnable[Index].RpFunction, FlashRestoreSetupPolicy.VmdPortFunc[Index]);
+    }
+    DEBUG ((DEBUG_INFO, "AmiRestoreVmdPeiConfig done\n"));
+}
 
 /**
     Ami override policy function.
@@ -63,6 +130,10 @@ AmiUpdatePeiSaPolicyInit(
     // Skip PamLock in RC code, move to SaPamLock in NbDxe.c
     // cppcheck-suppress nullPointer
     UPDATE_POLICY (((FSPS_UPD *) FspsUpd)->FspsConfig.SkipPamLock, HostBridgePeiConfig->SkipPamLock, TRUE);
+
+#if Restore_VMD_MODE_SUPPORT
+    AmiRestoreVmdPeiConfig (SiPolicyPpiPtr);
+#endif
 }
 
 /**

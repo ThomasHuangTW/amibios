@@ -133,6 +133,7 @@ IN TCSS_IOM_PEI_CONFIG     *IomConfig
   IomConfig->IomInterface.D3HotEnable = 1;
   IomConfig->TcStateLimit = 10;
   IomConfig->DisableTccoldOnUsbConnected = 0;
+  IomConfig->IomInterface.VccSt = TRUE;
 }
 
 /**
@@ -224,6 +225,7 @@ LoadSaUsbConfigDefault (
   UsbConfig->PdoProgramming = TRUE;
 
   UsbConfig->XhciOcLock = TRUE;
+  UsbConfig->OverCurrentEnable = TRUE;
 
   //
   // xDCI configuration

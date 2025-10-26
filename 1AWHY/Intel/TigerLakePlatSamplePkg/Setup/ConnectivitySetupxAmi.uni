@@ -376,6 +376,10 @@
 
 #string STR_WWAN_RESET_WORKAROUND_PROMPT               #language x-AMI "CONN02X"
 
+#string STR_5G_WWAN_OEM_SVID_PROMPT                    #language x-AMI "CONN059"
+
+#string STR_5G_WWAN_SVID_TIMEOUT_PROMPT                #language x-AMI "CONN05A"
+
 #string STR_ANTENNA_DIVERSITY_PROMPT                   #language x-AMI "CONN00B"
 
 #string STR_PREBOOT_BLE_PROMPT                         #language x-AMI "CONN006"
@@ -385,4 +389,4 @@
 #string STR_CNV_EXTCLOCK_PROMPT                        #language x-AMI "CONN02N"
 
 
-// ***Don't modify this line, its automatically generated.?#058#!***
+// ***Don't modify this line, its automatically generated.?#05A#!***

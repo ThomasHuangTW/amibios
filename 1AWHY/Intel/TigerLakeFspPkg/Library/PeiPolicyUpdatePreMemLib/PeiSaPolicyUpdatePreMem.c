@@ -681,7 +681,6 @@ FspUpdatePeiSaPolicyPreMem (
 
 #if FixedPcdGetBool(PcdCpuPcieEnable) == 1
     if (PciePeiPreMemConfig != NULL) {
-      PciePeiPreMemConfig->InitPcieAspmAfterOprom = FspmUpd->FspmConfig.InitPcieAspmAfterOprom;
   }
 #endif
   if (IpuPreMemPolicy != NULL) {
@@ -757,7 +756,6 @@ FspUpdatePeiSaPolicyPreMem (
   //
   if(TwoLmPreMemConfig != NULL) {
     TwoLmPreMemConfig->MemBootMode      = FspmUpd->FspmConfig.MemBootMode;
-    TwoLmPreMemConfig->Peg3Aspm         = FspmUpd->FspmConfig.Peg3Aspm;
     TwoLmPreMemConfig->MfvcWrrArb       = FspmUpd->FspmConfig.MfvcWrrArb;
     TwoLmPreMemConfig->BzmSupport       = FspmUpd->FspmConfig.BzmSupport;
     TwoLmPreMemConfig->DpmemSupport     = FspmUpd->FspmConfig.DpmemSupport;

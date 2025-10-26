@@ -324,6 +324,10 @@
 
 #string STR_WWAN_RESET_WORKAROUND_PROMPT               #language en-US "WWAN Reset Workaround"
 #string STR_WWAN_RESET_WORKAROUND_HELP                 #language en-US "Enabling this workardound will result in BIOS asserting FULL_CARD_POWER_OFF#, PERST# and RESET# WWAN signals before the WWAN Device Power-On Sequence is executed.\nDisabling it has no impact."
+#string STR_5G_WWAN_OEM_SVID_PROMPT                    #language en-US "WA - WWAN OEM SVID"
+#string STR_5G_WWAN_OEM_SVID_HELP                      #language en-US "WWAN OEM Sub-Vendor ID"
+#string STR_5G_WWAN_SVID_TIMEOUT_PROMPT                #language en-US "WA - WWAN SVID Detect Timeout"
+#string STR_5G_WWAN_SVID_TIMEOUT_HELP                  #language en-US "The timeout value (ms) for detecting WWAN OEM SVID. Please notice it's workaround for OEM only."
 
 
 #string STR_ANTENNA_DIVERSITY_PROMPT                   #language en-US "Switched Antenna Diversity Selection"

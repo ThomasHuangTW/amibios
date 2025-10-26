@@ -1,21 +1,15 @@
-#**********************************************************************
-#**********************************************************************
-#**                                                                  **
-#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
-#**                                                                  **
-#**                       All Rights Reserved.                       **
-#**                                                                  **
-#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
-#**                                                                  **
-#**                       Phone: (770)-246-8600                      **
-#**                                                                  **
-#**********************************************************************
-#**********************************************************************
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
 
 [Defines]
   INF_VERSION                    = 0x00010005
   BASE_NAME                      = AmiSetupValueHookPei
-  FILE_GUID                      = A64B9CC4-A0EC-4eaa-9EEA-3DC2DD3A7F9D             
+  FILE_GUID                      = A64B9CC4-A0EC-4eaa-9EEA-3DC2DD3A7F9D
   MODULE_TYPE                    = BASE
   VERSION_STRING                 = 1.0
   LIBRARY_CLASS                  = AmiSetupValueHookPeiLib|PEIM
@@ -27,7 +21,7 @@
 #
 
 [Sources]
-  AmiSetupValueHookPeiLib.c 
+  AmiSetupValueHookPeiLib.c
 
 [Packages]
   MdePkg/MdePkg.dec
@@ -35,24 +29,16 @@
   TigerLakePlatSamplePkg/PlatformPkg.dec
   ClientCommonPkg/ClientCommonPkg.dec
   AmiCompatibilityPkg/AmiCompatibilityPkg.dec
-  TigerLakePlatSamplePkg/PlatformPkg.dec
-    
+  AmiModulePkg/AmiModulePkg.dec
+  TigerLakeBoardPkg/BoardPkg.dec
+
 [LibraryClasses]
   DebugLib
   AmiOemSetupValueHookPeiLib
   CachedVariableLib
   PeiServicesLib
 
-#**********************************************************************
-#**********************************************************************
-#**                                                                  **
-#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
-#**                                                                  **
-#**                       All Rights Reserved.                       **
-#**                                                                  **
-#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
-#**                                                                  **
-#**                       Phone: (770)-246-8600                      **
-#**                                                                  **
-#**********************************************************************
-#**********************************************************************
+[Guids]
+  gAmiGlobalVariableGuid
+  gPchSetupVariableGuid
+  gSaSetupVariableGuid

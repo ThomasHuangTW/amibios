@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -366,24 +366,6 @@ Scope(ASL_DGPUPCH_SCOPE)
                         }
                     }
             }
-    
-            //
-            // Function 1: NVSG_FUNC_CAP
-            //
-            // Returns the capabilities of the Switchable Graphics
-            // implementation on the platform
-            //
-            If(LEqual(Arg2, One))
-            {
-              Name(TEMP, Buffer(0x04)
-              {
-                0x00, 0x00, 0x00, 0x00
-              })
-              CreateDWordField(TEMP, Zero, STS0)
-              Or(STS0, Zero, STS0)
-              Return(TEMP)
-            }
-    
             //
             // Function 16:  
             //

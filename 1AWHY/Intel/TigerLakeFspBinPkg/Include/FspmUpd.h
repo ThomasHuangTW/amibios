@@ -804,9 +804,7 @@ typedef struct {
   UINT16                      MmioSizeAdjustment;
 
 /** Offset 0x01DA - PCIe ASPM programming will happen in relation to the Oprom
-  Select when PCIe ASPM programming will happen in relation to the Oprom. Before(0x0)(Default):
-  Do PCIe ASPM programming before Oprom, After(0x1): Do PCIe ASPM programming after
-  Oprom, requires an SMI handler to save/restore ASPM settings during S3 resume
+  (DEPRECATED)
   0:Before, 1:After
 **/
   UINT8                       InitPcieAspmAfterOprom;
@@ -1156,9 +1154,9 @@ typedef struct {
   UINT8                       SaPreMemProductionRsvd[87];
 
 /** Offset 0x02FA - DMI Max Link Speed
-  Auto (0x0): Maximum possible link speed, Gen1(0x1): Limit Link to Gen1 Speed, Gen2(0x2):
-  Limit Link to Gen2 Speed, (Default) Gen3(0x3):Limit Link to Gen3 Speed
-  0:Auto, 1:Gen1, 2:Gen2, 3:Gen3
+  Gen1(0x1): Limit Link to Gen1 Speed, Gen2(0x2): Limit Link to Gen2 Speed, (Default)
+  Gen3(0x3):Limit Link to Gen3 Speed
+  1:Gen1, 2:Gen2, 3:Gen3
 **/
   UINT8                       DmiMaxLinkSpeed;
 
@@ -2757,7 +2755,7 @@ typedef struct {
   UINT8                       MemBootMode;
 
 /** Offset 0x0693 - PCIe ASPM programming will happen in relation to the Oprom
-  This option is specifically needed for ASPM configuration in 2LM feature
+  (DEPRECATED)
   0:Disabled, 1:L0, 2:L1, 3:L0L1, 4:Auto
 **/
   UINT8                       Peg3Aspm;

@@ -168,6 +168,10 @@ FmpDeviceGetSize (
   IN UINTN  *Size
   )
 {
+  if (mMicrocodeFmpPrivate == NULL) {
+    return EFI_DEVICE_ERROR;
+  }
+
   *Size = mMicrocodeFmpPrivate->MicrocodePatchRegionSize;
   return EFI_SUCCESS;
 }
@@ -260,6 +264,10 @@ FmpDeviceGetLowestSupportedVersion (
   IN OUT UINT32  *LowestSupportedVersion
   )
 {
+  if (mMicrocodeFmpPrivate == NULL) {
+    return EFI_DEVICE_ERROR;
+  }
+
   //Lowest support version should be current microcode version
   *LowestSupportedVersion = mMicrocodeFmpPrivate->VersionInfo;
   return EFI_SUCCESS;
@@ -320,6 +328,10 @@ FmpDeviceGetVersion (
   IN OUT UINT32  *Version
   )
 {
+  if (mMicrocodeFmpPrivate == NULL) {
+    return EFI_DEVICE_ERROR;
+  }
+
   *Version = mMicrocodeFmpPrivate->VersionInfo;
   return EFI_SUCCESS;
 }
@@ -387,6 +399,10 @@ FmpDeviceGetImage (
 
   if (Image == NULL || ImageSize == NULL) {
     return EFI_INVALID_PARAMETER;
+  }
+
+  if (mMicrocodeFmpPrivate == NULL) {
+    return EFI_UNSUPPORTED;
   }
 
   MicrocodeFmpPrivate = mMicrocodeFmpPrivate;
@@ -486,13 +502,6 @@ FmpDeviceSetImage (
   MicrocodeFmpPrivate = mMicrocodeFmpPrivate;
   *AbortReason     = NULL;
 
-  //
-  // Ignore ImageIndex. uCode piece can be added/updated/deleted
-  //
-  if (Image == NULL) {
-    return EFI_INVALID_PARAMETER;
-  }
-
 #if FixedPcdGetBool(PcdBiosGuardEnable) == 1
   Status = BiosGuardFMPUpdateProcess((VOID *)Image, ImageSize, Progress);
   if (EFI_ERROR(Status)) {
@@ -500,11 +509,35 @@ FmpDeviceSetImage (
   }
 #else
   if (MicrocodeFmpPrivate != NULL) {
+    EFI_STATUS       VarStatus;
+    EFI_GUID         AmiUcAcmGuid = AMI_UCACM_FMP_GUID;
+    UINTN            DataSize;
+    UINT32           Attributes;
+
+    //Enable top swap before update microcode
+    SetTopSwap(TRUE);
+
     Status = MicrocodeWrite(MicrocodeFmpPrivate, (VOID *)Image, ImageSize, Progress, &MicrocodeFmpPrivate->LastAttempt.LastAttemptVersion, &MicrocodeFmpPrivate->LastAttempt.LastAttemptStatus, AbortReason);
     if (EFI_ERROR(Status)) {
       DEBUG ((DEBUG_ERROR, "FmpDeviceSetImage (uCode) - LastAttemptVersion %x\n", MicrocodeFmpPrivate->LastAttempt.LastAttemptVersion));
       DEBUG ((DEBUG_ERROR, "FmpDeviceSetImage (uCode) - LastAttemptStatus %x\n", MicrocodeFmpPrivate->LastAttempt.LastAttemptStatus));
     }
+    //Disable top swap
+    SetTopSwap(FALSE);
+
+    //In some special case, the variable will not be reset, check again here.
+    DataSize = 0;
+    VarStatus = gRT->GetVariable(
+              L"UcAcmFmp",
+              &AmiUcAcmGuid,
+              &Attributes,
+              &DataSize,
+              NULL
+              );
+    if ((VarStatus != EFI_BUFFER_TOO_SMALL) || (DataSize != sizeof(UINT8))) {
+      ResetVarInSmm(); 
+    }
+
   } else {
     Status = EFI_UNSUPPORTED;
     *AbortReason = AllocateCopyPool(sizeof(L"uCode Fmp initialize fail"), L"uCode Fmp initialize fail");
@@ -601,14 +634,14 @@ FmpDeviceLibuCodeConstructor (
   //
   mMicrocodeFmpPrivate = AllocateZeroPool (sizeof(MICROCODE_FMP_PRIVATE_DATA));
   if (mMicrocodeFmpPrivate == NULL) {
-    return EFI_OUT_OF_RESOURCES;
+    return EFI_SUCCESS;
   }
 
   Status = InitializeMicrocodePrivateData(mMicrocodeFmpPrivate);
   if (EFI_ERROR(Status)) {
     FreePool(mMicrocodeFmpPrivate);
     mMicrocodeFmpPrivate = NULL;
-    return Status;
+    return EFI_SUCCESS;
   }
 
   return EFI_SUCCESS;

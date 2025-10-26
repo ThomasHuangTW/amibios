@@ -3,7 +3,7 @@
 #
 # @copyright
 #  INTEL CONFIDENTIAL
-#  Copyright 2019 - 2020 Intel Corporation.
+#  Copyright 2019 - 2021 Intel Corporation.
 #
 #  The source code contained or described herein and all documents related to the
 #  source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -46,10 +46,8 @@ LIBRARY_CLASS = MsrFruLib
 [LibraryClasses]
 BaseLib
 DebugLib
-# AMI_OVERRIDE_START >>> Fix building error.
-CpuPlatformLib
 TccLib
-# AMI_OVERRIDE_END <<< Fix building error.
+CpuPlatformLib
 
 [Packages]
 MdePkg/MdePkg.dec

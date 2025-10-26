@@ -30,7 +30,7 @@ End
 TOKEN
     Name  = "MOBILE_MC2806D1_TIGERLAKE_H"
     Value  = "1"
-    Help  = "Intel(R) Mobile Tiger Lake H 8+1 R-0 Stepping(806D0)"
+    Help  = "Intel(R) Mobile Tiger Lake H 8+1 R-0 Stepping(806D1)"
     TokenType = Boolean    
 End
 
@@ -82,7 +82,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_MOBILE_DIR)/MC2806D1_0000002C.pdb"
+    Name  = "$(MICROCODE_MOBILE_DIR)/MC2806D1_00000034.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Mobile Tiger Lake H 8+1 R-0 Stepping(806D1)"
     Token = "MOBILE_MC2806D1_TIGERLAKE_H" "=" "1"

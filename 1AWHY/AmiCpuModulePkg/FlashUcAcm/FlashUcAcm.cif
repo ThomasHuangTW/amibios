@@ -9,6 +9,7 @@
 "FlashUcAcmDxe.inf"
 "FmpDeviceLibuCode.inf"
 "AmiBiosGuardFMPUpdateLibNull.inf"
+"FlashUcAcmSmmLib.inf"
 [files]
 "FlashUcAcm.sdl"	
 <endComponent>

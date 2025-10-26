@@ -1,0 +1,10 @@
+<component>
+	name = "Tme"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Features\Tme\"
+	RefName = "TigerLakePlatSamplePkg.Features.Tme"
+[INF]
+"Dxe\TmeInitDxe.inf"
+[files]
+"Tme.sdl"
+<endComponent>

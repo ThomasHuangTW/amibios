@@ -3,7 +3,7 @@ Pcie root port policy
 
 @copyright
 INTEL CONFIDENTIAL
-Copyright 2019 Intel Corporation.
+Copyright 2019 - 2021 Intel Corporation.
 
 The source code contained or described herein and all documents related to the
 source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -121,10 +121,10 @@ typedef struct {
   - Enabled     (0x1)  : Enable PEG Port (If Silicon SKU permits it)
   - <b>Auto</b> (0x2)  : If an endpoint is present, enable the PEG Port, Disable otherwise (Default)
   **/
-  UINT8                  Peg0Enable;        ///< Enable/Disable PEG 0:1:0 Root Port
-  UINT8                  Peg1Enable;        ///< <b>(Test)</b> Enable/Disable PEG 0:1:1 Root Port
-  UINT8                  Peg2Enable;        ///< <b>(Test)</b> Enable/Disable PEG 0:1:2 Root Port
-  UINT8                  Peg3Enable;        ///< <b>(Test)</b> Enable/Disable PEG 0:6:0 Root Port. Applicable on certain CNL- SKUs and newer silicon.
+  UINT8                  Peg0Enable;        ///< Enable/Disable PEG 0:1:0 Root Port //@ Deprecated Policy
+  UINT8                  Peg1Enable;        ///< <b>(Test)</b> Enable/Disable PEG 0:1:1 Root Port //@ Deprecated Policy
+  UINT8                  Peg2Enable;        ///< <b>(Test)</b> Enable/Disable PEG 0:1:2 Root Port //@ Deprecated Policy
+  UINT8                  Peg3Enable;        ///< <b>(Test)</b> Enable/Disable PEG 0:6:0 Root Port. Applicable on certain CNL- SKUs and newer silicon. //@ Deprecated Policy
 
   /**
   Offset 28:16 :
@@ -158,10 +158,10 @@ typedef struct {
   - Disabled     (0x0) : No power saving.
   - <b>Auto</b>  (0x1) : Bios will power down unused lanes based on the max possible link width
   **/
-  UINT8                  Peg0PowerDownUnusedLanes;        ///< Power down unused lanes on the PEG 0:1:0 Root Port.
-  UINT8                  Peg1PowerDownUnusedLanes;        ///< Power down unused lanes on the PEG 0:1:1 Root Port.
-  UINT8                  Peg2PowerDownUnusedLanes;        ///< Power down unused lanes on the PEG 0:1:2 Root Port.
-  UINT8                  Peg3PowerDownUnusedLanes;        ///< Power down unused lanes on the PEG 0:6:0 Root Port. Applicable on certain CNL- SKUs and newer silicon.
+  UINT8                  Peg0PowerDownUnusedLanes;        ///< Power down unused lanes on the PEG 0:1:0 Root Port. //@ Deprecated Policy
+  UINT8                  Peg1PowerDownUnusedLanes;        ///< Power down unused lanes on the PEG 0:1:1 Root Port. //@ Deprecated Policy
+  UINT8                  Peg2PowerDownUnusedLanes;        ///< Power down unused lanes on the PEG 0:1:2 Root Port. //@ Deprecated Policy
+  UINT8                  Peg3PowerDownUnusedLanes;        ///< Power down unused lanes on the PEG 0:6:0 Root Port. Applicable on certain CNL- SKUs and newer silicon. //@ Deprecated Policy
 
   /**
   Offset 32:16 to 32:23 :
@@ -346,7 +346,7 @@ typedef struct {
   - Disabled (0x0)     : No hotplug.
   - Enabled (0x1)      : Bios assist hotplug.
   **/
-  UINT8                  PegRootPortHPE[SA_PEG_MAX_FUN_GEN3];
+  UINT8                  PegRootPortHPE[SA_PEG_MAX_FUN_GEN3]; //@ Deprecated Policy
   UINT8                  DmiDeEmphasis;                               ///< Offset 125 This field is used to describe the DeEmphasis control for DMI (-6 dB and -3.5 dB are the options)
   UINT8                  Rsvd0[3];                                    ///< Offset 126
   /**

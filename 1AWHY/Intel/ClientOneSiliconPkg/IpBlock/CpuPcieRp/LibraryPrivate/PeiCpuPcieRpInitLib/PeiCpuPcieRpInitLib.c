@@ -2402,7 +2402,7 @@ CpuPcieLinkEqualization (
     //
     // Gen4 HW Equalization
     //
-    if ((mCpuPcieRpConfig->PcieCommonConfig.ComplianceTestMode) || ((CpuPcieRpPreMemConfig->PcieSpeed[RpIndex] > 3 || CpuPcieRpPreMemConfig->PcieSpeed[RpIndex] == 0) && ((CpuPcieGetMaxLinkSpeed(RpBase) == V_PCIE_LCAP_MLS_GEN4 && DevInfo[RpIndex].MaxLinkSpeed == V_PCIE_LCAP_MLS_GEN4) || RpConfig->PcieRpCommonConfig.HotPlug))) {
+    if ((mCpuPcieRpConfig->PcieCommonConfig.ComplianceTestMode) || ((CpuPcieRpPreMemConfig->PcieSpeed[RpIndex] > 3 || CpuPcieRpPreMemConfig->PcieSpeed[RpIndex] == 0) && ((CpuPcieGetMaxLinkSpeed(RpBase) == V_PCIE_LCAP_MLS_GEN4 && DevInfo[RpIndex].MaxLinkSpeed >= V_PCIE_LCAP_MLS_GEN4) || RpConfig->PcieRpCommonConfig.HotPlug))) {
       DEBUG ((DEBUG_INFO, "CpuPcieDoGen4HardwareEq\n"));
       DEBUG((DEBUG_VERBOSE, "Root port is capable of Gen4, so retrain the link to Gen4"));
       DEBUG ((DEBUG_VERBOSE, "*****************************************\n"));
@@ -4170,7 +4170,6 @@ UpdateCpuPcieHobPostMem (
   ///
   CpuPcieHob = GetFirstGuidHob(&gCpuPcieHobGuid);
   if (CpuPcieHob != NULL) {
-    CpuPcieHob->InitPcieAspmAfterOprom = (BOOLEAN) (PciePeiPreMemConfig->InitPcieAspmAfterOprom);
     ///
     /// Init CpuPcie field in CpuPcieHob
     ///

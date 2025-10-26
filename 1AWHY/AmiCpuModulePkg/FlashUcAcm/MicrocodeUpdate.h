@@ -44,6 +44,7 @@
 #include <Register/Msr.h>
 #include <Register/Microcode.h>
 #include <Library/AmiCspFlashLib.h>
+#include <Library/FlashUcAcmLib.h>
 
 #define MICROCODE_FMP_PRIVATE_DATA_SIGNATURE  SIGNATURE_32('M', 'C', 'U', 'F')
 

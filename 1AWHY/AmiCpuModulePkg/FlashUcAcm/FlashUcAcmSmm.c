@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+//*                  Copyright (c) 1985-2021, AMI.                      *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -29,9 +29,9 @@ extern UINT8                  gCapsuleAcmHash256Val[32];
 
 static EFI_PHYSICAL_ADDRESS   gRtBufferAddress = 0;
 static UINTN                  gRtBufferSize = 0;
-static EFI_GUID               gBpmTableFfsGuid = {0xC30FFF4A, 0x10C6, 0x4C0F, 0xA4, 0x54, 0xFD, 0x31, 0x9B, 0xAF, 0x6C, 0xE6};
+static EFI_GUID               gBpmTableFfsGuid = {0xC30FFF4A, 0x10C6, 0x4C0F, { 0xA4, 0x54, 0xFD, 0x31, 0x9B, 0xAF, 0x6C, 0xE6 }};
 // Need to the same with FIT_TABLE_GUID/FIT_BAK_TABLE_GUID
-static EFI_GUID               gFitTblFfsGuid = {0xB52282EE, 0x9B66, 0x44B9, 0xB1, 0xCF, 0x7E, 0x50, 0x40, 0xF7, 0x87, 0xC1};
+static EFI_GUID               gFitTblFfsGuid = {0xB52282EE, 0x9B66, 0x44B9, { 0xB1, 0xCF, 0x7E, 0x50, 0x40, 0xF7, 0x87, 0xC1 }};
 static BOOLEAN                gIsGetFromDisk = FALSE;
 
 /**
@@ -49,47 +49,15 @@ EFIAPI
 FlashWithErase(
     IN VOID     *Address,
     IN UINT32   Length
-)
-{
-    BOOLEAN FlashStatus;
+);
 
-    AmiFlashDeviceWriteEnable();
-    
-    FlashStatus = AmiFlashErase( Address, Length, TRUE );
-
-    AmiFlashDeviceWriteDisable();
-
-    return FlashStatus ? EFI_SUCCESS : EFI_DEVICE_ERROR;
-}
-
-/**
-    This function writes a block of Flash.
-
-    @param Buffer           Pointer to a buffer containing data to write.
-    @param Address          Address of the block to write.
-    @param NumberOfBytes    The number of bytes to write
-
-    @retval EFI_SUCCESS Return Status based on errors that occurred while writing.
-
-**/
 EFI_STATUS 
 EFIAPI
 FlashWithWrite(
     IN VOID     *Address,
     IN VOID     *Data, 
     IN UINT32   Length
-)
-{
-    BOOLEAN  FlashStatus;
-
-    AmiFlashDeviceWriteEnable();
-
-    FlashStatus = AmiFlashWrite( Address, Data, Length, TRUE );
-
-    AmiFlashDeviceWriteDisable();
-
-    return FlashStatus ? EFI_SUCCESS : EFI_DEVICE_ERROR;
-}
+);
 
 
 /**
@@ -667,7 +635,7 @@ FlashUcAcmCallback (
 )
 {
     EFI_STATUS                      Status;
-    AMI_COMMUNICATION_UC_ACM_DATA   *CommunicationData;
+    AMI_COMMUNICATION_UC_ACM_DATA   CommunicationData;
     CPU_MICROCODE_HEADER            *DataInRtBuffer;
     UINTN                           DataSizeInRtBuffer;
     UINT8                           Hash256Val[32] = {0};
@@ -688,18 +656,19 @@ FlashUcAcmCallback (
         return EFI_SUCCESS;
     }
 
-    CommunicationData = (AMI_COMMUNICATION_UC_ACM_DATA*)CommBuffer;
- /*   DEBUG ((DEBUG_ERROR, "FlashStartAddress = %x\n", CommunicationData->FlashStartAddress));
-    DEBUG ((DEBUG_ERROR, "FlashStartAddress rom = %x\n", (32 << 20) - (BASE_4GB - CommunicationData->FlashStartAddress)));
-    DEBUG ((DEBUG_ERROR, "BufferSize = %x\n", CommunicationData->BufferSize));
-    DEBUG ((DEBUG_ERROR, "OffsetHead = %x\n", CommunicationData->OffsetHead));
-    DEBUG ((DEBUG_ERROR, "FlashMode = %x\n", CommunicationData->FlashMode));*/
+    CopyMem((VOID *)(UINTN)&CommunicationData, (VOID *)(UINTN)CommBuffer, sizeof(AMI_COMMUNICATION_UC_ACM_DATA));
+
+ /*   DEBUG ((DEBUG_ERROR, "FlashStartAddress = %x\n", CommunicationData.FlashStartAddress));
+    DEBUG ((DEBUG_ERROR, "FlashStartAddress rom = %x\n", (32 << 20) - (BASE_4GB - CommunicationData.FlashStartAddress)));
+    DEBUG ((DEBUG_ERROR, "BufferSize = %x\n", CommunicationData.BufferSize));
+    DEBUG ((DEBUG_ERROR, "OffsetHead = %x\n", CommunicationData.OffsetHead));
+    DEBUG ((DEBUG_ERROR, "FlashMode = %x\n", CommunicationData.FlashMode));*/
 
     //Reset the variable.
-    if ((CommunicationData->FlashMode == 0xFF) && \
-        (CommunicationData->FlashStartAddress == 0) && \
-        (CommunicationData->BufferSize == 0) && \
-        (CommunicationData->OffsetHead == 0)) {
+    if ((CommunicationData.FlashMode == 0xFF) && \
+        (CommunicationData.FlashStartAddress == 0) && \
+        (CommunicationData.BufferSize == 0) && \
+        (CommunicationData.OffsetHead == 0)) {
         EFI_SMM_VARIABLE_PROTOCOL    *SmmVariable;
 
         if (IsTopSwapOn()) {
@@ -739,93 +708,99 @@ FlashUcAcmCallback (
         return EFI_SUCCESS;
     }
 
+    //Verify the flash size.
+    if (CommunicationData.BufferSize == 0) {
+        DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Flash size should not be 0\n"));
+        return EFI_SUCCESS;
+    }
+
     //Verify the flash address. 
-    Status = AmiValidateMmioBuffer((VOID*)(UINTN)CommunicationData->FlashStartAddress, CommunicationData->BufferSize);
+    Status = AmiValidateMmioBuffer((VOID*)(UINTN)CommunicationData.FlashStartAddress, CommunicationData.BufferSize);
     if (EFI_ERROR (Status)) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Verify MMIO fail\n"));
         return EFI_SUCCESS;
     }
 
     //Verify the buffer address that store flash data.
-    Status = AmiValidateMemoryBuffer((VOID*)(UINTN)gRtBufferAddress, CommunicationData->BufferSize);
+    Status = AmiValidateMemoryBuffer((VOID*)(UINTN)gRtBufferAddress, CommunicationData.BufferSize);
     if (EFI_ERROR (Status)) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Verify buffer fail\n"));
         return EFI_SUCCESS;
     }
 
-    if ((CommunicationData->FlashStartAddress < FV_DATA_BASE) || 
-        (CommunicationData->FlashStartAddress > (FV_DATA_BASE + FV_DATA_SIZE))) {
+    if ((CommunicationData.FlashStartAddress < FV_DATA_BASE) || 
+        (CommunicationData.FlashStartAddress > (FV_DATA_BASE + FV_DATA_SIZE))) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Flash address not in FV_Data\n"));
         return EFI_SUCCESS;
     }
 
-    if (((CommunicationData->FlashStartAddress + CommunicationData->BufferSize) < FV_DATA_BASE) || 
-        ((CommunicationData->FlashStartAddress + CommunicationData->BufferSize) > (FV_DATA_BASE + FV_DATA_SIZE))) {
+    if (((CommunicationData.FlashStartAddress + CommunicationData.BufferSize) < FV_DATA_BASE) || 
+        ((CommunicationData.FlashStartAddress + CommunicationData.BufferSize) > (FV_DATA_BASE + FV_DATA_SIZE))) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Flash range not in FV_Data\n"));
         return EFI_SUCCESS;
     }
 
     //flash size check
-    if (CommunicationData->BufferSize > gRtBufferSize) {
+    if (CommunicationData.BufferSize > gRtBufferSize) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Rt buffer is not enough for Flash size\n"));
         return EFI_SUCCESS;
     }
 
     //Align check
-    if (((UINTN)CommunicationData->FlashStartAddress & (FLASH_BLOCK_SIZE - 1)) != 0) {
+    if (((UINTN)CommunicationData.FlashStartAddress & (FLASH_BLOCK_SIZE - 1)) != 0) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Flash address not align on FLASH_BLOCK_SIZE\n"));
         return EFI_SUCCESS;
     }
 
     //Align check
-    if ((CommunicationData->BufferSize & (FLASH_BLOCK_SIZE - 1)) != 0) {
+    if ((CommunicationData.BufferSize & (FLASH_BLOCK_SIZE - 1)) != 0) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Flash size not align on FLASH_BLOCK_SIZE\n"));
         return EFI_SUCCESS;
     }
 
     //Offset head size check
-    if (CommunicationData->OffsetHead > CommunicationData->BufferSize) {
+    if (CommunicationData.OffsetHead > CommunicationData.BufferSize) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Offset is larger than buffer\n"));
         return EFI_SUCCESS;
     }
     
     //Flash mode check, currently only Flash mode = 1 or 2
-    if (!((CommunicationData->FlashMode == 1) || (CommunicationData->FlashMode == 2))) {
+    if (!((CommunicationData.FlashMode == 1) || (CommunicationData.FlashMode == 2))) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Flash mode not support\n"));
         return EFI_SUCCESS;
     }
 
 #if defined(FMP_DEVICE_DXE_BTGACM_SUPPORT) && FMP_DEVICE_DXE_BTGACM_SUPPORT == 0
-    if (CommunicationData->FlashMode == 2) {
+    if (CommunicationData.FlashMode == 2) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: FMP ACM not support\n"));
         return EFI_SUCCESS;
     }
 #endif
     
-    DataInRtBuffer = (CPU_MICROCODE_HEADER *)((UINTN)gRtBufferAddress + CommunicationData->OffsetHead);
-    if (CommunicationData->FlashMode == 2) {
+    DataInRtBuffer = (CPU_MICROCODE_HEADER *)((UINTN)gRtBufferAddress + CommunicationData.OffsetHead);
+    if (CommunicationData.FlashMode == 2) {
         //get Boot guard ACM size
         DataSizeInRtBuffer = MODIFY_ACMSIZE;
     }
-    if (CommunicationData->FlashMode == 1) {
+    if (CommunicationData.FlashMode == 1) {
         //get microcode size
         DataSizeInRtBuffer = GetMicrocodeSize((MICROCODE_HEADER *)DataInRtBuffer);
     }
     
     //size check
-    if (DataSizeInRtBuffer > CommunicationData->BufferSize) {
+    if (DataSizeInRtBuffer > CommunicationData.BufferSize) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: data size incorrect\n"));
         return EFI_SUCCESS;
     }
     
     //size check
-    if ((DataSizeInRtBuffer + CommunicationData->OffsetHead) > CommunicationData->BufferSize) {
+    if ((DataSizeInRtBuffer + CommunicationData.OffsetHead) > CommunicationData.BufferSize) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: data size error\n"));
         return EFI_SUCCESS;
     }
 
     //microcode hash check
-    if (CommunicationData->FlashMode == 1) {
+    if (CommunicationData.FlashMode == 1) {
         //Hash check
         Status = ComputeHash((VOID *)DataInRtBuffer, DataSizeInRtBuffer, Hash256Val);
         if (EFI_ERROR (Status)) {
@@ -841,9 +816,9 @@ FlashUcAcmCallback (
     }
     
     //Boot guard ACM hash check
-    if (CommunicationData->FlashMode == 2) {
+    if (CommunicationData.FlashMode == 2) {
         //Hash check
-        Status = ComputeHash((VOID *)gRtBufferAddress, CommunicationData->BufferSize, Hash256Val);
+        Status = ComputeHash((VOID *)gRtBufferAddress, CommunicationData.BufferSize, Hash256Val);
         if (EFI_ERROR (Status)) {
             DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Boot guard ACM hash check fail\n"));
             return EFI_SUCCESS;
@@ -857,7 +832,7 @@ FlashUcAcmCallback (
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: hash verify fail\n"));
         return EFI_SUCCESS;
     }
-	
+
     if (!gIsGetFromDisk) {
         EFI_SMM_VARIABLE_PROTOCOL    *SmmVariable;
 
@@ -910,14 +885,14 @@ FlashUcAcmCallback (
     }
 	
     //Fill non-microcode body data in buffer
-    if (CommunicationData->OffsetHead != 0) {
+    if (CommunicationData.OffsetHead != 0) {
         //Fill offset buffer form flash
-        CopyMem((VOID *)(UINTN)gRtBufferAddress, (VOID *)(UINTN)CommunicationData->FlashStartAddress, CommunicationData->OffsetHead);
+        CopyMem((VOID *)(UINTN)gRtBufferAddress, (VOID *)(UINTN)CommunicationData.FlashStartAddress, CommunicationData.OffsetHead);
     }
         
-    if ((CommunicationData->OffsetHead + DataSizeInRtBuffer) < CommunicationData->BufferSize) {
-        UINTN   DataEndAddress = (UINTN)gRtBufferAddress + CommunicationData->OffsetHead + DataSizeInRtBuffer;
-        UINTN   EmptySize = CommunicationData->BufferSize - CommunicationData->OffsetHead - DataSizeInRtBuffer;
+    if ((CommunicationData.OffsetHead + DataSizeInRtBuffer) < CommunicationData.BufferSize) {
+        UINTN   DataEndAddress = (UINTN)gRtBufferAddress + CommunicationData.OffsetHead + DataSizeInRtBuffer;
+        UINTN   EmptySize = CommunicationData.BufferSize - CommunicationData.OffsetHead - DataSizeInRtBuffer;
 
         //Fill buffer after data as 0xff
         if (EmptySize != 0) {
@@ -925,11 +900,11 @@ FlashUcAcmCallback (
         }
     }
 
-    Status = FlashWithErase((VOID *)(UINTN)CommunicationData->FlashStartAddress, (UINT32)CommunicationData->BufferSize);
+    Status = FlashWithErase((VOID *)(UINTN)CommunicationData.FlashStartAddress, (UINT32)CommunicationData.BufferSize);
     if (EFI_ERROR (Status)) {
           DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Erase Status = %r\n", Status));
     } else {
-        Status = FlashWithWrite((VOID *)(UINTN)CommunicationData->FlashStartAddress, (VOID *)(UINTN)gRtBufferAddress, (UINT32)CommunicationData->BufferSize);
+        Status = FlashWithWrite((VOID *)(UINTN)CommunicationData.FlashStartAddress, (VOID *)(UINTN)gRtBufferAddress, (UINT32)CommunicationData.BufferSize);
         if (EFI_ERROR (Status)) {
             DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Flash Status = %r\n", Status));
         }

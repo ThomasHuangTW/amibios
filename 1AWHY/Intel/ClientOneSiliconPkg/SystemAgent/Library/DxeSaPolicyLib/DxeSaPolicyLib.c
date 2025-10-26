@@ -92,17 +92,6 @@ SaPrintPolicyProtocol (
   DEBUG ((DEBUG_INFO, " MrcFastBoot     : %x\n", MemoryDxeConfig->MrcFastBoot));
 
   DEBUG ((DEBUG_INFO, "------------------------ CPU_PCIE_CONFIGURATION -----------------\n"));
-  DEBUG ((DEBUG_INFO, " PegAspm[%d] :", SA_PEG_MAX_FUN));
-  for (i = 0; i < SA_PEG_MAX_FUN; i++) {
-    DEBUG ((DEBUG_INFO, " %x", PcieDxeConfig->PegAspm[i]));
-  }
-  DEBUG ((DEBUG_INFO, "\n"));
-
-  DEBUG ((DEBUG_INFO, " PegRootPortHPE[%d] :", SA_PEG_MAX_FUN));
-  for (i = 0; i < SA_PEG_MAX_FUN; i++) {
-    DEBUG ((DEBUG_INFO, " %x", PcieDxeConfig->PegRootPortHPE[i]));
-  }
-  DEBUG ((DEBUG_INFO, "\n"));
 
 
   DEBUG ((DEBUG_INFO, "\n------------------------ SA Policy (DXE) print END -----------------\n"));
@@ -127,19 +116,11 @@ LoadPcieDxeDefault (
   PcieDxeConfig = ConfigBlockPointer;
   DEBUG ((DEBUG_INFO, "PcieDxeConfig->Header.GuidHob.Name = %g\n", &PcieDxeConfig->Header.GuidHob.Name));
   DEBUG ((DEBUG_INFO, "PcieDxeConfig->Header.GuidHob.Header.HobLength = 0x%x\n", PcieDxeConfig->Header.GuidHob.Header.HobLength));
-  ///
-  /// Initialize the PCIE Configuration
-  /// PEG ASPM per port configuration. 4 PEG controllers i.e. 0,1,2,3
-  ///
-  for (Index = 0; Index < SA_PEG_MAX_FUN; Index++) {
-    PcieDxeConfig->PegAspm[Index]       = CpuPcieAspmAutoConfig;
-  }
+
 
   for (Index = 0; Index < SA_PEG_MAX_FUN; Index++) {
-    PcieDxeConfig->PegPwrOpt[Index].LtrEnable            = 1;
     PcieDxeConfig->PegPwrOpt[Index].LtrMaxSnoopLatency   = V_SA_LTR_MAX_SNOOP_LATENCY_VALUE;
     PcieDxeConfig->PegPwrOpt[Index].LtrMaxNoSnoopLatency = V_SA_LTR_MAX_NON_SNOOP_LATENCY_VALUE;
-    PcieDxeConfig->PegPwrOpt[Index].ObffEnable           = 1;
   }
 }
 

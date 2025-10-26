@@ -927,6 +927,7 @@ CpuMailboxLib|Cpu/Include/Library/CpuMailboxLib.h
 CpuPlatformLib|Cpu/Include/Library/CpuPlatformLib.h
 CpuPolicyLib|Cpu/Include/Library/CpuPolicyLib.h
 TxtLib|Cpu/Include/Library/TxtLib.h
+TmeInfoLib|Include/Library/TmeInfoLib.h
 
 ## @libraryclass
 ## Me
@@ -1197,10 +1198,6 @@ gSiPkgTokenSpaceGuid.PcdSmbusBaseAddress|0x0000EFA0|UINT16|0x00010031
 gSiPkgTokenSpaceGuid.PcdTcoBaseAddress|0x0400|UINT16|0x00010033
 gSiPkgTokenSpaceGuid.PcdAcpiBaseAddress|0x1800|UINT16|0x00010035
 
-## This value is used to set the base address of MCH
-gSiPkgTokenSpaceGuid.PcdMchBaseAddress|0xFEDC0000|UINT64|0x00010030
-## 128KB window
-gSiPkgTokenSpaceGuid.PcdMchMmioSize|0x20000|UINT32|0x50000000
 
 ## Stack size in the temporary RAM.
 ## 0 means half of TemporaryRamSize.
@@ -1249,18 +1246,11 @@ gSiPkgTokenSpaceGuid.PcdCpuApWakeupBufferMaxAddr|0x58000|UINT32|0x00010048
 ##
 ## Silicon Reference Code versions
 ##
-gSiPkgTokenSpaceGuid.PcdSiliconInitVersionMajor   |0x0A|UINT8|0x00010049
-gSiPkgTokenSpaceGuid.PcdSiliconInitVersionValue   |0x0000000800260020|UINT64|0x00010077
-
-##Minor:the program that supported by same core generation.
-gSiPkgTokenSpaceGuid.PcdSiliconInitVersionMinor   |0x00|UINT8|0x00010050
-
 ##Revision:Weekly build number
-gSiPkgTokenSpaceGuid.PcdSiliconInitVersionRevision|0x54|UINT8|0x00010051
+gSiPkgTokenSpaceGuid.PcdSiliconInitVersionRevision|0x59|UINT8|0x00010051
 
 ##Build[7:4]:Daily build number.
 ##Build[3:0]:Patch build number.
-gSiPkgTokenSpaceGuid.PcdSiliconInitVersionBuild   |0x31|UINT8|0x00010052
 
 ##
 ## Temp MEM IO resource
@@ -1285,7 +1275,6 @@ gSiPkgTokenSpaceGuid.PcdSiIoApicBaseAddress  |0xFEC00000|UINT32|0x00010058
 ##
 ## VTD Base Addresses
 ##
-gSiPkgTokenSpaceGuid.PcdRegBarBaseAddress|0xFB000000|UINT32|0x00010059
 
 ## Null-terminated string of the Version of Physical Presence interface supported by platform.
 # @Prompt Version of Physical Presence interface supported by platform.
@@ -1296,6 +1285,19 @@ gSiPkgTokenSpaceGuid.PcdTraceHubDebugLibMaster|0x0|UINT32|0x00011000
 ## This PCD specifies Channel of TraceHub device
 gSiPkgTokenSpaceGuid.PcdTraceHubDebugLibChannel|0x0|UINT32|0x00011001
 
+[PcdsPatchableInModule, PcdsFixedAtBuild]
+## This value is used to set the base address of MCH
+gSiPkgTokenSpaceGuid.PcdMchBaseAddress|0xFEDC0000|UINT64|0x00010030
+## 128KB window
+gSiPkgTokenSpaceGuid.PcdMchMmioSize|0x20000|UINT32|0x50000000
+gSiPkgTokenSpaceGuid.PcdSiliconInitVersionMajor   |0x0A|UINT8|0x00010049
+gSiPkgTokenSpaceGuid.PcdSiliconInitVersionValue   |0x0000000800260020|UINT64|0x00010077
+
+##Minor:the program that supported by same core generation.
+gSiPkgTokenSpaceGuid.PcdSiliconInitVersionMinor   |0x00|UINT8|0x00010050
+
+gSiPkgTokenSpaceGuid.PcdSiliconInitVersionBuild   |0x21|UINT8|0x00010052
+gSiPkgTokenSpaceGuid.PcdRegBarBaseAddress|0xFB000000|UINT32|0x00010059
 [PcdsFixedAtBuild, PcdsPatchableInModule, PcdsDynamic, PcdsDynamicEx]
 ##
 ## SerialIo Uart Configuration

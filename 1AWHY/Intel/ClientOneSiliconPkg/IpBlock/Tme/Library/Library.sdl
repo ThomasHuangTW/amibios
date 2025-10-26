@@ -6,3 +6,14 @@ TOKEN
 	TargetMAK = Yes
 	TargetH = Yes
 End
+
+INFComponent
+	Name  = "TmeInfoLib"
+	File  = "TmeInfoLib.inf"
+	Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+	Class  = "TmeInfoLib"
+	Instance  = "ClientOneSiliconPkg.TmeInfoLib"
+End

@@ -87,8 +87,6 @@
 #include <Ppi/Smbus2.h>
 #include <Library/SmbusLib.h>
 #include <Library/PchPciBdfLib.h>
-#include <Library/BootGuardLib.h>
-#include <CpuRegs.h>
 // AMI_OVERRIDE_START >>> For AMI feature
 #include <SbPeiLib.h>                    // Update BootMode by AMI policy
 #include <SbGpioConfigDonePpi.h>         // Install PPI after Gpio Config done
@@ -1567,7 +1565,6 @@ static EFI_PEI_NOTIFY_DESCRIPTOR mSiPreMemDefaultPolicyInitNotifyList = {
   @retval     others
 **/
 #if FixedPcdGetBool(PcdResiliencyEnable) == 1
-#ifdef MDEPKG_NDEBUG
 EFI_STATUS
 ArmEcWdt (
   VOID
@@ -1615,34 +1612,6 @@ ArmEcWdt (
   return Status;
 }
 #endif
-VOID
-CheckBootGuardStatus (
-  VOID
-  )
-{
-  UINT64              BootGuardBootStatus;
-
-  DEBUG ((DEBUG_INFO, "%a() - enter\n", __FUNCTION__));
-
-  if (IsBootGuardSupported ()) {
-    BootGuardBootStatus = *(UINT64 *) (UINTN) (TXT_PUBLIC_BASE + R_CPU_BOOT_GUARD_BOOTSTATUS);
-    DEBUG ((DEBUG_INFO, "BootGuard is supported. BootStatus is 0x%llx\n", BootGuardBootStatus));
-
-    //
-    // Halt system if Boot Guard ACM fails to launch or fails to execute successfully
-    // Trigger EC WDT for recovery.
-    //
-    if ((BootGuardBootStatus & (BIT63|BIT62)) != V_CPU_BOOT_GUARD_LOAD_ACM_SUCCESS) {
-      DEBUG ((DEBUG_ERROR, "Boot Guard ACM launch failed or ACM execution failed.\n"));
-      ArmEcWdtWithTimeOut (3);
-      CpuDeadLoop ();
-    }
-  } else {
-    DEBUG ((DEBUG_INFO, "BootGuard is NOT supported\n"));
-  }
-}
-#endif
-
 /**
   This function handles PlatformInit task after PeiReadOnlyVariable2 PPI produced
 
@@ -1892,16 +1861,15 @@ DEBUG_CODE_END();
   PostCode(PLATFORM_INIT_PREMEM_EXIT);
 
 #if FixedPcdGetBool(PcdResiliencyEnable) == 1
-  if (BootMode != BOOT_ON_S3_RESUME) {
-    CheckBootGuardStatus ();
 #ifdef MDEPKG_NDEBUG
+  if (BootMode != BOOT_ON_S3_RESUME) {
     Status = ArmEcWdt ();
     ASSERT_EFI_ERROR (Status);
-#else
-    DisArmEcWdt ();
-    DEBUG ((DEBUG_INFO, "Disarm EC WDT.\n"));
-#endif
   }
+#else
+  DisArmEcWdt ();
+  DEBUG ((DEBUG_INFO, "Disarm EC WDT.\n"));
+#endif
 #endif
 
   return Status;

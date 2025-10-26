@@ -80,7 +80,6 @@
 # AMI_OVERRIDE_END <<< EIP512347:Fault Tolerance feature support through TopSwap
   GpioLib
   OcWdtLib
-  BootGuardLib
 
 [Packages]
   MdePkg/MdePkg.dec

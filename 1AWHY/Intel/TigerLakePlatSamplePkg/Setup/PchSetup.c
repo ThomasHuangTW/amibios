@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2010 - 2020 Intel Corporation.
+  Copyright 2010 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -814,7 +814,22 @@ PchSetupHdAudio (
   OUT SETUP_VOLATILE_DATA*  SetupVolatileData
   )
 {
-  UINT32 Index;
+  UINT32                        Index;
+  VOID                          *HobPtr;
+  PCH_INFO_HOB                  *PchInfoHob;
+
+  HobPtr = GetFirstGuidHob (&gPchInfoHobGuid);
+  if (HobPtr == NULL) {
+    ASSERT (FALSE);
+    return;
+  }
+  PchInfoHob = (PCH_INFO_HOB*) GET_GUID_HOB_DATA (HobPtr);
+  if (PchInfoHob == NULL) {
+    ASSERT (FALSE);
+    return;
+  }
+
+  SetupVolatileData->AudioDspFusedOut = (UINT8) PchInfoHob->AudioDspFusedOut;
 
   SetupVolatileData->AudioHdaLinkSupported = IsAudioInterfaceSupported (HdaLink, 0);
 

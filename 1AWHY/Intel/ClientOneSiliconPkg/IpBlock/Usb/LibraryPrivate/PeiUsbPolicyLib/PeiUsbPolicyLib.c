@@ -212,6 +212,7 @@ UsbConfLoadConfigDefault (
 
   UsbConfig->XhciOcLock = TRUE;
   UsbConfig->LtrModeEnable = TRUE;
+  UsbConfig->OverCurrentEnable = TRUE;
 
   //
   // xDCI configuration
@@ -271,11 +272,32 @@ Usb3HsioLoadConfigDefault (
   DEBUG ((DEBUG_INFO, "Usb3HsioConfig->Header.GuidHob.Header.HobLength = 0x%x\n", Usb3HsioConfig->Header.GuidHob.Header.HobLength));
 
   for (PortIndex = 0; PortIndex < GetPchXhciMaxUsb3PortNum (); PortIndex++) {
-    Usb3HsioConfig->Port[PortIndex].HsioOlfpsCfgPullUpDwnRes = 3;
-    Usb3HsioConfig->Port[PortIndex].HsioTxRate3UniqTran      = 0x4C;
-    Usb3HsioConfig->Port[PortIndex].HsioTxRate2UniqTran      = 0x4C;
-    Usb3HsioConfig->Port[PortIndex].HsioTxRate1UniqTran      = 0x4C;
-    Usb3HsioConfig->Port[PortIndex].HsioTxRate0UniqTran      = 0x4C;
+    Usb3HsioConfig->Port[PortIndex].HsioTxDeEmphEnable             = 0;
+    Usb3HsioConfig->Port[PortIndex].HsioTxDeEmph                   = 0;
+
+    Usb3HsioConfig->Port[PortIndex].HsioTxDownscaleAmpEnable       = 0;
+    Usb3HsioConfig->Port[PortIndex].HsioTxDownscaleAmp             = 0;
+
+    Usb3HsioConfig->Port[PortIndex].HsioCtrlAdaptOffsetCfgEnable   = 0;
+    Usb3HsioConfig->Port[PortIndex].HsioCtrlAdaptOffsetCfg         = 0;
+
+    Usb3HsioConfig->Port[PortIndex].HsioFilterSelPEnable           = 0;
+    Usb3HsioConfig->Port[PortIndex].HsioFilterSelP                 = 0;
+
+    Usb3HsioConfig->Port[PortIndex].HsioFilterSelNEnable           = 0;
+    Usb3HsioConfig->Port[PortIndex].HsioFilterSelN                 = 0;
+
+    Usb3HsioConfig->Port[PortIndex].HsioOlfpsCfgPullUpDwnResEnable = 0;
+    Usb3HsioConfig->Port[PortIndex].HsioOlfpsCfgPullUpDwnRes       = 3;
+    Usb3HsioConfig->Port[PortIndex].HsioTxRate3UniqTranEnable      = 0;
+    Usb3HsioConfig->Port[PortIndex].HsioTxRate3UniqTran            = 0x4C;
+    Usb3HsioConfig->Port[PortIndex].HsioTxRate2UniqTranEnable      = 0;
+    Usb3HsioConfig->Port[PortIndex].HsioTxRate2UniqTran            = 0x4C;
+    Usb3HsioConfig->Port[PortIndex].HsioTxRate1UniqTranEnable      = 0;
+    Usb3HsioConfig->Port[PortIndex].HsioTxRate1UniqTran            = 0x4C;
+    Usb3HsioConfig->Port[PortIndex].HsioTxRate0UniqTranEnable      = 0;
+    Usb3HsioConfig->Port[PortIndex].HsioTxRate0UniqTran            = 0x4C;
+
   }
 }
 

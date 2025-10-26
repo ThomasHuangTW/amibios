@@ -1,0 +1,57 @@
+TOKEN
+	Name  = "FlashRestorePeiPolicyData_SUPPORT"
+	Value  = "0"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable RestorePeiPolicyData support in Project"
+End
+
+TOKEN
+    Name  = "Restore_VMD_MODE_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    Help  = "Restore VMD mode when BIOS Flash Nvram"
+End
+
+PATH
+    Name  = "RESTORE_POLICY_DATA_DIR"
+End
+
+ELINK
+    Name  = "PreserveSetupPolicyData,"
+    Parent  = "SMIFlashPreUpdateList"
+    Priority = 0
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RestoreSetupPolicyData,"
+    Parent  = "SMIFlashEndUpdateList"
+    Priority = 0
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "SmiFlashSaveValueLib"
+    File  = "SmiFlashSaveValue.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "TigerLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "TigerLakePlatSamplePkg.SmiFlashSaveValueLib"
+    Override  = "AmiModulePkg.SmiFlash"
+End
+
+INFComponent
+    Name  = "ClearFlashSaveVariable"
+    File  = "ClearFlashSaveVariable.inf"
+    Package  = "TigerLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+

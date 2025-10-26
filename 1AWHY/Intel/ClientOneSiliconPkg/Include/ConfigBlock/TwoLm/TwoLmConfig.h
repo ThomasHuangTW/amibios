@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2019-2020 Intel Corporation.
+  Copyright 2019-2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -58,7 +58,7 @@ typedef struct {
   UINT32                FarMemorySize;      //< Offset 28-31 Far Memory Size in units of MB
   UINT32                PMemSize;           //< Offset 32-35 Persistent Memory Size in units of MB
   UINT8                 MemBootMode;        //< Offset 36 <b> 1: 1LM Mode </b>, 2: 2LM Mode, 3: Provisioning mode
-  UINT8                 Peg3Aspm;           //< Offset 37 0:Disabled, 1:L0 ASPM, 2:L1 ASPM, <b> 3:L0L1 ASPM </b>, 4:Auto
+  UINT8                 Peg3Aspm;           //< Offset 37 0:Disabled, 1:L0 ASPM, 2:L1 ASPM, <b> 3:L0L1 ASPM </b>, 4:Auto //@ Deprecated Policy
   UINT8                 MfvcWrrArb;         //< Offset 38 MFVC WRR Arbitration setting 0:default, 1:128phase
   UINT8                 BzmSupport;         //< Offset 39 <b>(Test)</b> Enable or Disable Boot-time Zero Memory Support. 0: Disable 1: Enable.
   UINT8                 VcId_7_0[MFVC_VC_ARB_TABLE_INDEX];    //< Offset 40-55 VC arbitration phase 31_00

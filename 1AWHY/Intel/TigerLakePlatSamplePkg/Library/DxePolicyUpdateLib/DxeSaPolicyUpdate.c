@@ -99,7 +99,6 @@ UpdateDxeSaPolicy (
   SA_SETUP                  SaSetup;
   SETUP_DATA                SetupVariables;
   EFI_STATUS                Status;
-  UINT8                     pegFn;
   GRAPHICS_DXE_CONFIG       *GraphicsDxeConfig;
   PCIE_DXE_CONFIG           *PcieDxeConfig;
   VTD_DXE_CONFIG            *VtdDxeConfig;
@@ -161,31 +160,7 @@ UpdateDxeSaPolicy (
     //
     // Initialize the PCIE Configuration
     //
-    for (pegFn=0; pegFn < SA_PEG_MAX_FUN; pegFn++ ) {
-      PcieDxeConfig->PegAspm[pegFn]        = SaSetup.PegAspm[pegFn];
-    }
 
-    PcieDxeConfig->PegPwrOpt[0].LtrEnable  = SaSetup.Peg0LtrEnable;
-    PcieDxeConfig->PegPwrOpt[0].ObffEnable = SaSetup.Peg0ObffEnable;
-    PcieDxeConfig->PegPwrOpt[1].LtrEnable  = SaSetup.Peg1LtrEnable;
-    PcieDxeConfig->PegPwrOpt[1].ObffEnable = SaSetup.Peg1ObffEnable;
-    PcieDxeConfig->PegPwrOpt[2].LtrEnable  = SaSetup.Peg2LtrEnable;
-    PcieDxeConfig->PegPwrOpt[2].ObffEnable = SaSetup.Peg2ObffEnable;
-    PcieDxeConfig->PegPwrOpt[3].LtrEnable  = SaSetup.Peg3LtrEnable;
-    PcieDxeConfig->PegPwrOpt[3].ObffEnable = SaSetup.Peg3ObffEnable;
-
-    if(SaSetup.Peg0Enable == 1) {
-      PcieDxeConfig->PegRootPortHPE[0] = SaSetup.PegRootPortHPE[0];
-    }
-    if(SaSetup.Peg1Enable == 1) {
-      PcieDxeConfig->PegRootPortHPE[1] = SaSetup.PegRootPortHPE[1];
-    }
-    if(SaSetup.Peg2Enable == 1) {
-      PcieDxeConfig->PegRootPortHPE[2] = SaSetup.PegRootPortHPE[2];
-    }
-    if(SaSetup.Peg3Enable == 1) {
-      PcieDxeConfig->PegRootPortHPE[3] = SaSetup.PegRootPortHPE[3];
-    }
 
     //
     // Global NVS Graphics configuration

@@ -52,6 +52,7 @@ static UINTN NoCurrentFmpHandles;
 
 // AMI_OVERRIDE_START >>>
 BOOLEAN SaveCapsuleImage = FALSE;
+BOOLEAN ResetRequested = FALSE;
 // AMI_OVERRIDE_END <<<
 
 /**
@@ -262,6 +263,10 @@ VOID ProcessCapsuleInMemory (
         SaveCapsuleImage = FALSE;
         FmpProcessCapsule (Capsule, NULL);
     }
+
+    if (ResetRequested) {
+      gRT->ResetSystem (EfiResetCold, EFI_SUCCESS, 0, NULL);
+    }
     // AMI_OVERRIDE_END <<<
 }
 
@@ -345,7 +350,7 @@ VOID FmpProcessCapsule(
 // AMI_OVERRIDE_START >>>
     FmpDeleteCapsuleFromDisk ();
     DEBUG((DEBUG_INFO, "Capsule Request Cold Reboot.\n"));            
-    gRT->ResetSystem (EfiResetCold, EFI_SUCCESS, 0, NULL);
+    ResetRequested = TRUE;
 // AMI_OVERRIDE_END <<< 
 }
 

@@ -21,7 +21,6 @@
 
 #include <Token.h>
 #include <Library/CpuCspLib.h>
-#include <Library/FlashUcAcmLib.h>
 #include "MicrocodeUpdate.h"
 #include <Library/TimerLib.h>
 
@@ -974,7 +973,6 @@ MicrocodeSlotSpiWrite (
   PROCESSOR_INFO                          *ProcessorInfo;
   UINTN                                   *TargetProcessorBuf;
   UINTN                                   TargetProcessorNum;
-  MICROCODE_INFO                          *MicrocodeInfo;
   UINT32                                  CurrentMicrocodeVersion;
 
   AlignedImage                     = Image;
@@ -1021,28 +1019,27 @@ MicrocodeSlotSpiWrite (
     // Update must make sure new uCode can apply to CPU and version is higher than existing one.
     //
     if (Status == EFI_SUCCESS) {
-
-      MicrocodeInfo = &MicrocodeFmpPrivate->MicrocodeInfo[ProcessorInfo[CpuIndex].MicrocodeIndex];
-
       DEBUG ((DEBUG_INFO, " New uCode Target CpuIndex found- 0x%x\n", CpuIndex));
       DEBUG ((DEBUG_INFO, " New uCod Version 0x%x\n", ((CPU_MICROCODE_HEADER *)AlignedImage)->UpdateRevision));
-      if (!IsTopSwapOn()) {
-        DEBUG ((DEBUG_INFO, " Existing uCode Revision 0x%x\n", MicrocodeInfo->MicrocodeEntryPoint->UpdateRevision));
 
-        if ((ProcessorInfo[CpuIndex].MicrocodeIndex == (UINT32) -1 ||
-            ((CPU_MICROCODE_HEADER *)AlignedImage)->UpdateRevision > MicrocodeInfo->MicrocodeEntryPoint->UpdateRevision)) {
+      if (ProcessorInfo[CpuIndex].MicrocodeIndex == (UINT32) -1) {
+        TargetProcessorBuf[TargetProcessorNum] = CpuIndex;
+        TargetProcessorNum++;
+      } else {
+        MICROCODE_INFO                          *MicrocodeInfo;
+        MicrocodeInfo = &MicrocodeFmpPrivate->MicrocodeInfo[ProcessorInfo[CpuIndex].MicrocodeIndex];
+
+        if ((MicrocodeInfo->TotalSize == 1) &&
+           (((CPU_MICROCODE_HEADER *)AlignedImage)->UpdateRevision > CurrentMicrocodeVersion)) {
+            //Microcode on flash is corrupted
+          DEBUG ((DEBUG_INFO, "corrupted, existing uCode Revision 0x%x\n", CurrentMicrocodeVersion));
+          TargetProcessorBuf[TargetProcessorNum] = CpuIndex;
+          TargetProcessorNum++;
+        } else if (((CPU_MICROCODE_HEADER *)AlignedImage)->UpdateRevision > MicrocodeInfo->MicrocodeEntryPoint->UpdateRevision) {
+          DEBUG ((DEBUG_INFO, " Existing uCode Revision 0x%x\n", MicrocodeInfo->MicrocodeEntryPoint->UpdateRevision));
           TargetProcessorBuf[TargetProcessorNum] = CpuIndex;
           TargetProcessorNum++;
         }
-      } else {
-          // Microcode on flash may be corrupted, we should not read it.
-          DEBUG ((DEBUG_INFO, " Existing uCode Revision 0x%x\n", CurrentMicrocodeVersion));
-
-          if ((ProcessorInfo[CpuIndex].MicrocodeIndex == (UINT32) -1 ||
-              ((CPU_MICROCODE_HEADER *)AlignedImage)->UpdateRevision > CurrentMicrocodeVersion)) {
-            TargetProcessorBuf[TargetProcessorNum] = CpuIndex;
-            TargetProcessorNum++;
-          }
       }
     }
   }

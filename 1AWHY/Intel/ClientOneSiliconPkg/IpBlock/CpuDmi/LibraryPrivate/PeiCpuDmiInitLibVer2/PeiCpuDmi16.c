@@ -379,8 +379,6 @@ DmiLimitLinkSpeed (
     case CpuDmiGen3:
       Data32Or |= (V_CPU_DMI_MPC_PCIESD_GEN3 << B_CPU_DMI_MPC_PCIESD_OFFSET);
       break;
-    case CpuDmiAuto:
-      break;
   }
   if (Data32Or != 0) {
     DEBUG ((DEBUG_INFO, "Dmi Link Speed is Limited to Gen%x based on policy!!!\n", CpuDmiPreMemConfig->DmiMaxLinkSpeed));

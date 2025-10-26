@@ -162,8 +162,8 @@ LoadCpuPcieRpConfigDefault (
     // PCIe LTR Configuration.
     //
     CpuPcieRpConfig->RootPort[Index].PcieRpCommonConfig.LtrEnable                                               = TRUE;
-    CpuPcieRpConfig->RootPort[Index].PcieRpCommonConfig.PcieRpLtrConfig.LtrMaxSnoopLatency                      = 0x1003;
-    CpuPcieRpConfig->RootPort[Index].PcieRpCommonConfig.PcieRpLtrConfig.LtrMaxNoSnoopLatency                    = 0x1003;
+    CpuPcieRpConfig->RootPort[Index].PcieRpCommonConfig.PcieRpLtrConfig.LtrMaxSnoopLatency                      = 0x100F;
+    CpuPcieRpConfig->RootPort[Index].PcieRpCommonConfig.PcieRpLtrConfig.LtrMaxNoSnoopLatency                    = 0x100F;
     CpuPcieRpConfig->RootPort[Index].PcieRpCommonConfig.PcieRpLtrConfig.SnoopLatencyOverrideMode                = 2;
     CpuPcieRpConfig->RootPort[Index].PcieRpCommonConfig.PcieRpLtrConfig.SnoopLatencyOverrideMultiplier          = 2;
     CpuPcieRpConfig->RootPort[Index].PcieRpCommonConfig.PcieRpLtrConfig.SnoopLatencyOverrideValue               = 60;
@@ -199,6 +199,12 @@ LoadCpuPcieRpConfigDefault (
     CpuPcieRpConfig->RootPort2[Index].PcieGen3PresetCoeffSelection      = 1;
     CpuPcieRpConfig->RootPort2[Index].PcieGen4PresetCoeffSelection      = 1;
 
+  }
+
+
+  for (Index = 0; Index < SA_PEG_MAX_LANE; Index++) {
+    CpuPcieRpConfig->EqPh3LaneParam[Index].Cm   = 6;
+    CpuPcieRpConfig->EqPh3LaneParam[Index].Cp   = 2;
   }
 
   CpuPcieRpConfig->SlotSelection                  = 1;
@@ -347,7 +353,6 @@ CpuPciePeiPrintPolicyPpiPreMem (
   DEBUG ((DEBUG_INFO, "------------------------ PCIE_PEI_PREMEM_CONFIG -----------------\n"));
   DEBUG ((DEBUG_INFO, " Revision : %d\n", PciePeiPreMemConfig->Header.Revision));
   ASSERT (PciePeiPreMemConfig->Header.Revision == CPU_PCIE_PEI_PREMEM_CONFIG_REVISION);
-  DEBUG ((DEBUG_INFO, " InitPcieAspmAfterOprom : 0x%x\n", PciePeiPreMemConfig->InitPcieAspmAfterOprom));
 
   DEBUG ((DEBUG_INFO, "\n------------------------ PCIE_PEI_PREMEM_CONFIG Print END -----------------\n"));
   DEBUG_CODE_END ();

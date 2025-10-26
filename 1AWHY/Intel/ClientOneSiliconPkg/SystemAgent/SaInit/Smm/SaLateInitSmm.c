@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2012 - 2019 Intel Corporation.
+  Copyright 2012 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -153,7 +153,6 @@ GLOBAL_REMOVE_IF_UNREFERENCED UINTN                           mSaIgfxPciRegister
 ///
 /// Store required policy setting in global variables.
 ///
-GLOBAL_REMOVE_IF_UNREFERENCED CPU_PCIE_ASPM_CONFIG            mPegAspmPerPort[CPU_PCIE_MAX_ROOT_PORTS];
 GLOBAL_REMOVE_IF_UNREFERENCED BOOLEAN                         mCridEnable;
 GLOBAL_REMOVE_IF_UNREFERENCED UINT16                          mSnoopLatencyOvrValue;
 GLOBAL_REMOVE_IF_UNREFERENCED UINT16                          mNonSnoopLatencyOvrValue;
@@ -220,7 +219,7 @@ PcieAdditionalSettingBeforeASPM (
   UINT32 Data32Or;
   UINT32 Data32And;
 
-  if ((mPegAspmPerPort[RootBridgeIndex] != CpuPcieAspmDisabled) && (mCommonClock [RootBridgeIndex] == 1)) {
+  if (mCommonClock [RootBridgeIndex] == 1) {
     ///
     /// Enable support for L0s and L1 by programming the `Active State Link
     /// PM Support' field of the LCAP register at D.F.R 0ACh [11:10] = `11b'.
@@ -592,7 +591,6 @@ CpuPcieInitPolicy (
   }
 
   for (RootPortCount = 0; RootPortCount < CPU_PCIE_MAX_ROOT_PORTS; RootPortCount++) {
-    mPegAspmPerPort[RootPortCount]    = PcieDxeConfig->PegAspm[RootPortCount];
     mPegPwrOpt[RootPortCount]         = PcieDxeConfig->PegPwrOpt[RootPortCount];
   }
   mCridEnable = SaConfigHob->CridEnable;
@@ -660,7 +658,6 @@ SaLateInitSmmEntryPoint (
       ASSERT (CpuPcieHob != NULL);
       return Status;
     }
-    InitPcieAspmAfterOprom = CpuPcieHob->InitPcieAspmAfterOprom;
   }
 
   ///

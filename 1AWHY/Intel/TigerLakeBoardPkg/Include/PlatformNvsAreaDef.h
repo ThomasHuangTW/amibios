@@ -1460,8 +1460,10 @@ typedef struct {
   UINT64   Dg2BaseAddress;                          ///< Offset 2729    DG2 PCIe base address
   UINT32   Dg2OpRegionAddress;                      ///< Offset 2737    DG2 OpRegion base address
   UINT16   WwanTPer2ResDelayMs;                     ///< Offset 2741    PERST# to BBRST# delay time during WWAN OFF
+  UINT16   WwanOemSvid;                             ///< Offset 2743    WWAN OEM SVID
+  UINT16   WwanSvidTimeout;                         ///< Offset 2745    WWAN SVID Timeout
 // AMI_OVERRIDE_START >>> EIP533268
-  UINT8    IPCMOnlinePCHMode;                       ///< Offset 2743    IPCM online PCH mode Enable/Disable
+  UINT8    IPCMOnlinePCHMode;                       ///< Offset 2747    IPCM online PCH mode Enable/Disable
 // AMI_OVERRIDE_END <<< EIP533268
 } PLATFORM_NVS_AREA;
 

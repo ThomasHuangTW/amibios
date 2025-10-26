@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2010 - 2020 Intel Corporation.
+  Copyright 2010 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -170,18 +170,15 @@ typedef union {
 typedef union {
   UINT32  ul;
   struct {
-    UINT32 AcmActived       : 1;  ///< 0 - Boot Guard ACM Active STS, 0 - Unknown Boot Guard ACM status; 1 - Boot Guard ACM is active
-    UINT32 VLD              : 1;  ///< 1 - Valid Bit, 0 - HFSTS#5 Bits [7:2] are invalid, 1 - Valid.
-    UINT32 RCS              : 1;  ///< 2 - Result Code Source, 0 - Boot Guard ACM; 1 - CPU Microcode
-    UINT32 ESC              : 5;  ///< 7:3 - Error Status Code
-    UINT32 AcmDone          : 1;  ///< 8 - Boot Guard ACM DONE STS, 0 - Boot Guard ACM is not done; 1 - Boot Guard ACM is done
-    UINT32 Smtc             : 7;  ///< 15:9 - Startup Module Timeout Count
-    UINT32 ScrtmIndicator   : 1;  ///< 16 - S-CRTM Indicator
-    UINT32 IncAcmSvn        : 4;  ///< 20:17 - Increment Boot Guard ACM Security Version Number
-    UINT32 IncKmSvn         : 4;  ///< 24:21 - Increment Key Manifest Security Version Number
-    UINT32 IncBpmSvn        : 4;  ///< 28:25 - Increment Boot Policy Manifest Security Version Number
-    UINT32 Reserved         : 2;  ///< 30:29 - Reserved
-    UINT32 StartEnforcement : 1;  ///< 31 - Start Enforcement, 0 - no action; 1 - PCH starts the error enforcement logic
+    UINT32 AcmActived       :  1;  ///< 0 - Boot Guard ACM Active STS, 0 - Unknown Boot Guard ACM status; 1 - Boot Guard ACM is active
+    UINT32 VLD              :  1;  ///< 1 - Valid Bit, 0 - HFSTS#5 Bits [7:2] are invalid, 1 - Valid.
+    UINT32 RCS              :  1;  ///< 2 - Result Code Source, 0 - Boot Guard ACM; 1 - CPU Microcode
+    UINT32 ESC              :  5;  ///< 7:3 - Error Status Code
+    UINT32 AcmDone          :  1;  ///< 8 - Boot Guard ACM DONE STS, 0 - Boot Guard ACM is not done; 1 - Boot Guard ACM is done
+    UINT32 Smtc             :  7;  ///< 15:9 - Startup Module Timeout Count
+    UINT32 ScrtmIndicator   :  1;  ///< 16 - S-CRTM Indicator
+    UINT32 Reserved         : 14;  ///< 30:17 - Reserved
+    UINT32 StartEnforcement :  1;  ///< 31 - Start Enforcement, 0 - no action; 1 - PCH starts the error enforcement logic
   } r;
 } HECI_FW_STS5_REGISTER;
 

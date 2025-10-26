@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2015 - 2020 Intel Corporation.
+  Copyright 2015 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -98,8 +98,8 @@ typedef struct {
 typedef struct {
   UINT16  LtrMaxSnoopLatency;   ///< Offset 0 LTR Maximum Snoop Latency: <b>0x0846=70us</b>
   UINT16  LtrMaxNoSnoopLatency; ///< Offset 2 LTR Maximum Non-Snoop Latency: <b>0x0846=70us</b>
-  UINT8   ObffEnable;           ///< Offset 4 LTR enable/disable: 0=Disable, <b>1=Enable</b>
-  UINT8   LtrEnable;            ///< Offset 5 LTR enable/disable: 0=Disable, <b>1=Enable</b>
+  UINT8   ObffEnable;           ///< Offset 4 LTR enable/disable: 0=Disable, <b>1=Enable</b> //@ Deprecated Policy
+  UINT8   LtrEnable;            ///< Offset 5 LTR enable/disable: 0=Disable, <b>1=Enable</b> //@ Deprecated Policy
   UINT8   Rsvd0[2];             ///< Offset 6 Reserved
 } CPU_PCIE_PWR_OPT;
 
@@ -125,13 +125,13 @@ typedef struct {
   Offset 28: This field is used to describe the ASPM control for PEG Ports\n
   0=ASPM Disabled, 1=ASPM L0s Enabled, 2=ASPM L1 Enabled, 3=ASPM L0sL1 Enabled, <b>4=ASPM AUTO</b>
 **/
-  UINT8                    PegAspm[SA_PEG_MAX_FUN];
+  UINT8                    PegAspm[SA_PEG_MAX_FUN]; //@ Deprecated Policy
 /**
   Offset 32: PCIe Hot Plug Enable/Disable. It has 2 policies.
    - <b>Disabled (0x0)</b>     : No hotplug.
    - Enabled (0x1)      : Bios assist hotplug.
 **/
-  UINT8                    PegRootPortHPE[SA_PEG_MAX_FUN];
+  UINT8                    PegRootPortHPE[SA_PEG_MAX_FUN]; //@ Deprecated Policy
   CPU_PCIE_PWR_OPT          PegPwrOpt[SA_PEG_MAX_FUN];     ///< Offset 36: This field is used to describe the PCIe LTR/OBFF relevant settings
   UINT32                   PegRtd3;                       ///  Deprecated Policy
   UINT8                    CpuPcieRtd3;                   ///< Enable/Disable RTD3 Support for CPU PCIE. 0=Disable and 1=Enable (default)  // Deprecated Policy

@@ -32,7 +32,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 1999 - 2019 Intel Corporation.
+  Copyright 1999 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -202,10 +202,14 @@
 // Resides in 'HD Audio Vendor Specific Registers' (1000h)
 //
 #define R_HDA_MEM_LTRC                        0x1048
-#define V_HDA_MEM_LTRC_GB                     0x29
+#define V_HDA_MEM_LTRC_GB                     0x3D
 #define N_HDA_MEM_LTRC_GB                     0
 #define R_HDA_MEM_PCE                         0x104B
 #define B_HDA_MEM_PCE_D3HE                    BIT2
+
+#define R_HDA_MEM_SOCCI                       0x1C80
+#define R_HDA_MEM_SOCCI_FUSVAL                R_HDA_MEM_SOCCI + 0x00
+#define B_HDA_MEM_SOCCI_FUSVAL_DSPSD          BIT1
 
 //
 // Private Configuration Space Registers
@@ -215,6 +219,8 @@
 //
 #define R_HDA_PCR_TTCCFG                    0xE4
 #define B_HDA_PCR_TTCCFG_HCDT               BIT1
+#define R_HDA_PCR_FUSVAL                    0xF0
+#define B_HDA_PCR_FUSVAL_ADSPD              BIT1
 #define R_HDA_PCR_STRVAL                    0xF4
 #define B_HDA_PCR_STRVAL_XOCFS              (BIT17 | BIT16)
 #define N_HDA_PCR_STRVAL_XOCFS              16

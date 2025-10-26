@@ -35,8 +35,10 @@
 RETURN_STATUS
 EFIAPI
 TraceHubMmioTraceAddress (
-  IN  UINT16    Master,
-  IN  UINT16    Channel,
+// APTIOV_OVERRIDE_RC_START : Correct the parameter type for GCC build
+  IN  UINT32    Master,
+  IN  UINT32    Channel,
+// APTIOV_OVERRIDE_RC_END
   OUT UINT32    *TraceAddress
   )
 {

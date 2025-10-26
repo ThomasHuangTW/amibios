@@ -46,11 +46,23 @@ External(\SDMF)
 
 Scope (ASL_DGPUPCH_SCOPE)
 {
+        /*
+        * The internal compatible part ID shall be provided by NVIDIA
+        * Compliant Mux device listed in the NVIDIA Advanced Optimus
+        * (Dynamic Display Switching) Recommended Vendors List document (RVL-09552-001)
+        * For example, Parade Mux PS8461E value should be 0x10003
+        */
         Name(MMID, Package(2)
         {
-            Package(3) {Zero, "PS8461", 0x00010001}, 
+            Package(3) {Zero, "PS8461E", 0x00010003}, 
             Package(3) {One, "NON-MUX or Error", Zero}
         })
+        
+        Method(_DOD, 0, NotSerialized)
+        {
+            Return(Package(1) {0x8000A450})                 //OEM_customize: _DOD for eDP
+        }
+        
         Device(LCD0)                                        //Declare the eDP from GPU, make sure it's not duplicated
         {
             Method(_ADR, 0, Serialized)

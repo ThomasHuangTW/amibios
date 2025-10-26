@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2012 - 2020 Intel Corporation.
+  Copyright 2012 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -1313,4 +1313,35 @@ IsEdramEnable (
   )
 {
   return MsrIsEdramEnable ();
+}
+
+/**
+  This function return if TME is supported
+
+  @retval TRUE             If TME is supported
+  @retval FALSE            If TME is not supported
+**/
+BOOLEAN
+IsTmeSupported (
+  VOID
+  )
+{
+  CPUID_STRUCTURED_EXTENDED_FEATURE_FLAGS_ECX  CpuidStructuredExtendedFeatureEcx;
+
+  ///
+  /// Verify TME supported through CPUID.7.0.ECX.13
+  ///
+  AsmCpuidEx (CPUID_STRUCTURED_EXTENDED_FEATURE_FLAGS,
+              CPUID_STRUCTURED_EXTENDED_FEATURE_FLAGS_SUB_LEAF_INFO,
+              NULL,
+              NULL,
+              &CpuidStructuredExtendedFeatureEcx.Uint32,
+              NULL
+              );
+
+  if ((CpuidStructuredExtendedFeatureEcx.Uint32 & BIT13) != BIT13) {
+    return FALSE;
+  }
+
+  return TRUE;
 }

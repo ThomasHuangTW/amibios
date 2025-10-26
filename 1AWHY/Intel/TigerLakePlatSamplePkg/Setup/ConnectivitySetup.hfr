@@ -1697,6 +1697,28 @@
     endif; // suppressif NOT ideqval SETUP_DATA.WwanEnable == 1;
 
 
+    suppressif NOT ideqval SETUP_DATA.WwanEnable == 2; // Suppress this setup option if Wwan Device -> 5G - M80 is not selected
+      numeric varid = SETUP_DATA.WwanOemSvid,
+        prompt   = STRING_TOKEN(STR_5G_WWAN_OEM_SVID_PROMPT),
+        help     = STRING_TOKEN(STR_5G_WWAN_OEM_SVID_HELP),
+        flags    = RESET_REQUIRED | DISPLAY_UINT_HEX,
+        minimum  = 0,
+        maximum  = 0xFFFF,
+        step     = 1,
+        default  = 0x1CF8,
+      endnumeric;
+
+      numeric varid = SETUP_DATA.WwanSvidTimeout,
+        prompt   = STRING_TOKEN(STR_5G_WWAN_SVID_TIMEOUT_PROMPT),
+        help     = STRING_TOKEN(STR_5G_WWAN_SVID_TIMEOUT_HELP),
+        flags    = RESET_REQUIRED,
+        minimum  = 0,
+        maximum  = 0xFFFF,
+        step     = 1,
+        default  = 0,
+      endnumeric;
+
+    endif; //suppressif NOT ideqvallist SETUP_DATA.WwanEnable == 2;
 
   endform;
 // AMI_OVERRIDE_START >>> For AMI setup style

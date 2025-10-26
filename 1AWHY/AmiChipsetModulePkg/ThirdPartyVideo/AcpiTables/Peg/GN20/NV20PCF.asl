@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -397,8 +397,8 @@ External(\TCNT, FieldUnitObj)
                     Case(0x0)
                     {
                         Store("   NVPCF sub-func#0", Debug)
-                        // sub-func: 0, 1, 2, 3, 4, 5, and 6 supported
-                        Return (Buffer() {0x7F, 0x00, 0x00, 0x00})
+                        // sub-func: 0, 1, 2, 3, 4, 5, 6 and 7 supported
+                        Return (Buffer() {0xFF, 0x00, 0x00, 0x00})
                     }
 
                     //
@@ -411,7 +411,7 @@ External(\TCNT, FieldUnitObj)
                         Return (Buffer() {
                             // System Device Table Header (2.0)
                             0x20,0x03,0x01,
-                            // System Device Table body
+                            // System Device Table Entries
                             //   Intel + NVIDIA
                             //   [3:0] CPU Type
                             //     0x0 = Intel CPU
@@ -420,14 +420,15 @@ External(\TCNT, FieldUnitObj)
                             //     0x0 = NVIDIA GPU
                             // OEM_customize need to modify the CPU type
                             0x00,
-                            // System Controller Table Header (2.0)
+                            // System Controller Table Header (2.1)
                             //   One Controller Entries
-                            0x20,0x05,0x02,0x0F,0x01,
+                            0x21,0x05,0x02,0x0F,0x01,
                             // System Controller Table Common Settings
                             //   Period 100 milliseconds
                             0x64,0x00,
                             // System Controller Table Entry 0
                             //   Type = Controller Class
+                            //     0x0 = Entry Disabled
                             //     0x1 = Dynamic Boost Controller
                             //     0x2 = Configurable TGP-only Controller
                             // OEM_customize need modify to 2 if support CTGP Only
@@ -435,21 +436,30 @@ External(\TCNT, FieldUnitObj)
                             //   Sampling Multiplier: 0x0001
                             0x01,0x00,
                             //   Filter parameters: 0x0000E800
-                            //     [7:0] Filter Function = 0x00 (EWMA)
+                            //     [7:0] Filter Function
+                            //       0x0 = Exponentially Weighed Moving Average (EWMA)
+                            //       0x1 = Moving Max
                             //     [15:8] Filter param = 0xE8 (10 sampling period time constant (tau))
+                            //       EWMA: Smoothing factor N
+                            //             tau = -1 * sampling period / ln(N / 256)
+                            //       Moving Max: Filter size in samples
                             0x00,0xE8,0x00,0x00,
                             //   Param0: 0x10000E66
-                            //     [15:0] Increase Gain in UFXP4_12 = 0x0e66 (0.9)
-                            //     [31:16] Decrease Gain in UFXP4_12 = 0x1000 (1.0)
+                            //     Class = Dynamic Boost Controller
+                            //       [15:0] Increase Gain in UFXP4_12 = 0x0e66 (0.9)
+                            //       [31:16] Decrease Gain in UFXP4_12 = 0x1000 (1.0)
+                            //     Class = CTGP-only Controller, Reserved. Must be 0.
                             //   Param1: 0x00000000
-                            //     [0:0] DC Support
-                            //       0x0 = Not Supported
-                            //       0x1 = supported
+                            //     Class = Dynamic Boost Controller
+                            //       [0:0] DC Support
+                            //         0x0 = Not Supported
+                            //         0x1 = supported
+                            //     Class = CTGP-only Controller, Reserved. Must be 0.
                             // OEM_customize need to modify the Dynamic Boost support DC mode
                             0x66,0x0E,0x00,0x10,
                             0x01,0x00,0x00,0x00,
                             // Single byte checksum value, Sum of Bytes and 2s Complement
-                            0xD2
+                            0xD1
                         })
                     }
 
@@ -462,22 +472,22 @@ External(\TCNT, FieldUnitObj)
                         Name(PBD2, Buffer(0x31) {0x00})
                         CreateByteField(PBD2, Zero, PTV2)   // Table Version
                         CreateByteField(PBD2, 0x01, PHB2)   // Table Header in bytes
-                        CreateByteField(PBD2, 0x02, GSB2)   // Global Status Entry size in bytes
-                        CreateByteField(PBD2, 0x03, CTB2)   // Controller Table Entry size in bytes
+                        CreateByteField(PBD2, 0x02, GSB2)   // Size of Common Status in bytes 
+                        CreateByteField(PBD2, 0x03, CTB2)   // Size of Controller Entry in bytes 
                         CreateByteField(PBD2, 0x04, NCE2)   // Number of controller Entries
                         // Dynamic Params Table Header
-                        //   Table Version (0x20)
+                        //   Table Version (0x21). (Value should match the System Controller Table Header)
                         //   Table Header in bytes (0x5)
-                        //   Global Status Entry in bytes (0x10)
-                        //   Controller Table Entry in bytes (0x1C)
+                        //   Size of Common Status in bytes (0x10)
+                        //   Size of Controller Entry in bytes (0x1C)
                         //   Number of controller Entries (0x1)
-                        Store(0x20,PTV2)
+                        Store(0x21,PTV2)
                         Store(0x05,PHB2)
                         Store(0x10,GSB2)
                         Store(0x1C,CTB2)
                         Store(0x01,NCE2)
-                        CreateWordField(PBD2, 0x05, TGPA)   // Params0 [15:0] of Global Status Entry, Output
-                        CreateWordField(PBD2, 0x07, TGPD)   // Params0 [31:16] of Global Status Entry, Output
+                        CreateWordField(PBD2, 0x05, TGPA)   // Params0 [15:0] of Common Status, Output
+                        CreateWordField(PBD2, 0x07, TGPD)   // Params0 [31:16] of Common Status, Output
                         CreateByteField(PBD2, 0x15, PC01)   // Params0 [7:0] of controller Entry, Output
                         CreateByteField(PBD2, 0x16, PC02)   // Params0 [15:8] of controller Entry, Output
                         CreateWordField(PBD2, 0x19, TPPA)   // Params1 [15:0] of controller Entry, Output
@@ -490,26 +500,28 @@ External(\TCNT, FieldUnitObj)
                         CreateDWordField(PBD2, 0x29, PA5O)  // Params5 [31:0] of controller Entry, Output
                         CreateDWordField(PBD2, 0x2D, PA6O)  // Params6 [31:0] of controller Entry, Output
 
-                        CreateField(Arg3, (0x05*8), 2, NIGS)// Params0 [1:0] of Global Status Entry, Input
+                        CreateField(Arg3, (0x05*8), 2, NIGS)// Params0 [1:0] of Common Status, Input
                         CreateByteField(Arg3, 0x15, IORC)   // Params0 [7:0] of controller Entry, Input
-                        CreateField(Arg3, (0x16*8), 1, CSSC)// Params0 [8:8] of controller Entry, Input
+                        CreateField(Arg3, (0x16*8)+0, 1, PWCS)// Params0 [8:8] of controller Entry, Input
+                        CreateField(Arg3, (0x16*8)+1, 1, PWTS)// Params0 [9:9] of controller Entry, Input
+                        CreateField(Arg3, (0x16*8)+2, 1, CGPS)// Params0 [10:10] of controller Entry, Input
 
-                        // Params0 of Global Status Entry, Input
+                        // Params0 of Common Status, Input
                         //   [1:0] Input Command
                         //     0x0 = Get Controller Params
                         If(LEqual(ToInteger(NIGS), 0x0))
                         {
-                            // Dynamic Params Global Status Entry, Output
+                            // Dynamic Params Common Status, Output
                             //   [15:0] Baseline TGP on AC
                             //     0x00 -> Disable
                             //   expressed as a signed offset from default TGP in 1/8-watt units
                             Store(ACBT,TGPA)
-                            // Dynamic Params Global Status Entry, Output
+                            // Dynamic Params Common Status, Output
                             //   [31:16] Baseline TGP on DC
                             //     0x00 -> Disable
                             //   expressed as a signed offset from default TGP in 1/8-watt units
                             Store(DCBT,TGPD)
-                            // Dynamic Params Controller Entry, Output
+                            // Dynamic Params Controller Entry, Output (for Dynamic Boost Controller)
                             //   Index: 0
                             //   Params0 [7:0] Index of referenced controller
                             // OEM_customize, Need modify index number if have one more system control table.
@@ -529,24 +541,45 @@ External(\TCNT, FieldUnitObj)
                             Store(AMIT,MIGA)
                         }
 
-                        // Params0 of Global Status Entry, Input
+                        // Params0 of Common Status, Input
                         //   [1:0] Input Command
                         //     0x1 = Set Controller Params
                         If(LEqual(ToInteger(NIGS), 0x1))
                         {
                             // Dynamic Params Controller Entry, Input
                             //   Params0 [7:0] Index of referenced controller
-                            //           [8:8] Current active/inactive status of the
-                            //                 referenced controller. A controller must be
-                            //                 active to control power.
-                            //             0x0 = Controller is currently inactive
-                            //             0x1 = Controller is currently active
-                            If (LEqual(ToInteger(CSSC), 0x1))
+                            //           [8:8] Power control capability status of the referenced controller
+                            //             0x0 = Disabled; controller is currently unable to control power
+                            //             0x1 = Enabled; controller is currently able to control power
+                            //           [9:9] Power transfer status
+                            //             0x0 = Power transfer disabled
+                            //             0x1 = Power transfer enabled
+                            //           [10:10] CTGP status of referenced controller
+                            //             0x0 = CTGP control disabled, no offset applied
+                            //             0x1 = CTGP control enabled, offset applied (requested offset may be zero)
+                            //OEM_customize Start 
+                            If (LEqual(ToInteger(PWCS), 0x1))
                             {
-                                //OEM_customize if need do someting when the driver Disable control 
+                                //Power control capability Enabled
                             } Else {
-                                //OEM_customize if need do someting when the driver Enable control 
+                                //Power control capability Disabled
                             }
+
+                            If (LEqual(ToInteger(PWTS), 0x1))
+                            {
+                                //Power transfer Enabled 
+                            } Else {
+                                //Power transfer Disabled
+                            }
+
+                            If (LEqual(ToInteger(CGPS), 0x1))
+                            {
+                                //CTGP control Enabled 
+                            } Else {
+                                //CTGP control Disabled 
+                            }
+                            //OEM_customize End
+
                             // Set to All Zero when the Input Command is "0x1" 
                             Store(0x00,TGPA)
                             Store(0x00,TGPD)
@@ -952,6 +985,26 @@ External(\TCNT, FieldUnitObj)
                             }
                         }
                         Return(PBD6)
+                    }
+
+                    //
+                    // NVPCF_FUNC_GPU_INFO
+                    //
+                    Case(0x7)
+                    {
+                        Store("   NVPCF sub-func#7", Debug)
+                        CreateDwordField(Arg3, 0x05, AMAX)// Params0 of GPU Info Table Body, Input
+                        CreateDwordField(Arg3, 0x09, ARAT)// Params1 of GPU Info Table Body, Input
+                        CreateDwordField(Arg3, 0x0D, DMAX)// Params2 of GPU Info Table Body, Input
+                        CreateDwordField(Arg3, 0x11, DRAT)// Params3 of GPU Info Table Body, Input
+                        CreateDwordField(Arg3, 0x15, TGPM)// Params4 of GPU Info Table Body, Input
+                        //OEM_customize Start
+                        // AMAX - AC TGP maximum in milliwatts
+                        // ARAT - AC TGP rated in milliwatts
+                        // DMAX - DC TGP maximum in milliwatts
+                        // DRAT - DC TGP rated in milliwatts
+                        // TGPM - TGP minimum in milliwatts
+                        //OEM_customize End
                     }
                 }
                 Return (0x80000002)

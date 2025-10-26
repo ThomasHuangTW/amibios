@@ -1141,5 +1141,7 @@
   UINT8   TccoldOnUsbConnected;  // This member deprecated for TGL and should be deleted in next generation
   UINT8   PepPcieDg2;
   UINT8   Dg2PlatformSupport;
+  UINT16  WwanOemSvid;
+  UINT16  WwanSvidTimeout;
   UINT8   EndOfSetupData;
 #endif

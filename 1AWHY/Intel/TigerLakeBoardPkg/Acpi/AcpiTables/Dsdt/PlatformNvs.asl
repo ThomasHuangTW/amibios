@@ -1761,7 +1761,9 @@
   Offset(2729),   D2BA, 64, // Offset(2729),  DG2 PCIe base address
   Offset(2737),   D2OP, 32, // Offset(2737),  DG2 OpRegion base address
   Offset(2741),   TR2B, 16, // Offset(2741),  PERST# to BBRST# delay time during WWAN OFF
+  Offset(2743),   WSID, 16, // Offset(2743),  WWAN OEM SVID
+  Offset(2745),   WSTO, 16, // Offset(2745),  WWAN SVID Timeout
 // AMI_OVERRIDE_START >>> EIP533268
-  Offset(2743),   E3EN, 8,  // Offset(2743),  IPCM online PCH mode Enable/Disable
+  Offset(2747),   E3EN, 8,  // Offset(2747),  IPCM online PCH mode Enable/Disable
 // AMI_OVERRIDE_END <<< EIP533268
   }

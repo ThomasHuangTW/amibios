@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2012 - 2020 Intel Corporation.
+  Copyright 2012 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -596,5 +596,17 @@ BOOLEAN
 IsEdramEnable (
   VOID
   );
+
+
+/**
+  This function return if TME is supported
+
+  @retval TRUE             If TME is supported
+  @retval FALSE            If TME is not supported
+**/
+BOOLEAN
+IsTmeSupported (
+  VOID
+);
 
 #endif

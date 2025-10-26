@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2018 - 2020 Intel Corporation.
+  Copyright 2018 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -133,6 +133,7 @@ LoadGraphicsPeiDefault (
   GtConfig->GtFreqMax           = 0xFF;
   GtConfig->BltBufferAddress    = NULL;
   GtConfig->CdClock             = 0xFF; // Program Max value based on reference clock frequency
+  GtConfig->PeiGraphicsPeimInit = 0x1;
 }
 
 static COMPONENT_BLOCK_ENTRY  mGraphicsIpBlocksPreMem = {

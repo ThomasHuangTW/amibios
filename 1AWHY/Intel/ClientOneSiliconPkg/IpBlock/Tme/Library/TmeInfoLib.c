@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2020 Intel Corporation.
+  Copyright 2020 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -32,10 +32,11 @@
 
 @par Specification Reference:
 **/
-#include <Library/PeiServicesLib.h>
+#include <Library/TmeInfoLib.h>
+#include <Library/BaseLib.h>
 #include <Library/BaseMemoryLib.h>
 #include <Library/DebugLib.h>
-#include <Library/TmeLib.h>
+#include <Library/MsrFruLib.h>
 
 /**
   Reports if TME is enabled or not
@@ -48,7 +49,7 @@ IsTmeActivated (
   VOID
   )
 {
-  return IsTmeEnabled();
+  return MsrIsTmeEnabled();
 }
 
 /**
@@ -62,5 +63,5 @@ IsTmeActivateLocked (
   VOID
   )
 {
-  return IsTmeActivateLockSet();
+  return MsrIsTmeActivateLockSet();
 }

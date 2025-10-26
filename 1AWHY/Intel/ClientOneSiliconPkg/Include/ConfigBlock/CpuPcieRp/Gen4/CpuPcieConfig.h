@@ -117,7 +117,7 @@ typedef struct {
   - <b>Before</b> (0x0) : Do PCIe ASPM programming before Oprom. (Default)
   - After         (0x1) : Do PCIe ASPM programming after Oprom. This will require an SMI handler to save/restore ASPM settings.
   **/
-  UINT32                 InitPcieAspmAfterOprom : 1;
+  UINT32                 InitPcieAspmAfterOprom : 1; //@ Deprecated Policy
   UINT32                 RsvdBits1 : 31;        ///< Offset 32:1 :Reserved for future use
 
   UINT8                  DmiGen3RootPortPreset[SA_DMI_MAX_LANE];      ///< Offset 36 Used for programming DMI Gen3 preset values per lane. Range: 0-9, 8 is default for each lane

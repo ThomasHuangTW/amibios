@@ -689,7 +689,6 @@ UpdatePeiSaPolicyPreMem (
       SaSetup.VbtSelect = VBT_SELECT_MIPI;
     }
 
-    UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.InitPcieAspmAfterOprom,     PciePeiPreMemConfig->InitPcieAspmAfterOprom,   SaSetup.InitAspmAfterOprom);
 
     UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.DmiDeEmphasis,              CpuDmiPreMemConfig->DmiDeEmphasis,            SaSetup.DmiDeEmphasis);
     UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.DmiGen3ProgramStaticEq,     CpuDmiPreMemConfig->DmiGen3ProgramStaticEq,   SaSetup.DmiGen3ProgramStaticEq);
@@ -1367,7 +1366,6 @@ UpdatePeiSaPolicyPreMem (
     // 2LM
     //
     UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.MemBootMode,          TwoLmPreMemConfig->MemBootMode,   SaSetup.MemBootMode);
-    UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.Peg3Aspm,             TwoLmPreMemConfig->Peg3Aspm,      SaSetup.PegAspm[3]);
     UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.BzmSupport,           TwoLmPreMemConfig->BzmSupport,    SaSetup.BzmSupport);
     UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.DpmemSupport,         TwoLmPreMemConfig->DpmemSupport,  SaSetup.DpmemSupport);
     UPDATE_POLICY (((FSPM_UPD *)FspmUpd)->FspmConfig.MfvcWrrArb,            TwoLmPreMemConfig->MfvcWrrArb,    SaSetup.MfvcWrrArb);

@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2015 - 2020 Intel Corporation.
+  Copyright 2015 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -94,11 +94,31 @@ LoadHsioPciePreMemConfigDefault (
   IN VOID          *ConfigBlockPointer
   )
 {
+  UINTN                        Index;
+  UINTN                        MaxPcieRootPorts;
   PCH_HSIO_PCIE_PREMEM_CONFIG  *HsioPciePreMemConfig;
   HsioPciePreMemConfig = ConfigBlockPointer;
 
   DEBUG ((DEBUG_INFO, "HsioPciePreMemConfig->Header.GuidHob.Name = %g\n", &HsioPciePreMemConfig->Header.GuidHob.Name));
   DEBUG ((DEBUG_INFO, "HsioPciePreMemConfig->Header.GuidHob.Header.HobLength = 0x%x\n", HsioPciePreMemConfig->Header.GuidHob.Header.HobLength));
+
+  MaxPcieRootPorts = GetPchMaxPciePortNum ();
+  for (Index = 0; Index < MaxPcieRootPorts; Index ++) {
+    HsioPciePreMemConfig->Lane[Index].HsioRxSetCtleEnable           = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioRxSetCtle                 = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen1DownscaleAmpEnable  = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen1DownscaleAmp        = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen2DownscaleAmpEnable  = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen2DownscaleAmp        = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen3DownscaleAmpEnable  = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen3DownscaleAmp        = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen1DeEmphEnable        = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen1DeEmph              = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen2DeEmph3p5Enable     = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen2DeEmph3p5           = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen2DeEmph6p0Enable     = 0;
+    HsioPciePreMemConfig->Lane[Index].HsioTxGen2DeEmph6p0           = 0;
+  }
 }
 
 /**
@@ -111,11 +131,33 @@ LoadHsioSataPreMemConfigDefault (
   IN VOID          *ConfigBlockPointer
   )
 {
+  UINTN                        Index;
   PCH_HSIO_SATA_PREMEM_CONFIG  *HsioSataPreMemConfig;
   HsioSataPreMemConfig = ConfigBlockPointer;
 
   DEBUG ((DEBUG_INFO, "HsioSataPreMemConfig->Header.GuidHob.Name = %g\n", &HsioSataPreMemConfig->Header.GuidHob.Name));
   DEBUG ((DEBUG_INFO, "HsioSataPreMemConfig->Header.GuidHob.Header.HobLength = 0x%x\n", HsioSataPreMemConfig->Header.GuidHob.Header.HobLength));
+
+ for (Index = 0; Index < PCH_MAX_SATA_PORTS; Index ++) {
+    HsioSataPreMemConfig->PortLane[Index].HsioRxGen1EqBoostMagEnable    = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioRxGen1EqBoostMag          = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioRxGen2EqBoostMagEnable    = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioRxGen2EqBoostMag          = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioRxGen3EqBoostMagEnable    = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioRxGen3EqBoostMag          = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen1DownscaleAmpEnable  = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen1DownscaleAmp        = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen2DownscaleAmpEnable  = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen2DownscaleAmp        = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen3DownscaleAmpEnable  = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen3DownscaleAmp        = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen1DeEmphEnable        = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen1DeEmph              = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen2DeEmphEnable        = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen2DeEmph              = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen3DeEmphEnable        = 0;
+    HsioSataPreMemConfig->PortLane[Index].HsioTxGen3DeEmph              = 0;
+  }
 }
 
 /**

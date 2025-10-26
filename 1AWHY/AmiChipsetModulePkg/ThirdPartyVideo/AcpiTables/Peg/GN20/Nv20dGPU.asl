@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -366,16 +366,6 @@ Scope(ASL_DGPU_SCOPE)
                 })
               }
             }
-        }
-        If(LEqual(Arg2, One))
-        {
-          Name(TEMP, Buffer(0x04)
-          {
-            0x00, 0x00, 0x00, 0x00
-          })
-          CreateDWordField(TEMP, Zero, STS0)
-          Or(STS0, Zero, STS0)
-          Return(TEMP)
         }
         If(LEqual(Arg2, 0x10))
         {

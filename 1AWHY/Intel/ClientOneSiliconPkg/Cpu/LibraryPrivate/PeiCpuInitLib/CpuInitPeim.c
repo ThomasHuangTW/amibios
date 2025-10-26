@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 1999 - 2020 Intel Corporation.
+  Copyright 1999 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -84,6 +84,49 @@ STATIC EFI_PEI_NOTIFY_DESCRIPTOR mNotifyList[] = {
 //   1 - TmeLib is present therefore, do not use below function.
 //       Use function from TmeLib.
 //
+
+/**
+  Set the TME Activate MSR to the specified input parameter
+
+  @param[in] TmeActivate   TME Activate config
+
+  @retval TRUE             If TME Activate MSR is locked
+  @retval FALSE            If TME Activate MSR is not locked
+**/
+BOOLEAN
+SetTmeActivateMsr (
+  IN MSR_TME_ACTIVATE_REGISTER TmeActivate
+  )
+{
+  MSR_TME_ACTIVATE_REGISTER      TmeValidate;
+  UINT8                          Index;
+
+  ///
+  /// Configure MSR_TME_ACTIVATE (982H) with TME Enable, Key Select, Save Key, and TME Policy
+  /// Lock bit will be set upon successful WRMSR for MSR_TME_ACTIVATE.
+  ///   - First SMI will also set the Lock
+  ///   - This will also lock MSR_TME_EXCLUDE_MASK and MSR_TME_EXCLUDE_BASE
+  ///
+  DEBUG ((DEBUG_INFO, "TME: Initialize MSR_TME_ACTIVATE\n"));
+  DEBUG ((DEBUG_INFO, " TmeEnable         = 0x%X\n", TmeActivate.Bits.TmeEnable));
+  DEBUG ((DEBUG_INFO, " KeySelect         = 0x%X\n", TmeActivate.Bits.KeySelect));
+  DEBUG ((DEBUG_INFO, " SaveKey           = 0x%X\n", TmeActivate.Bits.SaveKey));
+  DEBUG ((DEBUG_INFO, " TmePolicy         = 0x%X\n", TmeActivate.Bits.TmePolicy));
+
+  for (Index = 0; Index < TME_ACTIVATE_RETRY_LIMIT; Index++) {
+    AsmWriteMsr64 (MSR_TME_ACTIVATE, TmeActivate.Uint64);
+
+    TmeValidate.Uint64 = AsmReadMsr64 (MSR_TME_ACTIVATE);
+    if (TmeValidate.Bits.Lock == 1) {
+      DEBUG ((DEBUG_INFO, "MSR_TME_ACTIVATE was initialized and locked: %016llx\n", TmeValidate));
+      return TRUE;
+    }
+  }
+
+  DEBUG ((DEBUG_INFO, "Failed to initialize MSR_TME_ACTIVATE: %016llx\n", TmeValidate));
+  return FALSE;
+}
+
 /**
   Perform Total Memory Encryption initialization.
 
@@ -106,23 +149,21 @@ TmeInit (
   MSR_TME_ACTIVATE_REGISTER      TmeValidate;
   MSR_TME_EXCLUDE_MASK_REGISTER  ExcludeMask;
   MSR_TME_EXCLUDE_BASE_REGISTER  ExcludeBase;
-  BOOLEAN                        TmeLocked;
   BOOLEAN                        TmeSupported;
   EFI_BOOT_MODE                  BootMode;
   EFI_STATUS                     Status;
-  UINT8                          Index;
   UINT32                         RegisterVal32;
   BOOLEAN                        WarmReset;
+  BOOLEAN                        IsLocked;
 
   TmeCapability.Uint64   = 0;
   TmeActivate.Uint64     = 0;
   TmeValidate.Uint64     = 0;
-  TmeLocked              = 0;
   TmeSupported           = 0;
   BootMode               = 0;
   Status                 = 0;
-  Index                  = 0;
   WarmReset              = FALSE;
+  IsLocked               = FALSE;
 
   DEBUG ((DEBUG_INFO, "Total Memory Encryption (TME) Initialization\n"));
 
@@ -227,31 +268,29 @@ TmeInit (
     }
 
     ///
-    /// Configure MSR_TME_ACTIVATE (982H) with TME Enable, Key Select, Save Key, and TME Policy
-    /// Lock bit will be set upon successful WRMSR for MSR_TME_ACTIVATE.
-    ///   - First SMI will also set the Lock
-    ///   - This will also lock MSR_TME_EXCLUDE_MASK and MSR_TME_EXCLUDE_BASE
+    /// Call to set TME_ACTIVATE_MSR
     ///
-    DEBUG ((DEBUG_INFO, "Initialize MSR_TME_ACTIVATE: %016llx\n", TmeActivate.Uint64));
+    IsLocked = SetTmeActivateMsr(TmeActivate);
 
-    for (Index = 0; Index < TME_ACTIVATE_RETRY_LIMIT; Index++) {
-      AsmWriteMsr64 (MSR_TME_ACTIVATE, TmeActivate.Uint64);
-
-      TmeValidate.Uint64 = AsmReadMsr64 (MSR_TME_ACTIVATE);
-      if (TmeValidate.Bits.Lock == 1) {
-        DEBUG ((DEBUG_INFO, "MSR_TME_ACTIVATE was initialized and locked: %016llx\n", TmeValidate));
-        TmeLocked = TRUE;
-        break;
-      }
+    ///
+    /// If TME_ACTIVATE_MSR failed to lock and code tried to restore previous key
+    ///
+    if (IsLocked == FALSE && TmeActivate.Bits.KeySelect == 1){
+      ///
+      /// Attempt to set TME_ACTIVATE_MSR with new key
+      ///
+      TmeActivate.Bits.KeySelect = 0;
+      TmeActivate.Bits.SaveKey = 1;
+      IsLocked = SetTmeActivateMsr(TmeActivate);
     }
 
     ///
     /// Ensure Lock bit of MSR_TME_ACTIVATE (982H) is set
     /// Lock bit will not be set if creation of ephemeral number using DRNG action failed.
     ///
-    if (!TmeLocked) {
+    if (IsLocked == FALSE) {
       DEBUG ((DEBUG_INFO, "TME was not enabled. Locking MSR_TME_ACTIVATE.\n"));
-      TmeActivate.Bits.TmeEnable = 0;
+      TmeActivate.Uint64 = 0;
       AsmWriteMsr64 (MSR_TME_ACTIVATE, TmeActivate.Uint64);
       TmeValidate.Uint64 = AsmReadMsr64 (MSR_TME_ACTIVATE);
       DEBUG ((DEBUG_INFO, "MSR_TME_ACTIVATE: %016llx\n", TmeValidate));

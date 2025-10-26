@@ -50,6 +50,7 @@
     BootGuardLib
     FmpAuthenticationLib
     PcdLib
+    FlashUcAcmSmmLib
 
 [Guids]
     gAmiFlashUcAcmSmmHandlerGuid

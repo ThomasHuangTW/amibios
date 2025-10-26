@@ -1,0 +1,16 @@
+TOKEN
+	Name  = "Tme_Feature_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable Tme support in Project"
+End
+
+INFComponent
+	Name  = "TmeInitDxe"
+	File  = "Dxe/TmeInitDxe.inf"
+	Package  = "TigerLakePlatSamplePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End

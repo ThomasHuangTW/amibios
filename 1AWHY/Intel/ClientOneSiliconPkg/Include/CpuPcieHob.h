@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2015 - 2020 Intel Corporation.
+  Copyright 2015 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -55,7 +55,7 @@ typedef struct {
 
   UINT32                      DekelFwVersionMinor;                      ///< Dekel Firmware Minor Version
   UINT32                      DekelFwVersionMajor;                      ///< Dekel Firmware Major Version
-  BOOLEAN                     InitPcieAspmAfterOprom;                   ///< 1=initialize PCIe ASPM after Oprom; 0=before (This will be set basing on policy)
+  BOOLEAN                     InitPcieAspmAfterOprom;                   ///< 1=initialize PCIe ASPM after Oprom; 0=before (This will be set basing on policy) //@ Deprecated Policy
   UINT32                      RpEnabledMask;                            ///< Rootport enabled mask based on DEVEN register
   UINT32                      RpEnMaskFromDevEn;                        ///< Rootport enabled mask based on Device Id
   UINT8                       DisableClkReqMsg[CPU_PCIE_MAX_ROOT_PORTS];     ///< 1=ClkReqMsg disabled, 0=ClkReqMsg enabled

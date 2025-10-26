@@ -4,6 +4,7 @@
 	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\Include\"
 	RefName = "TigerLakePlatSamplePkg.Wrapper.Include"
 [files]
+"AmiFlashRestorePolicyData.h"
 "AmiSmbiosPlatformInfoDefaultSample.h"
 "AmiWrapperSetup.h"
 "Library\AmiBoardInfoLib.h"

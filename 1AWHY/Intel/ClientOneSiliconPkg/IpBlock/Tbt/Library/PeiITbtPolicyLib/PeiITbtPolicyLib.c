@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2017 - 2020 Intel Corporation.
+  Copyright 2017 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -57,6 +57,10 @@ LoadTbtPeiDefault (
 
   for (Index = 0; Index < MAX_HOST_ITBT_DMA_NUMBER; Index ++) {
     ITbtPeiConfig->ITbtDmaLtr[Index] = 0x97FF;
+  }
+
+  for (Index = 0; Index < MAX_ITBT_PCIE_PORT; Index ++) {
+    ITbtPeiConfig->ITbtRootPortConfig[Index].ITbtPcieRootPortEn = TRUE;
   }
 }
 

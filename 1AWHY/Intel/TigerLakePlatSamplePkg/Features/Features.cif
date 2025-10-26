@@ -30,6 +30,7 @@
 "TigerLakePlatSamplePkg.Features.Smbios"
 "TigerLakePlatSamplePkg.Features.SubRegion"
 "TigerLakePlatSamplePkg.Features.TcssRetimerCapsuleUpdate"
+"TigerLakePlatSamplePkg.Features.Tme"
 "TigerLakePlatSamplePkg.Features.Tsn"
 "TigerLakePlatSamplePkg.Features.Usb"
 "TigerLakePlatSamplePkg.Features.UsbTypeC"

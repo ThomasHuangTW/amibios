@@ -44,6 +44,9 @@
 #include <Library/SataLib.h>
 #include <Register/CommonMsr.h>
 #include <Library/FusaInfoLib.h>
+// AptioV_Override_RC_Start: EIP620230 [TGL] CPU Configuration/ AES will be disappeared after disable AES
+#include <CpuInfoHob.h>
+// AptioV_Override_RC_End: EIP620230 [TGL] CPU Configuration/ AES will be disappeared after disable AES
 
 //
 // Global variables
@@ -281,6 +284,10 @@ CpuSetupInitCallback (
   CPU_GENERATION                               CpuGeneration;
   CPUID_MONITOR_MWAIT_EDX                      MonitorMwaitEdx;
   CPUID_VERSION_INFO_ECX                       CpuIdVersionInfoEcx;
+  // AptioV_Override_RC_Start: EIP620230 [TGL] CPU Configuration/ AES will be disappeared after disable AES
+  VOID                                         *FirstHob = NULL;
+  AMI_CPU_INTERNAL_INFO_HOB                    *CpuInternalHob = NULL;
+  // AptioV_Override_RC_End: EIP620230 [TGL] CPU Configuration/ AES will be disappeared after disable AES
 
 
   SetupCpuFeaturesAttr = 0;
@@ -347,7 +354,19 @@ CpuSetupInitCallback (
   SetupCpuFeatures.ConfigTdpAvailable = (UINT8) IsConfigTdpSupported ();
   SetupCpuFeatures.LpmAvailable = (UINT8) IsLpmSupported ();
   SetupCpuFeatures.VTAvailable = (UINT8) CpuIdVersionInfoEcx.Bits.VMX;        // if VMX =1 , VT enable
-  SetupCpuFeatures.AESAvailable = (UINT8) CpuIdVersionInfoEcx.Bits.AESNI;     // if AESNI =1, AES supported
+// AptioV_Override_RC_Start: EIP620230 [TGL] CPU Configuration/ AES will be disappeared after disable AES
+// SetupCpuFeatures.AESAvailable = (UINT8) CpuIdVersionInfoEcx.Bits.AESNI;     // if AESNI =1, AES supported
+
+  FirstHob = GetHobList ();
+  if (FirstHob) {
+    CpuInternalHob = GetNextGuidHob (&gAmiCpuInternalInfoHobGuid, FirstHob);
+
+    if (CpuInternalHob != NULL) {
+      SetupCpuFeatures.AESAvailable = CpuInternalHob->AesAvailable;
+    }
+  }
+// AptioV_Override_RC_End: EIP620230 [TGL] CPU Configuration/ AES will be disappeared after disable AES
+
   SetupCpuFeatures.HTAvailable = IsHyperThreadingSupported ();
   SetupCpuFeatures.MultiCoreAvailable = 1;
   SetupCpuFeatures.MultiSocketAvailable = 0;

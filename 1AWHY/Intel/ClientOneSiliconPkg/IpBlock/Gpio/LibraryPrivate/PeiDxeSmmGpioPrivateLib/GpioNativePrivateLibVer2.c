@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2017 - 2020 Intel Corporation.
+  Copyright 2017 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -665,10 +665,10 @@ GLOBAL_REMOVE_IF_UNREFERENCED GPIO_PAD_NATIVE_FUNCTION mPchHThcSpiGpioIo[][4] =
     {GPIO_VER2_H_GPP_D14, GpioPadModeNative2}  // SPI1_IO_3
   },
   {
-    {GPIO_VER2_H_GPP_D17, GpioPadModeNative2}, // SPI2_IO_0
-    {GPIO_VER2_H_GPP_D18, GpioPadModeNative2}, // SPI2_IO_1
-    {GPIO_VER2_H_GPP_D19, GpioPadModeNative2}, // SPI2_IO_2
-    {GPIO_VER2_H_GPP_D20, GpioPadModeNative2}  // SPI2_IO_3
+    {GPIO_VER2_H_GPP_D18, GpioPadModeNative2}, // SPI2_IO_0
+    {GPIO_VER2_H_GPP_D19, GpioPadModeNative2}, // SPI2_IO_1
+    {GPIO_VER2_H_GPP_D20, GpioPadModeNative2}, // SPI2_IO_2
+    {GPIO_VER2_H_GPP_D21, GpioPadModeNative2}  // SPI2_IO_3
   }
 };
 
@@ -722,7 +722,7 @@ GpioGetThcSpiCs (
     if (SpiIndex == 0) {
       return (GPIO_PAD_NATIVE_FUNCTION) {GPIO_VER2_H_GPP_D0,  GpioPadModeNative2}; // SPI1_CSB
     } else if (SpiIndex == 1) {
-      return (GPIO_PAD_NATIVE_FUNCTION) {GPIO_VER2_H_GPP_D21, GpioPadModeNative2}; // SPI2_CSB
+      return (GPIO_PAD_NATIVE_FUNCTION) {GPIO_VER2_H_GPP_D16, GpioPadModeNative2}; // SPI2_CSB
     }
   }
 
@@ -752,7 +752,7 @@ GpioGetThcSpiClk (
     if (SpiIndex == 0) {
       return (GPIO_PAD_NATIVE_FUNCTION) {GPIO_VER2_H_GPP_D1,  GpioPadModeNative2}; // SPI1_CLK
     } else if (SpiIndex == 1) {
-      return (GPIO_PAD_NATIVE_FUNCTION) {GPIO_VER2_H_GPP_D16, GpioPadModeNative2}; // SPI2_CLK
+      return (GPIO_PAD_NATIVE_FUNCTION) {GPIO_VER2_H_GPP_D17, GpioPadModeNative2}; // SPI2_CLK
     }
   }
 

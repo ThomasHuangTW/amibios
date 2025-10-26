@@ -1,0 +1,23 @@
+TOKEN
+    Name  = "ChipsetInit_Table_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Intel ChipsetInit Table support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "TGL_PCH_LP_CHIPSET_INIT_TABLE_BX"
+    Value  = "Intel/TigerLakeBoardPkg/Binaries/ChipsetInit/TglPchLpChipsetInitTable_Bx.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+FFS_FILE
+    Name  = "ChipsetInitFdfFileStatements"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    FILE_Stmt  = "Intel/TigerLakeBoardPkg/Binaries/ChipsetInit/ChipsetInitFdfFileStatements.txt"
+    Rule_Override  = "UncompressedNoChecksum"
+End
+

@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 1999 - 2020 Intel Corporation.
+  Copyright 1999 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -58,6 +58,7 @@
 #include <Register/PchRegs.h>
 #include <Register/HdaRegs.h>
 #include <Ppi/SiPolicy.h>
+#include <PchInfoHob.h>
 
 #define HDA_MAX_LOOP_TIME            200
 #define HDA_WAIT_PERIOD              5
@@ -433,6 +434,22 @@ SetCodecBclkFrequency (
   }
 
   return EFI_SUCCESS;
+}
+
+/**
+  Check if DSP is disbaled or not by fuses.
+
+  @param[in] HdaBar               Base address of Intel HD Audio memory mapped configuration registers
+
+  @retval TRUE                    Audio DSP is not present
+  @retval FALSE                   Audio DSP is present
+**/
+BOOLEAN
+HdaIsDspFusedOut (
+  IN      UINT32                              HdaBar
+  )
+{
+  return !!(PchPcrRead32 (PID_DSP, R_HDA_PCR_FUSVAL) & B_HDA_PCR_FNCFG_ADSPD);
 }
 
 /**
@@ -944,7 +961,7 @@ ConfigureHdAudio (
     }
   }
 
-  if (HdaPreMemConfig->DspEnable == TRUE) {
+  if ((HdaPreMemConfig->DspEnable == TRUE) && (!HdaIsDspFusedOut (HdaBar))) {
     //
     // Enable Audio DSP for operation:
     // GPROCEN = 0, ADSPxBA (BAR2) is mapped to the Intel HD Audio memory mapped configuration registers (Default),
@@ -1047,7 +1064,7 @@ ConfigureHdAudio (
 
 
   ///
-  /// Set HDABAR + 1048h[6:0] = 29h
+  /// Set HDABAR + 1048h[6:0] = 3Dh
   ///
   MmioAndThenOr8 ((UINTN) (HdaBar + R_HDA_MEM_LTRC), (UINT8) ~(0x7F), (UINT8) V_HDA_MEM_LTRC_GB);
 
@@ -1141,6 +1158,7 @@ HdAudioPreMemInit (
 **/
 VOID
 ConfigureFncfgRegister (
+  IN UINT32                              HdaBar,
   IN HDAUDIO_PREMEM_CONFIG               *HdaPreMemConfig
   )
 {
@@ -1150,7 +1168,7 @@ ConfigureFncfgRegister (
   Data32AndFncfg = (UINT32) ~0;
   Data32OrFncfg  = 0;
 
-  if (HdaPreMemConfig->DspEnable == FALSE) {
+  if ((HdaPreMemConfig->DspEnable == FALSE) || (HdaIsDspFusedOut (HdaBar))) {
     DEBUG ((DEBUG_INFO, "HDA: Audio DSP Disabled\n"));
     PsfDisableDspBar ();
   }
@@ -1189,14 +1207,26 @@ HdAudioInit (
   EFI_STATUS                    Status;
   HDAUDIO_PREMEM_CONFIG         *HdaPreMemConfig;
   UINT64                        HdaPciBase;
+  VOID                          *HobPtr;
+  PCH_INFO_HOB                  *PchInfoHob;
+  UINT32                        HdaBar;
+  UINT32                        DspBar;
 
   HdaPciBase = HdaPciCfgBase ();
+  HdaBar = PcdGet32 (PcdSiliconInitTempMemBaseAddr);
+  DspBar = HdaBar + (UINT32) V_HDA_CFG_HDABAR_SIZE;
+
+  PciSegmentWrite32 (HdaPciBase + R_HDA_CFG_HDALBA, HdaBar);
+  PciSegmentWrite32 (HdaPciBase + R_HDA_CFG_HDAUBA, 0);
+  PciSegmentWrite32 (HdaPciBase + R_HDA_CFG_ADSPLBA, DspBar);
+  PciSegmentWrite32 (HdaPciBase + R_HDA_CFG_ADSPUBA, 0);
+  PciSegmentOr16 (HdaPciBase + PCI_COMMAND_OFFSET, (UINT16) EFI_PCI_COMMAND_MEMORY_SPACE);
 
   Status = GetConfigBlock ((VOID *) SiPreMemPolicyPpi, &gHdAudioPreMemConfigGuid, (VOID *) &HdaPreMemConfig);
   ASSERT_EFI_ERROR (Status);
 
   if (IsHdAudioEnabled ()) {
-    if (HdaPreMemConfig->DspEnable == TRUE) {
+    if ((HdaPreMemConfig->DspEnable == TRUE) && !HdaIsDspFusedOut (HdaBar)) {
       if (HdaPreMemConfig->DspUaaCompliance == FALSE) {
         DEBUG ((DEBUG_INFO, "HDA: Audio DSP Enabled, SST mode - set Sub Class Code to 0x%02x\n", V_HDA_CFG_SCC_ADSP));
         //
@@ -1216,7 +1246,20 @@ HdAudioInit (
             PciSegmentRead8 (HdaPciBase + R_HDA_CFG_SCC),
             PciSegmentRead8 (HdaPciBase + R_HDA_CFG_PI)));
 
-    ConfigureFncfgRegister (HdaPreMemConfig);
+    ConfigureFncfgRegister (HdaBar, HdaPreMemConfig);
+    HobPtr = GetFirstGuidHob (&gPchInfoHobGuid);
+    if (HobPtr == NULL) {
+      ASSERT (FALSE);
+    }
+    PchInfoHob = (PCH_INFO_HOB*) GET_GUID_HOB_DATA (HobPtr);
+    if (PchInfoHob == NULL) {
+      ASSERT (FALSE);
+    } else {
+      PchInfoHob->AudioDspFusedOut = HdaIsDspFusedOut (HdaBar);
+      if (HdaIsDspFusedOut (HdaBar)) {
+        DEBUG ((DEBUG_INFO, "DSP is disabled by fuses.\n"));
+      }
+    }
   } else {
     DisableHdAudio (HdaPciBase, SiPreMemPolicyPpi);
   }

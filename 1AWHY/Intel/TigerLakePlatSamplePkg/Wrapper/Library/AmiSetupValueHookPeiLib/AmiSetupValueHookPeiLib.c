@@ -1,16 +1,10 @@
-//**********************************************************************
-//**********************************************************************
-//**                                                                  **
-//**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
-//**                                                                  **
-//**                       All Rights Reserved.                       **
-//**                                                                  **
-//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
-//**                                                                  **
-//**                       Phone: (770)-246-8600                      **
-//**                                                                  **
-//**********************************************************************
-//**********************************************************************
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
 
 /** @file AmiSetupValueHookPeiLib.c
     AmiSetupValueHookPeiLib library to update Setup Value during Pei.
@@ -21,6 +15,13 @@
 #include <Library/DebugLib.h>
 #include <CachedVariableLib.h>
 #include <Library/AmiOemSetupValueHookPeiLib.h>
+#include <PiPei.h>
+#include <Library/PeiServicesLib.h>
+#include <Ppi/ReadOnlyVariable2.h>
+#include <AmiFlashRestorePolicyData.h>
+#include <CachedVariableLib.h>
+#include <SetupVariable.h>
+#include <Guid/AmiGlobalVariable.h>
 #if PLATFORM_DEBUG_CONSENT_DEFAULT != 0
 #include <Token.h>
 #include <Pei.h>
@@ -53,12 +54,117 @@ typedef enum {
 #pragma pack (pop)
 #endif
 
+#if defined(FlashRestorePeiPolicyData_SUPPORT) && FlashRestorePeiPolicyData_SUPPORT == 1
+
+/**
+    Update Setup value to keep specific bios setting after flash bios.
+
+    @param  VOID
+    @retval EFI_SUCCESS Update complete.
+
+**/
+EFI_STATUS
+EFIAPI
+AmiRestoreSetupValuePei(
+    VOID
+)
+{
+
+    PCH_SETUP                        PchSetupDataPtrHob;
+    SA_SETUP                         SaSetupDataPtrHob;
+    EFI_STATUS                       Status ;
+    UINTN                            VariableSize;
+    FLASH_RESTORE_SETUP_POLICY       FlashRestoreSetupPolicy;
+    EFI_PEI_READ_ONLY_VARIABLE2_PPI  *VariableServices;
+    UINT32                           Counter;
+    EFI_GUID                         FlashRestoreSetupPolicyGuid = FLASH_RESTORE_SETUP_POLICY_GUID;
+
+    Status = PeiServicesLocatePpi (
+                 &gEfiPeiReadOnlyVariable2PpiGuid, // GUID
+                 0,                                // INSTANCE
+                 NULL,                             // EFI_PEI_PPI_DESCRIPTOR
+                 (VOID **) &VariableServices       // PPI
+                 );
+    ASSERT_EFI_ERROR (Status);
+    if (EFI_ERROR(Status)) {
+        return Status;
+    }
+
+    VariableSize = sizeof(PCH_SETUP);
+    Status = GetCachedVariable(L"PchSetup", &gPchSetupVariableGuid, &VariableSize, &PchSetupDataPtrHob);
+    ASSERT_EFI_ERROR (Status);
+    if (EFI_ERROR(Status)) {
+        return Status;
+    }
+
+    VariableSize = sizeof(SA_SETUP);
+    Status = GetCachedVariable(L"SaSetup", &gSaSetupVariableGuid, &VariableSize, &SaSetupDataPtrHob);
+    ASSERT_EFI_ERROR (Status);
+    if (EFI_ERROR(Status)) {
+        return Status;
+    }
+
+    VariableSize = sizeof(UINT32);
+    Status = VariableServices->GetVariable (
+                                   VariableServices,
+                                   L"MonotonicCounter",
+                                   &gAmiGlobalVariableGuid,
+                                   NULL,
+                                   &VariableSize,
+                                   &Counter
+                                   );
+    if (EFI_ERROR(Status) && Status == EFI_NOT_FOUND) {
+        VariableSize = sizeof(FLASH_RESTORE_SETUP_POLICY);
+        Status = VariableServices->GetVariable (
+                                       VariableServices,
+                                       FLASH_RESTORE_SETUP_POLICY_NAME,
+                                       &FlashRestoreSetupPolicyGuid,
+                                       NULL,
+                                       &VariableSize,
+                                       &FlashRestoreSetupPolicy
+                                       );
+        if (!EFI_ERROR(Status)) {
+#if Restore_VMD_MODE_SUPPORT
+            PchSetupDataPtrHob.HybridStorageMode = FlashRestoreSetupPolicy.HybridStorageMode;
+            SaSetupDataPtrHob.VmdSupported       = FlashRestoreSetupPolicy.VmdSupported;
+            SaSetupDataPtrHob.VmdEnable          = FlashRestoreSetupPolicy.VmdEnable;
+            SaSetupDataPtrHob.VmdGlobalMapping   = FlashRestoreSetupPolicy.VmdGlobalMapping;
+            SaSetupDataPtrHob.RaidR0             = FlashRestoreSetupPolicy.RaidR0;
+            SaSetupDataPtrHob.RaidR1             = FlashRestoreSetupPolicy.RaidR1;
+            SaSetupDataPtrHob.RaidR5             = FlashRestoreSetupPolicy.RaidR5;
+            SaSetupDataPtrHob.RaidR10            = FlashRestoreSetupPolicy.RaidR10;
+            SaSetupDataPtrHob.Rrt                = FlashRestoreSetupPolicy.Rrt;
+            SaSetupDataPtrHob.RrtOnlyEsata       = FlashRestoreSetupPolicy.RrtOnlyEsata;
+            SaSetupDataPtrHob.OptaneMemory       = FlashRestoreSetupPolicy.OptaneMemory;
+            for (Counter = 0; Counter < VMD_MAX_DEVICES; Counter++) {
+                SaSetupDataPtrHob.VmdPort[Counter] = FlashRestoreSetupPolicy.VmdPort[Counter];
+                SaSetupDataPtrHob.VmdPortDev[Counter] = FlashRestoreSetupPolicy.VmdPortDev[Counter];
+                SaSetupDataPtrHob.VmdPortFunc[Counter] = FlashRestoreSetupPolicy.VmdPortFunc[Counter];
+            }
+#endif
+            //
+            // Update Setup values
+            //
+            VariableSize = sizeof(PCH_SETUP);
+            Status = SetCachedVariable(L"PchSetup", &gPchSetupVariableGuid, VariableSize, &PchSetupDataPtrHob);
+            ASSERT_EFI_ERROR(Status);
+
+            VariableSize = sizeof(SA_SETUP);
+            Status = SetCachedVariable(L"SaSetup", &gSaSetupVariableGuid, VariableSize, &SaSetupDataPtrHob);
+            ASSERT_EFI_ERROR(Status);
+        }
+    }
+
+    return EFI_SUCCESS;
+}
+#endif
+
 /**
     Ami hook library to update Setup valus during PreMem
 
     @param  VOID
     @retval EFI_SUCCESS Update complete.
-                     
+
 **/
 
 EFI_STATUS
@@ -83,9 +189,9 @@ AmiUpdateSetupValuePreMem(
     AMI_SB_SETUP                       PchDataHob;
     EFI_GUID                           PchSetupGuid = AMI_SB_SETUP_GUID;
     UINTN                              PchVariableSize= sizeof(AMI_SB_SETUP);
-    
+
     PeiServices = GetPeiServicesTablePointer ();
-    
+
     Status = PeiServicesLocatePpi (
                         &gEfiPeiReadOnlyVariable2PpiGuid,
                         0,
@@ -153,22 +259,22 @@ AmiUpdateSetupValuePreMem(
     EFI_GUID    EfiSetupGuid = SETUP_GUID;
     SETUP_DATA  SetupDataPtrHob;
     UINTN       VariableSize= sizeof(SETUP_DATA);
-        
+
     Status = GetCachedVariable(L"Setup", &EfiSetupGuid, &VariableSize, &SetupDataPtrHob);
-    
+
     if (EFI_ERROR(Status)) {
         return Status;
     }
-       
+
     Status = SetCachedVariable(L"Setup", &EfiSetupGuid, VariableSize, &SetupDataPtrHob);
-    
+
     if (EFI_ERROR(Status)) {
         return Status;
     }
 */
-    
+
     Status = AmiOemUpdateSetupValuePreMem();
-    
+
     return Status;
 }
 
@@ -177,7 +283,7 @@ AmiUpdateSetupValuePreMem(
 
     @param  VOID
     @retval EFI_SUCCESS Update complete.
-                     
+
 **/
 
 EFI_STATUS
@@ -191,35 +297,24 @@ AmiUpdateSetupValuePei(
     EFI_GUID    EfiSetupGuid = SETUP_GUID;
     SETUP_DATA  SetupDataPtrHob;
     UINTN       VariableSize= sizeof(SETUP_DATA);
-    
+
     Status = GetCachedVariable(L"Setup", &EfiSetupGuid, &VariableSize, &SetupDataPtrHob);
-    
+
     if (EFI_ERROR(Status)) {
         return Status;
     }
-      
+
     Status = SetCachedVariable(L"Setup", &EfiSetupGuid, VariableSize, &SetupDataPtrHob);
-    
+
     if (EFI_ERROR(Status)) {
         return Status;
     }
 */
-    
+
+#if defined(FlashRestorePeiPolicyData_SUPPORT) && FlashRestorePeiPolicyData_SUPPORT == 1
+    Status = AmiRestoreSetupValuePei();
+#endif
     Status = AmiOemUpdateSetupValuePei();
-    
+
     return Status;
 }
-
-//**********************************************************************
-//**********************************************************************
-//**                                                                  **
-//**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
-//**                                                                  **
-//**                       All Rights Reserved.                       **
-//**                                                                  **
-//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
-//**                                                                  **
-//**                       Phone: (770)-246-8600                      **
-//**                                                                  **
-//**********************************************************************
-//**********************************************************************

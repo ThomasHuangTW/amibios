@@ -4,7 +4,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 1999 - 2019 Intel Corporation.
+  Copyright 1999 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -80,7 +80,7 @@ typedef UINT16  STRING_REF;
 #define HEADER_SIGNATURE            "IntelGraphicsMem"
 #define HEADER_SIZE                 0x2000
 #define HEADER_OPREGION_REV         0x00
-#define HEADER_MBOX_SUPPORT         (HD_MBOX5 + HD_MBOX4 + HD_MBOX3 + HD_MBOX2 + HD_MBOX1)
+#define HEADER_MBOX_SUPPORT         (HD_MBOX5 + HD_MBOX4 + HD_MBOX3 + HD_MBOX1)
 #define HD_MBOX1                    BIT0
 #define HD_MBOX2                    BIT1
 #define HD_MBOX3                    BIT2

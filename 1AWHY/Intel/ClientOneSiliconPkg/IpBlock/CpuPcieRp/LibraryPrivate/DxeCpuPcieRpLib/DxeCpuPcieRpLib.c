@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2019 - 2020 Intel Corporation.
+  Copyright 2019 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -49,6 +49,9 @@
 #include <Library/BaseMemoryLib.h>
 #include <ConfigBlock/PcieDxeConfig.h>
 #include <Register/SaRegsHostBridge.h>
+#include <PcieRegs.h>
+#include <Library/CpuPcieInitCommon.h>
+#include <Library/PcdLib.h>
 
 /**
 Update CPU PCIE RP NVS AREA tables
@@ -63,6 +66,14 @@ UpdateCpuPcieNVS (
   PCIE_DXE_CONFIG                  *PcieDxeConfig;
   SA_POLICY_PROTOCOL               *SaPolicy;
   SYSTEM_AGENT_NVS_AREA_PROTOCOL   *SaNvsAreaProtocol;
+  UINTN                            CpuPcieRpDev;
+  UINTN                            CpuPcieRpFunc;
+  UINTN                            RpIndex;
+  UINT8                            EndpointBus;
+  UINTN                            RootBaseAddress;
+  UINT8                            Index;
+  UINT8                            TempPciBus;
+  UINT64                           EpBase;
 
   DEBUG ((DEBUG_INFO, "Update Cpu Pcie NVS Area.\n"));
 
@@ -78,14 +89,72 @@ UpdateCpuPcieNVS (
     return;
   }
 
-  SaNvsAreaProtocol->Area->Peg0LtrEnable  = PcieDxeConfig->PegPwrOpt[0].LtrEnable;
-  SaNvsAreaProtocol->Area->Peg0ObffEnable = PcieDxeConfig->PegPwrOpt[0].ObffEnable;
-  SaNvsAreaProtocol->Area->Peg1LtrEnable  = PcieDxeConfig->PegPwrOpt[1].LtrEnable;
-  SaNvsAreaProtocol->Area->Peg1ObffEnable = PcieDxeConfig->PegPwrOpt[1].ObffEnable;
-  SaNvsAreaProtocol->Area->Peg2LtrEnable  = PcieDxeConfig->PegPwrOpt[2].LtrEnable;
-  SaNvsAreaProtocol->Area->Peg2ObffEnable = PcieDxeConfig->PegPwrOpt[2].ObffEnable;
-  SaNvsAreaProtocol->Area->Peg3LtrEnable  = PcieDxeConfig->PegPwrOpt[3].LtrEnable;
-  SaNvsAreaProtocol->Area->Peg3ObffEnable = PcieDxeConfig->PegPwrOpt[3].ObffEnable;
+  //
+  // Update ACPI NVS variable with corresponding Root port's BDF
+  //
+  for (RpIndex = 0; RpIndex < GetMaxCpuPciePortNum (); RpIndex++) {
+    GetCpuPcieRpDevFun (RpIndex, &CpuPcieRpDev, &CpuPcieRpFunc);
+    ///
+    /// Get the PCIe Port Base Address to find Secondary bus number & sub-ordinate bus number
+    ///
+    RootBaseAddress = PCI_SEGMENT_LIB_ADDRESS (SA_SEG_NUM, SA_MC_BUS, (UINT32) CpuPcieRpDev, (UINT32) CpuPcieRpFunc, 0);
+
+    TempPciBus  = (UINT8) (PcdGet8 (PcdSiliconInitTempPciBusMin));
+    //
+    // Assign bus numbers to the root port
+    //
+    PegPciSegmentAndThenOr32 (
+      RootBaseAddress + PCI_BRIDGE_PRIMARY_BUS_REGISTER_OFFSET,
+      (UINT32) ~B_PCI_BRIDGE_BNUM_SBBN_SCBN,
+      ((UINT32) (TempPciBus << 8)) | ((UINT32) (TempPciBus << 16))
+      );
+
+    EpBase = PCI_SEGMENT_LIB_ADDRESS(SA_SEG_NUM, TempPciBus, 0, 0, 0);
+    PciSegmentWrite16 (EpBase + PCI_VENDOR_ID_OFFSET, 0x8086);
+
+    ///
+    /// Get the Endpoint PCIe Port Bus number by reading secondary bus offset.
+    ///
+    EndpointBus = PciSegmentRead8 (RootBaseAddress + PCI_BRIDGE_SECONDARY_BUS_REGISTER_OFFSET);
+    DEBUG((DEBUG_INFO, "EndpointBus = %d\n", EndpointBus));
+
+    if (PciSegmentRead8 (PCI_SEGMENT_LIB_ADDRESS(SA_SEG_NUM, EndpointBus, SA_TEMP_DGPU_DEV, SA_TEMP_DGPU_FUN, R_PCI_BCC_OFFSET)) == PCI_CLASS_BRIDGE) {
+      DEBUG((DEBUG_INFO, "Bridge present\n"));
+      if (CpuPcieRpDev == SA_PEG_DEV_NUM) {
+        switch (CpuPcieRpFunc) {
+
+          case 0:
+            SaNvsAreaProtocol->Area->IsBridgeDeviceBehindPeg1 = TRUE;
+            break;
+
+          case 1:
+            SaNvsAreaProtocol->Area->IsBridgeDeviceBehindPeg2 = TRUE;
+            break;
+
+          case 2:
+            SaNvsAreaProtocol->Area->IsBridgeDeviceBehindPeg3 = TRUE;
+            break;
+
+          default:
+            SaNvsAreaProtocol->Area->IsBridgeDeviceBehindPeg1 = TRUE;
+
+        }
+      }
+      for (Index = EndpointBus; Index < 0xFF; Index++) {
+        EndpointBus = PciSegmentRead8 (PCI_SEGMENT_LIB_ADDRESS(SA_SEG_NUM, EndpointBus, SA_TEMP_DGPU_DEV, SA_TEMP_DGPU_FUN, PCI_BRIDGE_SECONDARY_BUS_REGISTER_OFFSET));
+        if (EndpointBus == 0x00) {
+          break;
+        }
+      }
+      PegPciSegmentAnd32 (
+        RootBaseAddress + PCI_BRIDGE_PRIMARY_BUS_REGISTER_OFFSET,
+        (UINT32) ~B_PCI_BRIDGE_BNUM_SBBN_SCBN
+        );
+    }
+  }
+
+
+
   SaNvsAreaProtocol->Area->PegLtrMaxSnoopLatency = V_SA_LTR_MAX_SNOOP_LATENCY_VALUE;
   SaNvsAreaProtocol->Area->PegLtrMaxNoSnoopLatency = V_SA_LTR_MAX_NON_SNOOP_LATENCY_VALUE;
 }

@@ -4,7 +4,7 @@
     LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\"
     RefName = "TigerLakePlatSamplePkg.Wrapper"
 [files]
-"PlatSampleWrapper.sdl"
+"PlatSampleWrapper.sdl"	
 [parts]
 "TigerLakePlatSamplePkg.Wrapper.Include"
 "TigerLakePlatSamplePkg.Wrapper.Library"
@@ -18,4 +18,5 @@
 "TigerLakePlatSamplePkg.Wrapper.TrustedDeviceWrapper"
 "TigerLakePlatSamplePkg.Wrapper.AmiPpamPlatformSmm"
 "TigerLakePlatSamplePkg.Wrapper.AmiWrapperSetup"
+"TigerLakePlatSamplePkg.Wrapper.FlashRestorePolicyData"
 <endComponent>

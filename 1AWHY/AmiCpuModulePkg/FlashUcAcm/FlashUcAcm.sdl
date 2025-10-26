@@ -28,9 +28,20 @@ INFComponent
   Package  = "AmiCpuModulePkg"
 End
 
+INFComponent
+  Name  = "FlashUcAcmSmmLib"
+  File  = "FlashUcAcmSmmLib.inf"
+  Package  = "AmiCpuModulePkg"
+End
+
 LibraryMapping
   Class  = "FlashUcAcmLib"
   Instance  = "AmiCpuModulePkg.FlashUcAcmLib"
+End
+
+LibraryMapping
+  Class  = "FlashUcAcmSmmLib"
+  Instance  = "AmiCpuModulePkg.FlashUcAcmSmmLib"
 End
 
 PcdMapping

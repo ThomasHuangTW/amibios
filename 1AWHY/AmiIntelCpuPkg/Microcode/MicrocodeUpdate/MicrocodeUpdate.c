@@ -306,10 +306,7 @@ UINT8 *FindMicrocodeFfs(IN EFI_FIRMWARE_VOLUME_HEADER *FvHdr)
 		
     FvPtr = (UINT8*)FvHdr + FvHdr->HeaderLength;
 	EndOfFv = (UINT8*)FvHdr + FvHdr->FvLength;
-	
-    if (FvPtr == NULL || EndOfFv == NULL)
-		return NULL;
-	
+
     //Search the FV_MAIN firmware volume for the microcode file.
     while (FvPtr < EndOfFv && (UINTN)FvPtr < 0xffffffff) {
         if (CompareGuid(&gMcodeFfsguid, &((EFI_FFS_FILE_HEADER*)FvPtr)->Name))
@@ -408,8 +405,7 @@ VOID *FindMicrocodeOfStepping(UINT8 *Mcode, UINT8 *End, UINT32 CpuSignature)
 	if (Mcode == NULL || End == NULL) return 0;
     for(ptr = Mcode; ptr < End; ptr += MICROCODE_ALIGN_SIZE(ptr)) {
         MICROCODE_HEADER* uC;
-        
-		if (ptr == NULL) return 0;		
+		
 		if (*(UINT32*)ptr == 0xffffffff || *(UINT32*)ptr == 0) return 0; 
         
 		uC = (MICROCODE_HEADER*)ptr;
@@ -423,8 +419,7 @@ VOID *FindMicrocodeOfStepping(UINT8 *Mcode, UINT8 *End, UINT32 CpuSignature)
             MICROCODE_EXT_PROC_SIG_TABLE *SigTable = (MICROCODE_EXT_PROC_SIG_TABLE*)(ptr + uC->DataSize + 48);
             UINT32 ExtSigCount;
             UINT8 i;
-			
-			if (SigTable == NULL) continue;
+
 			ExtSigCount = SigTable->Count;
 			if (ExtSigCount == 0) continue;			
             for (i = 0; i < ExtSigCount; ++i) {

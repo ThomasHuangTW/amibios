@@ -75,10 +75,9 @@ typedef struct {
   CONFIG_BLOCK_HEADER   Header;         ///< Config Block Header
 
 /**
-  - <b>Auto</b> (0x0)  : Maximum possible link speed (Default)
   - Gen1        (0x1)  : Limit Link to Gen1 Speed
   - Gen2        (0x2)  : Limit Link to Gen2 Speed    CpuDmiPreMemConfig
-  - Gen3        (0x3)  : Limit Link to Gen3 Speed
+  - <b>Gen3</b> (0x3)  : Limit Link to Gen3 Speed (Default)
   **/
   UINT8                  DmiMaxLinkSpeed;
   /**

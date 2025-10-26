@@ -712,7 +712,7 @@ ELINK
 End
 
 ELINK
-  Name  = "$(MICROCODE_MOBILE_DIR)/MC2806D1_0000002C.pdb"
+  Name  = "$(MICROCODE_MOBILE_DIR)/MC2806D1_00000034.pdb"
   Parent  = "MICROCODE_BACKUP_FILES"
   Help  = "Intel(R) Mobile Tiger Lake H 8+1 R-0 Stepping(806D1)"
   InvokeOrder = AfterParent

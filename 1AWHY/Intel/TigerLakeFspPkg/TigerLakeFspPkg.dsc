@@ -3,7 +3,7 @@
 #
 # @copyright
 #  INTEL CONFIDENTIAL
-#  Copyright 2016 - 2020 Intel Corporation.
+#  Copyright 2016 - 2021 Intel Corporation.
 #
 #  The source code contained or described herein and all documents related to the
 #  source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -416,6 +416,8 @@ VtdInfoLib|$(PLATFORM_SI_PACKAGE)/IpBlock/Vtd/Library/PeiDxeSmmVtdInfoLib/PeiDxe
 !endif
 
 [LibraryClasses]
+  !include $(PLATFORM_SI_PACKAGE)/Fru/TglPch/CommonLib.dsc
+
   #
   # Entry point
   #
@@ -503,6 +505,11 @@ VtdInfoLib|$(PLATFORM_SI_PACKAGE)/IpBlock/Vtd/Library/PeiDxeSmmVtdInfoLib/PeiDxe
   PeiVmdInitLib|$(PLATFORM_SI_PACKAGE)/IpBlock/Vmd/LibraryPrivate/PeiVmdInitLibNull/PeiVmdInitLibNull.inf
   PeiVmdPolicyLib|$(PLATFORM_SI_PACKAGE)/IpBlock/Vmd/LibraryPrivate/PeiVmdPolicyLibNull/PeiVmdPolicyLibNull.inf
 !endif
+
+  #
+  #  Tme IpBlock
+  #
+  TmeInfoLib|$(PLATFORM_SI_PACKAGE)/IpBlock/Tme/Library/TmeInfoLib.inf
 
   #
   # Silicon library

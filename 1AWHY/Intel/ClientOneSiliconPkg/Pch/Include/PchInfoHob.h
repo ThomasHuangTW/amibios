@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2016 - 2019 Intel Corporation.
+  Copyright 2016 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -37,7 +37,7 @@
 
 extern EFI_GUID gPchInfoHobGuid;
 
-#define PCH_INFO_HOB_REVISION  4
+#define PCH_INFO_HOB_REVISION  5
 
 #pragma pack (push,1)
 /**
@@ -51,6 +51,8 @@ extern EFI_GUID gPchInfoHobGuid;
   - Add Thc0Strap.
   <b>Revision 4</b>
   - Removed GbePciePortNumber
+  <b>Revision 5</b>
+  - Add AudioDspFusedOut
 **/
 typedef struct {
   /**
@@ -77,19 +79,23 @@ typedef struct {
   /**
     Publish Hpet BDF and IoApic BDF information for VTD.
   **/
-  UINT32       HpetBusNum    :  8;
-  UINT32       HpetDevNum    :  5;
-  UINT32       HpetFuncNum   :  3;
-  UINT32       IoApicBusNum  :  8;
-  UINT32       IoApicDevNum  :  5;
-  UINT32       IoApicFuncNum :  3;
+  UINT32       HpetBusNum       :  8;
+  UINT32       HpetDevNum       :  5;
+  UINT32       HpetFuncNum      :  3;
+  UINT32       IoApicBusNum     :  8;
+  UINT32       IoApicDevNum     :  5;
+  UINT32       IoApicFuncNum    :  3;
   /**
     Publish the CRID information.
   **/
-  UINT32       CridOrgRid    :  8;
-  UINT32       CridNewRid    :  8;
-  UINT32       CridSupport   :  1;
-  UINT32       Rsvdbits      : 15;
+  UINT32       CridOrgRid       :  8;
+  UINT32       CridNewRid       :  8;
+  UINT32       CridSupport      :  1;
+   /**
+    Publish the HDA information.
+  **/
+  UINT32       AudioDspFusedOut :  1;
+  UINT32       Rsvdbits         : 14;
 } PCH_INFO_HOB;
 
 #pragma pack (pop)

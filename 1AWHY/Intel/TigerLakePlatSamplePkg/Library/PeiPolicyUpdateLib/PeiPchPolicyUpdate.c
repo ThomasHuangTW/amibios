@@ -2125,6 +2125,123 @@ UpdateSpiConfig (
 }
 
 /**
+  Get the ChipsetInit Binary pointer.
+
+  @retval EFI_SUCCESS               - ChipsetInit Binary found.
+  @retval EFI_NOT_FOUND             - ChipsetInit Binary not found.
+**/
+EFI_STATUS
+UpdateHsioPolicy (
+  IN SI_POLICY_PPI             *SiPolicy,
+  IN VOID                      *FspsUpd,
+  IN PCH_SETUP                 *PchSetup
+  )
+{
+  EFI_STATUS                    Status;
+  PCH_STEPPING                  PchStep;
+  EFI_FIRMWARE_VOLUME_HEADER    *FvHeader;
+  EFI_FV_FILE_INFO              ChipsetInitFileInfo;
+  EFI_PEI_FILE_HANDLE           *FfsHeader;
+  EFI_GUID                      *ChipsetInitBinaryGuidPtr;
+#if FixedPcdGetBool(PcdFspModeSelection) == 0
+  PCH_HSIO_CONFIG               *HsioConfig;
+#endif
+  UINT32                        ModuleAddr;
+  UINT32                        ModuleSize;
+
+  ModuleAddr = 0;
+  ModuleSize = 0;
+  PchStep    = PchStepping ();
+
+#if FixedPcdGetBool(PcdFspModeSelection) == 1
+  FspsUpd = (FSPS_UPD *) PcdGet32 (PcdFspsUpdDataAddress);
+  ASSERT (FspsUpd != NULL);
+#else
+  Status = GetConfigBlock ((VOID *) SiPolicy, &gHsioConfigGuid, (VOID *) &HsioConfig);
+  ASSERT_EFI_ERROR (Status);
+#endif
+
+  ChipsetInitBinaryGuidPtr = NULL;
+  if (IsPchLp ()) {
+    switch (PchStep) {
+      case PCH_B0:
+        ChipsetInitBinaryGuidPtr    = NULL;
+        DEBUG ((DEBUG_INFO, "Using TglPchLpChipsetInitTable_Bx table \n"));
+      break;
+      default:
+        return EFI_NOT_FOUND;
+    }
+  } else if (IsPchH ()) {
+    switch (PchStep) {
+      case PCH_B0:
+        ChipsetInitBinaryGuidPtr    = NULL;
+        DEBUG ((DEBUG_INFO, "Using TglPchHChipsetInitTable_Bx table \n"));
+      break;
+      default:
+        return EFI_NOT_FOUND;
+    }
+  } else {
+    return EFI_NOT_FOUND;
+  }
+
+  if (ChipsetInitBinaryGuidPtr == NULL) {
+    DEBUG ((DEBUG_INFO, "ChipsetInit Binary not found \n"));
+    return EFI_NOT_FOUND;
+  }
+  //
+  // Locate Firmware Volume header
+  //
+// APTIOV_OVERRIDE_RC_START : Support ChipsetInitBinary in AMI code base.
+#if 0
+  FvHeader = (EFI_FIRMWARE_VOLUME_HEADER *) (UINTN) FixedPcdGet32 (PcdFlashFvFirmwareBinariesBase);
+#else
+  FvHeader = (EFI_FIRMWARE_VOLUME_HEADER *) (UINTN)(FV_BB_AFTER_MEMORY_BASE);
+#endif
+// APTIOV_OVERRIDE_RC_END
+  Status = PeiServicesFfsFindFileByName (ChipsetInitBinaryGuidPtr, FvHeader, (VOID **)&FfsHeader);
+  if (EFI_ERROR (Status)) {
+    DEBUG ((DEBUG_ERROR, "Error returned by PeiServicesFfsFindFileByName while retrieving ChipsetInit Address\n"));
+    ASSERT_EFI_ERROR (Status);
+    return Status;
+  }
+
+  ModuleAddr = (UINT32)((UINT8 *) FfsHeader + sizeof (EFI_FFS_FILE_HEADER));
+  Status = PeiServicesFfsGetFileInfo (FfsHeader, &ChipsetInitFileInfo);
+  if (EFI_ERROR (Status)) {
+    DEBUG ((DEBUG_ERROR, "Error returned by PeiServicesFfsGetFileInfo while retrieving BIOS Guard Module Size\n"));
+  }
+  ModuleSize = (UINTN) ChipsetInitFileInfo.BufferSize;
+
+  //
+  // Get ChipsetInit Binary Pointer
+  //
+  UPDATE_POLICY (
+    ((FSPS_UPD *) FspsUpd)->FspsConfig.ChipsetInitBinPtr,
+    HsioConfig->ChipsetInitBinPtr,
+    ModuleAddr
+    );
+
+  //
+  // Get File Size
+  //
+  UPDATE_POLICY (
+    ((FSPS_UPD *) FspsUpd)->FspsConfig.ChipsetInitBinLen,
+    HsioConfig->ChipsetInitBinLen,
+    ModuleSize
+    );
+
+#if FixedPcdGetBool(PcdFspModeSelection) == 1
+  DEBUG ((DEBUG_INFO, "ChipsetInit Binary Location: %x\n", ((FSPS_UPD *) FspsUpd)->FspsConfig.ChipsetInitBinPtr));
+  DEBUG ((DEBUG_INFO, "ChipsetInit Binary Size: %x\n", ((FSPS_UPD *) FspsUpd)->FspsConfig.ChipsetInitBinLen));
+#else
+  DEBUG ((DEBUG_INFO, "ChipsetInit Binary Location: %x\n", HsioConfig->ChipsetInitBinPtr));
+  DEBUG ((DEBUG_INFO, "ChipsetInit Binary Size: %x\n", HsioConfig->ChipsetInitBinLen));
+#endif
+
+  return Status;
+}
+
+/**
   This function performs PCH PEI Policy initialization.
 
   @retval EFI_SUCCESS             The PPI is installed and initialized.
@@ -2298,6 +2415,7 @@ DEBUG_CODE_END();
 #endif
   UpdateHybridStorageConfig (SiPolicy, FspsUpd, &PchSetup);
   UpdateSpiConfig (SiPolicy, FspsUpd, &PchSetup);
+  UpdateHsioPolicy (SiPolicy, FspsUpd, &PchSetup);
 
   return EFI_SUCCESS;
 }

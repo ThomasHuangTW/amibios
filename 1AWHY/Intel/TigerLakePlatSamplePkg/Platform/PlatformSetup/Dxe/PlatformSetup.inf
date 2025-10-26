@@ -76,6 +76,9 @@
   ClientCommonPkg/ClientCommonPkg.dec
   Debugging/AcpiDebugFeaturePkg/AcpiDebugFeaturePkg.dec
   TigerLakeBoardPkg/BoardPkg.dec
+  ## AptioV_Override_RC_Start: EIP619259 [TigerLakeIotg] CPU Configuration/ AES will be disappeared after disable AES
+  AmiCpuModulePkg/AmiCpuModulePkg.dec
+  ## AptioV_Override_RC_End: EIP619259 [TigerLakeIotg] CPU Configuration/ AES will be disappeared after disable AES
 
 [Pcd]
   gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress  ## CONSUMES
@@ -116,6 +119,9 @@
   gCpuSetupVariableGuid                         ## CONSUMES
   gSystemConfigGuid
   gCpuInitDataHobGuid
+  ## AptioV_Override_RC_Start: EIP619259 [TigerLakeIotg] CPU Configuration/ AES will be disappeared after disable AES
+  gAmiCpuInternalInfoHobGuid
+  ## AptioV_Override_RC_End: EIP619259 [TigerLakeIotg] CPU Configuration/ AES will be disappeared after disable AES
 
 [Depex]
   gEfiPciRootBridgeIoProtocolGuid     AND

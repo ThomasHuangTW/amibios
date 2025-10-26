@@ -82,7 +82,6 @@
 #define NB_FORM_ID                                4137
 #define IGFX_FORM_ID                              4138
 #define COMMON_NB_OPTIONS_FORM_ID                 4139
-#define PEG_FORM_ID                               4140
 #define IGFX_LCD_FORM_ID                          4141
 #define GT_POWER_CONFIG_FORM_ID                   4142
 #define SB_FORM_ID                                4143

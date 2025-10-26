@@ -1631,8 +1631,8 @@ This bit is either part of the PCI Express Base Address (R/W) or part of the Add
 #define B_SA_MCHBAR_EDRAMBAR_MASK_64B             (0x0000007FFFFFC000ULL)
 #define R_SA_MCHBAR_ILTR_OVRD_OFFSET               0x5D30
 #define R_SA_MCHBAR_EDRAM_RATIO_OFFSET             0x5E08
-#define R_SA_MCHBAR_PAM_W_PG_CP                    0x6128
-#define R_SA_MCHBAR_PAM_W_PG_WAC                   0x6130
+#define R_SA_MCHBAR_PAM_W_PG_CP                    0x6A30
+#define R_SA_MCHBAR_PAM_W_PG_WAC                   0x6A38
 #define B_SA_MCHBAR_PAM_W_PG_HOSTIA_POSTBOOT_SAI   BIT0
 
 #define R_SA_MCHBAR_IMRIAEXCBASE_CBO_INGRESS_REG   0x6A40

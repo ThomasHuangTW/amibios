@@ -1,0 +1,12 @@
+<component>
+	name = "FlashRestorePolicyData"
+	category = ModulePart
+	LocalRoot = "Intel\TigerLakePlatSamplePkg\Wrapper\FlashRestorePolicyData"
+	RefName = "TigerLakePlatSamplePkg.Wrapper.FlashRestorePolicyData"
+[INF]
+"SmiFlashSaveValue.inf"
+"ClearFlashSaveVariable.inf"
+[files]
+"FlashRestorePolicyData.sdl"
+[parts]
+<endComponent>

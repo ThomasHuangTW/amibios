@@ -867,7 +867,7 @@ FmpDeviceSetImage (
   } else {
     // Add 2 seconds delay to make sure retimer is ready
     // for communication after Drive to TBT mode.
-    MicroSecondDelay (2000);
+    MicroSecondDelay (2000*1000);
   }
 
   DEBUG ((DEBUG_INFO, "Update TBT Retimer - Start\n"));

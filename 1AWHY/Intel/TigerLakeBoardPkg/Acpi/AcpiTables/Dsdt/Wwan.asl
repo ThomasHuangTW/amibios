@@ -32,7 +32,9 @@
 @par Specification Reference:
 **/
 
+//
 // 2nd Half of Reset Flow: WWAN ON flow for Reset Recovery
+//
 Method(SHRF) {
   // 1. Disable ModPHY Power Gating
   \_SB.PSD0(SLOT)
@@ -52,6 +54,17 @@ Method(SHRF) {
   L23D()
 }
 
+//
+// Detect OEM SVID
+// This is workaroud for OEM only and it's disabled by default.
+//
+Method(DOSV) {
+  Store(0, Local0)
+  While (LAnd(LNotEqual(PCIE_ROOT_PORT.PXSX.SVID, WSID), LLess(Local0, WSTO))) {
+    Increment(Local0)
+    Sleep(1)
+  }
+}
 
 Method(_RST, 0, Serialized) {
 
@@ -84,6 +97,7 @@ Method(_RST, 0, Serialized) {
       ADBG("End WWAN FLDR")
       // 9. Release FLDR mutex
       Release(\WWMT)
+      DOSV(); // Workaround for OEM only
     }
   } Else {
     //
@@ -166,6 +180,7 @@ PowerResource(MRST, 5, 0)
       SHRF();
       // 12. Release _PRR mutex
       Release(\WWMT)
+      DOSV(); // Workaround for OEM only
     }
   }
 } // End MRST
