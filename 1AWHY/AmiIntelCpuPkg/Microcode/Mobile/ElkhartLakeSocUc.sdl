@@ -29,7 +29,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_MOBILE_DIR)/M0190661_00000011.pdb"
+    Name  = "$(MICROCODE_MOBILE_DIR)/M0190661_00000014.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) SOC Elkhart Lake B Stepping(90661)"
     Token = "SOC_M0190661" "=" "1"

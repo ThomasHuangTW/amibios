@@ -48,12 +48,12 @@
 
 [Guids]
   gEfiEndOfDxeEventGroupGuid
-  gSaDataHobGuid
   gAmiWrapperSetupVariableGuid
 
 [Protocols]
   gEfiMpServiceProtocolGuid
+  
+[Depex] 
+  gEfiVariableArchProtocolGuid
 
-[Depex]
-  gEfiVariableArchProtocolGuid        AND
-  gEfiVariableWriteArchProtocolGuid
+

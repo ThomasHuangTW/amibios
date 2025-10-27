@@ -123,77 +123,76 @@ DriveTcssRetimerMode ()
                   );
   if (EFI_ERROR(Status))
   {
-//#ifdef DEBUG_MODE
 	  DEBUG((DEBUG_INFO,"DriveTcssRetimerMode: Cannot LocateHandleBuffer(gEfiTcssRetimerProtocolGuid), status=%r\n", Status));
-//#endif
 	  return Status;
   }
-//#ifdef DEBUG_MODE
+#ifdef DEBUG_MODE
   DEBUG((DEBUG_INFO,"DriveTcssRetimerMode: NumHandles = %x\n", NumHandles));
-//#endif
+#endif
 
   for (Index = 0; Index < NumHandles; ++Index) {
-//#ifdef DEBUG_MODE
+#ifdef DEBUG_MODE
 	DEBUG((DEBUG_INFO,"DriveTcssRetimerMode: gBS->HandleProtocol(Index = %x, %p, %g)\n", Index, HandleBuffer[Index], &gEfiTcssRetimerProtocolGuid));
-//#endif
+#endif
     Status = gBS->HandleProtocol (HandleBuffer[Index], &gEfiTcssRetimerProtocolGuid, (VOID **) &gTBTRetimer);
     if (EFI_ERROR(Status))
     {
-//#ifdef DEBUG_MODE
+#ifdef DEBUG_MODE
 		DEBUG((DEBUG_INFO,"DriveTcssRetimerMode: gBS->HandleProtocol ret = %s\n", Status));
-//#endif
+#endif
 		continue;
 	}
 
     // Save the handle
     gTBTRetimerHandler = HandleBuffer[Index];
-//#ifdef DEBUG_MODE
+#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"DriveTcssRetimerMode: gTBTRetimerHandler found = %x:%x\n", gTBTRetimerHandler, gTBTRetimer));
-//#endif
+#endif
     break;
   }
 
   if(Status == EFI_SUCCESS && gTBTRetimerHandler != NULL && gTBTRetimer != NULL)
   {
-//#ifdef DEBUG_MODE
+#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"DriveTcssRetimerMode: gTBTRetimer->Drive(%g)\n", &gTbtRetimerDeviceGuid));
-//#endif
+#endif
     Status = gTBTRetimer->Drive(gTBTRetimer, gTbtRetimerDeviceGuid);
 
     if (Status == EFI_SUCCESS)
     {
 //#ifdef DEBUG_MODE
-		DEBUG((DEBUG_INFO,"DriveTcssRetimerMode: gTBTRetimer->Drive call succeed, waiting 2 sec\n"));
+		DEBUG((DEBUG_INFO,"DriveTcssRetimerMode: gTBTRetimer->Drive call succeed, waiting 20 sec\n"));
 //#endif
 		gBS->Stall(1000 * 1000 * 2);
 	}
 	else
 	{
-      DEBUG((DEBUG_INFO,"Drive call failed: with status %r\n", Status));
       if (Status == EFI_ALREADY_STARTED)
       {
-        DEBUG((DEBUG_INFO,"Drive call failed because retimer already powered.\n"));
+        DEBUG((DEBUG_INFO,"Drive call returned with status of retimer already powered.\n"));
         gTBTRetimerHandler = NULL; // No need to keep the handles as there is nothing to restore
         gTBTRetimer = NULL;
         Status = EFI_SUCCESS;
+      }
+      else
+      {
+          DEBUG((DEBUG_INFO,"Drive call failed: with status %r\n", Status));
       }
 	}
   }
   else
   {
-//#ifdef DEBUG_MODE
 	  DEBUG((DEBUG_INFO,"DriveTcssRetimerMode: Cannot find gTBTRetimer protocol (%r:%x:%x)\n", Status, gTBTRetimerHandler, gTBTRetimer));
-//#endif
 	  gTBTRetimerHandler = NULL;
 	  gTBTRetimer = NULL;
   }
-//#ifdef DEBUG_MODE
+#ifdef DEBUG_MODE
   DEBUG((DEBUG_INFO,"DriveTcssRetimerMode: gBS->FreePool\n"));
-//#endif
+#endif
   (gBS->FreePool)(HandleBuffer);
-//#ifdef DEBUG_MODE
+#ifdef DEBUG_MODE
   DEBUG((DEBUG_INFO,"DriveTcssRetimerMode all done: %r\n", Status));
-//#endif
+#endif
   return Status;
 }
 
@@ -251,14 +250,14 @@ RestoreTcssRetimerMode ()
 **/
 EFI_STATUS
 EFIAPI
-TbtNvmDrvEntryPoint (
+TbtRetimerNvmDrvEntryPoint (
   IN EFI_HANDLE        ImageHandle,
   IN EFI_SYSTEM_TABLE  *SystemTable
   )
 {
   /* This defines how many devices to update. Currently we support only one device per driver */
   EFI_STATUS status;
-  TARGET_DEVICE *device;
+  TARGET_DEVICE *device = NULL;
   EFI_INPUT_KEY     Key;
   UINTN             EventIndex;
   PCIE_BDF   bdf;
@@ -267,10 +266,12 @@ TbtNvmDrvEntryPoint (
   // gST->ConOut->ClearScreen(gST->ConOut);
   // gST->ConOut->SetAttribute(gST->ConOut, EFI_YELLOW);
   // gST->ConOut->EnableCursor(gST->ConOut, FALSE);
+  DEBUG((DEBUG_INFO,"Thunderbolt Capsule update for retimers rev 1.7\n"));
+  DEBUG((DEBUG_INFO,"===============================================\n"));
   DEBUG((DEBUG_INFO,"Starting NVM update on the retimer with the GUID = %g\n", &TBT_RETIMER_GUID));
 #ifdef DEBUG_MODE
-  DEBUG((DEBUG_INFO,"BDF=(%02x|%02x|%02x), TBT_DN_PORT = 0x%02x, TBT_RETIMER_INDEX = 0x%02x\n",
-  TBT_DMA_BDF.Bus, TBT_DMA_BDF.Device, TBT_DMA_BDF.Function, TBT_DN_PORT, TBT_RETIMER_INDEX));
+  DEBUG((DEBUG_INFO,"BDF=(%02x|%02x|%02x), TBT_YFL_MASTER_LANE = 0x%02x, TBT_RETIMER_INDEX = 0x%02x\n",
+  TBT_DMA_BDF.Bus, TBT_DMA_BDF.Device, TBT_DMA_BDF.Function, TBT_YFL_MASTER_LANE, TBT_RETIMER_INDEX));
 #endif
 
   DEBUG((DEBUG_INFO,"Press any key\n"));
@@ -291,7 +292,6 @@ TbtNvmDrvEntryPoint (
   if (EFI_ERROR(status))
   {
 	   DEBUG((DEBUG_INFO,"TbtDrvEntryPoint: DriveTcssRetimerMode failed, status=%r\n", status));
-        gBS->Stall(1000 * 1000 * 5);
        return status;
   }
 
@@ -304,35 +304,30 @@ TbtNvmDrvEntryPoint (
   device = TbtNvmDrvRetimerThruHrCtor(
     bdf,
 	TBT_YFL_MASTER_LANE,
-    TBT_DN_PORT,
     TBT_RETIMER_INDEX,
     TbtNvmDrvYflForcePwrFunc
     );
   if (device == NULL) {
     status = EFI_DEVICE_ERROR;
+	DEBUG((DEBUG_INFO,"Failed to create a device context for the retimer.\n"));
     goto free_methods;
   }
 
   // Init the driver with the target devices.
   status = TbtNvmDrvInit(device, TBT_RETIMER_GUID);
   if (EFI_ERROR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtDrvEntryPoint: Driver could not load, status=%r\n", status));
-#endif
     goto free_methods;
   }
 
   DEBUG((DEBUG_INFO,"TbtDrvEntryPoint: Driver finished loading.\n"));
-  gBS->Stall(1000 * 1000 * 5);
 
   return EFI_SUCCESS;
 
 free_methods:
-  gBS->Stall(1000 * 1000 * 5);
   if (device != NULL) {
     device->Destroy(device);
   }
   TbtNvmDrvDeAllocateMem(device);
-  gBS->Stall(1000 * 1000 * 5);
   return status;
 }

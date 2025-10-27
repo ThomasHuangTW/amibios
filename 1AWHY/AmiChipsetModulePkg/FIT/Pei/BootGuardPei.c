@@ -158,12 +158,13 @@ VerifyFailAction(
     VERIFY_FV                       VerifyFv
 )
 {
+    EFI_STATUS           Status; 
     switch(VerifyFv){
         case VerifyFvMain:
-            PeiServicesInstallPpi(&VerifyFvMainFailPpi[0]);
+            Status = PeiServicesInstallPpi(&VerifyFvMainFailPpi[0]); 
             break;
         case VerifyFvArea:
-            PeiServicesInstallPpi(&VerifyFvAreaFailPpi[0]);
+            Status = PeiServicesInstallPpi(&VerifyFvAreaFailPpi[0]);
             break;
     }
     
@@ -176,9 +177,9 @@ VerifyFailAction(
     if(FailAction == 0) {
 #if (defined INTEL_BOOT_GUARD_CHAIN_OF_TRUST_VERIFY_FAILED_FUNCTION) && (INTEL_BOOT_GUARD_CHAIN_OF_TRUST_VERIFY_FAILED_FUNCTION == 0)
             PeiServicesSetBootMode(BOOT_IN_RECOVERY_MODE);
-            PeiServicesInstallPpi(&RecoveryModePpi);
+            Status = PeiServicesInstallPpi(&RecoveryModePpi); 
             if(!PcdGetBool(AmiPcdForceShutdownOnFailedRecovery)){
-                PcdSetBoolS(AmiPcdForceShutdownOnFailedRecovery,TRUE);            
+                Status = PcdSetBoolS(AmiPcdForceShutdownOnFailedRecovery,TRUE);      
             }
 #endif
     } else {
@@ -690,12 +691,15 @@ EFI_STATUS FindEntryInFit(VOID)
         return Status;
     }
     
-    BootGuardTcgInfoHob->Header.Name = gAmiBootGuardTcgHobGuid;
+    
+    if (BootGuardTcgInfoHob != NULL) {
+        BootGuardTcgInfoHob->Header.Name = gAmiBootGuardTcgHobGuid;
+    }
     
     FitEntryPointer = MmioRead32(IBB_ENTRYPOINT_M);
     DEBUG((DEBUG_INFO, "FitEntryPoint = %x\n", FitEntryPointer));
     // Set FitEntryPoint to PCD
-    PcdSet32S(PcdBtgIbbEntryPoint, FitEntryPointer);
+    Status = PcdSet32S(PcdBtgIbbEntryPoint, FitEntryPointer);
         
     FitEntry = (FIT_ENTRY*)(UINTN)FitEntryPointer;
 

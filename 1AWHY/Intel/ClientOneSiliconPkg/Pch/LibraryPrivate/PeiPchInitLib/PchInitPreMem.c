@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2004 - 2020 Intel Corporation.
+  Copyright 2004 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -268,11 +268,10 @@ PchOnPolicyInstalled (
   }
 
   //
-  // Disable the IOTG PLL
+  // Set Pcie Pll Ssc
   //
-  DEBUG ((DEBUG_INFO, "DisableIotgPll()\n"));
-  DisableIotgPll (PchGeneralPreMemConfig);
-
+  DEBUG ((DEBUG_INFO, "SetPcieRefPllSsc()\n"));
+  SetPcieRefPllSsc (PchGeneralPreMemConfig);
 
   PostCode (0xB15);
   Status = SmbusInit (SiPreMemPolicyPpi);

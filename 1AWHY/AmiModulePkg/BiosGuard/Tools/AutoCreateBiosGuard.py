@@ -31,6 +31,7 @@ def main2():
 
     parser.add_argument("-f", "--FitcOutputMap", help="FITC output Map", default="CML_U_Cons_Prod.map")
     parser.add_argument("-m", "--PreMeBiosMap", help="Pre MeBiosmap files", default="BuildBiosGuardMemapElink.h")
+    parser.add_argument("-n", "--BiosName", help="Biosname", default="Build/BiosGuardName.txt")
     # parser.add_argument("-x", "--Configxml", help="FITC config xml", default="Platform.fdf")
     # parser.add_argument("-m", "--MapImage", help="IFWI image map")
     # parser.add_argument("-b", "--BiosMapFile", help="BiosMap.map")
@@ -98,7 +99,7 @@ def main2():
             print ("exit the tool")
             return
 
-        CreateMEBIOSMAP(args.FitcOutputMap, args.PreMeBiosMap, args.BuildBiosmap, args.outfile)
+        CreateMEBIOSMAP(args.FitcOutputMap, args.PreMeBiosMap, args.BuildBiosmap, args.outfile, args.BiosName)
     elif args.BiosGuardMap:
         CreateBiosGuardMap(args.BuildBiosmap, args.outfile)
 
@@ -108,7 +109,7 @@ def main2():
 
     return
 
-def CreateMEBIOSMAP(FitcMap, PreMeMap, BiosMap, OutFile):
+def CreateMEBIOSMAP(FitcMap, PreMeMap, BiosMap, OutFile, IFWIName):
     print ("======================================================================")
     print ("- Proccess Fitc Output Image Map file, BuildBiosGuardMemapElink.h    -")
     print ("- And BiosMap.map.                                                   -")
@@ -255,20 +256,63 @@ def CreateMEBIOSMAP(FitcMap, PreMeMap, BiosMap, OutFile):
         # Sorted by FV start addresss
         #
         newData1 = sorted(newData1,key=lambda x:x[3])
-    
+
+    print ("-------------------------")
+    for i in range(0,len(newData1)):
+        print (newData1[i])
+    print ("-------------------------")
+
     # Del the BIOSRegion region this only for fixed MEmap sequence data.
+    RomBottom = 0
     for i in range(0,len(newData1)):
         # print (newData1[i])
         if newData1[i][1] == 'BIOSRegion' and newData1[i][0] == '1' and newData1[i][2] == '/Del':
+            RomBottom = newData1[-1][3]+newData1[-1][4]
+            print ('RomBottom:%s'%str(hex(RomBottom)))
             # print ('del %s'%newData1[i])
             newData1.pop(i)
             break
+    #     
+    # New FIT tool didn't create the padding region for ref
+    #    
+    InputRomsize = 0 
+    if os.path.exists(IFWIName):    
+        f = open(IFWIName)
+        data = f.readlines()
+        f.close()
+        # print (data)
+        data = data[0].split()
+        INPUT_BIOS_IMAGE = '' 
+        if len(data) >= 1:
+            INPUT_BIOS_IMAGE = data[0]
+        # print (INPUT_BIOS_IMAGE)
+        if os.path.exists(INPUT_BIOS_IMAGE):
+            InputImageFile = INPUT_BIOS_IMAGE
+        else:
+            InputImageFile = FitcMap.split('.')[0]+'.bin'
+        print (" Check the input Image %s"%InputImageFile)
+        if os.path.exists(InputImageFile):
+            InputRomsize = os.path.getsize(InputImageFile)
+            print ('That input Image size:%s'%hex(InputRomsize))
+        else:
+            print ("Can't find the inputImage bin so can't get the Image size !!!")
+    else:
+        InputImageFile = FitcMap.split('.')[0]+'.bin'
+        if os.path.exists(InputImageFile):
+            InputRomsize = os.path.getsize(InputImageFile)
+            print ('That input Image size:%s'%hex(InputRomsize))
+        else:
+            print ("Can't find the inputImage bin so can't get the Image size !!!")
+    # print (hex(InputRomsize))
+    if InputRomsize > RomBottom:
+        print ("New mFIT tool didn't create the padding data in map list!!!")
+
     # print ("-------------------------")
     # for i in range(0,len(newData1)):
     #     print (newData1[i])
     # print ("-------------------------")
 
-    print ('Verify again for sequecne test!!!')
+    print ('\nVerify again for sequecne test!!!')
     find = 0
     for i in range(0,len(newData1)-1):
         if newData1[i][3]+newData1[i][4] == newData1[i+1][3]:
@@ -348,7 +392,12 @@ def CreateMEBIOSMAP(FitcMap, PreMeMap, BiosMap, OutFile):
     f.close()   
     for line in lines:
         # print (line)
-        newData1.append(line)
+        # print (type(line))
+        test = list(filter(None,line.split(" ")))
+        # print (len(test))
+        # Do the simple test avoid input empty line
+        if len(test) >= 2:
+            newData1.append(line)
     for i in range(0,len(newData1)):
         if type(newData1[i]) == str:
             newData1[i] = newData1[i].replace("\r\n","")
@@ -424,7 +473,6 @@ def CreateMEBIOSMAP(FitcMap, PreMeMap, BiosMap, OutFile):
     #
     newData1 = sorted(newData1,key=lambda x:x[3])
 
-
     #
     # That need to put Type9 block at last Biosmap for avoid happen check wrong Block.
     #
@@ -439,13 +487,59 @@ def CreateMEBIOSMAP(FitcMap, PreMeMap, BiosMap, OutFile):
         else:
             type9data2.append(newData1[i])
     newData1 = newData4
-    for i in range(0,len(type9data2)):
-        # print (type9data2[i])
-        if type(type9data2[i][3]) == int:
-            type9data2[i][3] = str(hex(type9data2[i][3]))
-        if type(type9data2[i][4]) == int:
-            type9data2[i][4] = str(hex(type9data2[i][4]))
-        newData1.append(type9data2[i])
+
+    # 
+    # Here to add Padding at end of Image
+    # 
+    UpdateType9Offset = 0
+    if InputRomsize > RomBottom:
+        # Add the mFIT padding regsion.
+        if type(newData4[-1][3]) == str:
+            newData4[-1][3] = int(newData4[-1][3],16)
+        if type(newData4[-1][4]) == str:
+            newData4[-1][4] = int(newData4[-1][4],16)
+        print ("\n========================= For mFIT Map didn't match Image Size ===============================")
+        print("Find that FIt map didn't match the Image size so add Fit Padding.")
+        Fitpaddingoffset = newData4[-1][3] + newData4[-1][4]
+        Fitpaddingsize = InputRomsize - Fitpaddingoffset
+        tempdata = '0 FitPadding /FitPadding ' + str(hex(Fitpaddingoffset)) +' '+str(hex(Fitpaddingsize)) + ' ' + str(hex(Fitpaddingoffset))
+        print ('  %s'%tempdata)
+        newData4.append(tempdata.split())
+        RomBottom = InputRomsize
+        UpdateType9Offset = 1 
+
+
+    if type9data2:
+        # 
+        # Find that BIOSRegions in middle need take care the Type9 end for ROMImage 
+        #   
+        if UpdateType9Offset == 1:
+            print ("\n========================= Take care Type 9 append at end of Image ===============================") 
+            print('Find that BIOSRegions in middle need take care the Type9 end of ROMImage.\n')
+            if type(type9data2[0][3]) == str:
+                type9data2[0][3] = int(type9data2[0][3],16)
+            UpdateOffset = type9data2[0][3]
+            type9data2[0][3] = RomBottom
+            if type(type9data2[0][3]) == str:
+                type9data2[0][3] = int(type9data2[0][3],16)
+            if type(type9data2[0][4]) == str:
+                type9data2[0][4] = int(type9data2[0][4],16)
+
+        for i in range(0,len(type9data2)):
+            # print (type9data2[i])
+            if UpdateType9Offset == 1:
+                if i != 0:
+                    if type(type9data2[i][3]) == str:
+                        type9data2[i][3] = int(type9data2[i][3],16)
+                    type9data2[i][3] = type9data2[i][3] - UpdateOffset + RomBottom
+            
+            if type(type9data2[i][3]) == int:
+                type9data2[i][3] = str(hex(type9data2[i][3]))
+            if type(type9data2[i][4]) == int:
+                type9data2[i][4] = str(hex(type9data2[i][4]))
+            if UpdateType9Offset == 1:                
+                print (type9data2[i])
+            newData1.append(type9data2[i])
 
     print ("\n========================= MeBIOS map ===============================")
     finaldata = newData1

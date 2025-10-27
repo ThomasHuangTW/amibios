@@ -276,3 +276,13 @@ TOKEN
     Token = "VFR_INSTEAD_HEADER_FILES" "=" "1"
     Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
 End
+
+TOKEN
+    Name  = "BPM_VTD_BAR"
+    Value  = "$(NB_VTD_BASE_ADDRESS) + 0x1000"
+    Help  = "BpmKmGen.exe only support the decimal value"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End

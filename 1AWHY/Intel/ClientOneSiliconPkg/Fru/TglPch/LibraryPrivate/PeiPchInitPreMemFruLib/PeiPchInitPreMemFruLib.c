@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2019 Intel Corporation.
+  Copyright 2019 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -42,24 +42,55 @@
 #include <Library/HobLib.h>
 #include <PchReservedResources.h>
 
-/**
-  This function will disable IOTG PLL by disabling the CPU side SSC through PMC command.
+//
+// Pcie Ref PLL SSC Table
+//
+const UINT8 mPcieRefPllSscTable[] = {
+    0x00, // 0.0%
+    0x02, // 0.1%
+    0x06, // 0.2%
+    0x0A, // 0.3%
+    0x0E, // 0.4%
+    0x12  // 0.5%
+};
 
-  @param[in] PCH_GENERAL_PREMEM_CONFIG *PchGeneralPreMemConfig  Instance of PCH_GENERAL_PREMEM_CONFIG
+/**
+  This function will set Pcie Ref Pll Ssc by sending a PMC command.
+
+  @param[in] PchGeneralPreMemConfig  Instance of PCH_GENERAL_PREMEM_CONFIG
+
+  @retval    EFI_SUCCESS             Successful program Pcie Ref Pll Ssc
+  @retval    EFI_INVALID_PARAMETER   Parameter is invalid
 **/
-VOID
-DisableIotgPll (
+EFI_STATUS
+SetPcieRefPllSsc (
   IN PCH_GENERAL_PREMEM_CONFIG   *PchGeneralPreMemConfig
   )
 {
-  if (PchGeneralPreMemConfig->IotgPllSscEn == 0) {
+  BOOLEAN       IsPciePllSscEn;
+  UINT32        PciePllSscStepSize;
+  UINT32        PcieRefPllSscTableSize;
+
+  PcieRefPllSscTableSize = sizeof (mPcieRefPllSscTable) / sizeof (mPcieRefPllSscTable[0]);
+
+  // if AUTO, use default hw setting for pcie ref pll ssc
+  if (PchGeneralPreMemConfig->PcieRefPllSsc != 0xFF) {
+    if (PchGeneralPreMemConfig->PcieRefPllSsc == 0xFE) {
+      PciePllSscStepSize = 0;
+      IsPciePllSscEn = FALSE;
+    } else if (PchGeneralPreMemConfig->PcieRefPllSsc < PcieRefPllSscTableSize) {
+      IsPciePllSscEn = TRUE;
+      PciePllSscStepSize = mPcieRefPllSscTable[PchGeneralPreMemConfig->PcieRefPllSsc];
+    } else {
+      return EFI_INVALID_PARAMETER;
+    }
     //
-    // Disable CPU side SSC
+    // Set PCIe Ref Pll Ssc
     //
-    DEBUG ((DEBUG_INFO, "PmcDisableSaSsc()\n"));
-    PmcDisableSaSsc();
+    DEBUG ((DEBUG_INFO, "PmcSetPcieRefPllSsc()\n"));
+    PmcSetPcieRefPllSsc (IsPciePllSscEn, PciePllSscStepSize);
   }
-  return;
+  return EFI_SUCCESS;
 }
 
 /**

@@ -33,7 +33,6 @@
 "AmiModulePkg\Usb\Rt\UsbKbd.c"
 "MdePkg\Include\Protocol\SerialIo.h"
 "MdePkg\MdePkg.dec"
-"AmiModulePkg\BiosGuard\BiosGuardPeiApRecoveryCapsule\BiosGuardVerifyRomImage\BiosGuardVerifyRomImage.c"
 "AmiModulePkg\TcgStorageSecurity\SmmTcgStorageSec.c"
 "AmiModulePkg\TcgStorageSecurity\TcgStorageSecurityHelper.c"
 "AmiNetworkPkg\PreserveIP4ConfigVariable\PreserveIPConfigVar.c"

@@ -87,6 +87,11 @@
 #include <Ppi/Smbus2.h>
 #include <Library/SmbusLib.h>
 #include <Library/PchPciBdfLib.h>
+#if FixedPcdGetBool(PcdResiliencyEnable) == 1
+#include <Register/TglMsr.h>
+#include <CpuRegs.h>
+#endif
+
 // AMI_OVERRIDE_START >>> For AMI feature
 #include <SbPeiLib.h>                    // Update BootMode by AMI policy
 #include <SbGpioConfigDonePpi.h>         // Install PPI after Gpio Config done
@@ -689,14 +694,6 @@ MemoryDiscoveredPpiNotifyCallback (
   }
 #endif
 
-#if (defined FV_BB_VERIFY_FV_AFTER_MEMORY) && (FV_BB_VERIFY_FV_AFTER_MEMORY == 1)  
-  Status = BootGuardVerificationForPeiToPeiAfterMem(PeiServices);
-  DEBUG((DEBUG_INFO, "BootGuardVerificationForPeiToPeiAfterMem Status = %r\n", Status));
-  if ((Status != EFI_SUCCESS) && (Status != EFI_UNSUPPORTED)) {
-    return Status;
-  }
-#endif
-  
   PeiServicesInstallFvInfo2Ppi (
     &(((EFI_FIRMWARE_VOLUME_HEADER *) (UINTN) PcdGetEx32(&gCrbPkgTokenSpaceGuid, PcdFvAfterMemorybaseAddress))->FileSystemGuid),
     (VOID *) (UINTN) PcdGetEx32(&gCrbPkgTokenSpaceGuid, PcdFvAfterMemorybaseAddress),
@@ -1558,13 +1555,58 @@ static EFI_PEI_NOTIFY_DESCRIPTOR mSiPreMemDefaultPolicyInitNotifyList = {
   (EFI_PEIM_NOTIFY_ENTRY_POINT) SiPreMemDefaultPolicyInitPpiNotifyCallback
 };
 
+#if FixedPcdGetBool(PcdResiliencyEnable) == 1
+/**
+  This function checks whether FIT BIOS error is reported.
+
+  @retval TRUE  - FIT error is detected
+  @retval FALSE - FIT error is not detected
+**/
+BOOLEAN
+IsFitErrorReported (
+  VOID
+  )
+{
+  UINT8                            FitEntryType;
+  UINT8                            FitErrorCode;
+  TGL_MSR_FIT_BIOS_ERROR_REGISTER  FitData;
+  UINT32                           MsrValue;
+
+  DEBUG ((DEBUG_INFO, "Check MSR FIT error\n"));
+
+  //
+  // Read the FIT BIOS Error
+  //
+  FitData.Uint64 = AsmReadMsr64 (MSR_FIT_BIOS_ERROR);
+  FitEntryType = (UINT8) FitData.Bits.EntryType;
+  FitErrorCode = (UINT8) FitData.Bits.ErrorCode;
+  DEBUG ((DEBUG_INFO, "FitEntryType:0x%x\n", FitEntryType));
+  DEBUG ((DEBUG_INFO, "FitErrorCode:0x%x\n", FitErrorCode));
+
+
+  if (FitErrorCode != FIT_SUCCESSFUL) {
+    MsrValue = (UINT32) AsmReadMsr64 (MSR_BOOT_GUARD_SACM_INFO);
+
+    if ((FitEntryType == FIT_STARTUP_ACM_ENTRY) && \
+        ((MsrValue & B_BOOT_GUARD_SACM_INFO_NEM_ENABLED) == 0)) {
+      DEBUG ((DEBUG_INFO, "Skip FIT ACM Entry error when BtG is unsupported.\n"));
+    } else {
+      DEBUG ((DEBUG_ERROR, "Fit Error is detected.\n"));
+      return TRUE;
+    }
+  }
+
+  DEBUG ((DEBUG_INFO, "Fit Error is not detected.\n"));
+  return FALSE;
+}
+
 /**
   ARM ec wdt and set timeout value
 
   @retval     EFI_SUCCESS  The function completes successfully
   @retval     others
+
 **/
-#if FixedPcdGetBool(PcdResiliencyEnable) == 1
 EFI_STATUS
 ArmEcWdt (
   VOID
@@ -1861,6 +1903,13 @@ DEBUG_CODE_END();
   PostCode(PLATFORM_INIT_PREMEM_EXIT);
 
 #if FixedPcdGetBool(PcdResiliencyEnable) == 1
+
+  if (IsFitErrorReported ()) {
+    DEBUG ((DEBUG_INFO, "Trigger EC WDT timeout for BIOS recovery.\n"));
+    ArmEcWdtWithTimeOut (3);
+    CpuDeadLoop ();
+  }
+
 #ifdef MDEPKG_NDEBUG
   if (BootMode != BOOT_ON_S3_RESUME) {
     Status = ArmEcWdt ();

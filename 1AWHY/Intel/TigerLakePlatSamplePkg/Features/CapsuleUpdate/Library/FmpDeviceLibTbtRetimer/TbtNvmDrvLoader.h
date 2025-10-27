@@ -43,7 +43,7 @@ POSSIBILITY OF SUCH DAMAGE.
     Retimer guid
     Connection type
         yfl bdf
-        port num
+        master_lane num
         retimer index
 */
 
@@ -55,13 +55,11 @@ CONST EFI_GUID TBT_RETIMER_GUID = { 0xeed54281, 0x1c11, 0x4358,{ 0xbf, 0x5a, 0xf
 CONST PCIE_BDF TBT_DMA_BDF = {0x0, 0xd, 0x3}; // Retimers 2, 3
 
 /* YFL Master lane */
-//CONST CIO_LANE TBT_YFL_MASTER_LANE = YFL0_MASTER_LANE; //YFL 0 master lane
-CONST CIO_LANE TBT_YFL_MASTER_LANE = YFL1_MASTER_LANE; //YFL 1 master lane
-
-/* Which DN port is connected to the target retimer's path */
-CONST DN_PORT TBT_DN_PORT = PORT_PA;
+CONST USB4_LANE TBT_YFL_MASTER_LANE = FIRST_MASTER_LANE; // To be selected when the adapater A is enabled for YFL.
+//CONST USB4_LANE TBT_YFL_MASTER_LANE = SECOND_MASTER_LANE;  // To be selected when the adapater B is enabled for YFL.
 
 /* Target retimer's index on the path */
-CONST RETIMER_INDEX TBT_RETIMER_INDEX = FIRST_RETIMER;
+CONST RETIMER_INDEX TBT_RETIMER_INDEX = FIRST_RETIMER; // To be selected when the adapater has only one retimer or for SOC facing retimer when the adapter has cascading retimers.
+//CONST RETIMER_INDEX TBT_RETIMER_INDEX = SECOND_RETIMER;  // To be selected when the adapater has cascading retimers and the retimer to be updated is the Connector facing retimer
 
 #endif // TBT_NVM_DRV_LOADER_

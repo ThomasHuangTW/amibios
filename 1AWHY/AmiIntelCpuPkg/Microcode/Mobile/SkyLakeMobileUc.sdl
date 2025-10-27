@@ -46,7 +46,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_MOBILE_DIR)/MC0406E3_000000EA.pdb"
+    Name  = "$(MICROCODE_MOBILE_DIR)/MC0406E3_000000EC.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) SkyLake-U/Y U23e D-0 K-1 Stepping(406E3)"
     Token = "MOBILE_MC0406E3" "=" "1"

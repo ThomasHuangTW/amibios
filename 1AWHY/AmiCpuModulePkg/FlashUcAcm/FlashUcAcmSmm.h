@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                  Copyright (c) 1985-2021, AMI.                      *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -43,9 +43,12 @@ extern "C" {
 #include <Library/BaseCryptLib.h>
 #include <Library/BootGuardLib.h>
 #include <CpuRegs.h>
+#include <Protocol/SmmCommunication.h>
 
 /**
   This function searches microcode or ACM capsules
+
+  @param[out] IsPayloadAmiBiosGuardRom  Payload is Ami Bios guard image
 
   @retval TRUE       microcode or ACM capsule was found
   @retval FALSE      microcode and ACM capsule was not found
@@ -53,7 +56,7 @@ extern "C" {
 BOOLEAN
 EFIAPI
 GetCapsuleInMemory (
-    VOID
+    OUT BOOLEAN     *IsPayloadAmiBiosGuardRom
 );
 
 /**

@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                  Copyright (c) 1985-2021, AMI.                      *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -214,6 +214,10 @@ CapsuleAcmHash(
     IN  UINTN               ImageSize
 )
 {
+    if (MODIFY_ACMSIZE != ImageSize) {
+        DEBUG ((DEBUG_ERROR, "CapsuleAcmHash:  MODIFY_ACMSIZE (0x%x) not equal to ImageSize (0x%x)\n", MODIFY_ACMSIZE, ImageSize));
+        return EFI_VOLUME_CORRUPTED;
+    }
     return ComputeHash(AcmAddr, MODIFY_ACMSIZE, gCapsuleAcmHash256Val);
 }
 
@@ -333,6 +337,26 @@ GetFmpHeader (
   return (VOID *)((UINT8 *)Image + sizeof (Image->MonotonicCount) + Image->AuthInfo.Hdr.dwLength);
 }
 
+/**    
+    This function check gBiosGuardFwCapsuleBuffer is AMI BIOS GUARD ROM format or not.
+    
+    @param  VOID  
+
+    @retval  TRUE  - gBiosGuardFwCapsuleBuffer is AMI BIOS GUARD ROM format.
+    @retval  FALSE - gBiosGuardFwCapsuleBuffer is not AMI BIOS GUARD ROM format.
+**/
+BOOLEAN IsAmiBiosGuardRom(
+    UINT8 *Image
+)
+{
+    UINT8   AmiBiosGuardSign[] = "_AMIPFAT";
+    
+    if ( CompareMem ( (VOID*)((UINTN)Image + 8), (VOID*)(UINTN)AmiBiosGuardSign, 8 ) ) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
 /**
   Checks if the firmware image is valid for the device.
 
@@ -433,17 +457,17 @@ CheckAuthentication (
 /**
   This function will compute body hash
 
-  @param[in] Image      Pointer to the image
-  @param[in] ImageEnd   Address of image last byte
+  @param[in]  Payload             		Pointer to the payload
+  @param[out] IsPayloadAmiBiosGuardRom  Payload is Ami Bios guard image
   
-  @retval TRUE       Image is valid
-  @retval FALSE      Image is corrupted
+  @retval EFI_STATUS    
 
 **/
 EFI_STATUS 
 EFIAPI
 GetUcAcmHash(
-    IN EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER *Payload
+    IN EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER *Payload,
+    OUT BOOLEAN                                     *IsPayloadAmiBiosGuardRom
 ) {
     EFI_STATUS          Status;
     VOID                *FmpPayloadHeader;
@@ -463,7 +487,7 @@ GetUcAcmHash(
         DEBUG ((DEBUG_ERROR, "CheckAuthentication failed %r.\n", Status));
         return Status;
     }
-    
+
     FmpPayloadHeader = GetFmpHeader ( (EFI_FIRMWARE_IMAGE_AUTHENTICATION *)Image, ImageSize, &FmpPayloadSize );
     if (FmpPayloadHeader == NULL) {
         DEBUG ((DEBUG_ERROR, "Didn't find FMP MCU/ACM image\n"));
@@ -483,6 +507,13 @@ GetUcAcmHash(
     }
     
     FmpPayloadHeader = (VOID *)(((UINT8 *)FmpPayloadHeader) + FmpHeaderSize);
+
+    if (IsAmiBiosGuardRom((UINT8 *)FmpPayloadHeader)) {
+        if (IsPayloadAmiBiosGuardRom != NULL) {
+            *IsPayloadAmiBiosGuardRom = TRUE;
+        }
+        return EFI_ABORTED;
+    }
     
     RawSize = FmpPayloadSize - (UINTN)FmpHeaderSize;
 
@@ -541,7 +572,8 @@ IsImageConsistant(
 /**
   This function processes the capsule
 
-  @param[in] CapsuleAddress    Address of the capsule
+  @param[in]  CapsuleAddress            Address of the capsule
+  @param[out] IsPayloadAmiBiosGuardRom  Payload is Ami Bios guard image
   
   @retval TRUE       microcode or ACM capsule was found
   @retval FALSE      microcode and ACM capsule was not found
@@ -550,7 +582,8 @@ IsImageConsistant(
 BOOLEAN
 EFIAPI
 IsMcuBtGAcmCapsule(
-    IN EFI_PHYSICAL_ADDRESS   CapsuleAddress
+    IN EFI_PHYSICAL_ADDRESS   CapsuleAddress,
+    OUT BOOLEAN               *IsPayloadAmiBiosGuardRom
 )
 {
     EFI_STATUS                              Status;
@@ -592,7 +625,6 @@ IsMcuBtGAcmCapsule(
     ItemOffsetPointer = (UINT64 *)Walker;
     Walker += sizeof(UINT64) * (FmpCapsuleHeader->EmbeddedDriverCount + FmpCapsuleHeader->PayloadItemCount); //skip offset array
     for (i = 0; i < FmpCapsuleHeader->EmbeddedDriverCount; i++) {
-        Buffer = Walker;
         BufferSize = ((i + 1) == FmpCapsuleHeader->EmbeddedDriverCount &&
                       FmpCapsuleHeader->PayloadItemCount == 0) ? CapsuleEndPointer - ItemOffsetPointer[i] :
                       ItemOffsetPointer[i + 1] - ItemOffsetPointer[i];
@@ -609,7 +641,7 @@ IsMcuBtGAcmCapsule(
             TempPayload = (EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER *)Buffer;
             if ( CompareGuid (&gUcEsrtGuid, &TempPayload->UpdateImageTypeId) || \
                  CompareGuid (&gBtgAcmEsrtGuid, &TempPayload->UpdateImageTypeId)){
-                Status = GetUcAcmHash(TempPayload);
+                Status = GetUcAcmHash(TempPayload, IsPayloadAmiBiosGuardRom);
                 if (!EFI_ERROR(Status)) {
                     FindMcuBtGFmp = TRUE;
                 }
@@ -624,13 +656,15 @@ IsMcuBtGAcmCapsule(
 /**
   This function searches microcode or ACM capsules
 
+  @param[out] IsPayloadAmiBiosGuardRom  Payload is Ami Bios guard image
+
   @retval TRUE       microcode or ACM capsule was found
   @retval FALSE      microcode and ACM capsule was not found
 **/
 BOOLEAN
 EFIAPI
 GetCapsuleInMemory (
-    VOID
+    OUT BOOLEAN     *IsPayloadAmiBiosGuardRom
 )
 {
     VOID                  *HobStart;
@@ -645,7 +679,7 @@ GetCapsuleInMemory (
         Hob = (EFI_HOB_UEFI_CAPSULE *) GetNextHob (EFI_HOB_TYPE_UEFI_CAPSULE, HobStart);
         if (Hob != NULL) {
             BOOLEAN TempStatus;
-            TempStatus = IsMcuBtGAcmCapsule(Hob->BaseAddress);
+            TempStatus = IsMcuBtGAcmCapsule(Hob->BaseAddress, IsPayloadAmiBiosGuardRom);
             if(TempStatus == TRUE) {
                 McuBtGAcmCapsuleCheck = TempStatus;
             }

@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                  Copyright (c) 1985-2021, AMI.                      *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -22,7 +22,7 @@ EFI_GUID gAmiCpuinfoHobGuid         = AMI_CPUINFO_HOB_GUID;
 EFI_GUID gAmiCpuInfoProtocolGuid    = AMI_CPU_INFO_PROTOCOL_GUID;
 EFI_GUID gAmiCpuInfo2ProtocolGuid   = AMI_CPU_INFO_2_PROTOCOL_GUID;
 
-EFI_MP_SERVICES_PROTOCOL *gEfiMpServicesProtocol;
+EFI_MP_SERVICES_PROTOCOL *gEfiMpServicesProtocol = NULL;
 EFI_PROCESSOR_INFORMATION *gEfiMpProcContext;
 
 UINTN                     gNumOfCpus;  
@@ -407,7 +407,7 @@ EFI_STATUS EFIAPI GetApicInfo(
     *ApicId = *p++;
 
     if (ApicVer) {
-        *ApicVer = MmioRead8((UINTN)(LOCAL_APIC_BASE + APIC_VERSION_REGISTER));
+        *ApicVer = (UINT8)MmioRead8((UINTN)(LOCAL_APIC_BASE + APIC_VERSION_REGISTER));
     }
 
     return EFI_SUCCESS;
@@ -673,7 +673,7 @@ BOOLEAN FillAcpiData(
     AcpiProcData->Thread = Thread;
     AcpiProcData->ApicId = ApicId;      //LAPIC number for processor.
     //AcpiProcData->ApicVer = gCpuInfoHob->Cpuinfo[CpuNum].ApicVer;
-    AcpiProcData->ApicVer = MmioRead8((UINTN)(LOCAL_APIC_BASE + APIC_VERSION_REGISTER));
+    AcpiProcData->ApicVer = (UINT8)MmioRead8((UINTN)(LOCAL_APIC_BASE + APIC_VERSION_REGISTER));
 
     AcpiProcData->CpuSignature = CpuSignature;
     AcpiProcData->FeatureFlags = FeatureFlags & (BIT0 | BIT7 | BIT8 | BIT9);
@@ -965,7 +965,7 @@ VOID CreatePrivateAmiCpuInfo1()
 {
     EFI_STATUS      Status;
     AMI_CPU_INFO    *AmiCpuInfo;
-    UINT64          MicroCodeVersion;
+    UINT32          MicroCodeVersion;
     UINT32          CpuSignature;
     UINT32          i;
     UINT32          Bclk;
@@ -1026,8 +1026,7 @@ VOID CreatePrivateAmiCpuInfo1()
     AsmCpuid(0x80000001, &RegEAX, &RegEBX, &RegECX, &ExtFeatureEdx);
     
     //Get loaded Microcode version, MSR 0x8b [EDX] = Microcode version   
-    MicroCodeVersion = AsmReadMsr64(0x8b);
-    MicroCodeVersion = *((UINT32*)&MicroCodeVersion + 1); //ignore upper 32-bits.
+    MicroCodeVersion = CPULib_GetMicrocodeVer();
 
     TimerPeriod = CalculateTimerPeriod();   //10^-15 s.
     
@@ -1070,7 +1069,7 @@ VOID CreatePrivateAmiCpuInfo1()
         AmiCpuInfo->NumHts       = AmiIsHtEnabled() * 2;   //Either 2 or 0.
         AmiCpuInfo->FSBFreq      = Bclk;
         AmiCpuInfo->Voltage         = 0;    //Voltage is variable, and no information os available.       
-        AmiCpuInfo->MicroCodeVers   = (UINT32)MicroCodeVersion;
+        AmiCpuInfo->MicroCodeVers   = MicroCodeVersion;
         AmiCpuInfo->IntendedFreq = ((UINT32)AsmReadMsr64(0x198) >> 8) * Bclk;
         AmiCpuInfo->ActualFreq      = 1000000000/(UINT32)TimerPeriod;            
     }    
@@ -1093,15 +1092,10 @@ EFI_STATUS GlobalDataInitialize(VOID)
     UINTN  NumberOfEnabledProcessors;
 
     gNumOfCpuCores = ((UINT32)(MsrData >> 16 & 0xff));
-    //Locate MP services protocol provided by CPU RC
-    Status = gBS->LocateProtocol(&gEfiMpServiceProtocolGuid, NULL, (VOID**)&gEfiMpServicesProtocol);    
-    ASSERT_EFI_ERROR(Status);
 
-    if (!EFI_ERROR(Status)){
-        //Get number of Cpus on system
-        Status = gEfiMpServicesProtocol->GetNumberOfProcessors( gEfiMpServicesProtocol, &gNumOfCpus, &NumberOfEnabledProcessors );
-
-    }else{
+    //Get number of Cpus on system
+    Status = gEfiMpServicesProtocol->GetNumberOfProcessors( gEfiMpServicesProtocol, &gNumOfCpus, &NumberOfEnabledProcessors );
+    if (EFI_ERROR(Status)) {
         return Status;
     }
     
@@ -1148,9 +1142,20 @@ VOID EFIAPI AmiCpuMpServiceCallback(IN EFI_EVENT Event, IN VOID *Context)
     UINT32      i;
 
     //Init global data for later usage
+    if (gEfiMpServicesProtocol == NULL) {
+        Status = gBS->LocateProtocol(&gEfiMpServiceProtocolGuid, NULL, (VOID**)&gEfiMpServicesProtocol);    
+        if ( EFI_ERROR(Status) ) {
+            return;
+        }
+    }
+
+    gBS->CloseEvent (Event);
+
     Status = GlobalDataInitialize();
-	if ( EFI_ERROR(Status) )
+	if ( EFI_ERROR(Status) ) {
 		DEBUG ((DEBUG_ERROR, "CpuDxe GlobalDataInitialize fail\n"));
+        return;
+    }
        
     //Create AMI private CpuInfo1 and CpuInfo2 for AMI other module usage   
     CreatePrivateAmiCpuInfo1();       
@@ -1255,7 +1260,16 @@ VOID EFIAPI ProgramFeatureNotifyEvent(IN EFI_EVENT Event, IN VOID *Context)
 	CPU_FEATURES_STATUS CpuFeaturesStatus = {0};
 	
 	gBS->CloseEvent (Event);
-	
+
+    //Init global data for later usage
+    if (gEfiMpServicesProtocol == NULL) {
+        Status = gBS->LocateProtocol(&gEfiMpServiceProtocolGuid, NULL, (VOID**)&gEfiMpServicesProtocol);    
+        if ( EFI_ERROR(Status) ) {
+            DEBUG ((DEBUG_ERROR, "CpuDxe LocateProtocol fail\n"));
+            return;
+        }
+    }
+
 	DataSize = sizeof(AMI_WRAPPER_SETUP);
 	
 	Status = gRT->GetVariable(
@@ -1320,7 +1334,10 @@ EFI_STATUS EFIAPI DxeInitializeCpu(
                     &gAmiMpEventRegistration
                     );
     ASSERT_EFI_ERROR (Status);
-	
+
+	//Signal first
+	gBS->SignalEvent( gAmiMpEvent );
+
 	if ( EFI_ERROR(Status) )
 		DEBUG ((DEBUG_ERROR, "CpuDxe register fail\n"));
 

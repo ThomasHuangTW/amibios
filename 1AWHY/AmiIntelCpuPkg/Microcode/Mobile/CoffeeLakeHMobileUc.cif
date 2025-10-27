@@ -5,7 +5,7 @@
 	RefName = "CoffeeLakeHMobileUc"
 [files]
 "CoffeeLakeHMobileUc.sdl"	
-"M22906EA_000000EA.pdb"	
+"M22906EA_000000EC.pdb"	
 "M22906EC_000000CA.pdb"
-"M22906ED_000000EA.pdb"
+"M22906ED_000000EC.pdb"
 <endComponent>

@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 1995-2021 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -28,7 +20,7 @@
 #include <openssl/buffer.h>
 #include <openssl/err.h>
 #ifndef OPENSSL_NO_POSIX_IO
-//# include <sys/stat.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+# include <sys/stat.h>
 # ifdef _WIN32
 #  define stat    _stat
 #  define strcasecmp _stricmp

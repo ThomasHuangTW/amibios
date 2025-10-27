@@ -95,7 +95,7 @@ typedef struct _READ_CONFIGURATION_REGISTERS_REQUEST
   // DWORD 2
   UINT32         DwIndex : BITFIELD_RANGE(0, 12);
   UINT32         Length : BITFIELD_RANGE(13, 18);
-  UINT32         Port : BITFIELD_RANGE(19, 24);
+  UINT32         Adapter : BITFIELD_RANGE(19, 24);
   UINT32         ConfigurationSpace : BITFIELD_RANGE(25, 26);
   UINT32         SequenceNumber : BITFIELD_RANGE(27, 28);
   UINT32         :   BITFIELD_RANGE(29, 31);
@@ -113,7 +113,7 @@ typedef struct _READ_CONFIGURATION_REGISTERS_RESPONSE
   // DWORD 2
   UINT32         DwIndex : BITFIELD_RANGE(0, 12);
   UINT32         Length : BITFIELD_RANGE(13, 18);
-  UINT32         Port : BITFIELD_RANGE(19, 24);
+  UINT32         Adapter : BITFIELD_RANGE(19, 24);
   UINT32         ConfigurationSpace : BITFIELD_RANGE(25, 26);
   UINT32         SequenceNumber : BITFIELD_RANGE(27, 28);
   UINT32         : BITFIELD_RANGE(29, 31);
@@ -133,7 +133,7 @@ typedef struct _WRITE_CONFIGURATION_REGISTERS_REQUEST
   // DWORD 2
   UINT32         DwIndex : BITFIELD_RANGE(0, 12);
   UINT32         Length : BITFIELD_RANGE(13, 18);
-  UINT32         Port : BITFIELD_RANGE(19, 24);
+  UINT32         Adapter : BITFIELD_RANGE(19, 24);
   UINT32         ConfigurationSpace : BITFIELD_RANGE(25, 26);
   UINT32         SequenceNumber : BITFIELD_RANGE(27, 28);
 UINT32: BITFIELD_RANGE(29, 31);
@@ -150,7 +150,7 @@ typedef struct _WRITE_CONFIGURATION_REGISTERS_RESPONSE
   // DWORD 2
   UINT32         DwIndex : BITFIELD_RANGE(0, 12);
   UINT32         Length : BITFIELD_RANGE(13, 18);
-  UINT32         Port : BITFIELD_RANGE(19, 24);
+  UINT32         Adapter : BITFIELD_RANGE(19, 24);
   UINT32         ConfigurationSpace : BITFIELD_RANGE(25, 26);
   UINT32         SequenceNumber : BITFIELD_RANGE(27, 28);
 UINT32: BITFIELD_RANGE(29, 31);

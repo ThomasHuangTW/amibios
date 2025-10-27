@@ -21,4 +21,5 @@
 "CometLakeDesktopUc"
 "RocketLakeDesktopUc"
 "AlderLakeDesktopUc"
+"RaptorLakeDesktopUc"
 <endComponent>

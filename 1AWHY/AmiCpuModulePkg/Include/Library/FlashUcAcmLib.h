@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                  Copyright (c) 1985-2021, AMI.                      *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -25,12 +25,16 @@ extern "C" {
 #define AMI_UCACM_FMP_GUID  \
     {0x69585D92, 0xB50A, 0x4AD7, {0xB2, 0x65, 0x2E, 0xB1, 0xAE, 0x06, 0x65, 0x74}}
 
+#define AMI_MICROCODE_MODE  BIT0
+#define AMI_ACM_MODE        BIT1
+#define AMI_CLEAR_VAR_MODE  BIT7
+
 #pragma pack(1)
 typedef struct {
   EFI_PHYSICAL_ADDRESS  FlashStartAddress;  /// The flash address of Microcode.
   UINTN               	BufferSize;         /// Microcode size
   UINTN                 OffsetHead;         /// The offset to image body
-  UINT8                 FlashMode;          /// 1: microcode, 2: Acm, 0xFF: reset.
+  UINT8                 FlashMode;          /// bit 0: microcode, bit 1: Acm, bit 7: when 0, flash, when 1 delete.
 } AMI_COMMUNICATION_UC_ACM_DATA;
 
 typedef struct {
@@ -53,14 +57,26 @@ typedef struct {
 #pragma pack()
 
 /**
-  This function re-set variable.
+    Return Uc/Acm SMM initialize status
+    
+    @retval EFI_SUCCESS           Initialize successfully.
+**/
+EFI_STATUS
+EFIAPI
+AmiGetUcAcmInitStatus(
+    VOID
+    );
 
+/**
+    This function clear variable.
+
+    @param FlashMode         Flash Mode.
 **/
 VOID
 EFIAPI
-ResetVarInSmm(
-  VOID
-  );
+AmiResetVarInSmm(
+    IN UINT8        FlashMode
+    );
 
 /**
     Perform Uc/Acm write operation dedicated for SPI update
@@ -68,7 +84,7 @@ ResetVarInSmm(
     @param FlashAddress      The address of flash device to be accessed.
     @param Buffer            The pointer to the data buffer.
     @param Length            The length of data buffer in bytes.
-    @param FlashMode         Flash Mode. 1/2 = MCU/BtGAcm.
+    @param FlashMode         Flash Mode.
     
     @retval EFI_SUCCESS           The operation returns successfully.
     @retval EFI_UNSUPPORTED       The flash device access is unsupported.

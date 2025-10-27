@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 1995-2020 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -109,13 +101,12 @@
 #  endif
 # else
 # endif
-//APTIOV OVERRIDE starts
-//# if (defined(WINDOWS) || defined(MSDOS))
-# if 0                               // To resolve build error for openssl-1.1.0
-//APTIOV OVERRIDE ends
+
+# if (defined(WINDOWS) || defined(MSDOS))
+
 #  ifdef __DJGPP__
 #   include <unistd.h>
-//#   include <sys/stat.h>   //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+#   include <sys/stat.h>
 #   define _setmode setmode
 #   define _O_TEXT O_TEXT
 #   define _O_BINARY O_BINARY
@@ -184,7 +175,7 @@ static __inline unsigned int _strlen31(const char *str)
     return len & 0x7FFFFFFF;
 }
 #   endif
-//#   include <malloc.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+#   include <malloc.h>
 #   if defined(_MSC_VER) && !defined(_WIN32_WCE) && !defined(_DLL) && defined(stdin)
 #    if _MSC_VER>=1300 && _MSC_VER<1600
 #     undef stdin
@@ -245,7 +236,7 @@ extern FILE *_imp___iob;
 # else                          /* The non-microsoft world */
 
 #  if defined(OPENSSL_SYS_VXWORKS)
-//#   include <sys/times.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+#   include <sys/times.h>
 #  else
 #   include <sys/time.h>
 #  endif

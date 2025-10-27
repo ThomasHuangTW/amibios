@@ -24,8 +24,17 @@ TbtNvmDrvYflForcePwrFunc(
   UINT32 reg;
   EFI_STATUS status;
   UINT32 i;
-   DEBUG((DEBUG_INFO,"TbtNvmDrvYflForcePwrFunc: Force power\n"));
+#ifdef DEBUG_MODE
   // Force power
+  if (Enable)
+  {
+    DEBUG((DEBUG_INFO,"Performing force power on TBT Controller\n"));
+  }
+  else
+  {
+    DEBUG((DEBUG_INFO,"Disabling force power on TBT Controller\n"));
+  }
+#endif
   status = PciIoProto->Pci.Read(PciIoProto, EfiPciIoWidthUint32, FORCE_PWR_REG_OFFSET, 1, &reg);
   if (EFI_ERROR(status)) {
     DEBUG((DEBUG_INFO,"TbtNvmDrvYflForcePwrFunc: Couldn't read from PCIe register - 0x%x, status - %r\n", FORCE_PWR_REG_OFFSET, status));
@@ -56,8 +65,14 @@ TbtNvmDrvYflForcePwrFunc(
     }
     reg = reg & MASK(FW_READY_REG_BIT_INDEX, FW_READY_REG_BIT_INDEX);
     if (reg != 0) {
+#ifdef DEBUG_MODE
+      DEBUG((DEBUG_INFO,"FW of TBT controller is ready.\n"));
+#endif
       return TBT_STATUS_SUCCESS;
     }
+#ifdef DEBUG_MODE
+    DEBUG((DEBUG_INFO,"FW of TBT controller is not yet ready.\n"));
+#endif
     gBS->Stall(1000);   // Wait 1ms
   }
   DEBUG((DEBUG_INFO,"TbtNvmDrvYflForcePwrFunc: Waiting too much on power on. Exiting...\n"));

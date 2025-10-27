@@ -39,7 +39,7 @@ define GenBGImageMacro
 
 	$(CP) $(FIT_IMAGE_PATH)$(PATH_SLASH)$(notdir $(1)) $(FITC_ME_MAP)
 	$(ECHO) $(FIT_IMAGE_PATH)$(PATH_SLASH)$(notdir $(subst .map,.bin,$(1))) $(notdir $(subst .map,.bin,$(1))) > $(BIOS_GUARD_NAME)
-	$(CALL) $(BIOSGUARD_TOOLS_PATH)$(PATH_SLASH)AutoCreateBiosGuard.exe --MeBiosMap -b $(BUILD_BIOS_MAP) -f $(FITC_ME_MAP) -m Build$(PATH_SLASH)BuildBiosGuardMemapElink.h -o $(BUILD_MEBIOS_MAP)
+	$(CALL) $(BIOSGUARD_TOOLS_PATH)$(PATH_SLASH)AutoCreateBiosGuard.exe --MeBiosMap -b $(BUILD_BIOS_MAP) -f $(FITC_ME_MAP) -m Build$(PATH_SLASH)BuildBiosGuardMemapElink.h -o $(BUILD_MEBIOS_MAP) -n $(BIOS_GUARD_NAME)
 	$(CALL) $(BUILD_BIOS_GUARD_PSL)
 endef
 
@@ -47,7 +47,7 @@ define GenBGImageMacroPY
 
 	$(CP) $(FIT_IMAGE_PATH)$(PATH_SLASH)$(notdir $(1)) $(FITC_ME_MAP)
 	$(ECHO) $(FIT_IMAGE_PATH)$(PATH_SLASH)$(notdir $(subst .map,.bin,$(1))) $(notdir $(subst .map,.bin,$(1))) > $(BIOS_GUARD_NAME)
-	$(BIOSGUARD_PYTHON_LOCATION) $(BIOSGUARD_TOOLS_PATH)$(PATH_SLASH)AutoCreateBiosGuard.py --MeBiosMap -b $(BUILD_BIOS_MAP) -f $(FITC_ME_MAP) -m Build$(PATH_SLASH)BuildBiosGuardMemapElink.h -o $(BUILD_MEBIOS_MAP)
+	$(BIOSGUARD_PYTHON_LOCATION) $(BIOSGUARD_TOOLS_PATH)$(PATH_SLASH)AutoCreateBiosGuard.py --MeBiosMap -b $(BUILD_BIOS_MAP) -f $(FITC_ME_MAP) -m Build$(PATH_SLASH)BuildBiosGuardMemapElink.h -o $(BUILD_MEBIOS_MAP) -n $(BIOS_GUARD_NAME)
 	$(BUILD_BIOS_GUARD_PSL)
 endef
 
@@ -136,11 +136,11 @@ IMAGE$(filter %.bin,$(subst *, ,$(1))):
 	$(ECHO) $(filter %.bin,$(subst *, ,$(1))) $(notdir $(filter %.bin,$(subst *, ,$(1)))) > $(BIOS_GUARD_NAME)
 
 ifeq ($(BiosGuard_PYTHON_TOOLS_SUPPORT), 1)
-	$(BIOSGUARD_PYTHON_LOCATION) $(BIOSGUARD_TOOLS_PATH)$(PATH_SLASH)AutoCreateBiosGuard.py --MeBiosMap -b $(BUILD_BIOS_MAP) -f $(FITC_ME_MAP) -m Build$(PATH_SLASH)BuildBiosGuardMemapElink.h -o $(BUILD_MEBIOS_MAP)
+	$(BIOSGUARD_PYTHON_LOCATION) $(BIOSGUARD_TOOLS_PATH)$(PATH_SLASH)AutoCreateBiosGuard.py --MeBiosMap -b $(BUILD_BIOS_MAP) -f $(FITC_ME_MAP) -m Build$(PATH_SLASH)BuildBiosGuardMemapElink.h -o $(BUILD_MEBIOS_MAP) -n $(BIOS_GUARD_NAME)
 	$(BUILD_BIOS_GUARD_PSL)
 else
 ifneq ($(BUILD_OS),$(BUILD_OS_LINUX)) # Below is for developer environment in windows
-	$(CALL) $(BIOSGUARD_TOOLS_PATH)$(PATH_SLASH)AutoCreateBiosGuard.exe --MeBiosMap -b $(BUILD_BIOS_MAP) -f $(FITC_ME_MAP) -m Build$(PATH_SLASH)BuildBiosGuardMemapElink.h -o $(BUILD_MEBIOS_MAP)
+	$(CALL) $(BIOSGUARD_TOOLS_PATH)$(PATH_SLASH)AutoCreateBiosGuard.exe --MeBiosMap -b $(BUILD_BIOS_MAP) -f $(FITC_ME_MAP) -m Build$(PATH_SLASH)BuildBiosGuardMemapElink.h -o $(BUILD_MEBIOS_MAP) -n $(BIOS_GUARD_NAME)
 	$(CALL) $(BUILD_BIOS_GUARD_PSL)
 endif #ifeq ($(BUILD_OS),$(BUILD_OS_LINUX)) # Below is for developer environment in windows
 endif #ifeq ($(BiosGuard_PYTHON_TOOLS_SUPPORT), 1)

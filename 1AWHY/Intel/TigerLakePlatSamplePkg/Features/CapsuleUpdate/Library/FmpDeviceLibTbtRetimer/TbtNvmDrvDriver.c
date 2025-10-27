@@ -115,9 +115,7 @@ TbtNvmDrvReadIECS_9 (
   do {
     status = DevCom->ReadIecsReg(DevCom, IECS_METADATA_ADDR, 1, &rdata);
     if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
       DEBUG((DEBUG_INFO,"TbtNvmDrvReadIECS_9: Got an error while reading from IECS_9 register, status - %d, accessCnt = %d. Exiting...\n", status, accessCnt));
-#endif
       return TBT_STATUS_NON_RECOVERABLE_ERROR;
     }
     accessCnt++;
@@ -167,9 +165,7 @@ TbtNvmDrvWaitForIecsCmdCpl (
 
     status = DevCom->ReadIecsReg(DevCom, IECS_CMD_ADDR, 1, &rdata);
     if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
       DEBUG((DEBUG_INFO,"TbtNvmDrvWaitForIecsCmdCpl: Got an error while reading from IECS_CMD register, status - %d, accessCnt = %d, Cmd = %x. Exiting...\n", status, accessCnt, Cmd));
-#endif
       return TBT_STATUS_NON_RECOVERABLE_ERROR;
     }
 
@@ -177,21 +173,15 @@ TbtNvmDrvWaitForIecsCmdCpl (
   } while (rdata == Cmd && accessCnt < TBT_TOTAL_OF_ACCESSES_TO_IECS_CMD_UNTIL_TIMEOUT);
 
   if (rdata == Cmd) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvWaitForIecsCmdCpl: Remote IECS CMD is timeouted. accessCnt = %d, rdata = %x Exiting...\n", accessCnt, rdata));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   if (rdata == IECS_USB4_CMD_NOTSUPPORTED) {  // !CMD (command not supported)
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvWaitForIecsCmdCpl: Command not supported. accessCnt = %d, rdata = %x, Cmd = %x\n", accessCnt, rdata, Cmd));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   if (rdata == IECS_USB4_CMD_ERR) {   // ERR
-#ifdef DEBUG_MODE
-    DEBUG((DEBUG_INFO,"TbtNvmDrvWaitForIecsCmdCpl: Got error from remote LC while writing the block. accessCnt = %d, rdata = %x, Cmd = %x\n", accessCnt, rdata, Cmd));
-#endif
+    DEBUG((DEBUG_INFO,"TbtNvmDrvWaitForIecsCmdCpl: Got error from remote LC while performing command = %x, accessCnt = %d, rdata = %x.\n", Cmd, accessCnt, rdata));
     TbtNvmDrvReadIECS_9(DevCom);
     return TBT_STATUS_RETRY;
   }
@@ -223,10 +213,8 @@ TbtNvmDrvSendCmd (
   // Write command
   status = DevCom->WriteIecsReg(DevCom, IECS_CMD_ADDR, &Cmd, 1);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvSendCmd: Fail to write to IECS CMD reg, Status = %d.\n", status));
     DEBUG((DEBUG_INFO,"                  Command was 0x%x. Exiting...\n", status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   
@@ -271,21 +259,17 @@ TbtNvmDrvDeviceWrBlk (
   // Write data
   status = DevCom->WriteIecsReg(DevCom, IECS_MSG_OUT_RDATA, Data, Length);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvDeviceWrBlk: ERROR! The data to REMOTE_WDATA register wasn't written. Status - %d. Exiting...\n", status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
 
   // Send the command
   status = TbtNvmDrvSendCmd(DevCom, IECS_BLKW_CMD, TRUE);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvDeviceWrBlk: ERROR! Sending IECS_BLKW_CMD command failed. Status - %d. Exiting...\n", status));
-#endif
   }
 #ifdef DEBUG_MODE_FULL
-  DEBUG((DEBUG_INFO,"Finished writing block with length - 0x%x\n", Length));
+  DEBUG((DEBUG_INFO,"Finished writing block with length - 0x%x. status - %d\n", Length, status));
 #endif
   return status;
 }
@@ -318,9 +302,7 @@ TbtNvmDrvDeviceWrOffset (
   // Write data
   status = DevCom->WriteIecsReg(DevCom, IECS_METADATA_ADDR, &offsetInB, 1);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
-    DEBUG((DEBUG_INFO,"TbtNvmDrvDeviceWrBlk: ERROR! The data to IECS_DATA register wasn't written. Status - %d. Exiting...\n", status));
-#endif
+    DEBUG((DEBUG_INFO,"TbtNvmDrvDeviceWrOffset: ERROR! Writing data to IECS_METADATA_ADDR register failed. Status - %d. Exiting...\n", status));
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   // Send the command
@@ -355,17 +337,13 @@ TbtNvmDrvDeviceExecAuth (
   UINT32 wdata = 0x0;
   status = DevCom->WriteIecsReg(DevCom, IECS_METADATA_ADDR, &wdata, 1); // Turn Auth on
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvDeviceExecAuth: Got an error while writing to IECS_DATA register, status - %d. Exiting...\n", status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   wdata = IECS_AUTH_CMD;
   status = DevCom->WriteIecsReg(DevCom, IECS_CMD_ADDR, &wdata, 1); // Send Auth command
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvDeviceExecAuth: Got an error while writing to IECS_CMD register, status - %d. Exiting...\n", status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   DEBUG((DEBUG_INFO,"Waiting %d seconds for authentication to complete...\n", TBT_TIME_TO_WAIT_FOR_AUTH_US / 1000000));
@@ -377,28 +355,20 @@ TbtNvmDrvDeviceExecAuth (
   // Enumerate retimers on a path to the target retimer
   status = SendEnumCmd(pRetimer);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvDeviceExecAuth: The retimer could not enumerate, status %d. Exiting...\n", status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   status = TbtNvmDrvWaitForIecsCmdCpl(DevCom, IECS_AUTH_CMD);
   if (TBT_STATUS_ERR(status)) {
-    DEBUG((DEBUG_INFO,"Updated NVM Authentication failed!!!\n"));
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvDeviceExecAuth: Authentication failed!!! status from LC - %d. Exiting...\n", status));
-#endif
 
     status = DevCom->ReadIecsReg(DevCom, IECS_METADATA_ADDR, 1, &rdata);
     if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
       DEBUG((DEBUG_INFO,"TbtNvmDrvDeviceExecAuth: Got an error while reading from IECS_DATA register, status - %d. Exiting...\n", status));
-#endif
       return TBT_STATUS_NON_RECOVERABLE_ERROR;
     }
-#ifdef DEBUG_MODE
+
     DEBUG((DEBUG_INFO,"TbtNvmDrvDeviceExecAuth: Auth has failed with metadata = %x. Exiting...\n", rdata));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
 
@@ -427,25 +397,19 @@ TbtDrvReadDwFromNvm (
   // Write Offset to IECS_DATA register
   status = DevCom->WriteIecsReg(DevCom, IECS_METADATA_ADDR, &Offset, 1);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
-    DEBUG((DEBUG_INFO,"TbtDrvReadDwFromNvm: ERROR! The data to IECS_DATA register wasn't written. Status - %d. Exiting...\n", status));
-#endif
+    DEBUG((DEBUG_INFO,"TbtDrvReadDwFromNvm: ERROR! Writing data to IECS_METADATA_ADDR register failed. Status - %d. Exiting...\n", status));
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   // Send the command
   status = TbtNvmDrvSendCmd(DevCom, IECS_AFRR_CMD, TRUE);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
-    DEBUG((DEBUG_INFO,"TbtDrvReadDwFromNvm: ERROR! The command wasn't send. Status - %d. Exiting...\n", status));
-#endif
+    DEBUG((DEBUG_INFO,"TbtDrvReadDwFromNvm: ERROR! Sending command IECS_AFRR_CMD failed. Status - %d. Exiting...\n", status));
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   // Read data from MSG_OUT
   status = DevCom->ReadIecsReg(DevCom, IECS_MSG_OUT_RDATA, (DataLength<16?DataLength:16), RdData);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
-    DEBUG((DEBUG_INFO,"TbtDrvReadDwFromNvm: ERROR! The read from RDATA has failed. Status - %d. Exiting...\n", status));
-#endif
+    DEBUG((DEBUG_INFO,"TbtDrvReadDwFromNvm: ERROR! Failed to read data from IECS_DATA register. Status - %d. Exiting...\n", status));
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
 #ifdef DEBUG_MODE
@@ -470,14 +434,14 @@ TbtDrvReadDromRevisionFields (
    // Read the DROM section address.
    status = TbtDrvReadDwFromNvm(DevCom,0x10c, 1 /* in DWs */, &dromOffset); // We read from 0x10c and not from 0x10e becasue the address needs to be DWORD aligned
    if (TBT_STATUS_ERR(status)) {
-      DEBUG((DEBUG_INFO,"TbtDrvReadVendorModelName: ERROR! Couldn't read from NVM. Status %d\n", status));
+      DEBUG((DEBUG_INFO,"TbtDrvReadDromRevisionFields: ERROR! Couldn't read from NVM offset 0x10c. Status %d\n", status));
       return EFI_DEVICE_ERROR;
    }
    dromOffset = dromOffset>>16; //Remove the first 2 unneeded bytes
 
    status = TbtDrvReadDwFromNvm(DevCom, dromOffset, 1 /* in DWs */, &DWData);
    if (TBT_STATUS_ERR(status)) {
-      DEBUG((DEBUG_INFO,"TbtDrvReadVendorModelName: ERROR! Couldn't read from NVM. Status %d\n", status));
+      DEBUG((DEBUG_INFO,"TbtDrvReadDromRevisionFields: ERROR! Couldn't read from NVM offset 0x%0x. Status %d\n", dromOffset, status));
       return EFI_DEVICE_ERROR;
    }
    if ((DWData&0xFF) == 0x01) {// 0x01 marks a simplefied DROM layout, otherwise it's CRC8 value of TBT3 DROM Identification section
@@ -485,7 +449,7 @@ TbtDrvReadDromRevisionFields (
 
       status = TbtDrvReadDwFromNvm(DevCom, dromOffset, 1 /* in DWs */, &DWData);
       if (TBT_STATUS_ERR(status)) {
-         DEBUG((DEBUG_INFO,"TbtDrvReadVendorModelName: ERROR! Couldn't read from NVM. Status %d\n", status));
+         DEBUG((DEBUG_INFO,"TbtDrvReadDromRevisionFields: ERROR! Couldn't read from NVM offset 0x%0x. Status %d\n", dromOffset, status));
          return EFI_DEVICE_ERROR;
       }
 
@@ -496,7 +460,7 @@ TbtDrvReadDromRevisionFields (
 
       status = TbtDrvReadDwFromNvm(DevCom, dromOffset, 1 /* in DWs */, &DWData);
       if (TBT_STATUS_ERR(status)) {
-         DEBUG((DEBUG_INFO,"TbtDrvReadVendorModelName: ERROR! Couldn't read from NVM. Status %d\n", status));
+         DEBUG((DEBUG_INFO,"TbtDrvReadDromRevisionFields: ERROR! Couldn't read from NVM offset 0x%0x. Status %d\n", dromOffset, status));
          return EFI_DEVICE_ERROR;
       }
 
@@ -535,9 +499,7 @@ TbtDrvReadNvmVersion (
 #endif
   status = TbtDrvReadDwFromNvm(DevCom, TBT_NVM_VERSION_OFFSET_DW << 2, 1 /* in DWs */, Version);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtDrvReadNvmVersion: ERROR! Couldn't read from NVM. Status %d\n", status));
-#endif
     return EFI_DEVICE_ERROR;
   }
 #ifdef DEBUG_MODE
@@ -770,6 +732,8 @@ TbtNvmDrvGetImageInfo (
   TARGET_DEVICE *pDev;
 
 
+  // gST->ConOut->SetAttribute(gST->ConOut, EFI_GREEN);
+
   // Validate input
   if (ImageInfoSize == NULL || This == NULL) {
     return EFI_INVALID_PARAMETER;
@@ -815,9 +779,9 @@ TbtNvmDrvGetImageInfo (
   }
   version = version & TBT_NVM_VERSION_MASK;
 #ifdef DEBUG_MODE
-  DEBUG((DEBUG_INFO,"TbtNvmDrvGetImageInfo:: SetImageIsDone = %d, ImageInfo->Version=%x\n", pCtxt->SetImageIsDone, ImageInfo->Version));
+  DEBUG((DEBUG_INFO,"TbtNvmDrvGetImageInfo:: SetImageIsDone = %d, ImageInfo->Version=%x\n", pCtxt->SetImageIsDone, version));
 #endif
-  DEBUG((DEBUG_INFO,"Current NVM version is rev2.%02x\n", (version>>16)));
+  DEBUG((DEBUG_INFO,"Current NVM version is rev2.%02x.%02x\n", (version>>16), ((version>>8) & 0xFF)));
   ImageInfo->Version = version;
   ImageInfo->AttributesSetting = IMAGE_ATTRIBUTE_IMAGE_UPDATABLE | IMAGE_ATTRIBUTE_RESET_REQUIRED;
   /// NOTE: Assumption that GetImageInfo is called again after the SetImage is done.
@@ -831,7 +795,7 @@ TbtNvmDrvGetImageInfo (
     pCtxt->Device = NULL;
     //TbtNvmDrvDeAllocateMem(pCtxt);
   }
-  gBS->Stall(1000 * 1000 * 5);
+
   return EFI_SUCCESS;
 }
 
@@ -906,15 +870,14 @@ TbtNvmDrvSetImage (
   TARGET_DEVICE        *pDev;
   UINT32               digitalOffset;
   UINTN                StartPercentage = 10;
-
-  gBS->Stall(1000 * 1000 * 5);
+  // gST->ConOut->SetAttribute(gST->ConOut, EFI_GREEN);
 
 
   if(NULL == pBuf || NULL == This) {
     DEBUG((DEBUG_INFO,"TbtNvmDrvSetImage: Invalid arguments\n"));
     return EFI_INVALID_PARAMETER;
   }
-
+  // gST->ConOut->SetAttribute(gST->ConOut, EFI_BROWN);
   pCtxt = TBT_DRV_CTXT_FROM_FMP(This);
   pDev = pCtxt->Device;
 
@@ -965,7 +928,7 @@ TbtNvmDrvSetImage (
 	  writeLength = (ImageSize - offset) >= TBT_NVM_MAX_DWS_TO_WRITE ? TBT_NVM_MAX_DWS_TO_WRITE :
         (UINT8)(ImageSize - offset);
 #ifdef DEBUG_MODE_FULL
-      //DEBUG((DEBUG_INFO,"\n------------------------------------------------------------------------------\n"));
+      DEBUG((DEBUG_INFO,"\n------------------------------------------------------------------------------\n"));
 	  if ((offset % 64) == 0)
 		DEBUG((DEBUG_INFO,"Writing at offset - 0x%x length of 0x%0x, first reg 0x%04x\n", offset, writeLength, (pBuf + offset)[0]));
 #endif

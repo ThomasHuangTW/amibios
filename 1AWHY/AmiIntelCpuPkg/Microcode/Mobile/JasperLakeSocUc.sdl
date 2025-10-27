@@ -14,7 +14,7 @@ TOKEN
 End
 
 ELINK
-    Name  = "$(MICROCODE_MOBILE_DIR)/M01906C0_2400001E.pdb"
+    Name  = "$(MICROCODE_MOBILE_DIR)/M01906C0_2400001F.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) SOC Jasper Lake A-0/A-1 Stepping(906C0)"
     Token = "SOC_M01906C0" "=" "1"

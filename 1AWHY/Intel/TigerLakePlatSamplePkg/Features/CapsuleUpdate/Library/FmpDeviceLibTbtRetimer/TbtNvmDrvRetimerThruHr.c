@@ -33,6 +33,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 **/
 #include <Library/UefiBootServicesTableLib.h>
+#include <Library/UefiRuntimeServicesTableLib.h>
 
 #include "TbtNvmDrvCioProtocol.h"
 #include "TbtNvmDrvRetimerThruHr.h"
@@ -222,9 +223,7 @@ WriteIecs (
   status = retimer->Hr->WriteCioDevReg(retimer->Hr, ADAPTER_CONFIG_SPACE, retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_2, Length, Data);
 
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHrWriteIecs: ERROR when writing the data, status - %d. Exiting...\n", status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
    for (UINTN retryCnt = 0; retryCnt < TBT_TOTAL_RETRIES_ON_MSG_OUT; retryCnt++)
@@ -238,9 +237,7 @@ WriteIecs (
     status = retimer->Hr->WriteCioDevReg(retimer->Hr, ADAPTER_CONFIG_SPACE, retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, 1, &USB4CapRegWrite);
   
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHrWriteIecs: ERROR when writing the data, status - %d. Exiting...\n", status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   
@@ -248,22 +245,22 @@ WriteIecs (
     if (status == TBT_STATUS_NON_RECOVERABLE_ERROR || status == TBT_STATUS_SUCCESS) {
 #ifdef DEBUG_MODE
 	   if (status == TBT_STATUS_NON_RECOVERABLE_ERROR)
-		DEBUG((DEBUG_INFO,"RetimerThruHr::WriteIecs WaitForMsgOutTxDone::failed: RegNum=%x, Data[0]=%x, Length=%d, TBT_STATUS_NON_RECOVERABLE_ERROR. Exiting...\n", RegNum, *Data, Length, status));
+		DEBUG((DEBUG_INFO,"RetimerThruHr::WriteIecs WaitForMsgOutTxDone::failed: RegNum=%x, Data[0]=%x, Length=%d, status - %d. Exiting...\n", RegNum, *Data, Length, status));
 #endif
       return status;
     }
 	else if (status == TBT_STATUS_RETRY)
 	{
 #ifdef DEBUG_MODE
-		DEBUG((DEBUG_INFO,"RetimerThruHr::WriteIecs TBT_STATUS_RETRY WaitForMsgOutTxDone::failed: RegNum=%x, Data[0]=%x, Length=%d, TBT_STATUS_NON_RECOVERABLE_ERROR. Exiting...\n", RegNum, *Data, Length, status));
+		DEBUG((DEBUG_INFO,"RetimerThruHr::WriteIecs: WaitForMsgOutTxDone::failed: RegNum=%x, Data[0]=%x, Length=%d, status - %d. Exiting...\n", RegNum, *Data, Length, status));
 #endif
 	}
 #ifdef DEBUG_MODE_FULL
-    DEBUG((DEBUG_INFO,"RetimerThruHr::WriteIecs: retryCnt=%d, Off=%x, Cmd=%x\n", retryCnt, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, &RegNum));
+    DEBUG((DEBUG_INFO,"RetimerThruHr::WriteIecs: retryCnt=%d, Off=%x, Cmd=%x\n", retryCnt, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, RegNum));
 #endif
   }
 
-    return TBT_STATUS_SUCCESS;
+  return status;
 
 }
 
@@ -312,9 +309,7 @@ ReadIecs (
                  | 2<<TBT_USB4_PORT_CAPABILITY_TARGET_OFFSET | (DataLength<<2)<<TBT_USB4_PORT_CAPABILITY_LENGTH_OFFSET | RegNum;
     status = retimer->Hr->WriteCioDevReg(retimer->Hr, ADAPTER_CONFIG_SPACE, retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, 1, &USB4CapRegWrite);
     if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
       DEBUG((DEBUG_INFO,"RetimerThruHr::ReadIecs: ERROR when reading from IECS rdata, status - %d. Exiting...\n", status));
-#endif
       return TBT_STATUS_NON_RECOVERABLE_ERROR;
     }
 
@@ -331,11 +326,16 @@ ReadIecs (
 
   }
   
+  if (status != TBT_STATUS_SUCCESS) {
+#ifdef DEBUG_MODE
+    DEBUG((DEBUG_INFO,"RetimerThruHr::ReadIecs: Read IECS operation failed after several retries, status - %d. Exiting...\n", status));
+#endif
+    return TBT_STATUS_NON_RECOVERABLE_ERROR;
+  }
+
   status = retimer->Hr->ReadCioDevReg(retimer->Hr, ADAPTER_CONFIG_SPACE, retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_2, Data);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"RetimerThruHr::ReadIecs: ERROR when reading from IECS rdata, status - %d. Exiting...\n", status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   
@@ -372,8 +372,8 @@ SendCommandToLocalLc (
   )
 {
 #ifdef DEBUG_MODE
-  DEBUG((DEBUG_INFO,"\nSendCommandToLocalLc::Sending Cmd - 0x%x to port %s of the HR\n",
-    Cmd, Retimer->DnFacingPort == PORT_PA ? "A" : "B"));
+  DEBUG((DEBUG_INFO,"\nSendCommandToLocalLc::Sending Cmd - 0x%x to adapter %s of the HR\n",
+    Cmd, Retimer->YflMasterLane == FIRST_MASTER_LANE ? "A" : "B"));
 #endif
   TBT_STATUS status;
   UINT32 accessCnt = 0;
@@ -394,49 +394,38 @@ SendCommandToLocalLc (
                  | (UINT32)0<<TBT_USB4_PORT_CAPABILITY_TARGET_OFFSET | (UINT32)4<<TBT_USB4_PORT_CAPABILITY_LENGTH_OFFSET | IECS_METADATA_ADDR;
     status = Retimer->Hr->WriteCioDevReg(Retimer->Hr, ConfigurationSpace, Retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, 1, &USB4CapRegWrite);
     if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
       DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::SendCommandToLocalLc: ERROR when writing 0x%x data to local LC, status - %d. \
         Exiting...\n", Data, status));
-#endif
       return TBT_STATUS_NON_RECOVERABLE_ERROR;
     }
 	status = WaitForMsgOutTxDone(Retimer, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, 2);
 	//status = Retimer->Hr->ReadCioDevReg(Retimer->Hr, ConfigurationSpace, Retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, &USB4CapRegRead);
     if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
       DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::SendCommandToLocalLc: ERROR when writing 0x%x data to local LC, status - %d. \
         Exiting...\n", Data, status));
-#endif
       return TBT_STATUS_NON_RECOVERABLE_ERROR;
     }
   }
 
   status = Retimer->Hr->WriteCioDevReg(Retimer->Hr, ConfigurationSpace, Retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_2, 1, &Cmd);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::SendCommandToLocalLc: ERROR when writing 0x%x cmd to local LC, status - %d.\
       Exiting...\n", Cmd, status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   USB4CapRegWrite = ((UINT32)1<<TBT_USB4_PORT_CAPABILITY_PND_OFFSET) | ((UINT32)1<<TBT_USB4_PORT_CAPABILITY_WnR_OFFSET) 
                | (UINT32)4<<TBT_USB4_PORT_CAPABILITY_LENGTH_OFFSET | IECS_CMD_ADDR;
   status = Retimer->Hr->WriteCioDevReg(Retimer->Hr, ConfigurationSpace, Retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, 1, &USB4CapRegWrite);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::SendCommandToLocalLc: ERROR when writing 0x%x cmd to local LC, status - %d.\
       Exiting...\n", Cmd, status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   
   status = WaitForMsgOutTxDone(Retimer, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, 2);
-  //status = Retimer->Hr->ReadCioDevReg(Retimer->Hr, ConfigurationSpace, Retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, &USB4CapRegRead);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::SendCommandToLocalLc: ERROR when writing 0x%x data to local LC, status - %d. \
         Exiting...\n", Data, status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
 
@@ -446,46 +435,36 @@ SendCommandToLocalLc (
     USB4CapRegWrite = ((UINT32)1<<TBT_USB4_PORT_CAPABILITY_PND_OFFSET) | (UINT32)4<<TBT_USB4_PORT_CAPABILITY_LENGTH_OFFSET | IECS_CMD_ADDR;
     status = Retimer->Hr->WriteCioDevReg(Retimer->Hr, ConfigurationSpace, Retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, 1, &USB4CapRegWrite);
     if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
       DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::SendCommandToLocalLc: ERROR when writing 0x%x data to local LC, status - %d. \
         Exiting...\n", Data, status));
-#endif
       return TBT_STATUS_NON_RECOVERABLE_ERROR;
     }
 	
 	status = WaitForMsgOutTxDone(Retimer, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, 2);
     //status = Retimer->Hr->ReadCioDevReg(Retimer->Hr, ConfigurationSpace, Retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_1, &USB4CapRegRead);
     if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
       DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::SendCommandToLocalLc: ERROR when writing 0x%x data to local LC, status - %d. \
         Exiting...\n", Data, status));
-#endif
       return TBT_STATUS_NON_RECOVERABLE_ERROR;
     }
 
     status = Retimer->Hr->ReadCioDevReg(Retimer->Hr, ConfigurationSpace, Retimer->YflMasterLane, TBT_USB4_PORT_CAPABILITY_OFFSET + PORT_CS_2, &USB4CapRegRead);
     if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
       DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::SendCommandToLocalLc: ERROR when waiting for command 0x%x to complete, \
         status - %d. Exiting...\n", Cmd, status));
-#endif
       return TBT_STATUS_NON_RECOVERABLE_ERROR;
     }
     accessCnt++;
   } while (USB4CapRegRead == Cmd && accessCnt < TBT_TOTAL_ACCESSES_WHILE_WAIT_FOR_IECS);
 
   if (USB4CapRegRead == Cmd) {  // Timeouted
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::SendCommandToLocalLc: Local LC Couldn't perform 0x%x command - timeouted. \
       Exiting...\n", Cmd));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   else if (USB4CapRegRead != TBT_LC_CMD_SUCCESS) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::SendCommandToLocalLc: Local LC reported error while performing 0x%x command - got error: 0x%x. \
       Exiting...\n", Cmd, USB4CapRegRead));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   return TBT_STATUS_SUCCESS;
@@ -517,7 +496,7 @@ SendEnumCmd (
   )
 {
 #ifdef DEBUG_MODE
-  DEBUG((DEBUG_INFO,"\nTbtNvmDrvRetimerThruHr::Sending ENUM to port %s of the HR\n", Retimer->DnFacingPort == PORT_PA ? "A" : "B"));
+  DEBUG((DEBUG_INFO,"\nTbtNvmDrvRetimerThruHr::Sending ENUM to adapter %s of the HR\n", Retimer->YflMasterLane == FIRST_MASTER_LANE ? "A" : "B"));
 #endif
   TBT_STATUS status;
   UINTN i;
@@ -526,9 +505,7 @@ SendEnumCmd (
     gBS->Stall(TBT_WAIT_TIME_BETWEEN_ENUM_ACCESSES);
   }
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::Enum wasn't sent successefully, got error...\n"));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
 
@@ -568,9 +545,9 @@ SendLsupCmdDis (
   )
 {
 #ifdef DEBUG_MODE_FULL
-  DEBUG((DEBUG_INFO,"\nTbtNvmDrvRetimerThruHr::Sending LSUP to port %s of the HR, retimer index - %d.\
+  DEBUG((DEBUG_INFO,"\nTbtNvmDrvRetimerThruHr::Sending USUP to adapter %s of the HR, retimer index - %d.\
     The required operation is disable\n",
-    Retimer->DnFacingPort == PORT_PA ? L"PA" : L"PB", (UINT32)Retimer->RetimerIndex));
+    Retimer->YflMasterLane == FIRST_MASTER_LANE ? "A" : "B", (UINT32)Retimer->RetimerIndex));
 #endif
   TBT_STATUS status;
 
@@ -596,9 +573,9 @@ SendLsupCmdEn (
   )
 {
 #ifdef DEBUG_MODE
-  DEBUG((DEBUG_INFO,"\nTbtNvmDrvRetimerThruHr::Sending LSUP to port %s of the HR, retimer index - %d. \
+  DEBUG((DEBUG_INFO,"\nTbtNvmDrvRetimerThruHr::Sending LSUP to adapter %s of the HR, retimer index - %d. \
          The required operation is enable\n",
-    Retimer->DnFacingPort == PORT_PA ? L"PA" : L"PB", (UINT32)Retimer->RetimerIndex));
+    Retimer->YflMasterLane == FIRST_MASTER_LANE ? "A" : "B", (UINT32)Retimer->RetimerIndex));
 #endif
   TBT_STATUS status;
   UINTN i;
@@ -613,9 +590,7 @@ SendLsupCmdEn (
 	gBS->Stall(TBT_WAIT_TIME_BEFORE_NEXT_IECS_ACCESS);
   }
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::LSUP command send had failed\n"));
-#endif
     return status;
   }
 #ifdef DEBUG_MODE_FULL
@@ -641,13 +616,13 @@ Dtor (
 #endif
   status = SendLsupCmdDis(retimer);
   if (TBT_STATUS_ERR(status)) {
-    DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::Dtor Failed to send LSUP to retimer\n."));
+    DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::Dtor Failed to send LSUP to retimer.\n"));
   }
 
   data = 0x1;
   status = SendCommandToLocalLc(retimer, ADAPTER_CONFIG_SPACE, TBT_IECS_CMD_LSEN, &data);  // Enable LS back
   if (TBT_STATUS_ERR(status)) {
-    DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::Dtor Failed to enable LS in HR\n."));
+    DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHr::Dtor Failed to enable LS in HR.\n"));
   }
 
   // Destroy all resources
@@ -662,7 +637,6 @@ Dtor (
 
     @param PcieBdf The BDF of the HR connected to the target retimer.
 	@param YflMasterLane The master lane of the YFL controller
-    @param DnFacingPort The downstream port, connected to the target retimer.
     @param RetimerIndex The index of the retimer in the path from HR to the target retimer.
     @param ForcePwrFunc HR Force power function, applied if supplied.
 
@@ -672,8 +646,7 @@ Dtor (
 TARGET_DEVICE*
 TbtNvmDrvRetimerThruHrCtor (
   IN PCIE_BDF       PcieBdf,
-  IN CIO_LANE       YflMasterLane,
-  IN DN_PORT        DnFacingPort,
+  IN USB4_LANE      YflMasterLane,
   IN RETIMER_INDEX  RetimerIndex,
   IN FORCE_PWR_HR   ForcePwrFunc OPTIONAL
   )
@@ -683,7 +656,6 @@ TbtNvmDrvRetimerThruHrCtor (
   TARGET_DEVICE     *pCommunication;
   TBT_HR            *pHr;
   UINT32            data;
-  //UINT32            Cmd;
 
   // Create all the resources
   pRetimer = TbtNvmDrvAllocateMem(sizeof(RETIMER_THRU_HR));
@@ -711,7 +683,6 @@ TbtNvmDrvRetimerThruHrCtor (
 
   pRetimer->Comm = pCommunication;
   pRetimer->YflMasterLane = YflMasterLane;
-  pRetimer->DnFacingPort = DnFacingPort;
   pRetimer->RetimerIndex = RetimerIndex;
   pRetimer->Hr = pHr;
 	
@@ -719,25 +690,19 @@ TbtNvmDrvRetimerThruHrCtor (
   data = 0;
   status = SendCommandToLocalLc(pRetimer, ADAPTER_CONFIG_SPACE, TBT_IECS_CMD_LSEN, &data);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHrCtor: The retimer could not perform LS disable, status %d. Exiting...\n", status));
-#endif
     goto free_hr;
   }
   // Enumerate retimers on a path to the target retimer
   status = SendEnumCmd(pRetimer);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHrCtor: The retimer could not enumerate, status %d. Exiting...\n", status));
-#endif
     goto free_hr;
   }
 
   status = SendLsupCmdEn(pRetimer);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvRetimerThruHrCtor: The retimer could not perform LSUP, status %d. Exiting...\n", status));
-#endif
     goto free_hr;
   }
 

@@ -579,12 +579,8 @@ TglUInitCommonPlatformPcdPostMem (
   VOID
   )
 {
-// AMI_OVERRIDE_START >>> cppcheck error unreadVariable.
-//  UINT16                          BoardId;
-// AMI_OVERRIDE_END <<< cppcheck error unreadVariable.
-// AMI_OVERRIDE_START >>> cppcheck error unreadVariable.
-//  BoardId = PcdGet16(PcdBoardId);
-// AMI_OVERRIDE_END <<< cppcheck error unreadVariable.
+  UINT16                          BoardId;
+  BoardId = PcdGet16(PcdBoardId);
 
   PcdSet32S (PcdEcSmiGpio, GPIO_VER2_LP_GPP_E7);
   PcdSet32S (PcdEcLowPowerExitGpio,GPIO_VER2_LP_GPP_E8);
@@ -597,7 +593,14 @@ TglUInitCommonPlatformPcdPostMem (
   // Battery Present
   // Real & Virtual battery is need to supported in all except Desktop
   //
-  PcdSet8S (PcdBatteryPresent, BOARD_REAL_BATTERY_SUPPORTED | BOARD_VIRTUAL_BATTERY_SUPPORTED);
+  switch (BoardId) {
+    case BoardIdTglULp4Gcs:
+      PcdSet8S (PcdBatteryPresent, BOARD_REAL_BATTERY_SUPPORTED);
+      break;
+    default:
+      PcdSet8S (PcdBatteryPresent, BOARD_REAL_BATTERY_SUPPORTED | BOARD_VIRTUAL_BATTERY_SUPPORTED);
+      break;
+  }
   //
   // Real Battery 1 Control & Real Battery 2 Control
   //

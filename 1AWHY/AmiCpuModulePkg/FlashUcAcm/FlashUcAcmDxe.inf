@@ -9,7 +9,6 @@
 [Sources]
     FlashUcAcmDxe.c
     FlashUcAcmDxe.h
-    FindUcCapsule.c
 
 [Packages]
     MdeModulePkg/MdeModulePkg.dec
@@ -34,20 +33,16 @@
     CpuCspLib
     AmiCapsuleUpdateLib
     AmiCspFlashLib
-    FmpAuthenticationLib
     PcdLib
     FlashUcAcmLib
 
 [Guids]
     gEfiEndOfDxeEventGroupGuid
-    gEfiFmpCapsuleGuid
 
 [Protocols]
-    gAmiFlashUcAcmProtocolGuid  #produce
+    gAmiFlashUcAcmProtocolGuid
 
 [Pcd]
-    gFmpDevicePkgTokenSpaceGuid.PcdFmpDevicePkcs7CertBufferXdr
 
 [Depex]
-    gEfiVariableArchProtocolGuid        AND
-    gEfiVariableWriteArchProtocolGuid
+    gEfiVariableArchProtocolGuid

@@ -147,7 +147,10 @@ void *BtGcrypt_malloc(unsigned int Size)
     CurDesc = (CR_MEM_DESC*)PcdGet32(PcdBtgCurDesc);
     // MaxAddrReached = PcdGet32(PcdBtgMaxAddrReached);
     
-    if(CurDesc == NULL) ResetCRmm();
+    if(!CurDesc) {
+        ResetCRmm();
+        CurDesc = (CR_MEM_DESC*)PcdGet32(PcdBtgCurDesc);
+    }
     
     pDesc = CurDesc;
     
@@ -228,13 +231,17 @@ void *BtGcrypt_malloc(unsigned int Size)
 void BtGcrypt_free(void *ptr)
 {
     int    i = 0;
-    CR_MEM_DESC *pDesc, *FirstDesc, *CurDesc;
+    CR_MEM_DESC *pDesc, *FirstDesc = NULL, *CurDesc = NULL;
     
     FirstDesc = (CR_MEM_DESC*)PcdGet32(PcdBtgFirstDesc);
     CurDesc = (CR_MEM_DESC*)PcdGet32(PcdBtgCurDesc);
     
-    if(CurDesc == NULL) ResetCRmm();
+    if(!CurDesc) {
+        ResetCRmm();
+        CurDesc = (CR_MEM_DESC*)PcdGet32(PcdBtgCurDesc);
+    }
     
+
     pDesc = CurDesc;
     // locate any available backwards
     while(&pDesc[i] <= FirstDesc)
@@ -343,6 +350,7 @@ void InitCRmm(
 )
 {
     CR_MEM_DESC*    FirstDesc;
+    EFI_STATUS      Status;
 
     // PcdSet32S(PcdBtgHeap, pHeap);
     // PcdSet32S(PcdBtgHeapSize, HeapSize);
@@ -350,8 +358,8 @@ void InitCRmm(
     FirstDesc = (CR_MEM_DESC*)((UINT8*)pHeap + HeapSize);
     FirstDesc--;
 
-    PcdSet32S(PcdBtgFirstDesc, (UINT32)FirstDesc);
-    PcdSet32S(PcdBtgCurDesc, 0);
+    Status = PcdSet32S(PcdBtgFirstDesc, (UINT32)FirstDesc);
+    Status = PcdSet32S(PcdBtgCurDesc, 0);
 }
 //**********************************************************************
 //**********************************************************************

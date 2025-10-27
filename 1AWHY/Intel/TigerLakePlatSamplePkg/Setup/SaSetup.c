@@ -729,18 +729,12 @@ InitSaStrings (
     //
     // Update the tCL, tRCD, tRP and tRAS string with data obtained from MemInfo protocol
     //
-// AMI_OVERRIDE_START >>> depend on OVER_CLOCK_SUPPORT token
-#if defined(OVER_CLOCK_SUPPORT) && (OVER_CLOCK_SUPPORT == 1)
-// AMI_OVERRIDE_END <<< depend on OVER_CLOCK_SUPPORT token
     InitString (
       HiiHandle,
       STRING_TOKEN (STR_MEMORY_VDD_VALUE),
       L"%d",
       MemInfoData->VddVoltage[Profile]
       );
-// AMI_OVERRIDE_START >>> depend on OVER_CLOCK_SUPPORT token
-#endif
-// AMI_OVERRIDE_END <<< depend on OVER_CLOCK_SUPPORT token
 
     InitString (
       HiiHandle,

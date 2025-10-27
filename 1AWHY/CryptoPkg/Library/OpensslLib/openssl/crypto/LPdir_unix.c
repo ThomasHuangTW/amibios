@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -49,7 +49,7 @@
 #include <limits.h>
 #include <string.h>
 #include <sys/types.h>
-//#include <dirent.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+#include <dirent.h>
 #include <errno.h>
 #ifndef LPDIR_H
 # include "LPdir.h"

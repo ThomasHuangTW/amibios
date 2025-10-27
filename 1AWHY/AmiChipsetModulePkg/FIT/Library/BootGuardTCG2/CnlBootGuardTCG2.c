@@ -588,9 +588,10 @@ EFI_STATUS FindEntryInFit(
         *pFitTable = BootGuardTcgInfoHob->Bpm;
         //BpmTest = BootGuardTcgInfoHob->Bpm;
         //DEBUG(( DEBUG_INFO, "BootGuardTCG2.c[%d]: Test BPM **pFitTable : %x%x%x%x%x%x%x%x\n", __LINE__,*(BpmTest),*(BpmTest+1),*(BpmTest+2),*(BpmTest+3),*(BpmTest+4),*(BpmTest+5),*(BpmTest+6),*(BpmTest+7)));                      
-        return EFI_SUCCESS;
+        
         
         if (*pFitTable == NULL) return EFI_NOT_FOUND;
+        return EFI_SUCCESS; 
         
     } else if (FitType == FIT_KM_TYPE) {
         
@@ -598,9 +599,10 @@ EFI_STATUS FindEntryInFit(
         *pFitTable = BootGuardTcgInfoHob->Km;
         //BpmTest = BootGuardTcgInfoHob->Km;
         //DEBUG(( DEBUG_INFO, "BootGuardTCG2.c[%d]: Test KM **pFitTable : %x%x%x%x%x%x%x%x\n", __LINE__,*(BpmTest),*(BpmTest+1),*(BpmTest+2),*(BpmTest+3),*(BpmTest+4),*(BpmTest+5),*(BpmTest+6),*(BpmTest+7)));             
-        return EFI_SUCCESS;
+        
         
         if (*pFitTable == NULL) return EFI_NOT_FOUND;
+        return EFI_SUCCESS; 
         
     } else if (FitType == FIT_ACM_TYPE) {
         
@@ -787,8 +789,8 @@ EFI_STATUS LogAuthorityPCREvent(
     CONST UINT8*                HashDataAddr[6];
     UINTN                       HashDataAddrLen[6];
     UINT32                      u32IBBElementFlag;
-    UINT8                       Sha1Digest[SHA1_DIGEST_SIZE];
-    UINT8                       Sha256Digest[SHA256_DIGEST_SIZE];
+    UINT8                       Sha1Digest[SHA1_DIGEST_SIZE] = {0};
+    UINT8                       Sha256Digest[SHA256_DIGEST_SIZE] = {0}; 
     UINT64                      u64TmpVal;
     UINT32                      u32TmpVal;
     UINT8                       BpKeyHashBuffer[RSA_MAX_KEY_SUPPORT_BYTES + sizeof(UINT32)];
@@ -970,8 +972,8 @@ EFI_STATUS LogDetailPCREvent(
     BPM_COMMON_HEADER           *BpmCommHdr = NULL;
     HASH_STRUCTURE              *pCommHashStru = NULL;
     UINT8                       *Buffer = NULL;
-    UINT8                       Sha1Digest[SHA1_DIGEST_SIZE];
-    UINT8                       Sha256Digest[SHA256_DIGEST_SIZE];
+    UINT8                       Sha1Digest[SHA1_DIGEST_SIZE] = {0}; 
+    UINT8                       Sha256Digest[SHA256_DIGEST_SIZE] = {0};
     CONST UINT8*                HashDataAddr[10];
     UINTN                       HashDataAddrLen[10];
     UINTN                       HashDataCount = 0;

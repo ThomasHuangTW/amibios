@@ -30,6 +30,7 @@
 #include <Library/AmiUpdatePeiPolicyLib.h>
 #include <Library/AmiOemUpdatePeiPolicyLib.h>
 #include <PolicyUpdateMacro.h>
+#include <Library/AmiCspFlashLib.h>
 #if FixedPcdGetBool(PcdFspModeSelection) == 1
 #include <FspmUpd.h>
 #endif
@@ -92,6 +93,13 @@ AmiPeiPreMemCpuPolicyInit(
       // cppcheck-suppress nullPointer
       UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.IsTPMPresence,  CpuTxtPreMemConfig->IsTPMPresence,   0);
     }
+#endif
+
+#ifdef FV_MICROCODE_BINARY_BACKUP_BASE
+  if (IsTopSwapOn()) {
+    //CpuMpPei may try to load microcode from PCD, we should update to backup address when topswap is on
+    PcdSetEx64S (&gUefiCpuPkgTokenSpaceGuid, PcdCpuMicrocodePatchAddress, (UINT64)(UINTN)FV_MICROCODE_BINARY_BACKUP_BASE);
+  }
 #endif
 }
 

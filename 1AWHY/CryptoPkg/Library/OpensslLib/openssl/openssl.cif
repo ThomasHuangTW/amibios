@@ -8,6 +8,8 @@
 "OpensslLibSocket.inf"
 "OpensslLibPei.inf"
 "OpensslLibCrypto.inf"
+"OpensslLibX64.inf"
+"OpensslLibX64Gcc.inf"
 [files]
 "e_os.h"	
 "crypto\aes\aes_local.h"	

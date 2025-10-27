@@ -808,6 +808,7 @@ FmpDeviceSetImage (
   UINTN                               DescSize;
   UINT32                              PackVer;
   CHAR16                              *PackName;
+  UINT8                               CioLan;
 // APTIOV_OVERRIDE_RC_END
 
   DEBUG ((DEBUG_INFO, "FmpDeviceSetImage (TCSS Retimer) - Start\n"));
@@ -829,6 +830,11 @@ FmpDeviceSetImage (
     DEBUG ((DEBUG_ERROR, "FmpDeviceSetImage - Progress Callback failed with Status %r.\n", Status));
   }
 
+// APTIOV_OVERRIDE_RC_START : Tiger Lake Burnside Bridge Retimer Capsule Update SDK 1.7 support.
+// EIP611190
+  DEBUG((DEBUG_INFO,"Thunderbolt Capsule update for retimers rev 1.7\n"));
+  DEBUG((DEBUG_INFO,"===============================================\n"));
+// APTIOV_OVERRIDE_RC_END
 // APTIOV_OVERRIDE_RC_START : Tiger Lake Burnside Bridge Retimer Capsule Update SDK 1.6 support.
 // EIP557729
   DEBUG((DEBUG_INFO,"Starting NVM update on the retimer with the GUID = %g\n", &RetimerEsrtDeviceGuid));
@@ -854,20 +860,19 @@ FmpDeviceSetImage (
       DEBUG ((DEBUG_ERROR, "FmpDeviceSetImage - Failed to drive ports to TBT mode (%r).\n", Status));
       return Status;
     }
+  } else {
+    // Add 2 seconds delay to make sure retimer is ready
+    // for communication after Drive to TBT mode.
+    MicroSecondDelay (2000);
 #else
   DEBUG((DEBUG_INFO,"Forcing TBT mode\n"));
   Status = DriveTcssRetimerMode();
   if (EFI_ERROR(Status))
   {
     DEBUG((DEBUG_INFO,"TbtDrvEntryPoint: DriveTcssRetimerMode failed, status=%r\n", Status));
-    gBS->Stall(1000 * 1000 * 5);
-    return Status;
 #endif
 // APTIOV_OVERRIDE_RC_END
-  } else {
-    // Add 2 seconds delay to make sure retimer is ready
-    // for communication after Drive to TBT mode.
-    MicroSecondDelay (2000*1000);
+    return Status;
   }
 
   DEBUG ((DEBUG_INFO, "Update TBT Retimer - Start\n"));
@@ -915,13 +920,20 @@ FmpDeviceSetImage (
     Bdf.Bus       = (UINTN)PayloadItem->RetimerDevAddress.Bus;
     Bdf.Device    = (UINTN)PayloadItem->RetimerDevAddress.Device;
     Bdf.Function  = (UINTN)PayloadItem->RetimerDevAddress.Function;
+
+    if (PayloadItem->RetimerDevAddress.Channel.Port == 0) {
+      CioLan = FIRST_MASTER_LANE;
+    } else if (PayloadItem->RetimerDevAddress.Channel.Port == 1) {
+      CioLan = SECOND_MASTER_LANE;
+    } else {
+      Status = EFI_DEVICE_ERROR;
+      DEBUG ((DEBUG_ERROR, "Retimer initializtion failed at image port %d\n", PayloadItem->RetimerDevAddress.Channel.Port));
+      break;
+    }
+
     Device        = TbtNvmDrvRetimerThruHrCtor(
                       Bdf,
-                      // APTIOV_OVERRIDE_RC_START : Avoid Linux build error
-                      //TBT_YFL_MASTER_LANE,
-                      YFL1_MASTER_LANE,
-                      // APTIOV_OVERRIDE_RC_END
-                      PayloadItem->RetimerDevAddress.Channel.Port,
+                      CioLan,
                       PayloadItem->RetimerDevAddress.RetimerIndex,
                       TbtNvmDrvYflForcePwrFunc
                       );
@@ -949,17 +961,15 @@ FmpDeviceSetImage (
     Status = TbtNvmDrvInit(Device, RetimerEsrtDeviceGuid);
     if (EFI_ERROR(Status)) {
       DEBUG ((DEBUG_ERROR, "TbtDrvEntryPoint: Driver could not load, Status=%r\n", Status));
-      gBS->Stall(1000 * 1000 * 5);
       Device->Destroy(Device);
       break;
     }
     DEBUG((DEBUG_INFO,"TbtDrvEntryPoint: Driver finished loading.\n"));
-    gBS->Stall(1000 * 1000 * 5);
 
     RetimerFmp = NULL;
     Status = gBS->HandleProtocol (Device->Handle, &RetimerEsrtDeviceGuid, (VOID **) &RetimerFmp);
 
-    Status = RetimerFmp->SetImage(
+    Status = RetimerFmp->SetImage( 
                           RetimerFmp, \
                           1, \
                           (UINT8 *) Image + PayloadItem->ImageOffest, \
@@ -1039,7 +1049,7 @@ FmpDeviceSetImage (
 // EIP557729
   gBS->Stall(1000 * 1000 * 5);
 // APTIOV_OVERRIDE_RC_END
-
+  
   Progress (100);
 
   DEBUG ((DEBUG_INFO, "FmpDeviceSetImage (TBT Retimer) - %r\n", Status));

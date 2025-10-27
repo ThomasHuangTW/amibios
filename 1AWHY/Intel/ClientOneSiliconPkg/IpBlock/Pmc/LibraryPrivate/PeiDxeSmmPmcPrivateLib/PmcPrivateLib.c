@@ -5,7 +5,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2016 - 2020 Intel Corporation.
+  Copyright 2016 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -1293,21 +1293,43 @@ PmcWaitForCridUip (
 }
 
 /**
-  This function disables SA SSC
+  This function sets Pcie Ref Pll Ssc
+
+  @param[in] IsPciePllSscEn      TRUE if Pcie Pll Ssc is enable
+  @param[in] PciePllSscStepSize  Pcie Pll Ssc Step Size
 **/
 VOID
-PmcDisableSaSsc(
-  VOID
+PmcSetPcieRefPllSsc(
+  IN BOOLEAN       IsPciePllSscEn,
+  IN UINT32        PciePllSscStepSize
   )
 {
   EFI_STATUS                Status;
   PMC_IPC_COMMAND_BUFFER    Wbuf;
 
-  ZeroMem(&Wbuf, sizeof(PMC_IPC_COMMAND_BUFFER));
+  ZeroMem (&Wbuf, sizeof (PMC_IPC_COMMAND_BUFFER));
 
+  // 1. Disable Pll SSC
   Wbuf.Buf0 = BIT0;
-  Status = PmcSendCommand(V_PMC_PWRM_IPC_CMD_COMMAND_SSC_STATE, 0, 4, &Wbuf, NULL);
-  ASSERT_EFI_ERROR(Status);
+  Status = PmcSendCommand (V_PMC_PWRM_IPC_CMD_COMMAND_SSC_STATE, 0, 4, &Wbuf, NULL);
+  ASSERT_EFI_ERROR (Status);
+
+  // 2. Wait 50 Microseconds before change register
+  MicroSecondDelay (50);
+
+  // 3. Write Step Size
+  Wbuf.Buf0 = (PciePllSscStepSize << N_PMC_PWRM_IPC_CMD_COMMAND_SSC_STATE_STEP_SIZE) & B_PMC_PWRM_IPC_CMD_COMMAND_SSC_STATE_STEP_SIZE;
+  Wbuf.Buf0 |= BIT2;
+  Status = PmcSendCommand (V_PMC_PWRM_IPC_CMD_COMMAND_SSC_STATE, 0, 4, &Wbuf, NULL);
+  ASSERT_EFI_ERROR (Status);
+
+  if (IsPciePllSscEn) {
+    // 4. Enable Pll
+    Wbuf.Buf0 = BIT1;
+    Status = PmcSendCommand (V_PMC_PWRM_IPC_CMD_COMMAND_SSC_STATE, 0, 4, &Wbuf, NULL);
+    ASSERT_EFI_ERROR (Status);
+  }
+
 }
 
 /**

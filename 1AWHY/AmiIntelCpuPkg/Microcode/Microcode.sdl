@@ -15,6 +15,15 @@ TOKEN
 End
 
 TOKEN
+	Name  = "SECONDARY_MICROCODE_FFS"
+	Value  = "0"
+	Help  = "Create secondary microcode ffs"
+	TokenType = Boolean	
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
 	Name  = "MPDTable_CREATED"
 	Value  = "1"
 	Help  = "Create MPDT Table."
@@ -29,6 +38,15 @@ TOKEN
 	Help  = "If enabled, \ a) Microcode added at build time is stored in boot block.\ b) Microcode updates by INT15h are stored in the main firmware volume.\If disabled, all microcode is in the main firmware volume.\\If enabled, microcode is more fault tolerant, but requires more flash space.\"
 	TokenType = Boolean
 	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "MICROCODE_SLOT_SIZE"
+	Value  = "0x30000"
+	Help  = "Alligment on FLASH_BLOCK_SIZE. When USE_NEW_MPACK = 2, pack microcode with the same slot size"
+	TokenType = Integer
 	TargetMAK = Yes
 	TargetH = Yes
 End
@@ -49,6 +67,14 @@ TOKEN
 	TargetEQU = Yes
 	TargetMAK = Yes
 	Token = "MICROCODE_SPLIT_BB_UPDATE" "=" "1"
+End
+
+TOKEN
+	Name  = "MICROCODE2_PAD_SIZE"
+	Value  = "0x2000"
+	TokenType = Integer
+	TargetEQU = Yes
+	TargetMAK = Yes
 End
 
 TOKEN
@@ -128,9 +154,10 @@ End
 TOKEN
 	Name  = "USE_NEW_MPACK"
 	Value  = "1"
-	Help  = "Turn on this for VS2015/eWDK compiler, build tool must be 29 or above.\If the project must use building tool below 29, please turn off this."
-	TokenType = Boolean
+	Help  = "2:Python is required.Pack microcode with fixed slot size MICROCODE_SLOT_SIZE. Make sure the project can support change this token to 2.\1: Turn on this for VS2015/eWDK compiler, build tool must be 29 or above. \0:If the project must use building tool below 29, please turn off this."
+	TokenType = Integer
 	TargetMAK = Yes
+	TargetH = Yes
 End
 
 TOKEN
@@ -154,6 +181,11 @@ End
 ELINK
 	Name  = "MICROCODE_FILES"
 	InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "MICROCODE2_FILES"
+    InvokeOrder = ReplaceParent
 End
 
 FFS_FILE
@@ -198,5 +230,23 @@ FFS_FILE
 	FILE_Stmt  = "AmiIntelCpuPkg/Microcode/MicrocodeBlankFdfFileStatement.txt"
 	Token = "NESTED_FV_MAIN" "=" "1"
 	Token = "MICROCODE_SPLIT_BB_UPDATE" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Microcode2"
+    FD_AREA  = "FV_MAIN"
+    Index  = "1"
+    FILE_Stmt  = "AmiIntelCpuPkg/Microcode/MicrocodeFdfFileStatement2.txt"
+    Token = "NESTED_FV_MAIN" "=" "0"
+	Token = "SECONDARY_MICROCODE_FFS" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Microcode2"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = "1"
+    FILE_Stmt  = "AmiIntelCpuPkg/Microcode/MicrocodeFdfFileStatement2.txt"
+    Token = "NESTED_FV_MAIN" "=" "1"    
+	Token = "SECONDARY_MICROCODE_FFS" "=" "1"
 End
 

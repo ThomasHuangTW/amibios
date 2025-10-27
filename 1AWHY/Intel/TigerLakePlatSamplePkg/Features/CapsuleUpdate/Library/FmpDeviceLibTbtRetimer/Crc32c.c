@@ -1,219 +1,123 @@
-/**********************************************************************
- *
- * Filename:    crc.c
- *
- * Description: Slow and fast implementations of the CRC standards.
- *
- * Notes:   The parameters for each supported CRC standard are
- *             defined in the header file crc.h.  The implementations
- *             here should stand up to further additions to that list.
- *
- *
- * Copyright (c) 2000 by Michael Barr.  This software is placed into
- * the public domain and may be used for any purpose.  However, this
- * notice must not be changed or removed and no warranty is either
- * expressed or implied by its publication or distribution.
- *
-**********************************************************************/
+/** @file
+  Implementations of the CRC-32C standard for Software Connection Manager
 
+@copyright
+  INTEL CONFIDENTIAL
+  Copyright 2020 Intel Corporation.
+
+  The source code contained or described herein and all documents related to the
+  source code ("Material") are owned by Intel Corporation or its suppliers or
+  licensors. Title to the Material remains with Intel Corporation or its suppliers
+  and licensors. The Material may contain trade secrets and proprietary and
+  confidential information of Intel Corporation and its suppliers and licensors,
+  and is protected by worldwide copyright and trade secret laws and treaty
+  provisions. No part of the Material may be used, copied, reproduced, modified,
+  published, uploaded, posted, transmitted, distributed, or disclosed in any way
+  without Intel's prior express written permission.
+
+  No license under any patent, copyright, trade secret or other intellectual
+  property right is granted to or conferred upon you by disclosure or delivery
+  of the Materials, either expressly, by implication, inducement, estoppel or
+  otherwise. Any license under such intellectual property rights must be
+  express and approved by Intel in writing.
+
+  Unless otherwise agreed by Intel in writing, you may not remove or alter
+  this notice or any other notice embedded in Materials by Intel or
+  Intel's suppliers or licensors in any way.
+
+  This file contains a 'Sample Driver' and is licensed as such under the terms
+  of your license agreement with Intel or your vendor. This file may be modified
+  by the user, subject to the additional terms of the license agreement.
+
+@par Specification Reference:
+**/
+#include <Uefi.h>
 #include "Crc32c.h"
 
+UINT32 mCrc32cTable[256];
 
-/*
- * Derive parameters from the standard-specific parameters in crc.h.
- */
-#define WIDTH     (8 * sizeof( CRC ))
-#define TOPBIT    (1 << (WIDTH - 1))
+/**
+  This internal function reverses bits for 32bit data.
 
-#define  REFLECT_DATA(X)      ((unsigned char) Reflect((X), 8))
-#define  REFLECT_REMAINDER(X) ((CRC) Reflect((X), WIDTH))
+  @param  Value                 The data to be reversed.
 
+  @return                       Data reversed.
 
-/*********************************************************************
- *
- * Function:      reflect()
- *
- * Description:   Reorder the bits of a binary sequence, by reflecting
- *                them about the middle position.
- *
- * Notes:         No checking is done that nBits <= 32.
- *
- * Returns:       The reflection of the original data.
- *
- *********************************************************************/
-static unsigned int
-Reflect(unsigned int data, unsigned char nBits)
+**/
+UINT32
+ReverseBits (
+  UINT32  Value
+  )
 {
-   unsigned int  reflection = 0x00000000;
-   unsigned char  bit;
+  UINTN   Index;
+  UINT32  NewValue;
 
-   /*
-    * Reflect the data about the center bit.
-    */
-   for (bit = 0; bit < nBits; ++bit)
-   {
-      /*
-       * If the LSB bit is set, set the reflection of it.
-       */
-      if (data & 0x01)
-      {
-         reflection |= (1 << ((nBits - 1) - bit));
+  NewValue = 0;
+  for (Index = 0; Index < 32; Index++) {
+    if ((Value & (1 << Index)) != 0) {
+      NewValue = NewValue | (1 << (31 - Index));
+    }
+  }
+
+  return NewValue;
+}
+
+/**
+  Generate a CRC-32C table that can speed up CRC calculation by table look up
+**/
+VOID
+Crc32cInit(
+  VOID
+  )
+{
+  UINT32 TableEntry;
+  UINT32 Index;
+  UINT32 CrcVal;
+
+  for (TableEntry = 0; TableEntry < 256; TableEntry++) {
+    CrcVal = ReverseBits ((UINT32) TableEntry);
+    for (Index = 0; Index < 8; Index++) {
+      if ((CrcVal & 0x80000000) != 0) {
+        CrcVal = (CrcVal << 1) ^ CRC32C_POLY_NORMAL;
+      } else {
+        CrcVal = CrcVal << 1;
       }
+    }
 
-      data = (data >> 1);
-   }
+    mCrc32cTable[TableEntry] = ReverseBits (CrcVal);
+  }
+}
 
-   return (reflection);
+/**
+  Calculate CRC value of the input data based on CRC-32C standard
 
-}  /* reflect() */
+  @param[in] Data     - Pointer to source data for calculating CRC codes
+  @param[in] DataSize - Data length in bytes of source data
+  @param[out] CrcOut  - Calculated CRC codes for source data
 
-
-/*********************************************************************
- *
- * Function:      crcSlow()
- *
- * Description:   Compute the CRC of a given message.
- *
- * Notes:
- *
- * Returns:       The CRC of the message.
- *
- *********************************************************************/
-CRC
-CrcSlow(unsigned char const message[], int nBytes)
+  @retval EFI_SUCCESS - CRC calculation success
+  @retval EFI_INVALID_PARAMETER - Invalid input parameter is specified
+**/
+EFI_STATUS
+CalCrc32c(
+  UINT8 *Data,
+  UINT32 DataSize,
+  UINT32 *CrcOut
+  )
 {
-   CRC            remainder = INITIAL_REMAINDER;
-   int            byte;
-   unsigned char  bit;
+  UINT32  Crc;
+  UINT32  Index;
+  UINT8 *Ptr;
 
+  if (Data == NULL || DataSize == 0 || CrcOut == NULL) {
+    return EFI_INVALID_PARAMETER;
+  }
 
-   /*
-    * Perform modulo-2 division, a byte at a time.
-    */
-   for (byte = 0; byte < nBytes; ++byte)
-   {
-      /*
-       * Bring the next byte into the remainder.
-       */
-      remainder ^= (REFLECT_DATA(message[byte]) << (WIDTH - 8));
+  Crc = CRC32C_INITIAL_REMAINDER;
+  for (Index = 0, Ptr = Data; Index < DataSize; Index++, Ptr++) {
+    Crc = (Crc >> 8) ^ mCrc32cTable[(UINT8)Crc ^ *Ptr];
+  }
 
-      /*
-       * Perform modulo-2 division, a bit at a time.
-       */
-      for (bit = 8; bit > 0; --bit)
-      {
-         /*
-          * Try to divide the current data bit.
-          */
-         if (remainder & TOPBIT)
-         {
-            remainder = (remainder << 1) ^ POLYNOMIAL;
-         }
-         else
-         {
-            remainder = (remainder << 1);
-         }
-      }
-   }
-
-   /*
-    * The final remainder is the CRC result.
-    */
-   return (REFLECT_REMAINDER(remainder) ^ FINAL_XOR_VALUE);
-
-}   /* crcSlow() */
-
-CRC crcTable[256];
-
-
-/*********************************************************************
- *
- * Function:      crcInit()
- *
- * Description:   Populate the partial CRC lookup table.
- *
- * Notes:         This function must be rerun any time the CRC standard
- *                is changed.  If desired, it can be run "offline" and
- *                the table results stored in an embedded system's ROM.
- *
- * Returns:       None defined.
- *
- *********************************************************************/
-void
-CrcInit(void)
-{
-   CRC           remainder;
-   int            dividend;
-   unsigned char  bit;
-
-   /*
-    * Compute the remainder of each possible dividend.
-    */
-   for (dividend = 0; dividend < 256; ++dividend)
-   {
-      /*
-       * Start with the dividend followed by zeros.
-       */
-      remainder = dividend << (WIDTH - 8);
-
-      /*
-       * Perform modulo-2 division, a bit at a time.
-       */
-      for (bit = 8; bit > 0; --bit)
-      {
-            /*
-             * Try to divide the current data bit.
-             */
-         if (remainder & TOPBIT)
-         {
-            remainder = (remainder << 1) ^ POLYNOMIAL;
-         }
-         else
-         {
-            remainder = (remainder << 1);
-         }
-      }
-
-      /*
-       * Store the result into the table.
-       */
-      crcTable[dividend] = remainder;
-   }
-
-}   /* crcInit() */
-
-
-/*********************************************************************
- *
- * Function:      crcFast()
- *
- * Description:   Compute the CRC of a given message.
- *
- * Notes:         crcInit() must be called first.
- *
- * Returns:       The CRC of the message.
- *
- *********************************************************************/
-CRC
-CrcFast(unsigned char const message[], int nBytes)
-{
-   CRC            remainder = INITIAL_REMAINDER;
-   unsigned char  data;
-   int            byte;
-
-
-   /*
-    * Divide the message by the polynomial, a byte at a time.
-    */
-   for (byte = 0; byte < nBytes; ++byte)
-   {
-      data = REFLECT_DATA(message[byte]) ^ (remainder >> (WIDTH - 8));
-      remainder = crcTable[data] ^ (remainder << 8);
-   }
-
-   /*
-    * The final remainder is the CRC.
-    */
-   return (REFLECT_REMAINDER(remainder) ^ FINAL_XOR_VALUE);
-
-}   /* crcFast() */
+  *CrcOut = Crc ^ 0xffffffff;
+  return EFI_SUCCESS;
+}

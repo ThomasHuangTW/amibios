@@ -24,7 +24,7 @@ TOKEN
     Help  = "Decide which FwUpdateEfiLib will be used in build flow."
     TokenType = Expression
     TargetMAK = Yes
-    Token = "CRB_BOARD" "=" "0x10"
+    Token = "CRB_BOARD" "&" "0x10"
 End
 
 TOKEN

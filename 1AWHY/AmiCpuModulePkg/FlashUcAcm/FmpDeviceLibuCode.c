@@ -502,12 +502,31 @@ FmpDeviceSetImage (
   MicrocodeFmpPrivate = mMicrocodeFmpPrivate;
   *AbortReason     = NULL;
 
+  //Check Init Status is success or not
+  Status = AmiGetUcAcmInitStatus();
+
 #if FixedPcdGetBool(PcdBiosGuardEnable) == 1
+  //When Bios Guard is enabled, the status is stand for backup success or not
+  //When Topswap is on, we don't need to check backup status, backup only run in topswap off
+  if (EFI_ERROR (Status) && !IsTopSwapOn()) {
+    DEBUG((DEBUG_ERROR, "FmpDeviceSetImage - Bios Guard uCode Init Status = %r\n", Status));
+    *AbortReason = AllocateCopyPool(sizeof(L"Bios Guard uCode Initialize fail"), L"Bios Guard uCode Initialize fail");
+    return Status;
+  }
+  //Get SMM backup status
   Status = BiosGuardFMPUpdateProcess((VOID *)Image, ImageSize, Progress);
   if (EFI_ERROR(Status)) {
     *AbortReason = AllocateCopyPool(sizeof(L"Bios Guard uCode Fmp update fail!"), L"Bios Guard uCode Fmp update fail!");
   }
 #else
+  //When Bios Guard is disabled, the status is stand for backup and SMM initialize success or not
+  //We always check status regardless of topswap is on/off, because we need to check SMM initialize status
+  if (EFI_ERROR (Status)) {
+    DEBUG((DEBUG_ERROR, "FmpDeviceSetImage - uCode Init Status = %r\n", Status));
+    *AbortReason = AllocateCopyPool(sizeof(L"uCode Initialize fail"), L"uCode Initialize fail");
+    return Status;
+  }
+
   if (MicrocodeFmpPrivate != NULL) {
     EFI_STATUS       VarStatus;
     EFI_GUID         AmiUcAcmGuid = AMI_UCACM_FMP_GUID;
@@ -522,6 +541,7 @@ FmpDeviceSetImage (
       DEBUG ((DEBUG_ERROR, "FmpDeviceSetImage (uCode) - LastAttemptVersion %x\n", MicrocodeFmpPrivate->LastAttempt.LastAttemptVersion));
       DEBUG ((DEBUG_ERROR, "FmpDeviceSetImage (uCode) - LastAttemptStatus %x\n", MicrocodeFmpPrivate->LastAttempt.LastAttemptStatus));
     }
+  
     //Disable top swap
     SetTopSwap(FALSE);
 
@@ -534,10 +554,9 @@ FmpDeviceSetImage (
               &DataSize,
               NULL
               );
-    if ((VarStatus != EFI_BUFFER_TOO_SMALL) || (DataSize != sizeof(UINT8))) {
-      ResetVarInSmm(); 
+    if ((VarStatus == EFI_NOT_FOUND) || (DataSize != sizeof(UINT8))) {
+      AmiResetVarInSmm(AMI_CLEAR_VAR_MODE | AMI_MICROCODE_MODE); 
     }
-
   } else {
     Status = EFI_UNSUPPORTED;
     *AbortReason = AllocateCopyPool(sizeof(L"uCode Fmp initialize fail"), L"uCode Fmp initialize fail");

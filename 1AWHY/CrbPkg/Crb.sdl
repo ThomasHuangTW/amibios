@@ -18,7 +18,7 @@ End
 
 TOKEN
     Name  = "CRB_PROJECT_MINOR_VERSION"
-    Value  = "48"
+    Value  = "49"
     TokenType = Integer
     TargetMAK = Yes
     TargetH = Yes
@@ -3119,6 +3119,15 @@ FFS_FILE
     FD_AREA  = "FV_BB"
     INFComponent  = "MdeModulePkg.ResetSystemPei"
     Apriori_Index  = "3"
+    Token = "BTG_BF_FV_PUBLISH_ELINK" "=" "0"
+End
+
+FFS_FILE
+    Name  = "ResetSystemPei"
+    FD_AREA  = "FV_BB1"
+    INFComponent  = "MdeModulePkg.ResetSystemPei"
+    Apriori_Index  = "3"
+    Token = "BTG_BF_FV_PUBLISH_ELINK" "=" "1"
 End
 
 FFS_FILE
@@ -3921,10 +3930,9 @@ TOKEN
 End
 
 TOKEN
-    Name  = "BIOS_ME_FILE"
-    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)TGL_UP3_Refresh_Cons_C_DDR4_FWUpdate.bin"
-    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
-    TokenType = Expression
+    Name  = "TGL_H35_Refresh_Consumer_C_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
     TargetMAK = Yes
     Token = "CRB_BOARD" "=" "0x11"
 End
@@ -4656,15 +4664,6 @@ TOKEN
     TargetMAK = Yes
     TargetH = Yes
     Lock = Yes
-End
-
-TOKEN
-    Name  = "BTG_BF_FV_PUBLISH_ELINK"
-    Value  = "0"
-    Help  = "Main switch to enable verify FvBB After Memory before publish"
-    TokenType = Boolean
-    TargetMAK = Yes
-    TargetH = Yes
 End
 
 LibraryMapping

@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+//*                  Copyright (c) 1985-2021, AMI.                      *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -30,14 +30,50 @@ static EFI_PHYSICAL_ADDRESS  gCommunicateBufferAddress = 0;
 static UINTN                 gCommunicateBufferSize = 0;
 
 /**
-  This function re-set variable.
+    Return Uc/Acm SMM initialize status
+    
+    @retval EFI_SUCCESS           Initialize successfully.
+**/
+EFI_STATUS
+EFIAPI
+AmiGetUcAcmInitStatus(
+    VOID
+    )
+{
+    EFI_STATUS                      Status;
+    EFI_GUID                        AmiUcAcmGuid = AMI_UCACM_FMP_GUID;
+    UINTN                           DataSize;
+    UINT64                          InitStatus;
+    UINT32                          Attributes;
 
+    //Get SMM initialize status
+    DataSize = sizeof(InitStatus);
+    Status = gRT->GetVariable(
+              L"UcAcmFmpInit",
+              &AmiUcAcmGuid,
+              &Attributes,
+              &DataSize,
+              &InitStatus
+             );
+
+    if (EFI_ERROR (Status)) {
+        DEBUG((DEBUG_ERROR, "AmiGetUcAcmInitStatus - can't get init Status = %r\n", Status));
+        return Status;
+    }            
+
+    return InitStatus;
+}
+
+/**
+    This function clear variable.
+
+    @param FlashMode         Flash Mode.
 **/
 VOID
 EFIAPI
-ResetVarInSmm(
-  VOID
-  )
+AmiResetVarInSmm(
+    IN UINT8        FlashMode
+    )
 {
     EFI_STATUS                      Status;
     EFI_GUID                        AmiUcAcmGuid = AMI_UCACM_FMP_GUID;
@@ -49,7 +85,7 @@ ResetVarInSmm(
 
     if (gRtBufferAddress == 0 || gRtBufferSize == 0 || 
         gCommunicateBufferAddress == 0 || gCommunicateBufferSize == 0) {
-        DEBUG((DEBUG_ERROR, "AmiUcAcmFmpFlashWrite - buffer not ready\n"));
+        DEBUG((DEBUG_INFO, "AmiResetVarInSmm - buffer not ready\n"));
         return;
     }
     
@@ -72,7 +108,7 @@ ResetVarInSmm(
             if (EFI_ERROR (Status)) {
                 return;
             }
-            DEBUG((DEBUG_INFO, "ResetVarInSmm - call reset var\n"));
+            DEBUG((DEBUG_INFO, "AmiResetVarInSmm - call reset var\n"));
             CommHeader = (EFI_SMM_COMMUNICATE_HEADER *)gCommunicateBufferAddress;
             CopyMem (&CommHeader->HeaderGuid, &gAmiFlashUcAcmSmmHandlerGuid, sizeof(EFI_GUID));
 
@@ -84,7 +120,7 @@ ResetVarInSmm(
             CommunicationData->FlashStartAddress = 0;
             CommunicationData->BufferSize = 0;
             CommunicationData->OffsetHead = 0;
-            CommunicationData->FlashMode = 0xFF;
+            CommunicationData->FlashMode = FlashMode | AMI_CLEAR_VAR_MODE;
 
             SmmCommunication->Communicate ( SmmCommunication,
                                             (VOID *)gCommunicateBufferAddress,
@@ -102,7 +138,7 @@ ResetVarInSmm(
     @param FlashAddress      The address of flash device to be accessed, it should align on FLASH_BLOCK_SIZE.
     @param Buffer            The pointer to the data buffer.
     @param Length            The length of data buffer in bytes,  it should align on FLASH_BLOCK_SIZE.
-    @param FlashMode         Flash Mode. 1/2 = MCU/BtGAcm.
+    @param FlashMode         Flash Mode.
     
     @retval EFI_SUCCESS           The operation returns successfully.
     @retval EFI_UNSUPPORTED       The flash device access is unsupported.
@@ -126,10 +162,6 @@ AmiUcAcmFmpFlashWrite(
     AMI_COMMUNICATION_UC_ACM_DATA   *CommunicationData;
     EFI_SMM_COMMUNICATION_PROTOCOL  *SmmCommunication;
     EFI_FIRMWARE_VOLUME_HEADER      *BackupFvHdr;
-    EFI_GUID                        AmiUcAcmGuid = AMI_UCACM_FMP_GUID;
-    UINTN                           DataSize;
-    UINT64                          InitStatus;
-    UINT32                          Attributes;
     
     if (gRtBufferAddress == 0 || gRtBufferSize == 0 || 
         gCommunicateBufferAddress == 0 || gCommunicateBufferSize == 0) {
@@ -151,25 +183,11 @@ AmiUcAcmFmpFlashWrite(
         return EFI_DEVICE_ERROR;
     }
 
-    //Get SMM initialize status
-    DataSize = sizeof(InitStatus);
-    Status = gRT->GetVariable(
-              L"UcAcmFmpInit",
-              &AmiUcAcmGuid,
-              &Attributes,
-              &DataSize,
-              &InitStatus
-             );
-
+    Status = AmiGetUcAcmInitStatus();
     if (EFI_ERROR (Status)) {
-        DEBUG((DEBUG_ERROR, "AmiUcAcmFmpFlashWrite - can't get init Status = %r\n", Status));
-        return InitStatus;
-    } else {
-        if (InitStatus != EFI_SUCCESS) {
-            DEBUG((DEBUG_ERROR, "AmiUcAcmFmpFlashWrite - init InitStatus = %016lx \n", InitStatus));
-            return InitStatus;
-        }
-    }
+        DEBUG((DEBUG_ERROR, "AmiUcAcmFmpFlashWrite - Init Status = %r\n", Status));
+        return Status;
+    } 
 
     //Clear memory
     SetMem ((VOID *)gRtBufferAddress, gRtBufferSize, 0xFF);
@@ -252,7 +270,7 @@ AmiUcAcmFmpFlashWrite(
     SetMem ((VOID *)gCommunicateBufferAddress, gCommunicateBufferSize, 0xFF);
 
     //Always reset variable
-    ResetVarInSmm();
+    AmiResetVarInSmm(AMI_CLEAR_VAR_MODE | FlashMode);
 
     return Status;
 }

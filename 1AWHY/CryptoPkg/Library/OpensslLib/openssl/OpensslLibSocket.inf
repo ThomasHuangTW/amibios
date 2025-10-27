@@ -1,6 +1,6 @@
 #***********************************************************************
 #*                                                                     *
-#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 #*                                                                     *
 #*      All rights reserved. Subject to AMI licensing agreement.       *
 #*                                                                     *
@@ -24,7 +24,7 @@
   VERSION_STRING                 = 1.0
   LIBRARY_CLASS                  = OpensslLibSocket
   DEFINE OPENSSL_PATH            = openssl
-  DEFINE OPENSSL_FLAGS           = -DOPENSSL_SYSNAME_UWIN -DOPENSSL_NO_LHASH -DL_ENDIAN -DOPENSSL_SMALL_FOOTPRINT -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE
+  DEFINE OPENSSL_FLAGS           = -DOPENSSL_SYSNAME_UWIN -DOPENSSL_NO_LHASH -DL_ENDIAN -DOPENSSL_SMALL_FOOTPRINT -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DOPENSSL_NO_ASM
 #
 # OPENSSL_FLAGS is set to define the following flags to be compatible with
 # EDK II build system and UEFI executiuon environment

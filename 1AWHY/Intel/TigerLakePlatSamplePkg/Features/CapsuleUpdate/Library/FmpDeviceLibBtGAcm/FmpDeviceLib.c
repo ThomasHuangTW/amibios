@@ -56,6 +56,8 @@
 
 #include <TxtInfoHob.h>
 //APTIOV_OVERRIDE_RC_START
+#include <Library/FlashUcAcmLib.h>
+#include <Library/AmiCspFlashLib.h>
 #include <Token.h>
 
 EFI_STATUS
@@ -761,9 +763,32 @@ FmpDeviceSetImage (
     return EFI_INVALID_PARAMETER;
   }
 
+//AMI_OVERRIDE_START
+  //Check Init Status is success or not
+  Status = AmiGetUcAcmInitStatus();
+//AMI_OVERRIDE_END
+
 #if FixedPcdGetBool(PcdBiosGuardEnable) == 1
+//AMI_OVERRIDE_START
+  //When Bios Guard is enabled, the status is stand for backup success or not
+  //When Topswap is on, we don't need to check backup status, backup only run in topswap off
+  if (EFI_ERROR (Status) && !IsTopSwapOn()) {
+    DEBUG((DEBUG_ERROR, "FmpDeviceSetImage - Bios Guard ACM Init Status = %r\n", Status));
+    *AbortReason = AllocateCopyPool(sizeof(L"Bios Guard ACM Initialize fail"), L"Bios Guard ACM Initialize fail");
+    return Status;
+  }
+//AMI_OVERRIDE_END
   Status = BiosGuardFMPUpdateProcess((VOID *)Image, ImageSize, Progress);
 #else
+//AMI_OVERRIDE_START
+  //When Bios Guard is disabled, the status is stand for backup and SMM initialize success or not
+  //We always check status regardless of topswap is on/off, because we need to check SMM initialize status
+  if (EFI_ERROR (Status)) {
+    DEBUG((DEBUG_ERROR, "FmpDeviceSetImage - ACM Init Status = %r\n", Status));
+    *AbortReason = AllocateCopyPool(sizeof(L"ACM Initialize fail"), L"ACM Initialize fail");
+    return Status;
+  }
+//AMI_OVERRIDE_END
   Status = BtGAcmWrite((VOID *)Image, ImageSize, Progress);
 #endif
 

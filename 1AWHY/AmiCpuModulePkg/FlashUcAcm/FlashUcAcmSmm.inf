@@ -30,7 +30,6 @@
     FmpDevicePkg/FmpDevicePkg.dec
     AmiChipsetModulePkg/AmiChipsetModulePkg.dec
     ClientOneSiliconPkg/SiPkg.dec
-    FmpDevicePkg/FmpDevicePkg.dec
 
 [LibraryClasses]
     UefiDriverEntryPoint
@@ -57,7 +56,7 @@
     gEfiFmpCapsuleGuid
 
 [Protocols]
-    gAmiFlashUcAcmProtocolGuid  
+    gAmiFlashUcAcmProtocolGuid          #produce
     gEdkiiVariableLockProtocolGuid
     gEfiSmmVariableProtocolGuid
 

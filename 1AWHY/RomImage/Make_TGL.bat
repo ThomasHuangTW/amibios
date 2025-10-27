@@ -62,10 +62,6 @@ if %RunTglUP4% equ True (
   call GenBiosBinary.bat TGL_UP4_Corporate_B\TGL_UP4_Corp_B.xml
 )
 if %RunTglH% equ True (
-  call GenBiosBinary.bat TGL_H_Consumer\TGL_H_Cons_Cfg1.xml
-  call GenBiosBinary.bat TGL_H_Consumer\TGL_H_Cons_Cfg4.xml
-  call GenBiosBinary.bat TGL_H_Corporate\TGL_H_Corp_Cfg1.xml
-  call GenBiosBinary.bat TGL_H_Corporate\TGL_H_Corp_Cfg4.xml
   call GenBiosBinary.bat TGL_H_Consumer_B\TGL_H_Cons_B_Cfg1.xml
   call GenBiosBinary.bat TGL_H_Consumer_B\TGL_H_Cons_B_Cfg4.xml
   call GenBiosBinary.bat TGL_H_Corporate_B\TGL_H_Corp_B_Cfg1.xml
@@ -89,10 +85,6 @@ if %Debugmode% == 1 (
     call GenBiosBinary.bat TGL_UP4_Corporate_B\TGL_UP4_Corp_B_TraceHub.xml
   )
   if %RunTglH% equ True (
-    call GenBiosBinary.bat TGL_H_Consumer\TGL_H_Cons_Cfg1_TraceHub.xml
-    call GenBiosBinary.bat TGL_H_Consumer\TGL_H_Cons_Cfg4_TraceHub.xml
-    call GenBiosBinary.bat TGL_H_Corporate\TGL_H_Corp_Cfg1_TraceHub.xml
-    call GenBiosBinary.bat TGL_H_Corporate\TGL_H_Corp_Cfg4_TraceHub.xml
     call GenBiosBinary.bat TGL_H_Consumer_B\TGL_H_Cons_B_Cfg1_TraceHub.xml
     call GenBiosBinary.bat TGL_H_Consumer_B\TGL_H_Cons_B_Cfg4_TraceHub.xml
     call GenBiosBinary.bat TGL_H_Corporate_B\TGL_H_Corp_B_Cfg1_TraceHub.xml

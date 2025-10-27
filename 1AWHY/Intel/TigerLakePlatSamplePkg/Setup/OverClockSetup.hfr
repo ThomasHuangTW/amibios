@@ -36,13 +36,11 @@
 
 #ifdef FORM_SET_GOTO
   // Define goto commands for the forms defined in this file
-#if OVER_CLOCK_SUPPORT == 1
 suppressif ideqval SETUP_VOLATILE_DATA.PlatformType == TypeUltUlx;
   goto PERFORMANCE_MENU_CONFIG_FORM_ID,
     prompt  = STRING_TOKEN(STR_PERFORMANCE_MENU_CONFIGURATION),
     help    = STRING_TOKEN(STR_PERFORMANCE_CONFIGURATION_HELP);
 endif;
-#endif
 #endif // End of FORM_SET_GOTO
 
 #ifdef FORM_SET_FORM

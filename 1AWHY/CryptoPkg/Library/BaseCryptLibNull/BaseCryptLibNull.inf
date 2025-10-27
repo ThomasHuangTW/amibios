@@ -1,6 +1,6 @@
 #***********************************************************************
 #*                                                                     *
-#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 #*                                                                     *
 #*      All rights reserved. Subject to AMI licensing agreement.       *
 #*                                                                     *
@@ -58,6 +58,8 @@
   Pk/CryptTsNull.c
   Pem/CryptPemNull.c
   Rand/CryptRandNull.c
+  Pk/CryptRsaPssNull.c
+  Pk/CryptRsaPssSignNull.c
 
 [Packages]
   MdePkg/MdePkg.dec

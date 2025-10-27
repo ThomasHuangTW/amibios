@@ -290,6 +290,7 @@ CheckSecureMemoryMapConfiguration (
   UINT32            ApertureSize;
   UINT8             Msac;
   UINT64            PegBaseAddress;
+  UINT64            Peg3BaseAddress;
   UINT32            BaseAddr;
   UINT32            BiosRegionSize;
   UINT64            ExtBiosDecodeBaseAddress;
@@ -475,10 +476,18 @@ CheckSecureMemoryMapConfiguration (
 
   if (PciSegmentRead16 (PegBaseAddress) != B_PCI_VENDOR_ID_MASK) {
     //
-    // Check 0:1:0 (PEG10) is enabled
+    // Check 0:1:0 (PEG10) is enabled and it is not VMD Dummy device
     // MBASE & MLIMIT
     //
-    if (PciSegmentRead32 (McD0BaseAddress + R_SA_DEVEN) & B_SA_DEVEN_D1F0EN_MASK) {
+    if ((PciSegmentRead32 (McD0BaseAddress + R_SA_DEVEN) & B_SA_DEVEN_D1F0EN_MASK) &&
+        (PciSegmentRead16 (
+            PCI_SEGMENT_LIB_ADDRESS (
+            SA_SEG_NUM,
+            SA_PEG_BUS_NUM,
+            SA_PEG0_DEV_NUM,
+            SA_PEG0_FUN_NUM,
+            PCI_DEVICE_ID_OFFSET)) != VMD_DUMMY_DEVICE_ID)) {
+
       mNonLockableMemoryRange[NonLockableMemoryRangeMBASE0].Base = LShiftU64 ((UINT64)(
                                                                      PciSegmentRead16 (
                                                                        PCI_SEGMENT_LIB_ADDRESS (
@@ -559,9 +568,28 @@ CheckSecureMemoryMapConfiguration (
     }
 
     //
+    // Check to make sure that if PEG0 is enabled but nothing is connected that we ignore these ranges
+    //
+    if(mNonLockableMemoryRange[NonLockableMemoryRangeMBASE0].End < mNonLockableMemoryRange[NonLockableMemoryRangeMBASE0].Base) {
+      mNonLockableMemoryRange[NonLockableMemoryRangeMBASE0].Base = 0;
+      mNonLockableMemoryRange[NonLockableMemoryRangeMBASE0].End  = 0;
+    }
+    if(mNonLockableMemoryRange[NonLockableMemoryRangePMBASE0].End < mNonLockableMemoryRange[NonLockableMemoryRangePMBASE0].Base) {
+      mNonLockableMemoryRange[NonLockableMemoryRangePMBASE0].Base = 0;
+      mNonLockableMemoryRange[NonLockableMemoryRangePMBASE0].End  = 0;
+    }
+
+    //
     // Check 0:1:1 (PEG11) is enabled
     //
-    if (PciSegmentRead32 (McD0BaseAddress + R_SA_DEVEN) & B_SA_DEVEN_D1F1EN_MASK) {
+    if ((PciSegmentRead32 (McD0BaseAddress + R_SA_DEVEN) & B_SA_DEVEN_D1F1EN_MASK) &&
+        (PciSegmentRead16 (
+            PCI_SEGMENT_LIB_ADDRESS (
+            SA_SEG_NUM,
+            SA_PEG_BUS_NUM,
+            SA_PEG1_DEV_NUM,
+            SA_PEG1_FUN_NUM,
+            PCI_VENDOR_ID_OFFSET)) != B_PCI_VENDOR_ID_MASK)) {
       //
       // MBASE & MLIMIT
       //
@@ -646,10 +674,30 @@ CheckSecureMemoryMapConfiguration (
         mNonLockableMemoryRange[NonLockableMemoryRangePMBASE1].End = LShiftU64 ((UINT64)(BarRead & B_PEG_MEMORY_RANGE_MASK),16);
       }
     }
+
+    //
+    // Check to make sure that if PEG1 is enabled but nothing is connected that we ignore these ranges
+    //
+    if(mNonLockableMemoryRange[NonLockableMemoryRangeMBASE1].End < mNonLockableMemoryRange[NonLockableMemoryRangeMBASE1].Base) {
+      mNonLockableMemoryRange[NonLockableMemoryRangeMBASE1].Base = 0;
+      mNonLockableMemoryRange[NonLockableMemoryRangeMBASE1].End  = 0;
+    }
+    if(mNonLockableMemoryRange[NonLockableMemoryRangePMBASE1].End < mNonLockableMemoryRange[NonLockableMemoryRangePMBASE1].Base) {
+      mNonLockableMemoryRange[NonLockableMemoryRangePMBASE1].Base = 0;
+      mNonLockableMemoryRange[NonLockableMemoryRangePMBASE1].End  = 0;
+    }
+
     //
     // Check Device 0:1:2 (PEG12) is enabled
     //
-    if (PciSegmentRead32 (McD0BaseAddress + R_SA_DEVEN) & B_SA_DEVEN_D1F2EN_MASK) {
+    if ((PciSegmentRead32 (McD0BaseAddress + R_SA_DEVEN) & B_SA_DEVEN_D1F2EN_MASK) &&
+        (PciSegmentRead16 (
+            PCI_SEGMENT_LIB_ADDRESS (
+            SA_SEG_NUM,
+            SA_PEG_BUS_NUM,
+            SA_PEG2_DEV_NUM,
+            SA_PEG2_FUN_NUM,
+            PCI_VENDOR_ID_OFFSET)) != B_PCI_VENDOR_ID_MASK)) {
       //
       // MBASE & MLIMIT
       //
@@ -735,10 +783,43 @@ CheckSecureMemoryMapConfiguration (
         mNonLockableMemoryRange[NonLockableMemoryRangePMBASE2].End = LShiftU64 ((UINT64)(BarRead & B_PEG_MEMORY_RANGE_MASK),16);
       }
     }
+
     //
-    // Check 0:6:0 (PEG3) is enabled
+    // Check to make sure that if PEG2 is enabled but nothing is connected that we ignore these ranges
     //
-    if (PciSegmentRead32 (McD0BaseAddress + R_SA_DEVEN) & B_SA_DEVEN_D6EN_MASK) {
+    if(mNonLockableMemoryRange[NonLockableMemoryRangeMBASE2].End < mNonLockableMemoryRange[NonLockableMemoryRangeMBASE2].Base) {
+      mNonLockableMemoryRange[NonLockableMemoryRangeMBASE2].Base = 0;
+      mNonLockableMemoryRange[NonLockableMemoryRangeMBASE2].End = 0;
+    }
+    if(mNonLockableMemoryRange[NonLockableMemoryRangePMBASE2].End < mNonLockableMemoryRange[NonLockableMemoryRangePMBASE2].Base) {
+      mNonLockableMemoryRange[NonLockableMemoryRangePMBASE2].Base = 0;
+      mNonLockableMemoryRange[NonLockableMemoryRangePMBASE2].End  = 0;
+    }
+
+  }
+
+  //
+  // Check if PEG3 is Present
+  //
+  Peg3BaseAddress  = PCI_SEGMENT_LIB_ADDRESS (
+                      SA_SEG_NUM,
+                      SA_PEG_BUS_NUM,
+                      SA_PEG3_DEV_NUM,
+                      SA_PEG3_FUN_NUM,
+                      PCI_VENDOR_ID_OFFSET
+                      );
+  if (PciSegmentRead16 (Peg3BaseAddress) != B_PCI_VENDOR_ID_MASK) {
+    //
+    // Check 0:6:0 (PEG3) is enabled and it is not VMD Dummy device
+    //
+    if ((PciSegmentRead32 (McD0BaseAddress + R_SA_DEVEN) & B_SA_DEVEN_D6EN_MASK)  &&
+        (PciSegmentRead16 (
+            PCI_SEGMENT_LIB_ADDRESS (
+            SA_SEG_NUM,
+            SA_PEG_BUS_NUM,
+            SA_PEG3_DEV_NUM,
+            SA_PEG3_FUN_NUM,
+            PCI_DEVICE_ID_OFFSET)) != VMD_DUMMY_DEVICE_ID)){
       //
       // MBASE & MLIMIT
       //
@@ -823,6 +904,18 @@ CheckSecureMemoryMapConfiguration (
       } else {
         mNonLockableMemoryRange[NonLockableMemoryRangePMBASE3].End = LShiftU64 ((UINT64)(BarRead & B_PEG_MEMORY_RANGE_MASK),16);
       }
+    }
+
+    //
+    // Check to make sure that if PEG3 is enabled but nothing is connected that we ignore these ranges
+    //
+    if(mNonLockableMemoryRange[NonLockableMemoryRangeMBASE3].End < mNonLockableMemoryRange[NonLockableMemoryRangeMBASE3].Base) {
+      mNonLockableMemoryRange[NonLockableMemoryRangeMBASE3].Base = 0;
+      mNonLockableMemoryRange[NonLockableMemoryRangeMBASE3].End = 0;
+    }
+    if(mNonLockableMemoryRange[NonLockableMemoryRangePMBASE3].End < mNonLockableMemoryRange[NonLockableMemoryRangePMBASE3].Base) {
+      mNonLockableMemoryRange[NonLockableMemoryRangePMBASE3].Base = 0;
+      mNonLockableMemoryRange[NonLockableMemoryRangePMBASE3].End  = 0;
     }
   }
 

@@ -73,6 +73,15 @@ TOKEN
 End
 
 TOKEN
+	Name  = "BIOS_GUARD_PROTOCOL_WRITE_RETURN_SATAUS"
+	Value  = "1"
+	Help  = "If that RC code BiosGuardProtocolWrite return VOID, change this token to 0, If that RC code BiosGuardProtocolWrite return status setting this token to 1"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
     Name  = "RUNTIME_BUILD_TOPSWAP_SUPPORT"
     Value  = "1"
     TokenType = Integer

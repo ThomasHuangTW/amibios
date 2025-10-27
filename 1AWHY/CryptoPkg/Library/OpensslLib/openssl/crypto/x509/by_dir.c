@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -21,11 +13,9 @@
 #include <time.h>
 #include <errno.h>
 #include <sys/types.h>
-//APTIOV OVERRIDE starts - To avoid build error for Openssl_1.1.1b
-//#ifndef OPENSSL_NO_POSIX_IO
-//# include <sys/stat.h>   
-//#endif
-//APTIOV OVERRIDE ends - To avoid build error for Openssl_1.1.1b
+#ifndef OPENSSL_NO_POSIX_IO
+# include <sys/stat.h>   
+#endif
 #include <openssl/x509.h>
 #include "crypto/x509.h"
 #include "x509_local.h"

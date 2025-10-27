@@ -7,7 +7,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2017 - 2020 Intel Corporation.
+  Copyright 2017 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -1144,7 +1144,6 @@ UpdateSystemManufacturerInfo(
   UINT8                          UuidBuffer[6];
   UINT8                          PssSerialNum[PSS_SN_LENGTH];
   UINT8                          *UuidPtr;
-  UINT8                          *UuidPtrTemp;
   UINT8                          i;
   UINT16                         Bus;
   UINT16                         Dev;
@@ -1152,6 +1151,7 @@ UpdateSystemManufacturerInfo(
   SMBIOS_TABLE_TYPE1             *UpdSysInfo;
   SMBIOS_TABLE_TYPE01_STRINGS    *UpdSysStrings;
   BOOLEAN                        ValidUuidSource;
+  EFI_GUID                       DefaultUuid;
   //
   // Get Default System Manufacturer Info and Strings
   //
@@ -1185,7 +1185,7 @@ UpdateSystemManufacturerInfo(
   //
   StrCpyS (UuidVarName, sizeof (UuidVarName) / sizeof (CHAR16), SMBIOS_TYPE1_SYSTEM_UUID_VARIABLE);
   UuidPtr     = (UINT8 *) &UpdSysInfo->Uuid;
-  UuidPtrTemp = UuidPtr;
+  CopyMem (&DefaultUuid, UuidPtr, sizeof(EFI_GUID));
   UuidRetry   = 0;
   UuidVarSize = sizeof(EFI_GUID);
   Status = gRT->GetVariable (
@@ -1206,8 +1206,8 @@ UpdateSystemManufacturerInfo(
   //
   // If the current UUID Matches the default UUID, then re-evaluate to find LAN\WLAN MAC or board S/N
   //
-  if (!EFI_ERROR(Status) && (UuidPtrTemp != NULL)) {
-    if (CompareMem(UuidPtr,UuidPtrTemp,sizeof (EFI_GUID)) == 0x0) {
+  if (!EFI_ERROR(Status)) {
+    if (CompareMem(UuidPtr,&DefaultUuid,sizeof (EFI_GUID)) == 0x0) {
       DEBUG ((DEBUG_INFO, "Default UUID detected. Re-search for Board S/N or LAN/WLAN MAC to generate UUID\n"));
       UuidRetry = 0x1;
     }
@@ -2275,7 +2275,7 @@ UpdateSystemSlotInfo(
   for (Index = 0; Index < MaxInstances; Index++){
     if(MaxInstances > 1){
       CopyMem((UpdSystemSlotInfo+Instance), DefSystemSlotInfo, sizeof(SMBIOS_TABLE_TYPE9));
-      CopyMem((UpdSystemSlotStrings+Instance), DefSystemSlotInfo, sizeof(SMBIOS_TABLE_TYPE9_STRINGS));
+      CopyMem((UpdSystemSlotStrings+Instance), DefSystemSlotStrings, sizeof(SMBIOS_TABLE_TYPE9_STRINGS));
     }
     SlotEntry = &mSlotEntries->Slotinfo[Index];
     if (SlotEntry->Isvalid){

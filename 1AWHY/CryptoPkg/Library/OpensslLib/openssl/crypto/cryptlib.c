@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -24,7 +24,10 @@
         defined(__x86_64) || defined(__x86_64__) || \
         defined(_M_AMD64) || defined(_M_X64)
 
-extern unsigned int OPENSSL_ia32cap_P[4];
+// APTIOV OVERRIDE - To avoid the below build error in X64-GCC projects when OpenSSLX64GCC.inf is consumed.
+//"`OPENSSL_ia32cap_P' referenced in section `.text.OPENSSL_cpuid_setup' of /tmp/ccP2yd9t.ltrans0.ltrans.o: defined in discarded section `COMMON' 
+// of /BuildWorks/Prarthana/cfl/Build/CoffeeLake/DEBUG_GCC/X64/Build/OpensslLibX64Gcc/OUTPUT/OpensslLibX64Gcc.lib(x86_64cpuid.obj)"
+unsigned int OPENSSL_ia32cap_P[4];
 
 # if defined(OPENSSL_CPUID_OBJ) && !defined(OPENSSL_NO_ASM) && !defined(I386_ONLY)
 
@@ -177,7 +180,7 @@ void OPENSSL_cpuid_setup(void)
 
 #if defined(_WIN32)
 # include <tchar.h>
-//# include <signal.h>   //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+# include <signal.h>
 # ifdef __WATCOMC__
 #  if defined(_UNICODE) || defined(__UNICODE__)
 #   define _vsntprintf _vsnwprintf

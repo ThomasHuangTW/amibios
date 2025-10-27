@@ -3197,7 +3197,7 @@ Page "Memory Reference Code"
         Help "% of L1 check for margin limit check"
              "Valid range: 0x01 ~ 0x12C"
     Combo $gPlatformFspPkgTokenSpaceGuid_IotgPllSscEn, "Iotg Pll SscEn", &EN_DIS,
-        Help "Enable or disable CPU SSC. 0: Disable, <b>1: Enable</b>"
+        Help "<b>@deprecated</b> - Not used and has no effect, Please use Pcie Ref Pll SSC"
     EditNum $gPlatformFspPkgTokenSpaceGuid_GpioOverride, "GPIO Override", HEX,
         Help "Gpio Override Level - FSP will not configure any GPIOs and rely on GPIO setings before moved to FSP. Available configurations 0: Disable;1: Level 1 - skips GpioSetNativePadByFunction;Level 2 - skips GpioSetNativePadByFunction and GpioSetPadMode"
              "Valid range: 0x00 ~ 0x7"

@@ -3461,7 +3461,7 @@ typedef struct {
   UINT16                      MarginLimitL2;
 
 /** Offset 0x091A - Iotg Pll SscEn
-  Enable or disable CPU SSC. 0: Disable, <b>1: Enable</b>
+  <b>@deprecated</b> - Not used and has no effect, Please use Pcie Ref Pll SSC
   $EN_DIS
 **/
   UINT8                       IotgPllSscEn;

@@ -8,8 +8,10 @@
 "Microcode.mak"	
 "MicrocodeFdfFileStatement.txt"	
 "MicrocodeBlankFdfFileStatement.txt"	
+"MicrocodeFdfFileStatement2.txt"	
 "MPDTable.asm"	
-"MPDTableBB.asm"	
+"MPDTableBB.asm"
+"PackMicrocodes.py"	
 [parts]
 "AmiIntelCpuPkg.IntelMobileUc"
 "AmiIntelCpuPkg.IntelDesktopUc"

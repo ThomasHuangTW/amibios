@@ -14,7 +14,7 @@ TOKEN
 End
 
 ELINK
-    Name  = "$(MICROCODE_SERVWORK_DIR)/M36506E3_000000EA.pdb"
+    Name  = "$(MICROCODE_SERVWORK_DIR)/M36506E3_000000EC.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Server Skylake Xeon E3 R-0 Stepping(506E3)"
     Token = "SERVWORK_M36506E3" "=" "1"

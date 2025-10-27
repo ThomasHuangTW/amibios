@@ -89,7 +89,6 @@
 # EIP557729
   #TcssRetimerNvmUpdateLib
 # APTIOV_OVERRIDE_RC_END
-  TimerLib
 
 [Pcd]
   gFmpDevicePkgTokenSpaceGuid.PcdFmpDeviceBuildTimeLowestSupportedVersion    ## CONSUME

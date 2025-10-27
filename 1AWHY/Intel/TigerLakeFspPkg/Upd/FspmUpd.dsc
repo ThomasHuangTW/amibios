@@ -2806,7 +2806,7 @@
   gPlatformFspPkgTokenSpaceGuid.MarginLimitL2               | * | 0x02 | 100
 
   # !BSF NAME:{Iotg Pll SscEn} TYPE:{Combo} OPTION:{$EN_DIS}
-  # !BSF HELP:{Enable or disable CPU SSC. 0: Disable, <b>1: Enable</b>}
+  # !BSF HELP:{<b>@deprecated</b> - Not used and has no effect, Please use Pcie Ref Pll SSC}
   gPlatformFspPkgTokenSpaceGuid.IotgPllSscEn                | * | 0x01 | 0x01
 
   # !BSF NAME:{GPIO Override}  TYPE:{EditNum, HEX, (0x00, 0x7)}

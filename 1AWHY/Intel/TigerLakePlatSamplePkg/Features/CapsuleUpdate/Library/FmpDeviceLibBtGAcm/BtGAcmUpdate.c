@@ -57,7 +57,7 @@ BtGAcmWrite (
                 (EFI_PHYSICAL_ADDRESS)FV_BOOT_GUARD_ACM_BASE,
                 Image,
                 (UINTN)MODIFY_ACMSIZE,
-                2
+                AMI_ACM_MODE
                 );
     return Status;
 }

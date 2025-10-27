@@ -46,7 +46,7 @@ TbtNvmDrvAllocateMem (
 #ifdef DEBUG_MEMORY_MODE
   VOID* Mem;
   Mem = AllocateRuntimeZeroPool(AllocationSize);
-  DEBUG((DEBUG_INFO,"TbtNvmDrvAllocateMem,: Allocate %d bytes at address=0x%08x\n.", AllocationSize, Mem));
+  DEBUG((DEBUG_INFO,"TbtNvmDrvAllocateMem,: Allocate %d bytes at address=0x%08x.\n", AllocationSize, Mem));
   return Mem;
 #else
   return AllocateRuntimeZeroPool(AllocationSize);
@@ -64,7 +64,7 @@ TbtNvmDrvDeAllocateMem(
 )
 {
 #ifdef DEBUG_MEMORY_MODE
-  DEBUG((DEBUG_INFO,"TbtNvmDrvDeAllocateMem,: Deallocate address=0x%08x\n.", Mem));
+  DEBUG((DEBUG_INFO,"TbtNvmDrvDeAllocateMem,: Deallocate address=0x%08x.\n", Mem));
 #endif
   FreePool(Mem);
 }

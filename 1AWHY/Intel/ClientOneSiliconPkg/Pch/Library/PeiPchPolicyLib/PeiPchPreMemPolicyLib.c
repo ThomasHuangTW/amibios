@@ -56,7 +56,7 @@ LoadPchGeneralPreMemConfigDefault (
   /********************************
     PCH general premem configuration
   ********************************/
-  PchGeneralPreMemConfig->IotgPllSscEn = TRUE;
+  PchGeneralPreMemConfig->PcieRefPllSsc = 0xFF;
 }
 
 

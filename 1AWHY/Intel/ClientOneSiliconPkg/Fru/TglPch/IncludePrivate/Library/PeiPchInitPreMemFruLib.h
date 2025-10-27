@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2019 Intel Corporation.
+  Copyright 2019 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -36,12 +36,15 @@
 #define _PEI_PCH_INIT_PRE_MEM_FRU_LIB_H_
 
 /**
-  This function will disable IOTG PLL by disabling the CPU side SSC through PMC command.
+  This function will set Pcie Ref Pll Ssc by sending a PMC command.
 
-  @param[in] PCH_GENERAL_PREMEM_CONFIG *PchGeneralPreMemConfig Pointer to PCH_GENERAL_PREMEM_CONFIG config block.
+  @param[in] PchGeneralPreMemConfig  Instance of PCH_GENERAL_PREMEM_CONFIG
+
+  @retval    EFI_SUCCESS             Successful program Pcie Ref Pll Ssc
+  @retval    EFI_INVALID_PARAMETER   Parameter is invalid
 **/
-VOID
-DisableIotgPll (
+EFI_STATUS
+SetPcieRefPllSsc (
   IN PCH_GENERAL_PREMEM_CONFIG   *PchGeneralPreMemConfig
   );
 

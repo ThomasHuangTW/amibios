@@ -554,9 +554,16 @@ BiosGuardProgramCommand (
     	DEBUG((DEBUG_INFO, "[BiosGuardFlashLib.c] BiosGuardProgramCommand = %lX \n", (UINTN)(pByteAddress - BIOS_GUARD_FLASH_START_ADDRESS + gBiosGuardBiosStartRomAddress)));
 #endif        
 #if FLASH_VERSION < 30
+    #if BIOS_GUARD_PROTOCOL_WRITE_RETURN_SATAUS
+        Status = gBiosGuardInstance->Write(gBiosGuardInstance,
+                                 (UINTN)(pByteAddress - BIOS_GUARD_FLASH_START_ADDRESS + gBiosGuardBiosStartRomAddress),
+                                 *Length, Byte);
+        if (EFI_ERROR(Status)) return FALSE;
+    #else
         gBiosGuardInstance->Write(gBiosGuardInstance,
                                  (UINTN)(pByteAddress - BIOS_GUARD_FLASH_START_ADDRESS + gBiosGuardBiosStartRomAddress),
                                  *Length, Byte);
+    #endif
 #else
         if( IsMappedAddress == TRUE )
         {
@@ -566,9 +573,16 @@ BiosGuardProgramCommand (
         else
             FlashOffset = (UINT32)(UINTN)pByteAddress;
         DEBUG((DEBUG_INFO, "[BiosGuardFlashLib.c] BiosGuardProgramCommand = %lX \n", (UINTN)(FlashOffset)));       
+    #if BIOS_GUARD_PROTOCOL_WRITE_RETURN_SATAUS        
+        Status = gBiosGuardInstance->Write(gBiosGuardInstance,
+                                 (UINTN)(FlashOffset),
+                                 *Length, Byte);
+        if (EFI_ERROR(Status)) return FALSE;
+    #else
         gBiosGuardInstance->Write(gBiosGuardInstance,
                                  (UINTN)(FlashOffset),
                                  *Length, Byte);
+    #endif
 #endif
      //   if(((*(UINT8 *)(UINTN)0xFED1F890) & BIT4))
      //   {
@@ -581,13 +595,27 @@ BiosGuardProgramCommand (
             DEBUG((DEBUG_INFO, "[BiosGuardFlashLib.c] BiosGuardProgramCommand RETRY. \n"));          
 #endif            
 #if FLASH_VERSION < 30
+    #if BIOS_GUARD_PROTOCOL_WRITE_RETURN_SATAUS        
+            Status = gBiosGuardInstance->Write(gBiosGuardInstance,
+                                     (UINTN)(pByteAddress - BIOS_GUARD_FLASH_START_ADDRESS + gBiosGuardBiosStartRomAddress),
+                                     *Length, Byte);
+            if (EFI_ERROR(Status)) return FALSE;
+    #else
             gBiosGuardInstance->Write(gBiosGuardInstance,
                                      (UINTN)(pByteAddress - BIOS_GUARD_FLASH_START_ADDRESS + gBiosGuardBiosStartRomAddress),
                                      *Length, Byte);
+    #endif
 #else
+    #if BIOS_GUARD_PROTOCOL_WRITE_RETURN_SATAUS        
+            Status = gBiosGuardInstance->Write(gBiosGuardInstance,
+                                     (UINTN)(FlashOffset),
+                                     *Length, Byte);
+            if (EFI_ERROR(Status)) return FALSE;
+    #else
             gBiosGuardInstance->Write(gBiosGuardInstance,
                                      (UINTN)(FlashOffset),
                                      *Length, Byte);
+    #endif
 #endif
             Status = gBiosGuardInstance->Execute(gBiosGuardInstance, FALSE);
             ASSERT_EFI_ERROR (Status);

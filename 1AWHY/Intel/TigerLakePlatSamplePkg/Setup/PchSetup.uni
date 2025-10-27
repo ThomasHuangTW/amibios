@@ -2527,8 +2527,8 @@
 #string STR_PCIE_PLL_SSC_PROMPT                    #language en-US  "Pcie Pll SSC"
 #string STR_PCIE_PLL_SSC_HELP                      #language en-US  "Pcie Pll SSC percentage.AUTO - Keep hw default, no BIOS override. Range is 0.0%-2.0%."
 
-#string STR_IOTG_PLL_SSCEN_PROMPT                    #language en-US  "IOTG PLL SSCEN (CPU Side SSC)"
-#string STR_IOTG_PLL_SSCEN_HELP                      #language en-US  "Enable/Disable IOTG PLL SSCEN"
+#string STR_PCIE_REF_PLL_SSC_PROMPT                  #language en-US  "Pcie Ref Pll SSC"
+#string STR_PCIE_REF_PLL_SSC_HELP                    #language en-US  "Pcie Ref Pll SSC Percentatge. AUTO - Keep hw default, no BIOS override. Range is 0.0%-0.5%"
 
 #string STR_ZERO_PERCENT                           #language en-US  "0.0%"
 #string STR_ZERO_PT_1_PERCENT                      #language en-US  "0.1%"

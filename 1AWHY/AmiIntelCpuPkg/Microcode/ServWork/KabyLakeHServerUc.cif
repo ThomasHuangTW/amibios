@@ -5,5 +5,5 @@
 	RefName = "KabyLakeHServerUc"
 [files]
 "KabyLakeHServerUc.sdl"
-"M2A906E9_000000EA.pdb"	= "SERVER WORKSTATION MICROCODE UPDATES"
+"M2A906E9_000000EC.pdb"	= "SERVER WORKSTATION MICROCODE UPDATES"
 <endComponent>

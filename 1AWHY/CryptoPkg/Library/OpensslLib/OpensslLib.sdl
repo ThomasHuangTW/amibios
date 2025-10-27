@@ -60,5 +60,28 @@ LibraryMapping
     Instance  = "CryptoPkg.OpensslLibCrypto"
 End
 
+INFComponent
+    Name  = "OpensslLibX64"
+    File  = "openssl\OpensslLibX64.inf"
+    Package  = "CryptoPkg"  
+    PreProcess = Yes    
+    ModuleTypes  = "BASE"
+End
 
+LibraryMapping
+    Class  = "OpensslLibX64"
+    Instance  = "CryptoPkg.OpensslLibX64"
+End
 
+INFComponent
+    Name  = "OpensslLibX64Gcc"
+    File  = "openssl\OpensslLibX64Gcc.inf"
+    Package  = "CryptoPkg"  
+    PreProcess = Yes    
+    ModuleTypes  = "BASE"
+End
+
+LibraryMapping
+    Class  = "OpensslLibX64Gcc"
+    Instance  = "CryptoPkg.OpensslLibX64Gcc"
+End

@@ -66,7 +66,7 @@
 #EIP548254
   AmiModulePkg/AmiModulePkg.dec
   AmiCpuModulePkg/AmiCpuModulePkg.dec
-  #AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
 #APTIOV_OVERRIDE_RC_END
 
 [LibraryClasses]
@@ -93,6 +93,9 @@
   FlashUcAcmLib
   AmiBiosGuardFMPUpdateLib
 #APTIOV_OVERRIDE_RC_END
+#AMI_OVERRIDE_START
+  AmiCspFlashLib
+#AMI_OVERRIDE_END
 
 [Pcd]
   gPlatformModuleTokenSpaceGuid.PcdSystemFirmwareFmpLowestSupportedVersion   ## CONSUMES

@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2006 - 2020 Intel Corporation.
+  Copyright 2006 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -2155,7 +2155,7 @@ HeciHmrfpoDisable (
   }
 
   Status = Heci->GetMeMode (&MeMode);
-  if (EFI_ERROR (Status) || (MeMode != ME_MODE_NORMAL)) {
+  if (EFI_ERROR (Status) || (MeMode != ME_MODE_SECOVER)) {
     return EFI_UNSUPPORTED;
   }
 

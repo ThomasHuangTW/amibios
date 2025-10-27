@@ -10,7 +10,7 @@ End
 
 TOKEN
 	Name  = "INTEL_FIT_MODULE_MAJOR_VERSION"
-	Value  = "24"
+	Value  = "25"
 	Help  = "The major version of IntelFIT module"
 	TokenType = Integer
 	TargetMAK = Yes

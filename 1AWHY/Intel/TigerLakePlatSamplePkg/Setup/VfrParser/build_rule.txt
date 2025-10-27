@@ -11,7 +11,7 @@
 #
 #**********************************************************************
 #*                                                                    *
-#*   Copyright (c) 1985-2020, American Megatrends International LLC.  *
+#*   Copyright (c) 1985-2021, American Megatrends International LLC.  *
 #*                                                                    *
 #*      All rights reserved. Subject to AMI licensing agreement.      *
 #*                                                                    *
@@ -828,7 +828,7 @@
         $(OUTPUT_DIR)(+)${s_dir}(+)${s_base}.hpk
 
     <Command>
-        $(APTIO_MAKE) -C $(WORKSPACE) -f $(WORKSPACE)(+)Build(+)PostAutoGen.mak TOOLCHAIN=$(TOOLCHAIN) TARGET=$(TARGET) BUILD_DIR=Build TARGET_MODULE_NAME=Setup SRC_FILENAME=${s_name}
+        $(APTIO_MAKE) -C $(WORKSPACE)(+)Build/../ -f $(WORKSPACE)(+)Build(+)PostAutoGen.mak TOOLCHAIN=$(TOOLCHAIN) TARGET=$(TARGET) BUILD_DIR=Build TARGET_MODULE_NAME=Setup SRC_FILENAME=${s_name}
         "$(VFRPP)" $(VFRPP_FLAGS) $(INC) ${src} > $(OUTPUT_DIR)(+)${s_dir}(+)${s_base}.i
         "$(VFR)" $(VFR_FLAGS) --create-ifr-package --string-db $(OUTPUT_DIR)(+)$(MODULE_NAME)StrDefs.hpk --output-directory $(OUTPUT_DIR)(+)${s_dir} $(OUTPUT_DIR)(+)${s_dir}(+)${s_base}.i
 #*** AMI PORTING BEGIN ***

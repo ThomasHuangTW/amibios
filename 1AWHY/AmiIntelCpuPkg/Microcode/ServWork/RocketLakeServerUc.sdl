@@ -29,7 +29,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_SERVWORK_DIR)/M02A0671_00000044.pdb"
+    Name  = "$(MICROCODE_SERVWORK_DIR)/M02A0671_0000004C.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Server RocketLake-S B-0 Stepping(A0671) "
     Token = "SERVER_M02A0671_ROCKETLAKE" "=" "1"

@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                  Copyright (c) 1985-2021, AMI.                      *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -39,7 +39,7 @@
 #define MAX_NR_BUS ((PCIEX_LENGTH/0x100000)-1)
 
 static EFI_GUID gMicrocodeFfsGuid =
-    {0x17088572, 0x377F, 0x44ef, 0x8F, 0x4E, 0xB0, 0x9F, 0xFF, 0x46, 0xA0, 0x70};
+    {0x17088572, 0x377F, 0x44ef, { 0x8F, 0x4E, 0xB0, 0x9F, 0xFF, 0x46, 0xA0, 0x70 } };
 
 /**
     Get the cpu signature.
@@ -825,7 +825,6 @@ GetMicrocodeInformation (
   OUT UINTN *MicrocodePatchRegionSize
   )
 {
-    EFI_GUID                          MicrocodeFfsGuid = {0x17088572, 0x377F, 0x44ef, 0x8F, 0x4E, 0xB0, 0x9F, 0xFF, 0x46, 0xA0, 0x70};
     UINT8                             *pEndOfFv = (UINT8*)Fv + ((EFI_FIRMWARE_VOLUME_HEADER*)Fv)->FvLength - 1;
     UINT8                             *pFfs = (UINT8*)Fv + ((EFI_FIRMWARE_VOLUME_HEADER*)Fv)->HeaderLength;
     UINT32                            FfsSize;
@@ -852,7 +851,7 @@ GetMicrocodeInformation (
                 (((UINT32)((EFI_FFS_FILE_HEADER*)pFfs)->Size[2]) << 16);
 
       //Find Microcode file
-      if (CompareGuid(&((EFI_FFS_FILE_HEADER*)pFfs)->Name, &MicrocodeFfsGuid)) {
+      if (CompareGuid(&((EFI_FFS_FILE_HEADER*)pFfs)->Name, &gMicrocodeFfsGuid)) {
 #if MICROCODE_SPLIT_BB_UPDATE
         if ((UINTN)Fv == FV_MICROCODE_UPDATE_BASE) {
             UINT8  *pEndOfFfs;
@@ -977,7 +976,7 @@ VOID * CPULib_FindMicrocodeInFv(IN VOID *Fv)
     	  // ...AMI_OVERRIDE...  <<<
         if (pFfs >= pEndOfFv) return 0;
 
-        FfsSize = *(UINT32*)&((EFI_FFS_FILE_HEADER*)pFfs)->Size & 0xffffff;
+        FfsSize = FFS_FILE_SIZE(pFfs);
 
         //Find Microcode file
         if (CompareGuid(&((EFI_FFS_FILE_HEADER*)pFfs)->Name, &gMicrocodeFfsGuid))

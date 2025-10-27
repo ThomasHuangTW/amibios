@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
  * Copyright 2004-2014, Akamai Technologies. All Rights Reserved.
@@ -49,7 +41,7 @@
 #  define MAP_CONCEAL 0
 # endif
 # include <sys/param.h>
-//# include <sys/stat.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+# include <sys/stat.h>
 # include <fcntl.h>
 #endif
 

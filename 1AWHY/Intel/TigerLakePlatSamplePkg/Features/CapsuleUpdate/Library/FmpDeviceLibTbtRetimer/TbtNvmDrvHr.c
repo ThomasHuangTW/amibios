@@ -84,22 +84,23 @@ TbtNvmDrvHrSendDrvReady(
   EFI_STATUS status;
   // Prepare the driver ready message to be send
   message.reqCode = SwapBytes32(CC_DRV_READY);
-  crc32 = CrcFast((unsigned char *)&message, OFFSET_OF(DRV_RDY_CMD, crc));
+  status = CalCrc32c((UINT8 *)&message, OFFSET_OF(DRV_RDY_CMD, crc), &crc32);
+  if (TBT_STATUS_ERR(status)) {
+    DEBUG((DEBUG_INFO,"TbtNvmDrvHrSendDrvReady: Failed to generate CRC from the data. Status - %d. Exiting...\n", status));
+    return TBT_STATUS_NON_RECOVERABLE_ERROR;
+  }
+  
   message.crc = SwapBytes32(crc32);
   // Send the message
   status = Dma->TxCfgPkt(Dma, PDF_SW_TO_FW_COMMAND, sizeof(message), (UINT8 *)&message);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
-    DEBUG((DEBUG_INFO,"TbtNvmDrvHrSendDrvReady: The driver ready command is not sent successefully. Status - %d. Exiting...\n", status));
-#endif
+    DEBUG((DEBUG_INFO,"TbtNvmDrvHrSendDrvReady: The driver ready command failed. Status - %d. Exiting...\n", status));
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
   // Make sure response is received
   status = Dma->RxCfgPkt(Dma, PDF_FW_TO_SW_RESPONSE, NULL, NULL);
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvHrSendDrvReady: Didn't receive response for driver ready command. Status - %d. Exiting...\n", status));
-#endif
     return TBT_STATUS_NON_RECOVERABLE_ERROR;
   }
 #ifdef DEBUG_MODE
@@ -121,7 +122,7 @@ TBT_STATUS
 TbtNvmDrvHrWriteCioReg (
   IN TBT_HR   *This,
   IN UINT8    ConfigurationSpace,
-  IN UINT8    Port,
+  IN UINT8    Adapter,
   IN UINT16   RegNum,
   IN UINT8    Length,
   IN UINT32*  Data
@@ -134,14 +135,12 @@ TbtNvmDrvHrWriteCioReg (
   UINT16 expectedLength;
 
 #ifdef DEBUG_MODE_FULL
-  //{
-  DEBUG((DEBUG_INFO,"HrWriteCioReg: ConfigurationSpace - %d, Port - %d, RegNum - 0x%x\n", ConfigurationSpace, Port, RegNum));
-  // DEBUG((DEBUG_INFO,"HrWriteCioReg: Length - 0x%x, Data - ", Length));
-  // for (UINTN i = 0; i < Length; i++) {
-     // DEBUG((DEBUG_INFO,"%x ", *(Data + i)));
-  // }
-  // DEBUG((DEBUG_INFO,"\n"));
-  // }
+  DEBUG((DEBUG_INFO,"HrWriteCioReg: ConfigurationSpace - %d, Adapter - %d, RegNum - 0x%x\n", ConfigurationSpace, Adapter, RegNum));
+  DEBUG((DEBUG_INFO,"HrWriteCioReg: Length - 0x%x, Data - ", Length));
+  for (UINTN i = 0; i < Length; i++) {
+    DEBUG((DEBUG_INFO,"%x ", *(Data + i)));
+  }
+  DEBUG((DEBUG_INFO,"\n"));
 #endif
 
 // APTIOV_OVERRIDE_RC_START : Avoid the tbtretimer update debug mode will get assert
@@ -152,9 +151,7 @@ TbtNvmDrvHrWriteCioReg (
   if (mWriteDevReq == NULL) {  // If not allocated yet
     mWriteDevReq = TbtNvmDrvAllocateMem(sizeof(WRITE_CONFIGURATION_REGISTERS_REQUEST));
     if (mWriteDevReq == NULL) {
-#ifdef DEBUG_MODE
-	DEBUG((DEBUG_INFO,"TbtNvmDrvHrWriteCioReg: Couldn't allocate memory for write request struct. Exiting...\n"));
-#endif
+      DEBUG((DEBUG_INFO,"TbtNvmDrvHrWriteCioReg: Couldn't allocate memory for write request struct. Exiting...\n"));
       return TBT_STATUS_NON_RECOVERABLE_ERROR;
     }
     // Initialize constant values for read request
@@ -162,7 +159,7 @@ TbtNvmDrvHrWriteCioReg (
     mWriteDevReq->SequenceNumber = 0;   // Always use the same one, no two outstanding requests anyway;
   }
   mWriteDevReq->ConfigurationSpace = ConfigurationSpace;
-  mWriteDevReq->Port = Port;
+  mWriteDevReq->Adapter = Adapter;
   mWriteDevReq->DwIndex = RegNum;
   mWriteDevReq->Length = Length;
   for (dataPointer = 0; dataPointer < Length; dataPointer++) {
@@ -174,7 +171,12 @@ TbtNvmDrvHrWriteCioReg (
   len = OFFSET_OF(WRITE_CONFIGURATION_REGISTERS_REQUEST, WrData) + dataPointer * 4; // Length in Byte without CRC
   TbtNvmDrvSwapEndianess((UINT32 *)mWriteDevReq, len / 4, (UINT32 *)&mWriteReqSwapped);
   // Calculate CRC
-  crc32 = CrcFast((unsigned char *)&mWriteReqSwapped, len);
+  status = CalCrc32c((UINT8 *)&mWriteReqSwapped, len, &crc32);
+  if (TBT_STATUS_ERR(status)) {
+    DEBUG((DEBUG_INFO,"TbtNvmDrvHrWriteCioReg: Failed to generate CRC from the data. Status - %d. Exiting...\n", status));
+    return TBT_STATUS_NON_RECOVERABLE_ERROR;
+  }
+  
   mWriteReqSwapped.WrData[dataPointer] = SwapBytes32(crc32);    // Insert CRC
   // Transmit the request
   status = This->Impl->pDma->TxCfgPkt(
@@ -184,9 +186,7 @@ TbtNvmDrvHrWriteCioReg (
     (UINT8 *)&mWriteReqSwapped
   );
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvHrWriteCioReg: Couldn't transmit DMA frame to write to reg - 0x%x, length - 0x%x. Exiting...\n", RegNum, Length));
-#endif
     goto error_while_writing;
   }
   expectedLength = (UINT16)sizeof(WRITE_CONFIGURATION_REGISTERS_RESPONSE);
@@ -198,9 +198,7 @@ TbtNvmDrvHrWriteCioReg (
     NULL                                              // No data in the response
   );
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvHrReadCioDevReg: TbtNvmDrvHrWriteCioReg: Couldn't receive response while writing to reg - 0x%x, length - 0x%x. Exiting...\n", RegNum, Length));
-#endif
     goto error_while_writing;
   }
 
@@ -235,7 +233,7 @@ TBT_STATUS
 TbtNvmDrvHrReadCioDevReg (
   IN TBT_HR   *This,
   IN UINT8    ConfigurationSpace,
-  IN UINT8    Port,
+  IN UINT8    Adapter,
   IN UINT16   RegNum,
   OUT UINT32  *Data
   )
@@ -245,8 +243,9 @@ TbtNvmDrvHrReadCioDevReg (
   EFI_STATUS status;
   UINT32 readData;
   UINT16 expectedLength;
+
 #ifdef DEBUG_MODE_FULL
-  DEBUG((DEBUG_INFO,"HrReadCioDevReg: ConfigurationSpace - %d, Port - %d, RegNum - 0x%x\n", ConfigurationSpace, Port, RegNum));
+  DEBUG((DEBUG_INFO,"HrReadCioDevReg: ConfigurationSpace - %d, Adapter - %d, RegNum - 0x%x\n", ConfigurationSpace, Adapter, RegNum));
 #endif
 
   if (mReadDevReq == NULL) {  // If not allocated yet
@@ -261,13 +260,17 @@ TbtNvmDrvHrReadCioDevReg (
     mReadDevReq->Length = 1;          // Always read only one register
   }
   mReadDevReq->ConfigurationSpace = ConfigurationSpace;
-  mReadDevReq->Port = Port;
+  mReadDevReq->Adapter = Adapter;
   mReadDevReq->DwIndex = RegNum;
   // Swap the data
   len = OFFSET_OF(READ_CONFIGURATION_REGISTERS_REQUEST, Crc); // Length in Byte
   TbtNvmDrvSwapEndianess((UINT32 *)mReadDevReq, len / 4, (UINT32 *)&mReadReqSwapped);
   // Calculate CRC
-  crc32 = CrcFast((unsigned char *)&mReadReqSwapped, len);
+  status = CalCrc32c((UINT8 *)&mReadReqSwapped, len, &crc32);
+  if (TBT_STATUS_ERR(status)) {
+    DEBUG((DEBUG_INFO,"TbtNvmDrvHrWriteCioReg: Failed to generate CRC from the data. Status - %d. Exiting...\n", status));
+    return TBT_STATUS_NON_RECOVERABLE_ERROR;
+  }
   mReadReqSwapped.Crc = SwapBytes32(crc32);
   // Transmit the request
   status = This->Impl->pDma->TxCfgPkt(
@@ -277,9 +280,7 @@ TbtNvmDrvHrReadCioDevReg (
     (UINT8 *)&mReadReqSwapped
     );
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"Couldn't transmit DMA frame to read from reg - 0x%x. Exiting...\n", RegNum));
-#endif
     goto error_while_reading;
   }
   expectedLength = (UINT16)OFFSET_OF(READ_CONFIGURATION_REGISTERS_RESPONSE, Crc) + 4;
@@ -291,9 +292,7 @@ TbtNvmDrvHrReadCioDevReg (
     (UINT8 *)&mReadReqResponse
     );
   if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"Couldn't receive response while reading from reg - 0x%x. Exiting...\n", RegNum));
-#endif
     goto error_while_reading;
   }
 
@@ -434,12 +433,14 @@ TbtNvmDrvHrCtor (
 
   // Set the PCI Command options to enable device memory mapped IO,
   // port IO, and bus mastering.
+  // AMI_OVERRIDE_START >>>      
   status = pHrImpl->pPciIoProto->Attributes(
                                    pHrImpl->pPciIoProto,
                                    EfiPciIoAttributeOperationEnable,
                                    attributes & (EFI_PCI_DEVICE_ENABLE | EFI_PCI_IO_ATTRIBUTE_DUAL_ADDRESS_CYCLE),
                                    NULL
                                    );
+  // AMI_OVERRIDE_END <<<    
   if (EFI_ERROR(status)) {
     DEBUG((DEBUG_INFO,"TbtNvmDrvHrCtor: Attributes set failed, status=%r\n", status));
     goto free_hr_impl;
@@ -456,9 +457,12 @@ TbtNvmDrvHrCtor (
       goto free_hr_impl;
     }
   }
+#ifdef DEBUG_MODE
+  DEBUG((DEBUG_INFO,"TbtNvmDrvHrCtor: Force powered device %x\n", curPciId));
+#endif
   pHrImpl->ForcePwrFunc = ForcePwrFunc;
 
-  CrcInit();
+  Crc32cInit();
 
   // Initiate DMA and config it
   pHrImpl->pDma = TbtNvmDrvDmaCtor(pHrImpl->pPciIoProto);
@@ -477,9 +481,7 @@ TbtNvmDrvHrCtor (
 #endif
     status = TbtNvmDrvHrSendDrvReady(pHrImpl->pDma);
     if (TBT_STATUS_ERR(status)) {
-#ifdef DEBUG_MODE
       DEBUG((DEBUG_INFO,"TbtNvmDrvHrCtor: Failed to send driver ready, status=%d", status));
-#endif
       pHrImpl->pDma->DbgPrint(pHrImpl->pDma);
       goto free_dma;
     }
@@ -488,9 +490,7 @@ TbtNvmDrvHrCtor (
   // Allocate the interface and assign it
   pHr = TbtNvmDrvAllocateMem(sizeof(TBT_HR));
   if (!pHr) {
-#ifdef DEBUG_MODE
     DEBUG((DEBUG_INFO,"TbtNvmDrvHrCtor: Could not allocate memory for TBT_HR\n"));
-#endif
     goto free_dma;
   }
   pHr->Impl = pHrImpl;

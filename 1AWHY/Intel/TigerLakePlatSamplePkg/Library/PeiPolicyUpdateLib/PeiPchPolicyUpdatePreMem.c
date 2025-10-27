@@ -94,7 +94,7 @@ UpdatePchGeneralPreMemPolicy (
 
   UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.PchPort80Route, PchGeneralPreMemConfig->Port80Route, PchSetup->IchPort80Route);
   UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.GpioOverride, PchGeneralPreMemConfig->GpioOverride, 0);
-  UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.IotgPllSscEn, PchGeneralPreMemConfig->IotgPllSscEn, PchSetup->IotgPllSscEn);
+  UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.PcieRefPllSsc, PchGeneralPreMemConfig->PcieRefPllSsc, PchSetup->PcieRefPllSsc);
 
 }
 

@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 2000-2018 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -51,14 +43,12 @@ int RAND_egd_bytes(const char *path, int bytes)
 #  include <sys/types.h>
 #  include <sys/socket.h> 
 #  ifndef NO_SYS_UN_H
-//APTIOV OVERRIDE starts - To avoid build error for Openssl_1.1.1b
-//#   ifdef OPENSSL_SYS_VXWORKS
-//#    include <streams/un.h>  
-//#   else
-//#    include <sys/un.h>  
-//#   endif
+#   ifdef OPENSSL_SYS_VXWORKS
+#    include <streams/un.h>  
+#   else
+#    include <sys/un.h>  
+#   endif
 #  else
-//APTIOV OVERRIDE ends - To avoid build error for Openssl_1.1.1b
 struct sockaddr_un {
     short sun_family;           /* AF_UNIX */
     char sun_path[108];         /* path name (gag) */

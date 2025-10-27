@@ -8,7 +8,7 @@ End
 
 TOKEN
     Name  = "CryptoPkg_MAJOR_VERSION"
-    Value  = "41"
+    Value  = "43"
     TokenType = Integer
     TargetMAK = Yes
     TargetH = Yes

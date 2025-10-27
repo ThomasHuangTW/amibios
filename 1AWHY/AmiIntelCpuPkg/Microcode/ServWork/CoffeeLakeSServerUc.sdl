@@ -35,7 +35,7 @@ TOKEN
 End
 
 ELINK
-    Name  = "$(MICROCODE_SERVWORK_DIR)/M22906EA_000000EA.pdb"
+    Name  = "$(MICROCODE_SERVWORK_DIR)/M22906EA_000000EC.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Server Coffee Lake-S 4+2 Xeon E U-0 Stepping(906EA)"
     Token = "SERVER_M22906EA" "=" "1"
@@ -59,7 +59,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_SERVWORK_DIR)/M22906ED_000000EA.pdb"
+    Name  = "$(MICROCODE_SERVWORK_DIR)/M22906ED_000000EC.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Server Coffee Lake-S 8+2 Xeon E P-0 Stepping(906ED)"
     Token = "SERVER_M22906ED" "=" "1"

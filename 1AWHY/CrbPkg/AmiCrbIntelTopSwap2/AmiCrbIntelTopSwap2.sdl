@@ -680,7 +680,7 @@ ELINK
 End
 
 ELINK
-  Name  = "$(MICROCODE_MOBILE_DIR)/M80806C1_0000008A.pdb"
+  Name  = "$(MICROCODE_MOBILE_DIR)/M80806C1_0000009A.pdb"
   Parent  = "MICROCODE_BACKUP_FILES"
   Help  = "Intel(R) Tiger Lake UP3 B-0 Stepping(806C1)"
   InvokeOrder = AfterParent
@@ -688,7 +688,7 @@ ELINK
 End
 
 ELINK
-  Name  = "$(MICROCODE_MOBILE_DIR)/MC2806C2_00000016.pdb"
+  Name  = "$(MICROCODE_MOBILE_DIR)/MC2806C2_00000022.pdb"
   Parent  = "MICROCODE_BACKUP_FILES"
   Help  = "Intel(R) Mobile Tiger Lake UP3 Refresh 4+2 C-0 Stepping(806C2)"
   InvokeOrder = AfterParent
@@ -696,7 +696,7 @@ ELINK
 End
 
 ELINK
-  Name  = "$(MICROCODE_MOBILE_DIR)/M80806C1_00000072.pdb"
+  Name  = "$(MICROCODE_MOBILE_DIR)/M80806C1_0000009A.pdb"
   Parent  = "MICROCODE_BACKUP_FILES"
   Help  = "Intel(R) Tiger Lake UP4 B-0 Stepping(806C1)"
   InvokeOrder = AfterParent
@@ -712,7 +712,7 @@ ELINK
 End
 
 ELINK
-  Name  = "$(MICROCODE_MOBILE_DIR)/MC2806D1_00000034.pdb"
+  Name  = "$(MICROCODE_MOBILE_DIR)/MC2806D1_0000003C.pdb"
   Parent  = "MICROCODE_BACKUP_FILES"
   Help  = "Intel(R) Mobile Tiger Lake H 8+1 R-0 Stepping(806D1)"
   InvokeOrder = AfterParent

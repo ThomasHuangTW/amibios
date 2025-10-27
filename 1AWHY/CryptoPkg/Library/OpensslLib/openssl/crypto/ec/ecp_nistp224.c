@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 2010-2020 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -43,7 +35,7 @@
 NON_EMPTY_TRANSLATION_UNIT
 #else
 
-//# include <stdint.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+# include <stdint.h>
 # include <string.h>
 # include <openssl/err.h>
 # include "ec_local.h"

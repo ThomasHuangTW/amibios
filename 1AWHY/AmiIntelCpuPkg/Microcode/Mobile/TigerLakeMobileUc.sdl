@@ -58,7 +58,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_MOBILE_DIR)/M80806C1_0000008A.pdb"
+    Name  = "$(MICROCODE_MOBILE_DIR)/M80806C1_0000009A.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Mobile Tiger Lake UP3 B-1 Stepping(806C1)"
     Token = "MOBILE_M80806C1_TIGERLAKE" "=" "1"
@@ -66,7 +66,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_MOBILE_DIR)/M80806C1_00000072.pdb"
+    Name  = "$(MICROCODE_MOBILE_DIR)/M80806C1_0000009A.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Mobile Tiger Lake UP4 B-1 Stepping(806C1)"
     Token = "MOBILE_M80806C1_TIGERLAKE" "=" "2"
@@ -82,7 +82,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_MOBILE_DIR)/MC2806D1_00000034.pdb"
+    Name  = "$(MICROCODE_MOBILE_DIR)/MC2806D1_0000003C.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Mobile Tiger Lake H 8+1 R-0 Stepping(806D1)"
     Token = "MOBILE_MC2806D1_TIGERLAKE_H" "=" "1"
@@ -90,7 +90,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_MOBILE_DIR)/MC2806C2_00000016.pdb"
+    Name  = "$(MICROCODE_MOBILE_DIR)/MC2806C2_00000022.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Mobile Tiger Lake UP3 Refresh 4+2 C-0 Stepping(806C2)"
     Token = "MOBILE_MC2806C2_TIGERLAKE" "=" "1"

@@ -35,11 +35,9 @@
 # elif defined(OPENSSL_SYS_WINDOWS) || defined(OPENSSL_SYS_MSDOS)
 #  if defined(__DJGPP__)
 #   include <sys/socket.h>  
-//APTIOV OVERRIDE starts - To avoid build error for Openssl_1.1.1b
-//#   include <sys/un.h>
-//#   include <tcp.h>
-//#   include <netdb.h>
-//APTIOV OVERRIDE ends - To avoid build error for Openssl_1.1.1b
+#   include <sys/un.h>
+#   include <tcp.h>
+#   include <netdb.h>
 #  elif defined(_WIN32_WCE) && _WIN32_WCE<410
 #   define getservbyname _masked_declaration_getservbyname
 #  endif

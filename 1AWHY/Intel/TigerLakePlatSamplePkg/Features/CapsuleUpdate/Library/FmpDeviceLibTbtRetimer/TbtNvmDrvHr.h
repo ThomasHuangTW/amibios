@@ -47,7 +47,7 @@ TBT_STATUS
 (*WRITE_CIO_DEV_REG) (
   IN TBT_HR   *This,
   IN UINT8    ConfigurationSpace,
-  IN UINT8    Port,
+  IN UINT8    Adapter,
   IN UINT16   RegNum,
   IN UINT8    Length,
   IN UINT32*  Data
@@ -58,7 +58,7 @@ TBT_STATUS
 (*READ_CIO_DEV_REG) (
   IN TBT_HR   *This,
   IN UINT8    ConfigurationSpace,
-  IN UINT8    Port,
+  IN UINT8    Adapter,
   IN UINT16   RegNum,
   OUT UINT32  *Data
   );

@@ -3,7 +3,7 @@
 
  @copyright
   INTEL CONFIDENTIAL
-  Copyright 2015 - 2020 Intel Corporation.
+  Copyright 2015 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -315,7 +315,7 @@ FspUpdatePchGeneralPreMemPolicy (
 
   PchGeneralPreMemConfig->Port80Route  = FspmUpd->FspmConfig.PchPort80Route;
   PchGeneralPreMemConfig->GpioOverride = FspmUpd->FspmConfig.GpioOverride;
-  PchGeneralPreMemConfig->IotgPllSscEn = FspmUpd->FspmConfig.IotgPllSscEn;
+  PchGeneralPreMemConfig->PcieRefPllSsc = FspmUpd->FspmConfig.PcieRefPllSsc;
 
 }
 

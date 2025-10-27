@@ -32,7 +32,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 1999 - 2020 Intel Corporation.
+  Copyright 1999 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -383,6 +383,8 @@
 #define V_PMC_PRIVATE_REGISTER_ID_GBLRST_EVENT_MASK0        0x1
 #define V_PMC_PRIVATE_REGISTER_ID_MAX                       0x2
 #define V_PMC_PWRM_IPC_CMD_COMMAND_SSC_STATE                0xAE                        ///< IPC command to control SA SSC enable/disable
+#define B_PMC_PWRM_IPC_CMD_COMMAND_SSC_STATE_STEP_SIZE      0x00001FF8                  ///< Bits of pcie pll ssc step size in WPC.Buf0 for SSC cmd
+#define N_PMC_PWRM_IPC_CMD_COMMAND_SSC_STATE_STEP_SIZE      3                           ///< postion of pcie pll ssc step size in WPC.Buf0 for SSC cmd
 #define V_PMC_PWRM_IPC_CMD_CMD_ID_CRASHLOG_DISCOVERY        0x01                        ///< CrashLog Discovery SubCommand
 #define V_PMC_PWRM_IPC_CMD_CMD_ID_CRASHLOG_DISABLE          0x02                        ///< Disable CrashLog SubCommand
 #define V_PMC_PWRM_IPC_CMD_CMD_ID_CRASHLOG_UPDATE           0x03                        ///< Manual Trigger CrashLog SubCommand

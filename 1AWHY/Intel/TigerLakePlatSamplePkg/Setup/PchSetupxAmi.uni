@@ -3000,6 +3000,8 @@
 
 #string STR_PCIE_PLL_SSC_PROMPT                    #language x-AMI "PCH015"
 
+#string STR_PCIE_REF_PLL_SSC_PROMPT                  #language x-AMI "PCH15Z"
+
 #string STR_IOTG_PLL_SSCEN_PROMPT                    #language x-AMI "PCH15I"
 
 #string STR_PCIE_RP_SWAP                           #language x-AMI "PCH01M"
@@ -3200,4 +3202,4 @@
 #string STR_EXT_BIOS_RANDE_DECODE_ENABLE_PROMPT    #language x-AMI "PCH13G"
 
 
-// ***Don't modify this line, its automatically generated.?#15Y#!***
+// ***Don't modify this line, its automatically generated.?#15Z#!***

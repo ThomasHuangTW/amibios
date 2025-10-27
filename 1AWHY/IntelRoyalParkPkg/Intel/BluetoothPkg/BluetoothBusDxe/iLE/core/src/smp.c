@@ -1019,9 +1019,14 @@ static void smp_pairing_pub_key_cmd_evt(UINT8* data)
 	hex_dump("PEER PUBLIC KEY X:",cur_cb->peer_p256_key_x, SMP_PUB_KEY_COORDINATE_LEN);
 	hex_dump("PEER PUBLIC KEY X:",cur_cb->peer_p256_key_y, SMP_PUB_KEY_COORDINATE_LEN);
 
-	/* Errata - 15668 */
-	if ((memcmp(cur_cb->peer_p256_key_x, g_local_adapter.smp_data.local_p256_key_x, SMP_PUB_KEY_COORDINATE_LEN) == 0)
-			&& (memcmp(cur_cb->peer_p256_key_y, g_local_adapter.smp_data.local_p256_key_y, SMP_PUB_KEY_COORDINATE_LEN) == 0))
+	/* Errata - 15668: Local and Remote Public Key shall not be same.
+	 * i.e. Both X and Y coordinate shall not be same.
+	 * Errata - 17113: X coordinate shall not be same.
+	 * Hence checking only X coordinate value satisfies both Erratas.
+	 * Condition stands still even if remote uses Debug Keys,
+	 * since Debug Key is not used by Local device.
+	 */
+	if (memcmp(cur_cb->peer_p256_key_x, g_local_adapter.smp_data.local_p256_key_x, SMP_PUB_KEY_COORDINATE_LEN) == 0)
 	{
 		logw("Matching public key should be rejected");
 		cur_cb->status = SMP_INVALID_PARAM;

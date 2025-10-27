@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2016 - 2020 Intel Corporation.
+  Copyright 2016 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -901,11 +901,15 @@ PmcLockCridWithS3BootScript (
   );
 
 /**
-  This function disables SA SSC
+  This function sets Pcie Pll Ssc
+
+  @param[in] IsPciePllSscEn      TRUE if Pcie Pll Ssc is enable
+  @param[in] PciePllSscStepSize  Pcie Pll Ssc Step Size
 **/
 VOID
-PmcDisableSaSsc(
-  VOID
+PmcSetPcieRefPllSsc(
+  IN BOOLEAN       IsPciePllSscEn,
+  IN UINT32        PciePllSscStepSize
   );
 
 /**

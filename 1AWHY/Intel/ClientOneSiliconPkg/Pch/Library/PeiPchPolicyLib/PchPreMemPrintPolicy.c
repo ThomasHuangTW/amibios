@@ -47,7 +47,7 @@ PchPrintGeneralPreMemConfig (
 {
   DEBUG ((DEBUG_INFO, "------------------ PCH General PreMem Config ------------------\n"));
   DEBUG ((DEBUG_INFO, " Port80Route= %x\n", PchGeneralPreMemConfig->Port80Route));
-  DEBUG ((DEBUG_INFO, " IotgPllSscEn= %x\n", PchGeneralPreMemConfig->IotgPllSscEn));
+  DEBUG ((DEBUG_INFO, " PcieRefPllSsc= %x\n", PchGeneralPreMemConfig->PcieRefPllSsc));
   DEBUG ((DEBUG_INFO, " GpioOverride= %x\n", PchGeneralPreMemConfig->GpioOverride));
 }
 

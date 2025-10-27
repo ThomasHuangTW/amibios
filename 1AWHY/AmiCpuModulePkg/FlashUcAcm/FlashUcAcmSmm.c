@@ -32,7 +32,6 @@ static UINTN                  gRtBufferSize = 0;
 static EFI_GUID               gBpmTableFfsGuid = {0xC30FFF4A, 0x10C6, 0x4C0F, { 0xA4, 0x54, 0xFD, 0x31, 0x9B, 0xAF, 0x6C, 0xE6 }};
 // Need to the same with FIT_TABLE_GUID/FIT_BAK_TABLE_GUID
 static EFI_GUID               gFitTblFfsGuid = {0xB52282EE, 0x9B66, 0x44B9, { 0xB1, 0xCF, 0x7E, 0x50, 0x40, 0xF7, 0x87, 0xC1 }};
-static BOOLEAN                gIsGetFromDisk = FALSE;
 
 /**
     This function erases a block of Flash.
@@ -149,7 +148,7 @@ BackupUcInit(
         return EFI_SUCCESS;
     }
     
-    Status = gBS->AllocatePages (AllocateAnyPages, EfiRuntimeServicesData, EFI_SIZE_TO_PAGES (0x20000), &BackUpRuntimeBuffer);
+    Status = gBS->AllocatePages (AllocateAnyPages, EfiRuntimeServicesData, EFI_SIZE_TO_PAGES (MICROCODE_ALIGNMENT), &BackUpRuntimeBuffer);
     if ( EFI_ERROR( Status )) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: BackupUcInit allocate fail\n"));
         return Status;
@@ -158,21 +157,21 @@ BackupUcInit(
     OffsetHead = FV_MICROCODE_BINARY_BACKUP_BASE & (FLASH_BLOCK_SIZE - 1);
     AlignedFlashAddress = FV_MICROCODE_BINARY_BACKUP_BASE - OffsetHead;
 
-    SetMem ((VOID *)BackUpRuntimeBuffer, 0x20000, 0xFF);
+    SetMem ((VOID *)BackUpRuntimeBuffer, MICROCODE_ALIGNMENT, 0xFF);
     CopyMem((VOID *)(UINTN)BackUpRuntimeBuffer, (VOID *)(UINTN)AlignedFlashAddress, OffsetHead);
     CopyMem((VOID *)(UINTN)(BackUpRuntimeBuffer + OffsetHead), (VOID *)(UINTN)MicrocodeAddr, MicrocodeSize);
 
-    Status = FlashWithErase((VOID *)(UINTN)(FV_MICROCODE_BINARY_BACKUP_BASE - OffsetHead), (UINT32)0x20000);
+    Status = FlashWithErase((VOID *)(UINTN)(FV_MICROCODE_BINARY_BACKUP_BASE - OffsetHead), (UINT32)MICROCODE_ALIGNMENT);
     if (EFI_ERROR (Status)) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Erase Status = %r\n", Status));
     } else {
-    	Status = FlashWithWrite((VOID *)(UINTN)(FV_MICROCODE_BINARY_BACKUP_BASE - OffsetHead), (VOID *)BackUpRuntimeBuffer, 0x20000);
+    	Status = FlashWithWrite((VOID *)(UINTN)(FV_MICROCODE_BINARY_BACKUP_BASE - OffsetHead), (VOID *)BackUpRuntimeBuffer, MICROCODE_ALIGNMENT);
     	if (EFI_ERROR (Status)) {
         	DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Flash Status = %r\n", Status));
     	}
 	}
 
-    gBS->FreePages (BackUpRuntimeBuffer, EFI_SIZE_TO_PAGES (0x20000));
+    gBS->FreePages (BackUpRuntimeBuffer, EFI_SIZE_TO_PAGES (MICROCODE_ALIGNMENT));
     return Status;
 }
 
@@ -227,7 +226,7 @@ VOID * FindFitInFv(
         // ...AMI_OVERRIDE...  <<<
         if (pFfs >= pEndOfFv) return 0;
 
-        FfsSize = *(UINT32*)&((EFI_FFS_FILE_HEADER*)pFfs)->Size & 0xffffff;
+        FfsSize = FFS_FILE_SIZE(pFfs);
 
         //Find Microcode file
         if (CompareGuid(&((EFI_FFS_FILE_HEADER*)pFfs)->Name, &gFitTblFfsGuid)){
@@ -303,7 +302,7 @@ VOID * FindBpmInFv(
         // ...AMI_OVERRIDE...  <<<
         if (pFfs >= pEndOfFv) return 0;
 
-        FfsSize = *(UINT32*)&((EFI_FFS_FILE_HEADER*)pFfs)->Size & 0xffffff;
+        FfsSize = FFS_FILE_SIZE(pFfs);
 
         //Find Microcode file
         if (CompareGuid(&((EFI_FFS_FILE_HEADER*)pFfs)->Name, &gBpmTableFfsGuid)){
@@ -471,42 +470,182 @@ BackupAcmInit(
 }
 
 /**
+    This function create runtime buffer for SMM use and install protocol to 
+    pass buffer address
+
+
+    @retval EFI_SUCCESS create successfully.
+
+**/
+
+EFI_STATUS 
+EFIAPI
+CreateRtBufferAndProtocol(
+    void
+)
+{
+    EFI_STATUS                  Status;
+    BOOLEAN                     Result;
+    EFI_PHYSICAL_ADDRESS        BackUpRuntimeBuffer;
+    UINTN                       AlignedBufferSize;
+    UINT8                       *CommunicateBuffer = NULL;
+    UINTN                       CommunicateBufferSize;
+    AMI_FLASH_UC_ACM_PROTOCOL   *AmiFlashUcAcmProtocol = NULL;
+    VOID                        *MicrocodePatchAddress;
+    VOID                        *MicrocodeFfsAddress;
+    UINTN                       MicrocodePatchRegionSize;
+    UINTN                       OffsetHead;
+    UINTN                       OffsetTail;
+    UINTN                       AlignedAcmSize;
+    EFI_HANDLE                  Handle = NULL;
+
+    // Decide how much memory need to allocate for microcode update
+#if MICROCODE_SPLIT_BB_UPDATE
+    Result = GetMicrocodeInformation((VOID*)FV_MICROCODE_UPDATE_BASE, &MicrocodePatchAddress, &MicrocodeFfsAddress, &MicrocodePatchRegionSize);
+    if (!Result) Result = GetMicrocodeInformation((VOID*)FV_MICROCODE_BASE, &MicrocodePatchAddress, &MicrocodeFfsAddress, &MicrocodePatchRegionSize);
+#else
+    Result = GetMicrocodeInformation((VOID*)FV_MICROCODE_BASE, &MicrocodePatchAddress, &MicrocodeFfsAddress, &MicrocodePatchRegionSize);
+#endif
+    
+    if (!Result) {
+        DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Fail to get Microcode Region\n"));
+        return EFI_SUCCESS;
+    }
+
+    //Microcode range size.
+    OffsetHead = (UINTN)MicrocodePatchAddress & (FLASH_BLOCK_SIZE - 1);
+    OffsetTail = ((UINTN)MicrocodePatchAddress + MicrocodePatchRegionSize) & (FLASH_BLOCK_SIZE - 1);
+    if (OffsetTail != 0) {
+        OffsetTail = FLASH_BLOCK_SIZE - OffsetTail;
+    }
+
+    AlignedBufferSize = MicrocodePatchRegionSize + OffsetHead + OffsetTail;
+
+    //Acm range size
+/*    OffsetHead = (UINTN)FV_BOOT_GUARD_ACM_BASE & (FLASH_BLOCK_SIZE - 1);
+    OffsetTail = (UINTN)(FV_BOOT_GUARD_ACM_BASE + MODIFY_ACMSIZE) & (FLASH_BLOCK_SIZE - 1);
+    if (OffsetTail != 0) {
+        OffsetTail = FLASH_BLOCK_SIZE - OffsetTail;
+    }
+    
+    AlignedAcmSize = MODIFY_ACMSIZE + OffsetHead + OffsetTail;*/
+
+    //Since FV_BOOT_GUARD_ACM_BASE will align on 256K, so the base would align on FLASH_BLOCK_SIZE.
+    //And MODIFY_ACMSIZE will be 2^N >= actual ACM binary size, also currently ACM size will > FLASH_BLOCK_SIZE,
+    //so the base + size would align on FLASH_BLOCK_SIZE. 
+    //Therefore, We can skip check align.
+    AlignedAcmSize = MODIFY_ACMSIZE;
+
+    //Check with ACM size, chose which need more memory.
+    if (AlignedBufferSize < AlignedAcmSize) {
+        AlignedBufferSize = AlignedAcmSize;
+    }
+    
+    //Allocate EfiRuntimeServicesData buffer as Smm buffer.
+    Status = gBS->AllocatePages (AllocateAnyPages, EfiRuntimeServicesData, EFI_SIZE_TO_PAGES (AlignedBufferSize), &BackUpRuntimeBuffer);
+    if (EFI_ERROR(Status)) {
+        ASSERT_EFI_ERROR (Status);
+        return Status;
+    }
+
+    //SMM communicate buffer
+    //Communicate buffer size
+    CommunicateBufferSize  = OFFSET_OF (EFI_SMM_COMMUNICATE_HEADER, Data) + sizeof(AMI_COMMUNICATION_UC_ACM_DATA);
+
+    //Allocate Memory for Communication buffer.   
+    Status = gBS->AllocatePool( EfiRuntimeServicesData,
+                                CommunicateBufferSize,
+                                (VOID**)&CommunicateBuffer );
+    
+    if (EFI_ERROR(Status)) {
+        if (BackUpRuntimeBuffer != 0) {
+            gBS->FreePages(BackUpRuntimeBuffer, EFI_SIZE_TO_PAGES (AlignedBufferSize));
+        }
+        return Status;
+    }
+    
+    Status = gBS->AllocatePool( EfiBootServicesData,
+                                sizeof(AMI_FLASH_UC_ACM_PROTOCOL),
+                                (VOID**)&AmiFlashUcAcmProtocol );
+
+    if (EFI_ERROR(Status)) {
+        if (BackUpRuntimeBuffer != 0) {
+            gBS->FreePages(BackUpRuntimeBuffer, EFI_SIZE_TO_PAGES (AlignedBufferSize));
+        }
+        if (CommunicateBuffer != NULL) {
+            gBS->FreePool (CommunicateBuffer);
+        }
+        return Status;
+    }
+
+/*    DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: BackUpRuntimeBuffer = %x\n", BackUpRuntimeBuffer));
+    DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: AlignedMicrocodeSize = %x\n", AlignedMicrocodeSize));
+    DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: CommunicateBuffer = %x\n", CommunicateBuffer));
+    DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: CommunicateBufferSize = %x\n", CommunicateBufferSize));*/
+
+    ZeroMem((VOID *)(UINTN)AmiFlashUcAcmProtocol, sizeof(AMI_FLASH_UC_ACM_PROTOCOL));
+    AmiFlashUcAcmProtocol->BufferAddress = BackUpRuntimeBuffer;
+    AmiFlashUcAcmProtocol->BufferSize = AlignedBufferSize;
+    AmiFlashUcAcmProtocol->CommunicateBufferAddress = (EFI_PHYSICAL_ADDRESS)(UINTN)CommunicateBuffer;
+    AmiFlashUcAcmProtocol->CommunicateBufferSize = CommunicateBufferSize;
+    
+    Status = gBS->InstallProtocolInterface(
+                &Handle,
+                &gAmiFlashUcAcmProtocolGuid,
+                EFI_NATIVE_INTERFACE,
+                AmiFlashUcAcmProtocol
+    );
+    ASSERT_EFI_ERROR (Status);
+
+    if (EFI_ERROR(Status)) {
+        if (BackUpRuntimeBuffer != 0) {
+            gBS->FreePages(BackUpRuntimeBuffer, EFI_SIZE_TO_PAGES (AlignedBufferSize));
+        }
+        if (CommunicateBuffer != NULL) {
+            gBS->FreePool (CommunicateBuffer);
+        }
+        if (AmiFlashUcAcmProtocol != NULL) {
+            gBS->FreePool (AmiFlashUcAcmProtocol);
+        }
+        return Status;
+    }
+
+    gRtBufferAddress = AmiFlashUcAcmProtocol->BufferAddress;
+    gRtBufferSize = AmiFlashUcAcmProtocol->BufferSize;
+    
+    return Status;
+}
+
+/**
     This function initialize global variable.
 
-    @retval EFI_SUCCESS Return Status based on errors that occurred while writing.
+    @param[out] IsPayloadAmiBiosGuardRom  Payload is Ami Bios guard image
+
+    @retval EFI_SUCCESS initialize success.
 
 **/
 
 EFI_STATUS 
 EFIAPI
 DataInit(
-    VOID
+    OUT BOOLEAN     *IsPayloadAmiBiosGuardRom
 )
 {
     EFI_STATUS                      Status;
-    AMI_FLASH_UC_ACM_PROTOCOL       *AmiFlashUcAcmProtocol;
     EFI_GUID                        AmiUcAcmGuid = AMI_UCACM_FMP_GUID;
     UINTN                           DataSize;
     UCACM_HASH_DATA                 UcAcmHash;
     UINT32                          Attributes = 0;
     BOOLEAN                         McuBtGAcmCapsuleCheck;
     UINT8                           Dummy = 0;
-    
-    Status = gBS->LocateProtocol (&gAmiFlashUcAcmProtocolGuid, NULL, (VOID **) &AmiFlashUcAcmProtocol);
-    if ( EFI_ERROR( Status )) {
-        return Status;
-    }
-
-    gRtBufferAddress = AmiFlashUcAcmProtocol->BufferAddress;
-    gRtBufferSize = AmiFlashUcAcmProtocol->BufferSize;
 
     //Initialize as 0
     //Currently, we only support on board CPU  FMP update.
     SetMem ((VOID *)&gMicrocodeHashData, sizeof(MICROCODE_HASH_DATA), 0);
-    SetMem ((VOID *)gCapsuleAcmHash256Val, 32, 0);
+    SetMem ((VOID *)gCapsuleAcmHash256Val, sizeof(gCapsuleAcmHash256Val), 0);
 
     //Find microcode capsule
-    McuBtGAcmCapsuleCheck = GetCapsuleInMemory();
+    McuBtGAcmCapsuleCheck = GetCapsuleInMemory(IsPayloadAmiBiosGuardRom);
     if (!McuBtGAcmCapsuleCheck) {
         //if didn't find FMP in memory, check variable second.
         DataSize = 0;
@@ -519,7 +658,7 @@ DataInit(
                  );
         if (Status == EFI_BUFFER_TOO_SMALL) {
             if (DataSize == sizeof(UINT8)) {
-                DEBUG ((DEBUG_INFO, "FlashUcAcmDxe: No Fmp update.\n"));
+                DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: No Fmp update.\n"));
                 Status = EFI_UNSUPPORTED;
             } else if (DataSize != sizeof(UCACM_HASH_DATA)){
                 //Data size should only be sizeof(UINT8) or sizeof(UCACM_HASH_DATA)
@@ -559,8 +698,7 @@ DataInit(
                 } else {
                     //Copy Hash
                     CopyMem((VOID *)(UINTN)&gMicrocodeHashData, (VOID *)(UINTN)&UcAcmHash.MicrocodeHashData, sizeof(MICROCODE_HASH_DATA));
-                    CopyMem((VOID *)(UINTN)gCapsuleAcmHash256Val, (VOID *)(UINTN)UcAcmHash.CapsuleAcmHash256Val, sizeof(UINT8) * 32);    
-                    gIsGetFromDisk = TRUE;
+                    CopyMem((VOID *)(UINTN)gCapsuleAcmHash256Val, (VOID *)(UINTN)UcAcmHash.CapsuleAcmHash256Val, sizeof(UcAcmHash.CapsuleAcmHash256Val));    
                     Status = EFI_SUCCESS;
                 }
             }
@@ -574,7 +712,7 @@ DataInit(
                      DataSize,
                      &Dummy
             );
-            DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: No Fmp update2.\n"));
+            DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: create UCACM var\n"));
             Status = EFI_UNSUPPORTED;
         } else {
             //Should not happen
@@ -585,8 +723,8 @@ DataInit(
         //Keep the data if update from disk is needed
         UcAcmHash.MicrocodeHashData.ProcessorFlags = gMicrocodeHashData.ProcessorFlags;
         UcAcmHash.MicrocodeHashData.ProcessorSignature = gMicrocodeHashData.ProcessorSignature;
-        CopyMem((VOID *)(UINTN)UcAcmHash.MicrocodeHashData.CapsuleUcHash256Val, (VOID *)(UINTN)&gMicrocodeHashData.CapsuleUcHash256Val, sizeof(UINT8) * 32);
-        CopyMem((VOID *)(UINTN)UcAcmHash.CapsuleAcmHash256Val, (VOID *)(UINTN)gCapsuleAcmHash256Val, sizeof(UINT8) * 32);
+        CopyMem((VOID *)(UINTN)UcAcmHash.MicrocodeHashData.CapsuleUcHash256Val, (VOID *)(UINTN)gMicrocodeHashData.CapsuleUcHash256Val, sizeof(gMicrocodeHashData.CapsuleUcHash256Val));
+        CopyMem((VOID *)(UINTN)UcAcmHash.CapsuleAcmHash256Val, (VOID *)(UINTN)gCapsuleAcmHash256Val, sizeof(gCapsuleAcmHash256Val));
 
         //Delete first
         gRT->SetVariable (
@@ -609,11 +747,22 @@ DataInit(
         } 
     }
 
+    if (EFI_ERROR(Status)) {
+        DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: No hash\n"));
+        return Status;
+    }
+
+    Status = CreateRtBufferAndProtocol();
+    if (EFI_ERROR(Status)) {
+        DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: create RT buffer fail\n", Status));
+        return Status;
+    }
+
     return Status;
 }
 
 /**
-    This will Flash buffer data to rom if veryfy pass.
+    This will Flash buffer data to rom if verify pass.
 
     @param DispatchHandle  The unique handle assigned to this handler by SmiHandlerRegister().
     @param Context         Points to an optional handler context which was specified when the
@@ -665,7 +814,7 @@ FlashUcAcmCallback (
     DEBUG ((DEBUG_ERROR, "FlashMode = %x\n", CommunicationData.FlashMode));*/
 
     //Reset the variable.
-    if ((CommunicationData.FlashMode == 0xFF) && \
+    if (((CommunicationData.FlashMode & AMI_CLEAR_VAR_MODE) == AMI_CLEAR_VAR_MODE) && \
         (CommunicationData.FlashStartAddress == 0) && \
         (CommunicationData.BufferSize == 0) && \
         (CommunicationData.OffsetHead == 0)) {
@@ -681,26 +830,123 @@ FlashUcAcmCallback (
             EFI_GUID                    AmiUcAcmGuid = AMI_UCACM_FMP_GUID;
             UINTN                       DataSize;
             UINT8                       Dummy = 0;
+            UCACM_HASH_DATA             UcAcmHash;
+            UINT32                      Attributes;
 
-            //Delete first.
-            SmmVariable->SmmSetVariable (
+            DataSize = 0;
+            Status = SmmVariable->SmmGetVariable(
+                        L"UcAcmFmp",
+                        &AmiUcAcmGuid,
+                        &Attributes,
+                        &DataSize,
+                        NULL
+                        );
+            if (Status == EFI_BUFFER_TOO_SMALL) {
+                if (DataSize == sizeof(UINT8)) {
+                    DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: Already reset\n"));
+                    return EFI_SUCCESS;
+                } else if (DataSize != sizeof(UCACM_HASH_DATA)){
+                    //Data size should only be sizeof(UINT8) or sizeof(UCACM_HASH_DATA)
+                    //If other size delete it and re-created it.
+                    SmmVariable->SmmSetVariable (
+                                    L"UcAcmFmp",
+                                    &AmiUcAcmGuid,
+                                    0,
+                                    0,
+                                    NULL
+                                    );
+
+                    //Create variable for init.
+                    DataSize = sizeof(UINT8);
+                    SmmVariable->SmmSetVariable (
+                            L"UcAcmFmp",
+                            &AmiUcAcmGuid,
+                            EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS,
+                            DataSize,
+                            &Dummy
+                            );
+                    DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: Size unknow, reset it\n"));
+                    return EFI_SUCCESS;
+                } else {
+                    //DataSize == sizeof(UCACM_HASH_DATA)
+                    Status = SmmVariable->SmmGetVariable(
+                                        L"UcAcmFmp",
+                                        &AmiUcAcmGuid,
+                                        &Attributes,
+                                        &DataSize,
+                                        &UcAcmHash
+                                        );
+
+                    if (EFI_ERROR (Status)) {
+                        DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: Can't get variable\n"));
+                        return EFI_SUCCESS;
+                    }
+                }
+            } else if (Status == EFI_NOT_FOUND) {
+                //Create variable for init.
+                DataSize = sizeof(UINT8);
+                SmmVariable->SmmSetVariable (
+                        L"UcAcmFmp",
+                        &AmiUcAcmGuid,
+                        EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS,
+                        DataSize,
+                        &Dummy
+                );
+                DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: Can't get variable 2\n"));
+                return EFI_SUCCESS;
+            } else {
+                //Should not happen
+                return EFI_SUCCESS;
+            }
+
+            //Get Variable in UcAcmHash
+            //Delete microcode hash
+            if (((CommunicationData.FlashMode & AMI_MICROCODE_MODE) == AMI_MICROCODE_MODE) && \
+                (IsZeroBuffer((VOID *)UcAcmHash.CapsuleAcmHash256Val, sizeof(UcAcmHash.CapsuleAcmHash256Val)) == FALSE)) {
+                //ACM has hash value, only clear microcode hash value
+                DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: Reset MCU only\n"));
+                SetMem ((VOID *)&UcAcmHash.MicrocodeHashData, sizeof(MICROCODE_HASH_DATA), 0);
+                Status = SmmVariable->SmmSetVariable (
+                                 L"UcAcmFmp",
+                                 &AmiUcAcmGuid,
+                                 Attributes,
+                                 DataSize,
+                                 &UcAcmHash
+                                );
+            } else if (((CommunicationData.FlashMode & AMI_ACM_MODE) == AMI_ACM_MODE) && \
+                      (IsZeroBuffer(UcAcmHash.MicrocodeHashData.CapsuleUcHash256Val, sizeof(UcAcmHash.MicrocodeHashData.CapsuleUcHash256Val)) == FALSE)) {
+                //Microcode has hash value, only clear ACM hash value
+                DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: Reset ACM only\n"));
+                SetMem ((VOID *)UcAcmHash.CapsuleAcmHash256Val, sizeof(UcAcmHash.CapsuleAcmHash256Val), 0);
+                Status = SmmVariable->SmmSetVariable (
+                                 L"UcAcmFmp",
+                                 &AmiUcAcmGuid,
+                                 Attributes,
+                                 DataSize,
+                                 &UcAcmHash
+                                );
+            } else {
+                //Clear variable to default
+                DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: Reset all\n"));
+                SmmVariable->SmmSetVariable (
                                 L"UcAcmFmp",
                                 &AmiUcAcmGuid,
                                 0,
                                 0,
                                 NULL
-                               );
-
-            DataSize = sizeof (UINT8);
-            Status = SmmVariable->SmmSetVariable (
-                                 L"UcAcmFmp",
-                                 &AmiUcAcmGuid,
-                                 EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS,
-                                 DataSize,
-                                 &Dummy
                                 );
+
+                DataSize = sizeof (UINT8);
+                Status = SmmVariable->SmmSetVariable (
+                                    L"UcAcmFmp",
+                                    &AmiUcAcmGuid,
+                                    Attributes,
+                                    DataSize,
+                                    &Dummy
+                                    );
+            }
             if (EFI_ERROR(Status)) {
-                DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Reset Var fail\n"));
+                DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Reset Var fail, Status = %r\n", Status));
             } else {
                 DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: Reset success\n"));
             }
@@ -764,25 +1010,25 @@ FlashUcAcmCallback (
         return EFI_SUCCESS;
     }
     
-    //Flash mode check, currently only Flash mode = 1 or 2
-    if (!((CommunicationData.FlashMode == 1) || (CommunicationData.FlashMode == 2))) {
+    //Flash mode check, currently only Flash mode = AMI_MICROCODE_MODE or AMI_ACM_MODE
+    if (!((CommunicationData.FlashMode == AMI_MICROCODE_MODE) || (CommunicationData.FlashMode == AMI_ACM_MODE))) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: Flash mode not support\n"));
         return EFI_SUCCESS;
     }
 
 #if defined(FMP_DEVICE_DXE_BTGACM_SUPPORT) && FMP_DEVICE_DXE_BTGACM_SUPPORT == 0
-    if (CommunicationData.FlashMode == 2) {
+    if (CommunicationData.FlashMode == AMI_ACM_MODE) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: FMP ACM not support\n"));
         return EFI_SUCCESS;
     }
 #endif
     
     DataInRtBuffer = (CPU_MICROCODE_HEADER *)((UINTN)gRtBufferAddress + CommunicationData.OffsetHead);
-    if (CommunicationData.FlashMode == 2) {
+    if (CommunicationData.FlashMode == AMI_ACM_MODE) {
         //get Boot guard ACM size
         DataSizeInRtBuffer = MODIFY_ACMSIZE;
     }
-    if (CommunicationData.FlashMode == 1) {
+    if (CommunicationData.FlashMode == AMI_MICROCODE_MODE) {
         //get microcode size
         DataSizeInRtBuffer = GetMicrocodeSize((MICROCODE_HEADER *)DataInRtBuffer);
     }
@@ -800,7 +1046,7 @@ FlashUcAcmCallback (
     }
 
     //microcode hash check
-    if (CommunicationData.FlashMode == 1) {
+    if (CommunicationData.FlashMode == AMI_MICROCODE_MODE) {
         //Hash check
         Status = ComputeHash((VOID *)DataInRtBuffer, DataSizeInRtBuffer, Hash256Val);
         if (EFI_ERROR (Status)) {
@@ -816,7 +1062,7 @@ FlashUcAcmCallback (
     }
     
     //Boot guard ACM hash check
-    if (CommunicationData.FlashMode == 2) {
+    if (CommunicationData.FlashMode == AMI_ACM_MODE) {
         //Hash check
         Status = ComputeHash((VOID *)gRtBufferAddress, CommunicationData.BufferSize, Hash256Val);
         if (EFI_ERROR (Status)) {
@@ -831,57 +1077,6 @@ FlashUcAcmCallback (
     if (HashCmpStatus == FALSE) {
         DEBUG ((DEBUG_ERROR, "FlashUcAcmSmm: hash verify fail\n"));
         return EFI_SUCCESS;
-    }
-
-    if (!gIsGetFromDisk) {
-        EFI_SMM_VARIABLE_PROTOCOL    *SmmVariable;
-
-        //Check variable if it is the same. The value should not be changed.
-        Status = gSmst->SmmLocateProtocol(&gEfiSmmVariableProtocolGuid, NULL, (VOID**)&SmmVariable);
-        if (!EFI_ERROR(Status)) {
-            EFI_GUID                    AmiUcAcmGuid = AMI_UCACM_FMP_GUID;
-            UINTN                       DataSize = sizeof(UCACM_HASH_DATA);
-            UINT32                      Attributes;
-            UCACM_HASH_DATA             UcAcmHash;
-
-            SetMem ((VOID *)&UcAcmHash, sizeof(UCACM_HASH_DATA), 0);
-            Status = SmmVariable->SmmGetVariable(
-                                  L"UcAcmFmp",
-                                  &AmiUcAcmGuid,
-                                  &Attributes,
-                                  &DataSize,
-                                  &UcAcmHash
-                                 );
-            
-            if (!EFI_ERROR (Status)) {
-                if (CompareMem((VOID *)(UINTN)&gMicrocodeHashData, (VOID *)(UINTN)&UcAcmHash.MicrocodeHashData, sizeof(MICROCODE_HASH_DATA)) || \
-                    CompareMem((VOID *)(UINTN)gCapsuleAcmHash256Val, (VOID *)(UINTN)UcAcmHash.CapsuleAcmHash256Val, sizeof(UINT8) * 32)) {
-                    //Hash is different, set again.
-                    UcAcmHash.MicrocodeHashData.ProcessorFlags = gMicrocodeHashData.ProcessorFlags;
-                    UcAcmHash.MicrocodeHashData.ProcessorSignature = gMicrocodeHashData.ProcessorSignature;
-                    CopyMem((VOID *)(UINTN)UcAcmHash.MicrocodeHashData.CapsuleUcHash256Val, (VOID *)(UINTN)&gMicrocodeHashData.CapsuleUcHash256Val, sizeof(UINT8) * 32);
-                    CopyMem((VOID *)(UINTN)UcAcmHash.CapsuleAcmHash256Val, (VOID *)(UINTN)gCapsuleAcmHash256Val, sizeof(UINT8) * 32);
-                    //Delete first.
-                    SmmVariable->SmmSetVariable (
-                                L"UcAcmFmp",
-                                &AmiUcAcmGuid,
-                                0,
-                                0,
-                                NULL
-                                );
-
-                    DataSize = sizeof(UCACM_HASH_DATA);
-                    Status = SmmVariable->SmmSetVariable (
-                                L"UcAcmFmp",
-                                &AmiUcAcmGuid,
-                                EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS,
-                                DataSize,
-                                &UcAcmHash
-                                );
-                    DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: Hash has be changed, set again Status = %r\n", Status));
-                }
-            }
-        }
     }
 	
     //Fill non-microcode body data in buffer
@@ -919,7 +1114,7 @@ FlashUcAcmCallback (
     @param[in] ImageHandle  Image handle of this driver.
     @param[in] SystemTable  A Pointer to the EFI System Table.
 
-    @retval EFI_SUCEESS
+    @retval EFI_SUCCESS
 
     @note Here is the control flow of this function
 **/
@@ -937,9 +1132,9 @@ FlashUcAcmSmmEntry(
     UINT64                          InitStatus = 0;
     EDKII_VARIABLE_LOCK_PROTOCOL    *VariableLockProtocol = NULL;
     EFI_GUID                        AmiUcAcmGuid = AMI_UCACM_FMP_GUID;
-    
+    BOOLEAN                         IsPayloadAmiBiosGuardRom = FALSE;
     //Initialize global variable
-    Status = DataInit();
+    Status = DataInit(&IsPayloadAmiBiosGuardRom);
     
     //Always lock the variable
     Status2 = gBS->LocateProtocol (
@@ -955,8 +1150,16 @@ FlashUcAcmSmmEntry(
         DEBUG ((DEBUG_INFO, "FlashUcAcmSmm: lock UcAcmFmp Status2 = %r\n", Status2));
     }
 
-    //Neither should be error.
-    Status = Status | Status2;
+    if (EFI_ERROR (Status) && IsPayloadAmiBiosGuardRom) {
+        //If the format of payload is BiosGuard sign image, the DataInit status would be fail
+        //But we still need to do backup function. So we ignore DataInit status.
+        //when IsPayloadAmiBiosGuardRom is True, then it means that image is auth verified 
+        //pass and it is Acm or Microcode BiosGuard capsule, we can do backup.
+        Status = EFI_SUCCESS;
+    } else {
+        //Neither should be error.
+        Status = Status | Status2;
+    }
 
     if (!EFI_ERROR (Status) && !IsTopSwapOn()) {
         Status = BackupUcInit();
@@ -975,7 +1178,7 @@ FlashUcAcmSmmEntry(
         }
     }
 
-    if ((!EFI_ERROR (Status)) && (gRtBufferAddress != 0) && (gRtBufferSize != 0)) {
+    if ((!EFI_ERROR (Status)) && (gRtBufferAddress != 0) && (gRtBufferSize != 0) && (IsPayloadAmiBiosGuardRom == FALSE)) {
         Status = gSmst->SmiHandlerRegister (
                     FlashUcAcmCallback,
                     &gAmiFlashUcAcmSmmHandlerGuid,
@@ -984,6 +1187,14 @@ FlashUcAcmSmmEntry(
     }
 
     //If initialize error in any steps, set this variable to stop any FMP microcode/ACM update.
+    gRT->SetVariable (
+            L"UcAcmFmpInit",
+            &AmiUcAcmGuid,
+            0,
+            0,
+            NULL
+            );
+
     InitStatus = (UINT64)Status;
     DataSize = sizeof(InitStatus);
     Status = gRT->SetVariable (

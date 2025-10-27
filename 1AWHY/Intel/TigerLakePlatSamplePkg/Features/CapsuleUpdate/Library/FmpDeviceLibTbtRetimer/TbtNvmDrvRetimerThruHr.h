@@ -45,10 +45,16 @@ typedef enum {
   PORT_PB
 } DN_PORT;
 
+//
+// USB4 LANE is designated as lane in Thunderbolt, per adapter has the specific lane. 
+// BIOS should configure the YFL_MASTER_LANE number to 1 or 3 corresponding to the board specific configuration.
+// If YFL_MASTER_LANE number mismatches the board configuration, BIOS would cause capsule to perform the wrong path then the function might be abnormal.
+//
+
 typedef enum {
-  YFL0_MASTER_LANE=1,
-  YFL1_MASTER_LANE=3
-} CIO_LANE;
+  FIRST_MASTER_LANE=1,
+  SECOND_MASTER_LANE=3
+} USB4_LANE;
 
 typedef enum {
   FIRST_RETIMER   = 1,
@@ -59,8 +65,7 @@ typedef enum {
 
 /// A struct to store the required fields during the operation
 typedef struct {
-  CIO_LANE          YflMasterLane;
-  DN_PORT           DnFacingPort;
+  USB4_LANE          YflMasterLane;
   RETIMER_INDEX     RetimerIndex;
   TBT_HR            *Hr;
   TARGET_DEVICE     *Comm;
@@ -96,7 +101,6 @@ SendEnumCmd (
 
   @param PcieBdf The BDF of the HR connected to the target retimer.
   @param YflMasterLane The master lane of the YFL controller
-  @param DnFacingPort The downstream port, connected to the target retimer.
   @param RetimerIndex The index of the retimer in the path from HR to the target retimer.
   @param ForcePwrFunc HR Force power function, applied if supplied.
 
@@ -106,8 +110,7 @@ SendEnumCmd (
 TARGET_DEVICE*
 TbtNvmDrvRetimerThruHrCtor (
   IN PCIE_BDF       PcieBdf,
-  IN CIO_LANE       YflMasterLane,
-  IN DN_PORT        DnFacingPort,
+  IN USB4_LANE      YflMasterLane,
   IN RETIMER_INDEX  RetimerIndex,
   IN FORCE_PWR_HR   ForcePwrFunc OPTIONAL
   );

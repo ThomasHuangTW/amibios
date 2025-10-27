@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 1995-2019 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -21,7 +13,7 @@
 
 #include <stdlib.h>
 #ifdef _WIN32
-//# include <malloc.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+# include <malloc.h>
 # ifndef alloca
 #  define alloca _alloca
 # endif

@@ -33,8 +33,208 @@
 
 #include "AtaSecureErase.h"
 #include "Ui.h"
+// APTIOV_OVERRIDE_RC_START : [TGL] Added a unlock OPAL password function in the EraseAtaDevice()
+// EIP#634161 
+#include <Library/TcgStorageOpalLib.h>
+#include "NvmeSecureErase.h"
+// APTIOV_OVERRIDE_RC_END
 
 CHAR8                                  mDefaultPassStr[] = "AIMIEJEGOCZTERDZIESCICZTERY";
+
+// APTIOV_OVERRIDE_RC_START : [TGL] Added a unlock OPAL password function in the EraseAtaDevice()
+// EIP#634161 
+/**
+  Check if the device is Opal Locked and revert Opal feature.
+
+  @param[in]  RsePassword            Password received from FW.
+
+  @retval EFI_SUCCESS                Successfully performed operation.
+  @retval EFI_DEVICE_ERROR           A device error occurred while attempting to send the Opal Command.
+  @retval EFI_ACCESS_DENIED          Password is not correct.
+**/
+EFI_STATUS
+AtaOpalDiskUpdateStatus (
+  IN CHAR8                                *RsePassword
+  )
+{
+  OPAL_SESSION                            Session;
+  OPAL_DISK_SUPPORT_ATTRIBUTE             SupportedAttributes;
+  TCG_LOCKING_FEATURE_DESCRIPTOR          LockingFeature;
+  UINT16                                  OpalBaseComId;
+  TCG_RESULT                              TcgResult;
+  EFI_STATUS                              Status;
+  UINTN                                   HandleNum;
+  EFI_HANDLE                              *SscpHandles;
+  UINTN                                   Index;
+  EFI_STORAGE_SECURITY_COMMAND_PROTOCOL   *Sscp;
+  UINT32                                  PasswordLength;
+  CHAR8                                   Password[OPAL_MAX_PASSWORD_SIZE + 1];
+  BOOLEAN                                 PasswordFailed;
+  UINT32                                  MsidLength;             // Byte length of MSID Pin for device
+  UINT8                                   Msid[OPAL_MSID_LENGTH]; // MSID Pin for device
+  UINT8                                   Count;
+  EFI_INPUT_KEY                           Key;
+// APTIOV_OVERRIDE_RC_START : AMT_84 fail on AMI BIOS
+// EIP592291
+  UINTN                                   i;
+  CHAR8                                   ReversePassword[OPAL_MAX_PASSWORD_SIZE + 1];
+// APTIOV_OVERRIDE_RC_END
+
+  Status = gBS->LocateHandleBuffer (
+                  ByProtocol,
+                  &gEfiStorageSecurityCommandProtocolGuid,
+                  NULL,
+                  &HandleNum,
+                  &SscpHandles
+                  );
+  if (EFI_ERROR (Status)) {
+    DEBUG ((DEBUG_INFO, "Locate StorageSecurityCommandProtocol: Status = %r\n", Status));
+    if (Status == EFI_NOT_FOUND) {
+      return EFI_SUCCESS;
+    } else {
+      return Status;
+    }
+  }
+
+  DEBUG ((DEBUG_INFO, "Number of detected Sscp Handles: %d\n", HandleNum));
+  for (Index = 0; Index < HandleNum; Index++) {
+    //
+    // Get the SSP interface.
+    //
+    Status = gBS->HandleProtocol (
+                    SscpHandles[Index],
+                    &gEfiStorageSecurityCommandProtocolGuid,
+                    (VOID **) &Sscp
+                    );
+    if (EFI_ERROR (Status)) {
+      continue;
+    }
+
+    Session.Sscp    = Sscp;
+    Session.MediaId = 0;
+
+    TcgResult = OpalGetSupportedAttributesInfo (&Session, &SupportedAttributes, &OpalBaseComId);
+    if (TcgResult != TcgResultSuccess) {
+      if ((SupportedAttributes.Sp1 == 0) || (SupportedAttributes.Sp2 == 0)) {
+        DEBUG ((DEBUG_INFO, "Device does not support TCG_OPAL_SECURITY_PROTOCOL_1 or TCG_OPAL_SECURITY_PROTOCOL_2,\n"));
+        DEBUG ((DEBUG_INFO, "Skip the following unlock process\n"));
+        return EFI_SUCCESS;
+      } else {
+        DEBUG ((DEBUG_INFO, "GetSupportedAttributesInfo Result = 0x%x\n", TcgResult));
+        return EFI_DEVICE_ERROR;
+      }
+    }
+
+    Session.OpalBaseComId  = OpalBaseComId;
+
+    TcgResult = OpalGetLockingInfo (&Session, &LockingFeature);
+    if (TcgResult != TcgResultSuccess) {
+      DEBUG ((DEBUG_INFO, "GetLockingInfo Result = 0x%x\n", TcgResult));
+      return EFI_DEVICE_ERROR;
+    }
+
+    if (!OpalDeviceLocked (&SupportedAttributes, &LockingFeature)) {
+      DEBUG ((DEBUG_INFO, "Opal Device is not Locked, return directly\n"));
+      return EFI_SUCCESS;
+    }
+
+    PasswordFailed = FALSE;
+    ZeroMem (Password, sizeof (CHAR8) * (OPAL_MAX_PASSWORD_SIZE + 1));
+    if ((AsciiStrLen (RsePassword) == 0)) {
+      //
+      // Request password from user
+      //
+      Count = 0;
+      while (Count < MAX_PASSWORD_TRY_COUNT) {
+        Status = PopupHddPasswordInputWindows (Password, Nvme);
+        if (EFI_ERROR (Status)) {
+          return Status;
+        }
+        ClearScreen ();
+        PasswordLength = (UINT32) AsciiStrLen (Password);
+// APTIOV_OVERRIDE_RC_START : AMT_84 fail on AMI BIOS
+// EIP592291
+        ZeroMem (ReversePassword, sizeof (CHAR8) * (OPAL_MAX_PASSWORD_SIZE + 1));
+        CopyMem (ReversePassword, Password, sizeof (CHAR8) * (OPAL_MAX_PASSWORD_SIZE + 1));
+        
+        for (i = 0; i < PasswordLength; i++) {
+            Password[i] = ReversePassword[PasswordLength - 1 -i];
+        }
+// APTIOV_OVERRIDE_RC_END
+        TcgResult = OpalUtilUpdateGlobalLockingRange (&Session, Password, PasswordLength, FALSE, FALSE);
+        if (TcgResult == TcgResultSuccess) {
+          break;
+        }
+        Count++;
+        ZeroMem (Password, sizeof (CHAR8) * (OPAL_MAX_PASSWORD_SIZE + 1));
+        CreatePopUp (
+          EFI_LIGHTGRAY | EFI_BACKGROUND_BLUE,
+          &Key,
+          L"Failed to unlock the device, please try again.",
+          L"Press [Enter] to continue",
+          NULL
+          );
+        ClearScreen ();
+      }
+    } else {
+      //
+      // Use password from host
+      //
+      AsciiStrCpyS (Password, OPAL_MAX_PASSWORD_SIZE, RsePassword);
+      PasswordLength = (UINT32) AsciiStrLen (Password);
+// APTIOV_OVERRIDE_RC_START : AMT_84 fail on AMI BIOS
+// EIP592291
+      ZeroMem (ReversePassword, sizeof (CHAR8) * (OPAL_MAX_PASSWORD_SIZE + 1));
+      CopyMem (ReversePassword, Password, sizeof (CHAR8) * (OPAL_MAX_PASSWORD_SIZE + 1));
+      
+      for (i = 0; i < PasswordLength; i++) {
+          Password[i] = ReversePassword[PasswordLength - 1 -i];
+      }
+// APTIOV_OVERRIDE_RC_END
+      TcgResult = OpalUtilUpdateGlobalLockingRange (&Session, Password, PasswordLength, FALSE, FALSE);
+    }
+
+    if (TcgResult != TcgResultSuccess) {
+      DEBUG ((DEBUG_INFO, "ReveUpdateGlobalLockingRangert Result = 0x%x\n", TcgResult));
+      ZeroMem (Password, sizeof (CHAR8) * (OPAL_MAX_PASSWORD_SIZE + 1));
+      return EFI_ACCESS_DENIED;
+    }
+
+    TcgResult = OpalUtilGetMsid (&Session, Msid, OPAL_MSID_LENGTH, &MsidLength);
+    if (TcgResult != TcgResultSuccess) {
+      DEBUG ((DEBUG_INFO, "GetMsid Result = 0x%x\n", TcgResult));
+      ZeroMem (Password, sizeof (CHAR8) * (OPAL_MAX_PASSWORD_SIZE + 1));
+      return EFI_DEVICE_ERROR;
+    }
+
+    TcgResult = OpalUtilRevert (
+                  &Session,
+                  FALSE,
+                  Password,
+                  PasswordLength,
+                  &PasswordFailed,
+                  Msid,
+                  MsidLength
+                  );
+    if (TcgResult != TcgResultSuccess) {
+      DEBUG ((DEBUG_INFO, "Revert Result = 0x%x, PasswordFailed = %x\n", TcgResult, PasswordFailed));
+      ZeroMem (Password, sizeof (CHAR8) * (OPAL_MAX_PASSWORD_SIZE + 1));
+      if (PasswordFailed) {
+        return EFI_ACCESS_DENIED;
+      } else {
+        return EFI_DEVICE_ERROR;
+      }
+    }
+  }
+
+  ZeroMem (Password, sizeof (CHAR8) * (OPAL_MAX_PASSWORD_SIZE + 1));
+// APTIOV_OVERRIDE_RC_START : AMT_84 fail on AMI BIOS
+// EIP592291
+  ZeroMem (ReversePassword, sizeof (CHAR8) * (OPAL_MAX_PASSWORD_SIZE + 1));
+// APTIOV_OVERRIDE_RC_END
+  return EFI_SUCCESS;
+}
+// APTIOV_OVERRIDE_RC_END
 
 /**
   Sends an ATA command packet using a given ata pass thru device
@@ -745,6 +945,10 @@ EraseAtaDevice (
             }
           }
         } else {
+// APTIOV_OVERRIDE_RC_START : [TGL] Added a unlock OPAL password function in the EraseAtaDevice()
+// EIP#634161 
+          Status = AtaOpalDiskUpdateStatus (RsePassword);
+// APTIOV_OVERRIDE_RC_END
           AtaStatus = SetDefaultPassword (AtaDevice, Port, PortMultiplierPort);
           if (EFI_ERROR (AtaStatus)) {
             goto Exit;

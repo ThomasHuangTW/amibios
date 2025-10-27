@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 2001-2020 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -36,7 +28,7 @@
 #   define _POSIX_C_SOURCE 2
 #  endif
 # endif
-//# include <signal.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+# include <signal.h>
 # include <stdio.h>
 # include <string.h>
 # include <errno.h>
@@ -132,17 +124,17 @@
 # endif
 
 # ifdef SGTTY
-//#  include <sgtty.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+#  include <sgtty.h>
 #  define TTY_STRUCT             struct sgttyb
 #  define TTY_FLAGS              sg_flags
 #  define TTY_get(tty,data)      ioctl(tty,TIOCGETP,data)
 #  define TTY_set(tty,data)      ioctl(tty,TIOCSETP,data)
 # endif
-//APTIOV OVERRIDE starts - To avoid build error for Openssl_1.1.1b
-//# if !defined(_LIBC) && !defined(OPENSSL_SYS_MSDOS) && !defined(OPENSSL_SYS_VMS)
-//#  include <sys/ioctl.h>  
-//# endif
-//APTIOV OVERRIDE ends - To avoid build error for Openssl_1.1.1b
+
+# if !defined(_LIBC) && !defined(OPENSSL_SYS_MSDOS) && !defined(OPENSSL_SYS_VMS)
+#  include <sys/ioctl.h>  
+# endif
+
 # ifdef OPENSSL_SYS_MSDOS
 #  include <conio.h>
 # endif

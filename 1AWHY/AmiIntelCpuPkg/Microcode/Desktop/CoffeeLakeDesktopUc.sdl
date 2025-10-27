@@ -51,7 +51,7 @@ TOKEN
 End
 
 ELINK
-    Name  = "$(MICROCODE_DESKTOP_DIR)/M22906EA_000000EA.pdb"
+    Name  = "$(MICROCODE_DESKTOP_DIR)/M22906EA_000000EC.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Desktop Coffee Lake-S U-0 Stepping(906EA) with Cannon Lake PCH"
     Token = "DESKTOP_M22906EA" "=" "1"
@@ -59,7 +59,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_DESKTOP_DIR)/M22906EA_000000EA.pdb"
+    Name  = "$(MICROCODE_DESKTOP_DIR)/M22906EA_000000EC.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Desktop Coffee Lake-S U-0 Stepping(906EA) with Kaby Lake PCH"
     Token = "DESKTOP_M22906EA" "=" "2"
@@ -83,7 +83,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_DESKTOP_DIR)/M22906EC_000000EA.pdb"
+    Name  = "$(MICROCODE_DESKTOP_DIR)/M22906EC_000000EC.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Desktop Coffee Lake-S P-0 Stepping(906EC) with Cannon Lake PCH"
     Token = "DESKTOP_M02906EC" "=" "1"
@@ -91,7 +91,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_DESKTOP_DIR)/M22906EC_000000EA.pdb"
+    Name  = "$(MICROCODE_DESKTOP_DIR)/M22906EC_000000EC.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Desktop Coffee Lake-S P-0 Stepping(906EC) with Kaby Lake PCH"
     Token = "DESKTOP_M02906EC" "=" "2"
@@ -99,7 +99,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_DESKTOP_DIR)/M22906ED_000000EA.pdb"
+    Name  = "$(MICROCODE_DESKTOP_DIR)/M22906ED_000000EC.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Desktop Coffee Lake-S R-0 Stepping(906ED) With CNL/KBL PCH"
     Token = "DESKTOP_M22906ED" "=" "1"

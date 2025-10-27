@@ -481,11 +481,11 @@ VerifyMicrocode (
   //
   // Check TotalSize
   //
-  if (MicrocodeEntryPoint->DataSize == 0) {
-    TotalSize = 2048;
-  } else {
+  TotalSize = 2048;
+  if (MicrocodeEntryPoint->DataSize != 0) {
     TotalSize = MicrocodeEntryPoint->TotalSize;
   }
+
   if (TotalSize <= sizeof(CPU_MICROCODE_HEADER)) {
     DEBUG ((DEBUG_ERROR, "VerifyMicrocode - TotalSize too small\n"));
     *LastAttemptStatus = LAST_ATTEMPT_STATUS_ERROR_INVALID_FORMAT;
@@ -595,6 +595,7 @@ VerifyMicrocode (
                   if (AbortReason != NULL) {
                     *AbortReason = AllocateCopyPool(sizeof(L"InvalidChecksum"), L"InvalidChecksum");
                   }
+                  return EFI_VOLUME_CORRUPTED;
                 } else {
                   // Verify Header
                   ProcessorInfo = GetMatchedProcessor (MicrocodeFmpPrivate, ExtendedTable->ProcessorSignature.Uint32, ExtendedTable->ProcessorFlag, TargetCpuIndex);
@@ -736,7 +737,7 @@ UpdateMicrocode (
              Address,
              Image,
              ImageSize,
-             1
+             AMI_MICROCODE_MODE
              );
   if (!EFI_ERROR(Status)) {
     *LastAttemptStatus = LAST_ATTEMPT_STATUS_SUCCESS;
@@ -1267,7 +1268,9 @@ InitializeFitMicrocodeInfo (
     return EFI_NOT_FOUND;
   }
 
-  EntryNum = *(UINT32 *)(&FitEntry[0].Size[0]) & 0xFFFFFF;
+  EntryNum =  (UINT32)FitEntry[0].Size[0] + \
+              (((UINT32)FitEntry[0].Size[1]) << 8) + \
+              (((UINT32)FitEntry[0].Size[2]) << 16);
 
   //
   // Calculate microcode entry number.
@@ -1522,7 +1525,6 @@ InitializeMicrocodeDescriptor (
           break;
         }
       }
-      ASSERT (MicrocodeIndex < MicrocodeFmpPrivate->DescriptorCount);
 
       if (MicrocodeIndex < MicrocodeFmpPrivate->DescriptorCount) {
         for (CpuIndex = 0; CpuIndex < MicrocodeFmpPrivate->ProcessorCount; CpuIndex++) {
@@ -1534,6 +1536,12 @@ InitializeMicrocodeDescriptor (
           ProcessorInfo->MicrocodeIndex = MicrocodeIndex;
           DEBUG ((DEBUG_INFO, "TopSwap on: Microcode %x, CPU Index %x\n", MicrocodeIndex, CpuIndex));
         }
+      } else {
+        //This case may because BIOS is in recovery mode, backup microcode version is newer than non-backup microcode.
+        //So when run verify VerifyMicrocode function, the status would get fail. No microcode would be in used
+        //But in Microcode Fmp update flow, there won't have the case of "backup microcode version is newer than non-backup microcode"
+        //In our expect situation, we won't see this massage in FMP update.
+        DEBUG ((DEBUG_INFO, "No microcode in used\n"));
       }
     }
   }

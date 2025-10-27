@@ -64,7 +64,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_SERVWORK_DIR)/M87606A6_0D0002D0.pdb"
+    Name  = "$(MICROCODE_SERVWORK_DIR)/M87606A6_0D000311.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Server IceLake D-0 Stepping(606A6)"
     Token = "SERVWORK_M87606A6" "=" "1"
