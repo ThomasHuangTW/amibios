@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 1995-2016 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -26,7 +18,7 @@ extern "C" {
 # endif
 # include <openssl/e_os2.h>
 
-//typedef unsigned int DES_LONG;    //APTIOV OVERRIDE
+typedef unsigned int DES_LONG;
 
 # ifdef OPENSSL_BUILD_SHLIBCRYPTO
 #  undef OPENSSL_EXTERN

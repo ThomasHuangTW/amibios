@@ -55,10 +55,6 @@
 #include <AmiDxeLib.h>
 
 
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",off)
-#endif
-
 VOID DrawMessageBox(
     IN CHAR16 *Caption,
     IN CHAR16 *Message

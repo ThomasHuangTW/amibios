@@ -151,9 +151,6 @@
 #include <Protocol/AmiTcgProtocols.h>
 #include <Library/AmiBufferValidationLib.h>
 
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",off)
-#endif
 
 #if WORD_ACCESS_SMI_PORT == 0x01
 void DisablePlatformSMI();
@@ -784,7 +781,6 @@ VOID NVOSWrite_MOR_request( )
     UINT8           mor  = 0;
     UINTN           MorSize = sizeof(mor);
     EFI_STATUS      Status;
-    CHAR16          UefiMor[]   = L"MemoryOverwriteRequestControl";
     UINT32          Read_value  = 0;
     UINT32          attrib =     EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS;
     AMI_ASL_PPI_NV_VAR   *TpmAcpiMorNvsFlags = ((AMI_ASL_PPI_NV_VAR *)(UINTN)NvsMemoryAddress);
@@ -793,14 +789,14 @@ VOID NVOSWrite_MOR_request( )
 
 #if defined (NVRAM_VERSION) && (NVRAM_VERSION > 6)
     attrib = EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_RUNTIME_ACCESS | EFI_VARIABLE_BOOTSERVICE_ACCESS;
-    Status = SmmVarProtocol->SmmSetVariable(   UefiMor,
+    Status = SmmVarProtocol->SmmSetVariable(   L"MemoryOverwriteRequestControl",
              &gEfiMemoryOverwriteControlDataGuid,
              attrib,
              MorSize,
              &Read_value);
 
 #else
-    Status = ptrRuntimeServices->SetVariable ( UefiMor, \
+    Status = ptrRuntimeServices->SetVariable ( L"MemoryOverwriteRequestControl", \
              &gEfiMemoryOverwriteControlDataGuid, \
              EFI_VARIABLE_NON_VOLATILE   \
              | EFI_VARIABLE_RUNTIME_ACCESS   \
@@ -824,7 +820,6 @@ VOID GetTpmNVSFlags()
 {
     UINTN       Size = sizeof (EFI_PHYSICAL_ADDRESS);
     static      BOOLEAN Init=0;
-    EFI_STATUS  Status;
 
 
     if(Init == 1) return;
@@ -835,7 +830,7 @@ VOID GetTpmNVSFlags()
 
     if (NvramControl) NvramControl->ShowBootTimeVariables(TRUE);
 
-    Status = ptrRuntimeServices->GetVariable( L"TpmServFlags", \
+     ptrRuntimeServices->GetVariable( L"TpmServFlags", \
                                    &FlagsStatusguid, \
                                    NULL, \
                                    &Size, \
@@ -843,13 +838,14 @@ VOID GetTpmNVSFlags()
 
     if (NvramControl) NvramControl->ShowBootTimeVariables(FALSE);
 #else
-    Status = SmmVarProtocol->SmmGetVariable(
+     SmmVarProtocol->SmmGetVariable(
                  L"TpmServFlags",
                  &FlagsStatusguid,
                  NULL,
                  &Size,
                  &NvsMemoryAddress);
 #endif
+    
     
     if(EFI_ERROR(AmiValidateMemoryBuffer((VOID *) NvsMemoryAddress,\
                            sizeof(AMI_ASL_PPI_NV_VAR)))) {
@@ -1052,9 +1048,6 @@ TCGSmmInit(
     return Status;
 }
 
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",on)
-#endif
 
 //*************************************************************************
 //*************************************************************************

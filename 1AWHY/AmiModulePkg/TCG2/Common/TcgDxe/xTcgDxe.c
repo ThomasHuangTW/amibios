@@ -1333,7 +1333,11 @@ TcgMeasureGptTable (
                  (UINT8 *)PrimaryHeader
              );
 
-    if (EFI_ERROR (Status))
+    if (EFI_ERROR (Status) || 
+        (PrimaryHeader->Header.Signature != EFI_PTAB_HEADER_ID) ||  
+        (PrimaryHeader->PartitionEntryLBA > DivU64x32(MAX_UINTN, BlockIo->Media->BlockSize )) ||
+        (PrimaryHeader->SizeOfPartitionEntry != sizeof(EFI_PARTITION_ENTRY)) || 
+        (PrimaryHeader->NumberOfPartitionEntries > DivU64x32(MAX_UINTN, PrimaryHeader->SizeOfPartitionEntry)))
     {
         DEBUG ((DEBUG_ERROR, "Failed to Read Partition Table Header!\n"));
         gBS->FreePool (PrimaryHeader);
@@ -1595,7 +1599,6 @@ EFIAPI CommonTcgDxEntryPoint(
 {
     EFI_STATUS                      Status;
     TCG_PLATFORM_SETUP_PROTOCOL     *ProtocolInstance;
-    BOOLEAN                         TpmInitError = FALSE;
     TCG_CONFIGURATION               Config;
     EFI_TCG_PROTOCOL                *TcgProtocol;
     void                            ** DummyPtr;
@@ -1621,22 +1624,13 @@ EFIAPI CommonTcgDxEntryPoint(
         if( Config.TpmSupport != 0x00)
         {
             Status = TcmDxeEntry( ImageHandle, SystemTable );
-            if(Status)
-            {
-                TpmInitError = TRUE;
-            }
+            DEBUG ((DEBUG_INFO, "TcmDxeEntry Status = %r \n", Status));
         }
     }
     else
     {
         Status = TpmDxeEntry( ImageHandle, SystemTable );
-        if(Status)
-        {
-            TpmInitError = TRUE;
-        }
-        else
-        {
-        }
+        DEBUG ((DEBUG_INFO, "TpmDxeEntry Status = %r \n", Status));
     }
 
     Status = TcgDxeEntry( ImageHandle, SystemTable );

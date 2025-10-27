@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -16,7 +8,7 @@
  */
 
 #include <string.h>
-#include "ec_lcl.h"
+#include "ec_local.h"
 #include <openssl/sha.h>
 
 #if defined(X25519_ASM) && (defined(__x86_64) || defined(__x86_64__) || \
@@ -401,41 +393,40 @@ static void fe51_mul(fe51 h, const fe51 f, const fe51 g)
     uint64_t f_i, g0, g1, g2, g3, g4;
 
     f_i = f[0];
-//APTIOV OVERRIDE starts - To avoid "multi3" build error for Openssl_1.1.1b
-    h0 = (u128)(f_i * (g0 = g[0]));
-    h1 = (u128)(f_i * (g1 = g[1]));
-    h2 = (u128)(f_i * (g2 = g[2]));
-    h3 = (u128)(f_i * (g3 = g[3]));
-    h4 = (u128)(f_i * (g4 = g[4]));
+    h0 = (u128)f_i * (g0 = g[0]);
+    h1 = (u128)f_i * (g1 = g[1]);
+    h2 = (u128)f_i * (g2 = g[2]);
+    h3 = (u128)f_i * (g3 = g[3]);
+    h4 = (u128)f_i * (g4 = g[4]);
 
     f_i = f[1];
-    h0 += (u128)(f_i * (g4 *= 19));
-    h1 += (u128)(f_i * g0);
-    h2 += (u128)(f_i * g1);
-    h3 += (u128)(f_i * g2);
-    h4 += (u128)(f_i * g3);
+    h0 += (u128)f_i * (g4 *= 19);
+    h1 += (u128)f_i * g0;
+    h2 += (u128)f_i * g1;
+    h3 += (u128)f_i * g2;
+    h4 += (u128)f_i * g3;
 
     f_i = f[2];
-    h0 += (u128)(f_i * (g3 *= 19));
-    h1 += (u128)(f_i * g4);
-    h2 += (u128)(f_i * g0);
-    h3 += (u128)(f_i * g1);
-    h4 += (u128)(f_i * g2);
+    h0 += (u128)f_i * (g3 *= 19);
+    h1 += (u128)f_i * g4;
+    h2 += (u128)f_i * g0;
+    h3 += (u128)f_i * g1;
+    h4 += (u128)f_i * g2;
 
     f_i = f[3];
-    h0 += (u128)(f_i * (g2 *= 19));
-    h1 += (u128)(f_i * g3);
-    h2 += (u128)(f_i * g4);
-    h3 += (u128)(f_i * g0);
-    h4 += (u128)(f_i * g1);
+    h0 += (u128)f_i * (g2 *= 19);
+    h1 += (u128)f_i * g3;
+    h2 += (u128)f_i * g4;
+    h3 += (u128)f_i * g0;
+    h4 += (u128)f_i * g1;
 
     f_i = f[4];
-    h0 += (u128)(f_i * (g1 *= 19));
-    h1 += (u128)(f_i * g2);
-    h2 += (u128)(f_i * g3);
-    h3 += (u128)(f_i * g4);
-    h4 += (u128)(f_i * g0);
-//APTIOV OVERRIDE ends - To avoid "multi3" build error for Openssl_1.1.1b
+    h0 += (u128)f_i * (g1 *= 19);
+    h1 += (u128)f_i * g2;
+    h2 += (u128)f_i * g3;
+    h3 += (u128)f_i * g4;
+    h4 += (u128)f_i * g0;
+
     /* partial [lazy] reduction */
     h3 += (uint64_t)(h2 >> 51); g2 = (uint64_t)h2 & MASK51;
     h1 += (uint64_t)(h0 >> 51); g0 = (uint64_t)h0 & MASK51;
@@ -510,13 +501,11 @@ static void fe51_sq(fe51 h, const fe51 f)
 
 static void fe51_mul121666(fe51 h, fe51 f)
 {
-//APTIOV OVERRIDE starts - To avoid "multi3" build error for Openssl_1.1.1b
-    u128 h0 = (u128)(f[0] * 121666);
-    u128 h1 = (u128)(f[1] * 121666);
-    u128 h2 = (u128)(f[2] * 121666);
-    u128 h3 = (u128)(f[3] * 121666);
-    u128 h4 = (u128)(f[4] * 121666);
-//APTIOV OVERRIDE ends - To avoid "multi3" build error for Openssl_1.1.1b
+    u128 h0 = f[0] * (u128)121666;
+    u128 h1 = f[1] * (u128)121666;
+    u128 h2 = f[2] * (u128)121666;
+    u128 h3 = f[3] * (u128)121666;
+    u128 h4 = f[4] * (u128)121666;
     uint64_t g0, g1, g2, g3, g4;
 
     h3 += (uint64_t)(h2 >> 51); g2 = (uint64_t)h2 & MASK51;

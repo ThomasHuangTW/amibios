@@ -209,6 +209,10 @@
   gEfiMdeModulePkgTokenSpaceGuid.PcdCpuStackGuard                           ## CONSUMES
 ## AMI PORTING BEGIN ##
   gEfiMdeModulePkgTokenSpaceGuid.PcdProgressCodeOsLoaderStart               ## CONSUMES
+# APTIOV_OVERRIDE_START : SA50088 TianoCore 1743
+# EIP#628066
+  gEfiMdeModulePkgTokenSpaceGuid.PcdFwVolDxeMaxEncapsulationDepth           ## CONSUMES
+# APTIOV_OVERRIDE_END
 ## AMI PORTING END   ##
 
 # [Hob]

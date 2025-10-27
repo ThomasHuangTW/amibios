@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 2017-2019 The OpenSSL Project Authors. All Rights Reserved.
  * Copyright 2015-2016 Cryptography Research, Inc.
@@ -90,7 +82,7 @@ static void sc_montmul(curve448_scalar_t out, const curve448_scalar_t a,
 
         c448_dword_t chain = 0;
         for (j = 0; j < C448_SCALAR_LIMBS; j++) {
-            chain += (c448_dword_t) (mand * mier[j] + accum[j]);  //APTIOV OVERRIDE - To avoid "multi3" build error for Openssl_1.1.1b
+            chain += ((c448_dword_t) mand) * mier[j] + accum[j];
             accum[j] = (c448_word_t)chain;
             chain >>= WBITS;
         }
@@ -100,7 +92,7 @@ static void sc_montmul(curve448_scalar_t out, const curve448_scalar_t a,
         chain = 0;
         mier = sc_p->limb;
         for (j = 0; j < C448_SCALAR_LIMBS; j++) {
-            chain += (c448_dword_t) (mand *mier[j] + accum[j]);  //APTIOV OVERRIDE - To avoid "multi3" build error for Openssl_1.1.1b
+            chain += (c448_dword_t) mand *mier[j] + accum[j];
             if (j)
                 accum[j - 1] = (c448_word_t)chain;
             chain >>= WBITS;

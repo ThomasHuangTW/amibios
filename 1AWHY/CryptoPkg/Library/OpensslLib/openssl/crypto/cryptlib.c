@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -17,7 +17,7 @@
  */
 
 #include "e_os.h"
-#include "internal/cryptlib_int.h"
+#include "crypto/cryptlib.h"
 #include <openssl/safestack.h>
 
 #if     defined(__i386)   || defined(__i386__)   || defined(_M_IX86) || \
@@ -57,7 +57,7 @@ typedef char variant_char;
 #   define ossl_getenv getenv
 #  endif
 
-#  include "internal/ctype.h"
+#  include "crypto/ctype.h"
 
 static int todigit(variant_char c)
 {

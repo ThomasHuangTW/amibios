@@ -39,7 +39,7 @@
     Name(_HID,EISAID("PNP0C0A"))
     Method(_UID,0)
     {
-      Return (RBY1)
+      Return (1)
     }
 
     Method (_STA,0) {

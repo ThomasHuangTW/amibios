@@ -1592,9 +1592,6 @@ Scope(\_SB.PC00) {
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
       Return (HCID(0))
     }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
-      Return (HCID(0))
-    }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name
       Name(BUF, Buffer(16) {})
       Store(L0M0, Index(BUF,0))
@@ -1947,9 +1944,6 @@ Scope(\_SB.PC00) {
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
       Return (HCID(1))
     }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
-      Return (HCID(1))
-    }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name
       Name(BUF, Buffer(16) {})
       Store(L1M0, Index(BUF,0))
@@ -2298,9 +2292,6 @@ Scope(\_SB.PC00) {
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
       Return (HCID(2))
     }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
-      Return (HCID(2))
-    }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name
       Name(BUF, Buffer(16) {})
       Store(L2M0, Index(BUF,0))
@@ -2643,9 +2634,6 @@ Scope(\_SB.PC00) {
     }
     Name (_UID, 3)  // _UID: Unique ID - Link Index
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
-      Return (HCID(3))
-    }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
       Return (HCID(3))
     }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name
@@ -2992,9 +2980,6 @@ Scope(\_SB.PC00) {
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
       Return (HCID(4))
     }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
-      Return (HCID(4))
-    }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name
       Name(BUF, Buffer(16) {})
       Store(L4M0, Index(BUF,0))
@@ -3337,9 +3322,6 @@ Scope(\_SB.PC00) {
     }
     Name (_UID, 5)  // _UID: Unique ID - Link Index
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
-      Return (HCID(5))
-    }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
       Return (HCID(5))
     }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name
@@ -3686,9 +3668,6 @@ Scope(\_SB.PC00) {
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
       Return (FHCI(0))
     }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
-      Return (FHCI(0))
-    }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name
       Name(BUF, Buffer(16) {})
       Store(F0M0, Index(BUF,0))
@@ -3802,9 +3781,6 @@ Scope(\_SB.PC00) {
     }
     Name (_UID, 1)  // _UID: Unique ID - Link Index
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
-      Return (FHCI(1))
-    }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
       Return (FHCI(1))
     }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name
@@ -3926,9 +3902,6 @@ Scope(\_SB.PC00) {
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
       Return (FHCI(2))
     }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
-      Return (FHCI(2))
-    }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name
       Name(BUF, Buffer(16) {})
       Store(F2M0, Index(BUF,0))
@@ -4038,9 +4011,6 @@ Scope(\_SB.PC00) {
     }
     Name (_UID, 3)  // _UID: Unique ID - Link Index
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
-      Return (FHCI(3))
-    }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
       Return (FHCI(3))
     }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name
@@ -4154,9 +4124,6 @@ Scope(\_SB.PC00) {
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
       Return (FHCI(4))
     }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
-      Return (FHCI(4))
-    }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name
       Name(BUF, Buffer(16) {})
       Store(F4M0, Index(BUF,0))
@@ -4266,9 +4233,6 @@ Scope(\_SB.PC00) {
     }
     Name (_UID, 5)  // _UID: Unique ID - Link Index
     Method (_HID, 0, NotSerialized) { // _HID: Hardware ID
-      Return (FHCI(5))
-    }
-    Method (_CID, 0, NotSerialized) { // _CID: Compatible ID
       Return (FHCI(5))
     }
     Method (_DDN, 0, NotSerialized) { // _DDN: DOS Device Name

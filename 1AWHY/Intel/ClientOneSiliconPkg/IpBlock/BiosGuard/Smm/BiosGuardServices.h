@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2011 - 2019 Intel Corporation.
+  Copyright 2011 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -163,12 +163,15 @@ BiosGuardProtocolExecute (
   This function will not invoke BIOS Guard Module, only create script required for writing to flash.
   This function would be called by runtime driver, please do not use any MMIO macro here.
 
-  @param[in] This           Pointer to the BIOSGUARD_PROTOCOL instance.
-  @param[in] Offset         This value specifies the offset from the start of the SPI Flash component.
-  @param[in] DataByteCount  Number of bytes in the data portion.
-  @param[in] Buffer         Pointer to caller-allocated buffer containing the data sent.
+  @param[in] This             Pointer to the BIOSGUARD_PROTOCOL instance.
+  @param[in] Offset           This value specifies the offset from the start of the SPI Flash component.
+  @param[in] DataByteCount    Number of bytes in the data portion.
+  @param[in] Buffer           Pointer to caller-allocated buffer containing the data sent.
+
+  @retval EFI_SUCCESS         Successfully filled the BIOS Guard script buffer.
+  @retval EFI_BAD_BUFFER_SIZE DataSectionSize in BGUP header exceeds the size of BIOS Guard script buffer
 **/
-VOID
+EFI_STATUS
 EFIAPI
 BiosGuardProtocolWrite (
   IN BIOSGUARD_PROTOCOL *This,

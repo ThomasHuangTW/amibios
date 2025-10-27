@@ -1,13 +1,13 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
 //***********************************************************************
 
 /*
- * Copyright 2005-2018 The OpenSSL Project Authors. All Rights Reserved.
+ * Copyright 2005-2021 The OpenSSL Project Authors. All Rights Reserved.
  *
  * Licensed under the OpenSSL license (the "License").  You may not use
  * this file except in compliance with the License.  You can obtain a copy
@@ -19,7 +19,7 @@
 #include <stdio.h>
 #include <openssl/objects.h>
 #include <openssl/rand.h>
-#include "ssl_locl.h"
+#include "ssl_local.h"
 #include <openssl/ssl.h>    // APTIOV OVERRIDE - To resolve build error
 #include <openssl/dtls1.h>  // APTIOV OVERRIDE - To resolve build error
 
@@ -152,10 +152,11 @@ void dtls1_free(SSL *s)
 
     ssl3_free(s);
 
-    dtls1_clear_queues(s);
-
-    pqueue_free(s->d1->buffered_messages);
-    pqueue_free(s->d1->sent_messages);
+    if (s->d1 != NULL) {
+        dtls1_clear_queues(s);
+        pqueue_free(s->d1->buffered_messages);
+        pqueue_free(s->d1->sent_messages);
+    }
 
     OPENSSL_free(s->d1);
     s->d1 = NULL;

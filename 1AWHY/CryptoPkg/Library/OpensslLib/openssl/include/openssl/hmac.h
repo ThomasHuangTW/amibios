@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -31,10 +23,6 @@ extern "C" {
 #endif
 
 size_t HMAC_size(const HMAC_CTX *e);
-//APTIOV OVERRIDE starts - To resolve build error for openssl-1.1.0
-void HMAC_CTX_init(HMAC_CTX *ctx);
-void HMAC_CTX_cleanup(HMAC_CTX *ctx);
-//APTIOV OVERRIDE ends - To resolve build error for openssl-1.1.0
 HMAC_CTX *HMAC_CTX_new(void);
 int HMAC_CTX_reset(HMAC_CTX *ctx);
 void HMAC_CTX_free(HMAC_CTX *ctx);

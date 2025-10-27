@@ -407,7 +407,7 @@ TcgPlatformSetupPolicyEntryPoint (
         TcgPlatformSetupInstance->ConfigFlags.StorageHierarchy       = SetupData->StorageHierarchy;
         TcgPlatformSetupInstance->ConfigFlags.PlatformHierarchy      = SetupData->PlatformHierarchy;
         TcgPlatformSetupInstance->ConfigFlags.InterfaceSel           = SetupData->InterfaceSel;
-        TcgPlatformSetupInstance->ConfigFlags.PcrBanks               = (SetupData->Sha1 & 0x01) | (SetupData->Sha256 & 0x02) |\
+        TcgPlatformSetupInstance->ConfigFlags.PcrBanks               = (SetupData->Sha1 & PcdGetBool(PcdAmiSha1PCRPolicy)) | (SetupData->Sha256 & 0x02) |\
                                                                         (SetupData->Sha384 & 0x04) | ( SetupData->Sha512 & 0x08 );
         if(SetupData->SM3 == 1)
         {

@@ -111,3 +111,6 @@
 [PcdsFixedAtBuild]
  gAmiTsePkgTokenSpaceGuid.AmiTsePcdResetType|0|UINT8|0x0000007
  gAmiTsePkgTokenSpaceGuid.AmiTsePcdPasswordPolicy|0|UINT8|0x0000008
+ gAmiTsePkgTokenSpaceGuid.AmiTsePcdReconnectPxe|1|UINT8|0x0000009
+ gAmiTsePkgTokenSpaceGuid.AmiTsePcdProgressBar|0|UINT8|0x00000010
+ 

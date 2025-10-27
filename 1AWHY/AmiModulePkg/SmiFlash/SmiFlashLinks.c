@@ -29,9 +29,9 @@ extern EFI_GUID gAmiUsbSmmProtocolGuid;
 // component MACROs
 #define DEFAULT_VARIABLE_NAME_SIZE     100
 
-#ifndef AMI_SECURE_BOOT_SETUP_VAR 
+#ifndef AMI_SECURE_BOOT_SETUP_VAR
 #define AMI_SECURE_BOOT_SETUP_VAR  L"SecureBootSetup"
-#endif  // #ifndef AMI_SECURE_BOOT_SETUP_VAR 
+#endif  // #ifndef AMI_SECURE_BOOT_SETUP_VAR
 
 #pragma pack(1)
 typedef struct {
@@ -82,14 +82,14 @@ EFI_FFS_FILE_STATE  NvramFFSState;
 EFI_FFS_FILE_STATE  *NvramFFSStatePtr;
 SAVED_VAR           *gRestoreVarList = NULL;
 
-NVAR_LIST FixedSaveVarsList[] = {
+NVAR_LIST gFixedSaveVarsList[] = {
     SMIFLASH_SAVE_VARS_LIST
-    {NULL, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, FALSE, NULL}
+    { NULL, { 0, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, FALSE, NULL }
 };
 
-EFI_GUID SMIFlashSaveGuidsList[] = {
+EFI_GUID gSmiFlashSaveGuidsList[] = {
     SMIFLASH_SAVE_GUIDS_LIST
-    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+    { 0, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }
 };
 
 typedef EFI_STATUS (*SHOW_BOOT_TIME_VARIABLES)(BOOLEAN Show);
@@ -98,7 +98,7 @@ typedef struct{
 } AMI_NVRAM_CONTROL_PROTOCOL;
 
 AMI_NVRAM_CONTROL_PROTOCOL *gSfAmiNvramControl;
-UINT8       gKbcPortData;
+
 //----------------------------------------------------------------------
 // externally defined variables
 
@@ -144,7 +144,7 @@ static VOID FillAuthHeader(
     AuthHdr2->AuthInfo.Hdr.wCertificateType = WIN_CERT_TYPE_EFI_GUID;
     AuthHdr2->AuthInfo.HashAlgorithm = EfiCertTypePkcs7Guid;
     return;
-}  
+}
 #endif  // #if defined SECURE_BOOT_MODULE_REVISION && SECURE_BOOT_MODULE_REVISION < 14
 #endif  // #if defined SecureBoot_SUPPORT && SecureBoot_SUPPORT == 1
 
@@ -243,14 +243,14 @@ VOID PreserveVariables(VOID)
         {
             // 1. Check By Fixed Save Variables list .
             for(i = 0, Result = (UINTN)-1, ExtAuthHdrSize = 0; \
-                                FixedSaveVarsList[i].Name != NULL; i++) {
-                                        
-                Result = MemCmp((VOID*)FixedSaveVarsList[i].Name, \
+                                gFixedSaveVarsList[i].Name != NULL; i++) {
+
+                Result = MemCmp((VOID*)gFixedSaveVarsList[i].Name, \
                                                     (VOID*)VarName, VarNameSize);
                 if (Result == 0) {
-                    Result = guidcmp(&FixedSaveVarsList[i].Guid, &VarGuid);
+                    Result = guidcmp(&gFixedSaveVarsList[i].Guid, &VarGuid);
                     if (Result != 0) continue;
-                    if (FixedSaveVarsList[i].IsAuthVars == TRUE) 
+                    if (gFixedSaveVarsList[i].IsAuthVars == TRUE)
                         ExtAuthHdrSize = sizeof(AMI_EFI_VARIABLE_AUTHENTICATION_2);
                     break;
                 }
@@ -258,8 +258,8 @@ VOID PreserveVariables(VOID)
 
             // 2. Check By Save Guids list .
             if (Result != 0) {
-                for(j = 0; SMIFlashSaveGuidsList[j].Data1 !=  0; j++) {
-                    Result = guidcmp(&SMIFlashSaveGuidsList[j], &VarGuid);
+                for(j = 0; gSmiFlashSaveGuidsList[j].Data1 !=  0; j++) {
+                    Result = guidcmp(&gSmiFlashSaveGuidsList[j], &VarGuid);
                     if (Result == 0) break;
                 }
             }
@@ -305,7 +305,7 @@ VOID PreserveVariables(VOID)
 //-                }
 //-                // Reset "IsEfiBootVars" for next variable check.
 //-                IsEfiBootVars = FALSE;
-//-            }    
+//-            }
 //-#endif  // #if PRESERVE_EFIBOOTORDER
 
             // Store variable in Link list
@@ -333,16 +333,16 @@ VOID PreserveVariables(VOID)
             ((SAVED_VAR*)pData)->Data = VariableData;
             ((SAVED_VAR*)pData)->NextData = NULL;
 
-            if (FixedSaveVarsList[i].Name != NULL) {
+            if (gFixedSaveVarsList[i].Name != NULL) {
 #if defined SecureBoot_SUPPORT && SecureBoot_SUPPORT == 1
 #if defined SECURE_BOOT_MODULE_REVISION && SECURE_BOOT_MODULE_REVISION < 14
-                // Saved variable pointer to FixedSavedVarsList table in order 
+                // Saved variable pointer to FixedSavedVarsList table in order
                 // to restore Secure Boot Variables by order (dbx->db->kek->pk).
-                if (FixedSaveVarsList[i].IsAuthVars == TRUE) 
+                if (gFixedSaveVarsList[i].IsAuthVars == TRUE)
                     FillAuthHeader (VariableData);
 #endif  // #if defined SECURE_BOOT_MODULE_REVISION && SECURE_BOOT_MODULE_REVISION < 14
 #endif  // #if defined SecureBoot_SUPPORT && SecureBoot_SUPPORT == 1
-                FixedSaveVarsList[i].pVariable = (UINT8*)pData;
+                gFixedSaveVarsList[i].pVariable = (UINT8*)pData;
             }
             else
             {
@@ -350,12 +350,12 @@ VOID PreserveVariables(VOID)
                 if (gRestoreVarList == NULL) {
                     gRestoreVarList = (SAVED_VAR*)pData;
                     pLastVar = NULL;
-                }    
+                }
                 if (pLastVar != NULL) pLastVar->NextData = (VOID*)pData;
                 pLastVar = (SAVED_VAR*)pData;
             }
             // Reset ExtAuthHdrSize for next search..
-            ExtAuthHdrSize = 0; 
+            ExtAuthHdrSize = 0;
         }
         //If any other error, break for avoiding dead loop
         if(EFI_ERROR(Status)&&(Status!=EFI_BUFFER_TOO_SMALL))
@@ -377,13 +377,13 @@ VOID RestoreVariables (VOID)
     UINTN       Index = 0;
 
     if (gSfAmiNvramControl) gSfAmiNvramControl->ShowBootTimeVariables(TRUE);
-    while ((FixedSaveVarsList[Index].Name != NULL) || (gRestoreVarList != NULL)) {
+    while ((gFixedSaveVarsList[Index].Name != NULL) || (gRestoreVarList != NULL)) {
 
         // In order to restore Secure Boot Variables by order (dbx->db->kek->pk).
-        if (FixedSaveVarsList[Index].Name != NULL) {
-            if (FixedSaveVarsList[Index].pVariable == NULL) {Index++; continue;}
-            TempPoint = (SAVED_VAR*)FixedSaveVarsList[Index].pVariable;
-            FixedSaveVarsList[Index++].pVariable = NULL;
+        if (gFixedSaveVarsList[Index].Name != NULL) {
+            if (gFixedSaveVarsList[Index].pVariable == NULL) {Index++; continue;}
+            TempPoint = (SAVED_VAR*)gFixedSaveVarsList[Index].pVariable;
+            gFixedSaveVarsList[Index++].pVariable = NULL;
         } else if (gRestoreVarList != NULL) {
             TempPoint = gRestoreVarList;
             gRestoreVarList = TempPoint->NextData;
@@ -404,13 +404,13 @@ VOID RestoreVariables (VOID)
                                          &VariableData );
             if (!EFI_ERROR(Status) && (VariableSize == sizeof(AMITSESETUP))) {
                 // check for skip update if variable contents not changed.
-                if (MemCmp(VariableData, TempPoint->Data, VariableSize)) 
+                if (MemCmp(VariableData, TempPoint->Data, VariableSize))
                     Status = EFI_NOT_FOUND;
             }
             // Free read variable memory
             pSmst->SmmFreePool(VariableData);
         }
-        if (Status == EFI_NOT_FOUND) 
+        if (Status == EFI_NOT_FOUND)
         **** System hangs if use GetVariable call, Mark out for now. *****/
         {
 #if PRESERVE_PASSWORDS
@@ -427,22 +427,22 @@ VOID RestoreVariables (VOID)
         gSmst->SmmFreePool(TempPoint->BootVarName);
         gSmst->SmmFreePool(TempPoint->Data);
         gSmst->SmmFreePool(TempPoint);
-    }    
+    }
     if (gSfAmiNvramControl) gSfAmiNvramControl->ShowBootTimeVariables(FALSE);
 }
 
 /**
- * Procedure to re-enable the BIOS Write Enable bit before Write/Erase procedures 
- * if BIOS_LOCK_ENABLE is set. 
+ * Procedure to re-enable the BIOS Write Enable bit before Write/Erase procedures
+ * if BIOS_LOCK_ENABLE is set.
  *
  */
-VOID 
+VOID
 BiosLockEnablePatchHook (
     IN      UINT8   SwSmiNum,
     IN  OUT UINT64  Buffer
 )
 {
- /*   if ((SwSmiNum != 0x22) && (SwSmiNum != 0x23))return; 
+ /*   if ((SwSmiNum != 0x22) && (SwSmiNum != 0x23))return;
     ChipsetFlashDeviceWriteEnable ();*/
 }
 
@@ -498,7 +498,7 @@ KbcIbFree(
     return EFI_TIMEOUT;
 #endif
 }
- 
+
 /**
  * Procedure to Disable USB Keyboard while flashing.
  *
@@ -539,7 +539,6 @@ VOID DisableUSBKBD(VOID)
 #endif
     Status = KbcIbFree();
     if (!EFI_ERROR(Status)) IoWrite8(0x64, 0xad);
-    if (!((gKbcPortData = IoRead8(0x21)) & BIT01)) IoWrite8(0x21, gKbcPortData | BIT01);
 }
 
 
@@ -551,7 +550,6 @@ VOID EnableUSBKBD (VOID)
 {
     // Enable KBC.
     if (!EFI_ERROR(KbcIbFree())) IoWrite8(0x64, 0xae);
-    if (!(gKbcPortData & BIT01)) IoWrite8(0x21, gKbcPortData & ~BIT01);
 #if defined EMUL6064_SUPPORT && (EMUL6064_SUPPORT == 1)
     if (gEmulationTrap) gEmulationTrap->TrapEnable(gEmulationTrap);
 #endif

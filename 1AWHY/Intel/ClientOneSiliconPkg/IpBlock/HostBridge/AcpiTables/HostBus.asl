@@ -45,7 +45,7 @@ External(M32B)
 External(M32L)
 External(ITSP)
 External(\VMDE)
-
+External(\MSUB)
 
 //
 // Define various System Agent (SA) PCI Configuration Space
@@ -380,10 +380,17 @@ Method(_CRS,0,Serialized)
   Store(Subtract(ShiftRight(Local0,20),2), PBMX)
   CreateWordField(BUF0, ^PB00._LEN, PBLN)
   Store(Subtract(ShiftRight(Local0,20),1), PBLN)
-  If(CondRefOf(\VMDE)) {
-    If(LAnd(LEqual(\VMDE,1),LGreater(PBMX, MAX_OS_VISIBLE_BUSES_WITH_VMD))) {
-      Store(MAX_OS_VISIBLE_BUSES_WITH_VMD, PBMX)
-      Store(MAX_OS_VISIBLE_BUS_LENGTH_WITH_VMD, PBLN)
+  If(CondRefOf(\MSUB)) {
+    If (LNotEqual (PBMX,MSUB)) {
+      Store(\MSUB, PBMX)
+      Store(Add(\MSUB, 1), PBLN)
+    } Else {
+      If(CondRefOf(\VMDE)) {
+        If(LAnd(LEqual(\VMDE,1),LGreater(PBMX, MAX_OS_VISIBLE_BUSES_WITH_VMD))) {
+          Store(MAX_OS_VISIBLE_BUSES_WITH_VMD, PBMX)
+          Store(MAX_OS_VISIBLE_BUS_LENGTH_WITH_VMD, PBLN)
+        }
+      }
     }
   }
   //

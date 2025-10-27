@@ -234,7 +234,7 @@ MaxPayloadSizeInit (
 
 
   //
-  // Read R_SA_DMIBAR_DCAP_OFFSET register
+  // Read R_CPU_DMI16_DCAP register
   //
   McBaseAddress      = PCI_SEGMENT_LIB_ADDRESS (SA_SEG_NUM, SA_MC_BUS, SA_MC_DEV, SA_MC_FUN, 0);
   DmiBar.Data32.High = PciSegmentRead32 (McBaseAddress + R_SA_DMIBAR + 4);
@@ -242,15 +242,15 @@ MaxPayloadSizeInit (
   DmiBar.Data       &= (UINT64) ~BIT0;
   ASSERT (DmiBar.Data != 0);
 
-  Data32 = MmioRead32 ((UINTN)(DmiBar.Data + R_SA_DMIBAR_DCAP_OFFSET));
-  DmiMaxPayloadSizeCap = (UINT32) (Data32 & B_SA_DMIBAR_DCAP_OFFSET_LOCK);  // Apply this to extract Bit [2:0] only
+  Data32 = MmioRead32 ((UINTN)(DmiBar.Data + R_CPU_DMI16_DCAP));
+  DmiMaxPayloadSizeCap = (UINT32) (Data32 & B_CPU_DMI16_DCAP_MPS);  // Apply this to extract Bit [2:0] only
 
   //
   //
   //
   // Write back after reading contents to ensure bit 0 of DMI DCAP register (RW_O) does not get over ridden
   //
-  MmioWrite32 ((UINTN)(DmiBar.Data + R_SA_DMIBAR_DCAP_OFFSET), Data32);
+  MmioWrite32 ((UINTN)(DmiBar.Data + R_CPU_DMI16_DCAP), Data32);
 
   //
   // Checking if PCIE_TL_CR_DCAP_0_0_0_DMIBAR[2:0] is set to 1.
@@ -263,9 +263,9 @@ MaxPayloadSizeInit (
     /// PCIE_TL_CR_DCTL_0_0_0_DMIBAR[7:5] = 1 ; 256B of MPS
     /// PCIE_TL_CR_DCTL_0_0_0_DMIBAR[7:5] = 0 ; 128B of MPS
     ///
-    Data32And = (UINT32) B_SA_DMIBAR_DCTL_OFFSET_MASK;
+    Data32And = (UINT32) B_CPU_DMI16_DCTL_MPS_MASK;
     Data32Or  = (UINT32) (DmiMaxPayloadSizeCap  << 5);
-    MmioAndThenOr32 ((UINTN)(DmiBar.Data + R_SA_DMIBAR_DCTL_OFFSET), Data32And, Data32Or);
+    MmioAndThenOr32 ((UINTN)(DmiBar.Data + R_CPU_DMI16_DCTL), Data32And, Data32Or);
   }
   return;
 }

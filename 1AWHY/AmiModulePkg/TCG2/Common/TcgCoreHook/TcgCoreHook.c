@@ -46,11 +46,7 @@
 
 #include <AmiProtocol.h>
 
-#if PI_SPECIFICATION_VERSION<0x00010000
-#include <Protocol/FirmwareVolume.h>
-#else
 #include <Protocol/FirmwareVolume2.h>
-#endif
 
 extern EFI_GUID AmiProtocolInternalHlxeGuid;
 

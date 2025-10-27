@@ -68,7 +68,13 @@ Conventions:
 // DMI Chipset Configuration Registers (PID:DMI)
 //
 
+#define R_CPU_DMI16_DCAP                   0x0044                      ///< Device Capabilities
+#define B_CPU_DMI16_DCAP_MPS               (BIT2 | BIT1 | BIT0)        ///< Max Payload Size
+#define B_CPU_DMI16_DCAP_MPS_MASK          0xFFFFFFF8
+
 #define R_CPU_DMI16_DCTL                   0x0048                      ///< Device Control
+#define B_CPU_DMI16_DCTL_MPS               (BIT7 | BIT6 | BIT5)        ///< Max Payload Size
+#define B_CPU_DMI16_DCTL_MPS_MASK          0xFFFFFF1F
 #define B_CPU_DMI16_DCTL_URE               BIT3                        ///< Unsupported Request Reporting Enable
 #define B_CPU_DMI16_DCTL_FEE               BIT2                        ///< Fatal Error Reporting Enable
 #define B_CPU_DMI16_DCTL_NFE               BIT1                        ///< Non-Fatal Error Reporting Enable

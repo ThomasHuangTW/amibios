@@ -26,7 +26,7 @@ SPDX-License-Identifier: BSD-2-Clause-Patent
 #include <openssl/x509v3.h>
 #include <openssl/pkcs7.h>
 
-#include "evp/evp_locl.h"   //APTIOV OVERRIDE - To avoid build error for Openssl-1.1.0
+#include "evp/evp_local.h"   //APTIOV OVERRIDE - To avoid build error for Openssl-1.1.0
 //
 // OID ASN.1 Value for SPC_RFC3161_OBJID ("1.3.6.1.4.1.311.3.3.1")
 //

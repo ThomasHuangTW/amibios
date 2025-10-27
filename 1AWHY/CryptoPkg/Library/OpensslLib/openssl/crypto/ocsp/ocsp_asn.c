@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -20,7 +20,7 @@
 #include <openssl/x509.h>	//APTIOV OVERRIDE - To resolve build error for openssl-1.1.0
 #include <openssl/x509v3.h>	//APTIOV OVERRIDE - To resolve build error for openssl-1.1.0
 #include <openssl/ocsp.h>
-#include "ocsp_lcl.h"
+#include "ocsp_local.h"
 
 ASN1_SEQUENCE(OCSP_SIGNATURE) = {
         ASN1_EMBED(OCSP_SIGNATURE, signatureAlgorithm, X509_ALGOR),

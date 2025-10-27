@@ -31,6 +31,9 @@ SPDX-License-Identifier: BSD-2-Clause-Patent
 #define EV_EFI_HANDOFF_TABLES2              (EV_EFI_EVENT_BASE + 0xB)
 #endif
 
+BOOLEAN
+EFIAPI IsTcmSupportType ();
+
 typedef struct {
   UINT8  Type;
   UINTN  Offset;
@@ -48,20 +51,20 @@ typedef struct {
 //
 // Platform Specific Policy
 //
-SMBIOS_FILTER_TABLE  mSmbiosFilterType1BlackList[] = {
+SMBIOS_FILTER_TABLE  mSmbiosFilterType1FilterList[] = {
   {0x01, OFFSET_OF(SMBIOS_TABLE_TYPE1, SerialNumber),         FIELD_SIZE_OF(SMBIOS_TABLE_TYPE1, SerialNumber),         SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
   {0x01, OFFSET_OF(SMBIOS_TABLE_TYPE1, Uuid),                 FIELD_SIZE_OF(SMBIOS_TABLE_TYPE1, Uuid),                 0},
   {0x01, OFFSET_OF(SMBIOS_TABLE_TYPE1, WakeUpType),           FIELD_SIZE_OF(SMBIOS_TABLE_TYPE1, WakeUpType),           0},
 };
-SMBIOS_FILTER_TABLE  mSmbiosFilterType2BlackList[] = {
+SMBIOS_FILTER_TABLE  mSmbiosFilterType2FilterList[] = {
   {0x02, OFFSET_OF(SMBIOS_TABLE_TYPE2, SerialNumber),         FIELD_SIZE_OF(SMBIOS_TABLE_TYPE2, SerialNumber),         SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
   {0x02, OFFSET_OF(SMBIOS_TABLE_TYPE2, LocationInChassis),    FIELD_SIZE_OF(SMBIOS_TABLE_TYPE2, LocationInChassis),    SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
 };
-SMBIOS_FILTER_TABLE  mSmbiosFilterType3BlackList[] = {
+SMBIOS_FILTER_TABLE  mSmbiosFilterType3FilterList[] = {
   {0x03, OFFSET_OF(SMBIOS_TABLE_TYPE3, SerialNumber),         FIELD_SIZE_OF(SMBIOS_TABLE_TYPE3, SerialNumber),         SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
   {0x03, OFFSET_OF(SMBIOS_TABLE_TYPE3, AssetTag),             FIELD_SIZE_OF(SMBIOS_TABLE_TYPE3, AssetTag),             SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
 };
-SMBIOS_FILTER_TABLE  mSmbiosFilterType4BlackList[] = {
+SMBIOS_FILTER_TABLE  mSmbiosFilterType4FilterList[] = {
   {0x04, OFFSET_OF(SMBIOS_TABLE_TYPE4, SerialNumber),         FIELD_SIZE_OF(SMBIOS_TABLE_TYPE4, SerialNumber),         SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
   {0x04, OFFSET_OF(SMBIOS_TABLE_TYPE4, AssetTag),             FIELD_SIZE_OF(SMBIOS_TABLE_TYPE4, AssetTag),             SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
   {0x04, OFFSET_OF(SMBIOS_TABLE_TYPE4, PartNumber),           FIELD_SIZE_OF(SMBIOS_TABLE_TYPE4, PartNumber),           SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
@@ -73,43 +76,43 @@ SMBIOS_FILTER_TABLE  mSmbiosFilterType4BlackList[] = {
   {0x04, OFFSET_OF(SMBIOS_TABLE_TYPE4, ThreadCount2),         FIELD_SIZE_OF(SMBIOS_TABLE_TYPE4, ThreadCount2),         0},
   {0x04, OFFSET_OF(SMBIOS_TABLE_TYPE4, Voltage),              FIELD_SIZE_OF(SMBIOS_TABLE_TYPE4, Voltage),              0},
 };
-SMBIOS_FILTER_TABLE  mSmbiosFilterType17BlackList[] = {
+SMBIOS_FILTER_TABLE  mSmbiosFilterType17FilterList[] = {
   {0x11, OFFSET_OF(SMBIOS_TABLE_TYPE17, SerialNumber),        FIELD_SIZE_OF(SMBIOS_TABLE_TYPE17, SerialNumber),        SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
   {0x11, OFFSET_OF(SMBIOS_TABLE_TYPE17, AssetTag),            FIELD_SIZE_OF(SMBIOS_TABLE_TYPE17, AssetTag),            SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
   {0x11, OFFSET_OF(SMBIOS_TABLE_TYPE17, PartNumber),          FIELD_SIZE_OF(SMBIOS_TABLE_TYPE17, PartNumber),          SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
 };
-SMBIOS_FILTER_TABLE  mSmbiosFilterType22BlackList[] = {
+SMBIOS_FILTER_TABLE  mSmbiosFilterType22FilterList[] = {
   {0x16, OFFSET_OF(SMBIOS_TABLE_TYPE22, SerialNumber),        FIELD_SIZE_OF(SMBIOS_TABLE_TYPE22, SerialNumber),        SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
   {0x16, OFFSET_OF(SMBIOS_TABLE_TYPE22, SBDSSerialNumber),    FIELD_SIZE_OF(SMBIOS_TABLE_TYPE22, SBDSSerialNumber),    0},
   {0x16, OFFSET_OF(SMBIOS_TABLE_TYPE22, SBDSManufactureDate), FIELD_SIZE_OF(SMBIOS_TABLE_TYPE22, SBDSManufactureDate), 0},
 };
-SMBIOS_FILTER_TABLE  mSmbiosFilterType23BlackList[] = {
+SMBIOS_FILTER_TABLE  mSmbiosFilterType23FilterList[] = {
   {0x17, OFFSET_OF(SMBIOS_TABLE_TYPE23, ResetCount),          FIELD_SIZE_OF(SMBIOS_TABLE_TYPE23, ResetCount),          0},
 };
-SMBIOS_FILTER_TABLE  mSmbiosFilterType27BlackList[] = {
+SMBIOS_FILTER_TABLE  mSmbiosFilterType27FilterList[] = {
   {0x1B, OFFSET_OF(SMBIOS_TABLE_TYPE27, NominalSpeed),        FIELD_SIZE_OF(SMBIOS_TABLE_TYPE27, NominalSpeed),        0},
 };
-SMBIOS_FILTER_TABLE  mSmbiosFilterType39BlackList[] = {
+SMBIOS_FILTER_TABLE  mSmbiosFilterType39FilterList[] = {
   {0x27, OFFSET_OF(SMBIOS_TABLE_TYPE39, SerialNumber),        FIELD_SIZE_OF(SMBIOS_TABLE_TYPE39, SerialNumber),        SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
   {0x27, OFFSET_OF(SMBIOS_TABLE_TYPE39, AssetTagNumber),      FIELD_SIZE_OF(SMBIOS_TABLE_TYPE39, AssetTagNumber),      SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
   {0x27, OFFSET_OF(SMBIOS_TABLE_TYPE39, ModelPartNumber),     FIELD_SIZE_OF(SMBIOS_TABLE_TYPE39, ModelPartNumber),     SMBIOS_FILTER_TABLE_FLAG_IS_STRING},
 };
 
-SMBIOS_FILTER_STRUCT  mSmbiosFilterStandardTableBlackList[] = {
-  {0x01, mSmbiosFilterType1BlackList,  sizeof(mSmbiosFilterType1BlackList)/sizeof(mSmbiosFilterType1BlackList[0])},
-  {0x02, mSmbiosFilterType2BlackList,  sizeof(mSmbiosFilterType2BlackList)/sizeof(mSmbiosFilterType2BlackList[0])},
-  {0x03, mSmbiosFilterType3BlackList,  sizeof(mSmbiosFilterType3BlackList)/sizeof(mSmbiosFilterType3BlackList[0])},
-  {0x04, mSmbiosFilterType4BlackList,  sizeof(mSmbiosFilterType4BlackList)/sizeof(mSmbiosFilterType4BlackList[0])},
+SMBIOS_FILTER_STRUCT  mSmbiosFilterStandardTableFilterList[] = {
+  {0x01, mSmbiosFilterType1FilterList,  sizeof(mSmbiosFilterType1FilterList)/sizeof(mSmbiosFilterType1FilterList[0])},
+  {0x02, mSmbiosFilterType2FilterList,  sizeof(mSmbiosFilterType2FilterList)/sizeof(mSmbiosFilterType2FilterList[0])},
+  {0x03, mSmbiosFilterType3FilterList,  sizeof(mSmbiosFilterType3FilterList)/sizeof(mSmbiosFilterType3FilterList[0])},
+  {0x04, mSmbiosFilterType4FilterList,  sizeof(mSmbiosFilterType4FilterList)/sizeof(mSmbiosFilterType4FilterList[0])},
   {0x0B, NULL, 0},
   {0x0F, NULL, 0},
-  {0x11, mSmbiosFilterType17BlackList, sizeof(mSmbiosFilterType17BlackList)/sizeof(mSmbiosFilterType17BlackList[0])},
+  {0x11, mSmbiosFilterType17FilterList, sizeof(mSmbiosFilterType17FilterList)/sizeof(mSmbiosFilterType17FilterList[0])},
   {0x12, NULL, 0},
-  {0x16, mSmbiosFilterType22BlackList, sizeof(mSmbiosFilterType22BlackList)/sizeof(mSmbiosFilterType22BlackList[0])},
-  {0x17, mSmbiosFilterType23BlackList, sizeof(mSmbiosFilterType23BlackList)/sizeof(mSmbiosFilterType23BlackList[0])},
-  {0x1B, mSmbiosFilterType27BlackList, sizeof(mSmbiosFilterType27BlackList)/sizeof(mSmbiosFilterType27BlackList[0])},
+  {0x16, mSmbiosFilterType22FilterList, sizeof(mSmbiosFilterType22FilterList)/sizeof(mSmbiosFilterType22FilterList[0])},
+  {0x17, mSmbiosFilterType23FilterList, sizeof(mSmbiosFilterType23FilterList)/sizeof(mSmbiosFilterType23FilterList[0])},
+  {0x1B, mSmbiosFilterType27FilterList, sizeof(mSmbiosFilterType27FilterList)/sizeof(mSmbiosFilterType27FilterList[0])},
   {0x1F, NULL, 0},
   {0x21, NULL, 0},
-  {0x27, mSmbiosFilterType39BlackList, sizeof(mSmbiosFilterType39BlackList)/sizeof(mSmbiosFilterType39BlackList[0])},
+  {0x27, mSmbiosFilterType39FilterList, sizeof(mSmbiosFilterType39FilterList)/sizeof(mSmbiosFilterType39FilterList[0])},
 };
 
 EFI_SMBIOS_PROTOCOL *mSmbios;
@@ -196,9 +199,9 @@ GetFilterStructByType (
   )
 {
   UINTN  Index;
-  for (Index = 0; Index < sizeof(mSmbiosFilterStandardTableBlackList)/sizeof(mSmbiosFilterStandardTableBlackList[0]); Index++) {
-    if (mSmbiosFilterStandardTableBlackList[Index].Type == Type) {
-      return &mSmbiosFilterStandardTableBlackList[Index];
+  for (Index = 0; Index < sizeof(mSmbiosFilterStandardTableFilterList)/sizeof(mSmbiosFilterStandardTableFilterList[0]); Index++) {
+    if (mSmbiosFilterStandardTableFilterList[Index].Type == Type) {
+      return &mSmbiosFilterStandardTableFilterList[Index];
     }
   }
   return NULL;
@@ -545,7 +548,7 @@ Tpm20MeasureAndLogData (
        if (EFI_ERROR (Status))
        {
 //           DEBUG(( -1, "[%d]: Fail on tcgProtocol->HashLogExtendEvent(...) -%r\n", __LINE__, Status));
-           ASSERT_EFI_ERROR(Status);
+             ASSERT_EFI_ERROR(Status);
        }
        gBS->FreePool(TcgEvent);
     }
@@ -734,6 +737,11 @@ SmbiosMeasurementDriverEntryPoint (
 {
   EFI_STATUS            Status;
   EFI_EVENT             Event;
+  
+  
+  if(IsTcmSupportType()){
+      return EFI_SUCCESS;
+  }
 
   Status = gBS->LocateProtocol (&gEfiSmbiosProtocolGuid, NULL, (VOID **) &mSmbios);
   ASSERT_EFI_ERROR (Status);

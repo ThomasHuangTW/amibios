@@ -55,25 +55,9 @@ ELINK
 End
 
 ELINK
-    Name  = "InstallJsonProcessCapsuleProtocol,"
-    Parent  = "ESADriverEntryHookHook,"
-    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
-    Token = "JSON_CONFIG_CAPSULE_SUPPORT" "=" "1"
-    InvokeOrder = AfterParent
-End
-
-ELINK
     Name  = "JsonCapsuleBin"
     Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
     Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
-    Token = "JSON_CONFIG_CAPSULE_SUPPORT" "=" "1"
-    InvokeOrder = AfterParent
-End
-
-ELINK
-    Name  = "JsonCapsuleBin"
-    Parent  = "ADDITIONAL_ESA_LibraryClasses"
-    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
     Token = "JSON_CONFIG_CAPSULE_SUPPORT" "=" "1"
     InvokeOrder = AfterParent
 End

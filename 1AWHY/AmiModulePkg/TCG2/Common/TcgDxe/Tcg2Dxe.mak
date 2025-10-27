@@ -79,6 +79,11 @@ $(EOL)\
 ">> $(BUILD_DIR)/Tcg2Dxe.inf
 
 	@$(ECHO) \
+ "[Pcd]$(EOL)\
+  gAmiTcgPkgTokenSpaceGuid.PcdAmiSha1PCRPolicy  ## CONSUMES$(EOL)\
+  ">> $(BUILD_DIR)/Tcg2Dxe.inf
+
+	@$(ECHO) \
 "[Guids]$(EOL)\
   gEfiImageSecurityDatabaseGuid    ## CONSUMES$(EOL)\
   gEfiSmbiosTableGuid		   ## CONSUMES$(EOL)\

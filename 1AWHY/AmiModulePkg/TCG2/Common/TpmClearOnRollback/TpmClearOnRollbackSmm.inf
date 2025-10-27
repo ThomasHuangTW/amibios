@@ -29,7 +29,6 @@ TpmClearOnRollbackSmiFlash.c
 
 [Packages]
   MdePkg/MdePkg.dec
-  IntelFrameworkPkg/IntelFrameworkPkg.dec
   AmiCompatibilityPkg/AmiCompatibilityPkg.dec
   AmiModulePkg/AmiModulePkg.dec
   AmiTcgPkg/AmiTcgPkg.dec

@@ -36,6 +36,21 @@ INFComponent
     File  = "..\BaseCryptLibNull\BaseCryptLibNull.inf"
     Package  = "CryptoPkg"
     Arch  = "IA32 X64 IPF AARCH64"
+    ModuleTypes  = "PEIM DXE_SMM_DRIVER"
+End
+
+INFComponent
+    Name  = "BaseHashApiLib"
+    File  = "..\BaseHashApiLib\BaseHashApiLib.inf"
+    Package  = "CryptoPkg"
+    Arch  = "IA32 X64"
+    ModuleTypes  = "BASE"
+End
+
+LibraryMapping
+    Class  = "BaseHashApiLib"
+    Instance  = "CryptoPkg.BaseHashApiLib"
+    Arch  = "IA32 X64"
     ModuleTypes  = "BASE"
 End
 
@@ -87,6 +102,14 @@ INFComponent
     ModuleTypes  = "BASE"
 End
 
+INFComponent
+    Name  = "PeiCrtWrapperLib"
+    File  = "PeiCrtWrapperLib.inf"
+    Package  = "CryptoPkg"
+    Arch  = "IA32 X64 IPF AARCH64"
+    ModuleTypes  = "PEIM"
+    Token = "BUILD_EDKII_PEI_CRYPT_LIB" "=" "1"
+End
 LibraryMapping
     Class  = "IntrinsicLib"
     Instance  = "CryptoPkg.BaseIntrinsicLib"
@@ -109,10 +132,10 @@ LibraryMapping
 End
 
 LibraryMapping
-    Class  = "BaseCryptLibNull"
+    Class  = "BaseCryptLib"
     Instance  = "CryptoPkg.BaseCryptLibNull"
     Arch  = "IA32 X64 IPF ARM AARCH64"
-    ModuleTypes  = "BASE"
+    ModuleTypes  = "PEIM DXE_SMM_DRIVER"
 End
 
 # Added support for ARM Architecture build
@@ -126,7 +149,7 @@ End
 LibraryMapping
     Class  = "BaseCryptLib"
     Instance  = "CryptoPkg.PeiCryptLib"
-    Arch  = "IA32"
+    Arch  = "IA32 X64"
     ModuleTypes  = "PEIM PEI_CORE"
     Token = "BUILD_EDKII_PEI_CRYPT_LIB" "=" "1"
 End
@@ -149,4 +172,10 @@ LibraryMapping
     Class  = "CrtWrapperLib"
     Instance  = "CryptoPkg.BaseCrtWrapperLib"
     Arch  = "IA32 X64 IPF AARCH64"
+End
+LibraryMapping
+    Class  = "PeiCrtWrapperLib"
+    Instance  = "CryptoPkg.PeiCrtWrapperLib"
+    Arch  = "IA32 X64 IPF AARCH64"
+    Token = "BUILD_EDKII_PEI_CRYPT_LIB" "=" "1"
 End

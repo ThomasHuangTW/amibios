@@ -284,9 +284,7 @@ Returns:
 }
 
 
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",off)
-#endif
+
 EFI_STATUS
 EFIAPI
 TisReleaseLocality (
@@ -318,10 +316,6 @@ Returns:
 
   return EFI_SUCCESS;
 }
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",on)
-#endif
-
 
 
 

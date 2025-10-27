@@ -5,7 +5,7 @@
 	RefName = "TigerLakeBoardPkg.Binaries.Sinit"
 [files]
 "Sinit.sdl"
-"v1.14.23_TigerLake_SINIT_TGL_SINIT_REL_NT_O1.DBG_signed.bin"
-"v1.14.23_TigerLake_SINIT_TGL_SINIT_REL_NT_O1.NPW_signed.bin"
-"v1.14.23_TigerLake_SINIT_TGL_SINIT_REL_NT_O1.PW_signed.bin"
+"TigerLake_sinit_TGL_SINIT_REL_NT_O1.DBG_signed.bin"
+"TigerLake_sinit_TGL_SINIT_REL_NT_O1.NPW_signed.bin"
+"TigerLake_sinit_TGL_SINIT_REL_NT_O1.PW_signed.bin"
 <endComponent>

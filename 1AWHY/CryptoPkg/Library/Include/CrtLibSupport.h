@@ -10,14 +10,9 @@
   Root include file of C runtime library to support building the third-party
   cryptographic library.
 
-Copyright (c) 2010 - 2017, Intel Corporation. All rights reserved.<BR>
-This program and the accompanying materials
-are licensed and made available under the terms and conditions of the BSD License
-which accompanies this distribution.  The full text of the license may be found at
-http://opensource.org/licenses/bsd-license.php
-
-THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
-WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+Copyright (c) 2010 - 2019, Intel Corporation. All rights reserved.<BR>
+Copyright (c) 2020, Hewlett Packard Enterprise Development LP. All rights reserved.<BR>
+SPDX-License-Identifier: BSD-2-Clause-Patent
 
 **/
 
@@ -35,6 +30,17 @@ WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
 #define MAX_STRING_SIZE  0x1000
 
 //
+// We already have "no-ui" in out Configure invocation.
+// but the code still fails to compile.
+// Ref:  https://github.com/openssl/openssl/issues/8904
+//
+// This is defined in CRT library(stdio.h).
+//
+#ifndef BUFSIZ
+#define BUFSIZ  8192
+#endif
+
+//
 // OpenSSL relies on explicit configuration for word size in crypto/bn,
 // but we want it to be automatically inferred from the target. So we
 // bypass what's in <openssl/opensslconf.h> for OPENSSL_SYS_UEFI, and
@@ -46,7 +52,7 @@ WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
 
 #define CONFIG_HEADER_BN_H
 
-#if defined(MDE_CPU_X64) || defined(MDE_CPU_AARCH64) || defined(MDE_CPU_IA64)
+#if defined(MDE_CPU_X64) || defined(MDE_CPU_AARCH64) || defined(MDE_CPU_IA64) || defined(MDE_CPU_RISCV64)
 //
 // With GCC we would normally use SIXTY_FOUR_BIT_LONG, but MSVC needs
 // SIXTY_FOUR_BIT, because 'long' is 32-bit and only 'long long' is
@@ -202,6 +208,7 @@ uid_t          getuid      (void);
 uid_t          geteuid     (void);
 gid_t          getgid      (void);
 gid_t          getegid     (void);
+int            issetugid   (void);
 void           qsort       (void *, size_t, size_t, int (*)(const void *, const void *));
 char           *getenv     (const char *);
 char           *secure_getenv (const char *);
@@ -381,8 +388,7 @@ int            inet_pton   (int, const char *, void *);
 #define EBADARCH        86
 #define ESHLIBVERS      87
 #define EBADMACHO       88
-
-#define BUFSIZ       1024                  
+                
 #define INT_MIN      (-2147483647-1)  
        
 #define LOG_DAEMON   (3<<3)           
@@ -443,6 +449,8 @@ struct stat {
 void           *local_malloc     (size_t);
 void           *local_realloc    (void *, size_t);
 void           local_free        (void *);
+time_t         local_time (time_t *timer);
+struct tm * local_gmtime (const time_t *timer);
 
 
 void           *memcpy     (void *, const void *, size_t);
@@ -472,6 +480,11 @@ int            closedir    (DIR *);
 void           openlog     (const char *, int, int);
 void           closelog    (void);
 void           syslog      (int, const char *, ...);
+char           *strdup     (const char *str);
+int            feof        (FILE *fp);
+int            fseek       (FILE *fp, long l_offset, int whence);
+int            ferror      (FILE *fp);
+long           ftell       (FILE *fp);
 
 struct tm      *localtime  (const time_t *);
 struct tm      *gmtime_r   (const time_t *, struct tm *);
@@ -488,7 +501,6 @@ extern FILE  *stdout;
 #define strcmp                            AsciiStrCmp
 #define gettimeofday(tvp,tz)              do { (tvp)->tv_sec = local_time(NULL); (tvp)->tv_usec = 0; } while (0)
 #define gmtime_r(timer,result)            (result = NULL)
-#define abort()                           ASSERT (FALSE)
 //APTIOV OVERRIDE ends
 
 //

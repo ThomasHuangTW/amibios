@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -16,8 +16,8 @@
  */
 
 
-#ifndef HEADER_INTERNAL_SOCKETS
-# define HEADER_INTERNAL_SOCKETS
+#ifndef OSSL_INTERNAL_SOCKETS_H
+# define OSSL_INTERNAL_SOCKETS_H
 
 # if defined(OPENSSL_SYS_VXWORKS) || defined(OPENSSL_SYS_UEFI)
 #  define NO_SYS_PARAM_H
@@ -34,8 +34,8 @@
 
 # elif defined(OPENSSL_SYS_WINDOWS) || defined(OPENSSL_SYS_MSDOS)
 #  if defined(__DJGPP__)
+#   include <sys/socket.h>  
 //APTIOV OVERRIDE starts - To avoid build error for Openssl_1.1.1b
-//#   include <sys/socket.h>  
 //#   include <sys/un.h>
 //#   include <tcp.h>
 //#   include <netdb.h>
@@ -68,7 +68,7 @@ struct servent *PASCAL getservbyname(const char *, const char *);
 # else
 
 #  ifndef NO_SYS_PARAM_H
-//#   include <sys/param.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+#   include <sys/param.h>
 #  endif
 #  ifdef OPENSSL_SYS_VXWORKS
 #   include <time.h>
@@ -76,11 +76,11 @@ struct servent *PASCAL getservbyname(const char *, const char *);
 
 //#  include <netdb.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
 #  if defined(OPENSSL_SYS_VMS_NODECC)
-//#   include <socket.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
-//#   include <in.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
-//#   include <inet.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+#   include <socket.h>
+#   include <netinet/in.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+#   include <arpa/inet.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
 #  else
-//#   include <sys/socket.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+#   include <sys/socket.h>
 #   ifndef NO_SYS_UN_H
 //#    include <sys/un.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
 #    ifndef UNIX_PATH_MAX
@@ -90,8 +90,8 @@ struct servent *PASCAL getservbyname(const char *, const char *);
 #   ifdef FILIO_H
 #    include <sys/filio.h> /* FIONBIO in some SVR4, e.g. unixware, solaris */
 #   endif
-//#   include <netinet/in.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
-//#   include <arpa/inet.h>   //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
+#   include <netinet/in.h>
+#   include <arpa/inet.h>
 //#   include <netinet/tcp.h>  //APTIOV OVERRIDE - To avoid build error for Openssl_1.1.1b
 #  endif
 

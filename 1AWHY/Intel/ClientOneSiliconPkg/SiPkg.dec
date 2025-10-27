@@ -1247,7 +1247,7 @@ gSiPkgTokenSpaceGuid.PcdCpuApWakeupBufferMaxAddr|0x58000|UINT32|0x00010048
 ## Silicon Reference Code versions
 ##
 ##Revision:Weekly build number
-gSiPkgTokenSpaceGuid.PcdSiliconInitVersionRevision|0x5B|UINT8|0x00010051
+gSiPkgTokenSpaceGuid.PcdSiliconInitVersionRevision|0x5D|UINT8|0x00010051
 
 ##Build[7:4]:Daily build number.
 ##Build[3:0]:Patch build number.
@@ -1296,7 +1296,7 @@ gSiPkgTokenSpaceGuid.PcdSiliconInitVersionValue   |0x0000000800260020|UINT64|0x0
 ##Minor:the program that supported by same core generation.
 gSiPkgTokenSpaceGuid.PcdSiliconInitVersionMinor   |0x00|UINT8|0x00010050
 
-gSiPkgTokenSpaceGuid.PcdSiliconInitVersionBuild   |0x31|UINT8|0x00010052
+gSiPkgTokenSpaceGuid.PcdSiliconInitVersionBuild   |0x32|UINT8|0x00010052
 gSiPkgTokenSpaceGuid.PcdRegBarBaseAddress|0xFB000000|UINT32|0x00010059
 [PcdsFixedAtBuild, PcdsPatchableInModule, PcdsDynamic, PcdsDynamicEx]
 ##

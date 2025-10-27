@@ -98,6 +98,7 @@
   TsnLib
   VmdInfoLib
   BoardConfigLib
+  BasePcieHelperLib
 
 [Pcd]
   gSiPkgTokenSpaceGuid.PcdPciExpressRegionLength                    ## CONSUMES

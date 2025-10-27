@@ -19,7 +19,7 @@ End
 
 TOKEN
 	Name  = "TSE_MINOR"
-	Value  = "0x21"
+	Value  = "0x22"
 	Help  = "TSE Minor Version number"
 	TokenType = Expression
 	TargetMAK = Yes
@@ -28,7 +28,7 @@ End
 
 TOKEN
 	Name  = "TSE_BUILD"
-	Value  = "0x1278"
+	Value  = "0x1282"
 	Help  = "TSE Build number"
 	TokenType = Expression
 	TargetMAK = Yes
@@ -415,14 +415,6 @@ TOKEN
 End
 
 TOKEN
-	Name  = "TSE_BOOT_ONLY_SPLASH_LOGO_SUPPORT"
-	Value  = "1"
-	Help  = "Turn on the TSE to make boot only driver without UI"
-	TokenType = Boolean
-	TargetH = Yes
-End
-
-TOKEN
 	Name  = "SETUP_RUNTIME_IFR_PROCESSING"
 	Value  = "1"
 	Help  = "Processes IFR data that are added to hii at runtime.  This will cause an increased FW footprint and remove AMIBCP compatibility for those new pages."
@@ -646,6 +638,7 @@ TOKEN
 	Value  = "0"
 	Help  = "Enable/Disable Evaluation message in Post screen"
 	TokenType = Boolean
+	TargetMAK = Yes
 	TargetH = Yes
 End
 
@@ -915,14 +908,6 @@ TOKEN
 End
 
 TOKEN
-	Name  = "SETUP_STORE_EFI_KEY_PASSWORD"
-	Value  = "0"
-	Help  = "This Token becomes Obsolete after adding the Token SETUP_STORE_KEYCODE_PASSWORD. / Enables support to store EFI_KEYs as password. TSE Sources should be required to present to Enable this token."
-	TokenType = Boolean
-	TargetH = Yes
-End
-
-TOKEN
 	Name  = "TSE_CAPITAL_BOOT_OPTION"
 	Value  = "1"
 	Help  = "This Token Stores/Creates the Boot Option numbers to Capital Hex Numbers"
@@ -1082,15 +1067,6 @@ TOKEN
 End
 
 TOKEN
-	Name  = "TSE_USE_OEM_ACTION_READ_KEY"
-	Value  = "0"
-	Help  = "If user likes to read the key in their own way then enable this token and define _OemActionReadKey function."
-	TokenType = Boolean
-	TargetMAK = Yes
-	TargetH = Yes
-End
-
-TOKEN
 	Name  = "SECONDARY_BOOT_FROM_ENABLED_DEVICES"
 	Value  = "0"
 	Help  = "0-> Loads \EFI\BOOT\BOOT{machine type short-name}.EFI from any of the devices & 1-> Loads the default image only from enabled devices"
@@ -1135,6 +1111,14 @@ TOKEN
     Name  = "OVERRIDE_CheckIsAllowedPasswordCharCombination"
     Value  = "0"
     Help  = "Set to 1 if OEM wants to Override Checking the input Password with Customized character list for Password Controls.The override function is CheckIsAllowedPasswordCharCombination. If 0 TSE will handle this case."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_HelperIsPasswordCharValid"
+    Value  = "0"
+    Help  = "Set to 1 if OEM wants to Override Checking the input Password is valid or not.The override function is HelperIsPasswordCharValid."
     TokenType = Boolean
     TargetH = Yes
 End
@@ -1204,38 +1188,6 @@ TOKEN
 End
 
 TOKEN
-	Name  = "OVERRIDE_NoVarStoreSupport"
-	Value  = "0"
-	Help  = "Set to 1 if OEM wants to override the NoVarStoreSupport function from Board module. Obsolete."
-	TokenType = Boolean
-	TargetH = Yes
-End
-
-TOKEN
-	Name  = "OVERRIDE_NoVarStoreUpdateSystemAccess"
-	Value  = "0"
-	Help  = "Set to 1 if OEM wants to override the NoVarStoreUpdateSystemAccess function from Board module. Obsolete."
-	TokenType = Boolean
-	TargetH = Yes
-End
-
-TOKEN
-	Name  = "OVERRIDE_ItkSupport"
-	Value  = "0"
-	Help  = "Set to 1 if OEM wants to override the ItkSupport function from Board module. Obsolete."
-	TokenType = Boolean
-	TargetH = Yes
-End
-
-TOKEN
-	Name  = "OVERRIDE_BbsItkBoot"
-	Value  = "0"
-	Help  = "Set to 1 if OEM wants to override the BbsItkBoot function from Board module. Obsolete."
-	TokenType = Boolean
-	TargetH = Yes
-End
-
-TOKEN
 	Name  = "OVERRIDE_GetAMITSEVariable"
 	Value  = "0"
 	Help  = "Set to 1 if OEM wants to override getting the post system password variable. OEM can have their own variable for the system password.The override function is GetAMITSEVariable.If 0 TSE will handle this case."
@@ -1247,30 +1199,6 @@ TOKEN
 	Name  = "OVERRIDE_GetBootTimeOut"
 	Value  = "0"
 	Help  = "Set to 1 if OEM wants to override system Boot timeout value.Post screen will wait for any key based on boot timeout value.The override function is GetBootTimeOut.If 0 TSE will handle this case."
-	TokenType = Boolean
-	TargetH = Yes
-End
-
-TOKEN
-	Name  = "OVERRIDE_VarBuildItkDefaults"
-	Value  = "0"
-	Help  = "Set to 1 if OEM wants to override the VarBuildItkDefaults function from Board module. Obsolete."
-	TokenType = Boolean
-	TargetH = Yes
-End
-
-TOKEN
-	Name  = "OVERRIDE_SetSystemAccessValueItk"
-	Value  = "0"
-	Help  = "Set to 1 if OEM wants to override the SetSystemAccessValueItk function from Board module. Obsolete."
-	TokenType = Boolean
-	TargetH = Yes
-End
-
-TOKEN
-	Name  = "OVERRIDE_FindVarFromITKQuestionId"
-	Value  = "0"
-	Help  = "Set to 1 if OEM wants to override the FindVarFromITKQuestionId function from Board module. Obsolete."
 	TokenType = Boolean
 	TargetH = Yes
 End
@@ -1812,11 +1740,11 @@ TOKEN
 End
 
 TOKEN
-	Name  = "MSGBOX_PROGRESS_BAR_SEGMENT_COUNT"
-	Value  = "20"
-	Help  = "Mod of 100 with this number should be 0, for example (100 % 20 = 0)."
-	TokenType = Integer
-	TargetH = Yes
+    Name  = "OVERRIDE_BootGetBootOptionNameUEFIAndLegacy"
+    Value  = "0"
+    Help  = "Set to 1 If OEM wants to override Boot options name for UEFI and Legacy.If 0 TSE will handle this case."
+    TokenType = Boolean
+    TargetH = Yes
 End
 
 TOKEN
@@ -1833,14 +1761,6 @@ TOKEN
 	Help  = "BIOS Sign On Message"
 	TokenType = Expression
 	TargetMAK = Yes
-	TargetH = Yes
-End
-
-TOKEN
-	Name  = "TSE_APTIO_5_SUPPORT"
-	Value  = "1"
-	Help  = "Turn on to to build under Aptio 5"
-	TokenType = Boolean
 	TargetH = Yes
 End
 
@@ -2717,6 +2637,14 @@ TOKEN
 End
 
 TOKEN
+    Name  = "TSE_ENFORCE_FDF_PACKAGING"
+    Value  = "0"
+    Help  = "0 is Default. 0=> AMITSE.inf is added to Platform.fdf dynamically. 1=> AMITSE.inf is included in Platform.fdf. Needed for Dynamic PCD to work. ESA update may be needed. Do not enable if TSE_ISOLATE_SETUP_DATA is off."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
 	Name  = "REPORT_MAPPING_ID_FILE_NAME"
 	Value  = "MissingMappingStrings.txt"
 	TokenType = Expression
@@ -2786,11 +2714,10 @@ End
 
 Token
     Name = "TSE_CLANG_SUPPORT"
-    Value = "0"
-    Help = "0 => Use HiiGetString() from TSE; 1=> CLang build is incompatible with TSE's HiiGetString. TseHiiGetString will be used instead. TSESources needed to change this token"
+    Value = "1"
+    Help = "0 => Use HiiGetString() from TSE; 1=> Use TseHiiGetString(). TseHiiGetString will be used instead. TSESources needed to change this token"
     TokenType = Boolean
     TargetH = Yes
-#    Token = "GENERIC_CORE_CLANG_TOKEN_TBD" "=" "1" 
 End
 
 Token
@@ -2837,6 +2764,30 @@ Token
     TokenType = Expression
     TargetMak = Yes
     Token = "MAPPING_CONFIG_SUPPORT" "=" "1"
+End
+
+Token
+    Name  = "TSE_ALT_DEFAULTS_CONFIGURATION"
+    Value  = "1"
+    Help  = "if 1 - Supports to get the default from altcfg configuration 0 - altcfg defaults are not supported"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+Token
+    Name = "TSE_STRICT_MODE_GCC_SUPPORT"
+    Value = "1"
+    Help = "if 1 - Builds with no warnings in Hooks in GCC 0 - give warning in strict build mode"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TSE_INCONSISTENT_IF_POLICY"
+    Value  = "0"
+    Help  = "0 - Show Inconsistent-if/Warning-if messages during navigation between controls; 1 - Show Inconsistent-if/Warning-if messages when user changes values"
+    TokenType = Expression
+    TargetH = Yes
 End
 
 FFS_FILE
@@ -3561,21 +3512,6 @@ ELINK
 End
 
 ELINK
-	Name  = "MINISETUPLIB"
-	InvokeOrder = ReplaceParent
-End
-
-ELINK
-	Name  = "TSELITELIB"
-	InvokeOrder = ReplaceParent
-End
-
-ELINK
-	Name  = "AMITSE_Objects"
-	InvokeOrder = ReplaceParent
-End
-
-ELINK
 	Name  = "AMITSE_Hooks"
 	InvokeOrder = ReplaceParent
 End
@@ -4053,108 +3989,6 @@ ELINK
 	InvokeOrder = ReplaceParent
 End
 
-ELINK
-	Name  = "TSE_LIB_INCLUDES"
-	InvokeOrder = ReplaceParent
-End
-
-ELINK
-	Name  = "-I $(TSEBIN_DIR)"
-	Parent  = "TSE_LIB_INCLUDES"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(TSEBIN_DIR)\Inc"
-	Parent  = "TSE_LIB_INCLUDES"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(TSESRC_DIR)"
-	Parent  = "TSE_LIB_INCLUDES"
-	Token = "MiniSetup_SUPPORT" "=" "1"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(TSESRC_DIR)\AMILOGO"
-	Parent  = "TSE_LIB_INCLUDES"
-	Token = "MiniSetup_SUPPORT" "=" "1"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(UEFISRC_DIR)"
-	Parent  = "TSE_LIB_INCLUDES"
-	Token = "UEFI_SOURCES_SUPPORT" "=" "1"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(TSE_JSON_DIR)"
-	Parent  = "TSE_LIB_INCLUDES"
-	Token = "JSON_CONFIG_CAPSULE_SUPPORT" "=" "1"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-    Name  = "-I $(TSE_STYLE_DIR)"
-    Parent  = "TSE_LIB_INCLUDES"
-    Token = "TSE_STYLE_EZPORT_SUPPORT" "=" "1"
-    InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(TSELITESRC_DIR)"
-	Parent  = "TSE_LIB_INCLUDES"
-	Token = "TseLite_SUPPORT" "=" "1"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(TSE_ADVANCED_DIR)"
-	Parent  = "TSE_LIB_INCLUDES"
-	Token = "TSE_ADVANCED_SUPPORT" "=" "1"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(TSE_BOARD_DIR)"
-	Parent  = "TSE_LIB_INCLUDES"
-	Token = "TSE_BOARD_SOURCE_SUPPORT" "=" "1"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(PROJECT_DIR)"
-	Parent  = "TSE_LIB_INCLUDES"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(PROJECT_DIR)\Include"
-	Parent  = "TSE_LIB_INCLUDES"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(PROJECT_DIR)\Include\Protocol"
-	Parent  = "TSE_LIB_INCLUDES"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(PROJECT_DIR)\Core"
-	Parent  = "TSE_LIB_INCLUDES"
-	InvokeOrder = AfterParent
-End
-
-ELINK
-	Name  = "-I $(BUILD_DIR)"
-	Parent  = "TSE_LIB_INCLUDES"
-	InvokeOrder = AfterParent
-End
 
 ELINK
 	Name  = "AMITSE_OEM_HEADER_LIST"
@@ -4577,6 +4411,12 @@ ELINK
 End
 
 ELINK
+    Name  = "gAmiTsePkgTokenSpaceGuid.AmiTsePcdReconnectPxe"
+    Parent  = "ADDITIONAL_AMITSE_PCDs"
+    InvokeOrder = AfterParent
+End
+
+ELINK
 	Name  = "{ 0x93039971, 0x8545, 0x4b04, {0xb4, 0x5e, 0x32, 0xeb, 0x83, 0x26, 0x4, 0xe }},{ 0xf22fc20c, 0x8cf4, 0x45eb, {0x8e, 0x6, 0xad, 0x4e, 0x50, 0xb9, 0x5d, 0xd3 }}"
 	Parent  = "AMITSE_FILTER_CLASSGUID_FORMSETS"
 	InvokeOrder = AfterParent
@@ -4675,6 +4515,11 @@ ELINK
     Token = "NVRAM_VERSION" ">=" "7" 
 End
 
+ELINK
+    Name  = "FirstBootVariableCheck,"
+    Parent  = "MinisetupDriverEntryHook,"
+    InvokeOrder = AfterParent
+End
 OUTPUTREGISTER
 	Name  = "AUTOGEN_AMITSE_ELINKS"
 	Path  = "Build"
@@ -4710,13 +4555,25 @@ End
 #	Help  = "Provide GUIDs of variable and Variable name as above formate to suppress while parsing variable if it is present already in other formset."
 #	InvokeOrder = AfterParent
 #End
+
 INFComponent
 	Name  = "AMITSE"
 	File  = "../../../../Build/AMITSE.inf"
 	Package  = "AmiTsePkg"
 	ModuleTypes  = "DXE_DRIVER"
 	Token = "TSE_FOR_EDKII_SUPPORT" "!=" "1"
+	Token = "TSE_ENFORCE_FDF_PACKAGING" "=" "0"
 	Skip_Packaging = Yes
+End
+
+INFComponent
+    Name  = "AMITSE"
+    File  = "../../../../Build/AMITSE.inf"
+    Package  = "AmiTsePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "TSE_FOR_EDKII_SUPPORT" "!=" "1"
+    Token = "TSE_ISOLATE_SETUP_DATA" "=" "1"
+    Token = "TSE_ENFORCE_FDF_PACKAGING" "=" "1"
 End
 
 INFComponent
@@ -4748,6 +4605,7 @@ FFS_FILE
 	FD_AREA  = "FV_MAIN"
 	FILE_Stmt  = "AmiTsePkg/Core/em/AMITSE/AmiTseFdfFileStatement.txt"
 	Token = "TSE_FOR_EDKII_SUPPORT" "!=" "1"
+	Token = "TSE_ENFORCE_FDF_PACKAGING" "=" "0"
 End
 
 FFS_FILE

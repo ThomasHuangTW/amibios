@@ -170,6 +170,16 @@ Scope (\_SB.PC00) {
       }
     }
 
+    Method(_S3D, 0, NotSerialized)
+    {
+      Return(3)
+    }
+
+    Method(_S4D, 0, NotSerialized)
+    {
+      Return(3)
+    }
+
     //
     // Returns PCI config base address
     // in VMD CFGBAR address space.

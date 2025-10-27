@@ -50,6 +50,7 @@
   UefiDriverEntryPoint
   DebugLib
   PcdLib
+  BaseAmiTcmlib
 
 [Protocols]
   gEfiSmbiosProtocolGuid                            ## CONSUMES

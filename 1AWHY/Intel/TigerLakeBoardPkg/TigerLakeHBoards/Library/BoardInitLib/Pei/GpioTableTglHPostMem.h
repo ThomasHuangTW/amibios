@@ -44,8 +44,8 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimm[] =
   {GPIO_VER2_H_GPP_B3,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioHostDeepReset,  GpioTermNone}},  //BT_RF_KILL
   {GPIO_VER2_H_GPP_B4,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DGPU_PWR_OK
   {GPIO_VER2_H_GPP_B14,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SPI1_TCH_PNL_PWREN
-  {GPIO_VER2_H_GPP_B15,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_PWREN
-  {GPIO_VER2_H_GPP_B16,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD1_PWREN
+  {GPIO_VER2_H_GPP_B15,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_PWREN
+  {GPIO_VER2_H_GPP_B16,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD1_PWREN
   // (pre-mem) {GPIO_VER2_H_GPP_B17,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DGPU_PWREN
   {GPIO_VER2_H_GPP_B18,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //I2C_TCH_PNL_PWREN
   {GPIO_VER2_H_GPP_B23,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioHostDeepReset,  GpioTermNone}},  //EC_SLP_S0_CS_N
@@ -54,19 +54,19 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimm[] =
   //{GPIO_VER2_H_GPP_C5,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntSci,  GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock}},  //CODEC_INT_N
   {GPIO_VER2_H_GPP_C12,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntApic, GpioPlatformReset,  GpioTermWpu20K, GpioPadConfigUnlock}},  //CODEC_INT_N
   {GPIO_VER2_H_GPP_C13,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SPK_PD_N
-  {GPIO_VER2_H_GPP_C14,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SSD1_RESET
-  {GPIO_VER2_H_GPP_C15,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SSD2_RESET
+  {GPIO_VER2_H_GPP_C14,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SSD1_RESET
+  {GPIO_VER2_H_GPP_C15,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SSD2_RESET
 
   //{GPIO_VER2_H_GPP_D7,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //I2S2_RXD
   //{GPIO_VER2_H_GPP_D8,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //I2S2_SCLK
-  {GPIO_VER2_H_GPP_D11,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_PWR_EN
+  {GPIO_VER2_H_GPP_D11,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_PWR_EN
   {GPIO_VER2_H_GPP_D12,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SPI1_TCH_PNL_RST_N
 
   //{GPIO_VER2_H_GPP_E1,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DGPU_PWR_EN_R_N
   {GPIO_VER2_H_GPP_E2,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntSci,  GpioHostDeepReset,  GpioTermNone,  GpioPadConfigUnlock}},  //PCIE_SLOT2_WAKE_N
   {GPIO_VER2_H_GPP_E3,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntEdge|GpioIntSmi,   GpioPlatformReset,  GpioTermNone,  GpioPadConfigUnlock}},  //EC_SMI_N
   {GPIO_VER2_H_GPP_E4,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntSci,  GpioHostDeepReset,  GpioTermNone,  GpioPadConfigUnlock}},  //PCIE_SLOT1_WAKE_N
-  {GPIO_VER2_H_GPP_E6,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT2_RESET_N
+  {GPIO_VER2_H_GPP_E6,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT2_RESET_N
   //{GPIO_VER2_H_GPP_E7,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DGPU_SEL_R_N
 
   //{GPIO_VER2_H_GPP_F0,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //TC_RETIMER_FORCE_PWR
@@ -82,8 +82,8 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimm[] =
   {GPIO_VER2_H_GPP_F13,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SATA_ODD_PWRGT
   {GPIO_VER2_H_GPP_F15,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioHostDeepReset,  GpioTermNone}},  //SKT OCCUPIED
   {GPIO_VER2_H_GPP_F16,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SATA_HDD_PWREN
-  {GPIO_VER2_H_GPP_F18,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_PWREN
-  {GPIO_VER2_H_GPP_F23,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT1_RST_N
+  {GPIO_VER2_H_GPP_F18,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_PWREN
+  {GPIO_VER2_H_GPP_F23,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT1_RST_N
 
   {GPIO_VER2_H_GPP_G2,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //TCP0_DIRECT_AUX_PBIAS
   {GPIO_VER2_H_GPP_G3,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CAM_FLASH_TRIG
@@ -99,13 +99,13 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimm[] =
   //{GPIO_VER2_H_GPP_H10,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SLTA_MAIN_PWR_EN
   //{GPIO_VER2_H_GPP_H11,  {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCH_PCIESLOT2_PWREN
   //{GPIO_VER2_H_GPP_H12,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SLTC_MAIN_PWR_EN
-  {GPIO_VER2_H_GPP_H13,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_SLOT_RST_N
-  {GPIO_VER2_H_GPP_H14,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT2_PWREN_N
+  {GPIO_VER2_H_GPP_H13,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_SLOT_RST_N
+  {GPIO_VER2_H_GPP_H14,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT2_PWREN_N
   {GPIO_VER2_H_GPP_H15,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_WAKE_N
   {GPIO_VER2_H_GPP_H16,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntLevel,             GpioPlatformReset,  GpioTermNone}},  //PEG_SEL_N
   //{GPIO_VER2_H_GPP_H17,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CPU_SSD2_PWR_EN
-  {GPIO_VER2_H_GPP_H18,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT1_PWREN_N
-  {GPIO_VER2_H_GPP_H23,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_RESET_N
+  {GPIO_VER2_H_GPP_H18,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT1_PWREN_N
+  {GPIO_VER2_H_GPP_H23,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_RESET_N
 
   //{GPIO_VER2_H_GPP_I5,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //GPIO_PCIE_SLOT2_WAKE_N
   //{GPIO_VER2_H_GPP_I6,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntLevel|GpioIntApic, GpioPlatformReset,  GpioTermNone,  GpioPadConfigUnlock  }},  //GPIO_PCIE_SLOT3_WAKE_N
@@ -159,16 +159,16 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimmBep[] =
 
   {GPIO_VER2_H_GPP_F9,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //TCP0_DIRECT_AUX_NBIAS
   {GPIO_VER2_H_GPP_F12,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioHostDeepReset,  GpioTermNone}},  //WIFI_RF_KILL_N
-  {GPIO_VER2_H_GPP_F18,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_PWREN
+  {GPIO_VER2_H_GPP_F18,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_PWREN
 
   {GPIO_VER2_H_GPP_G2,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //TCP0_DIRECT_AUX_PBIAS
   {GPIO_VER2_H_GPP_G6,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CAM_KL_PM_RST_N
 
-  {GPIO_VER2_H_GPP_H10,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SLTA_MAIN_PWR_EN
-  {GPIO_VER2_H_GPP_H13,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_SLOT_RST_N
+  {GPIO_VER2_H_GPP_H10,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SLTA_MAIN_PWR_EN
+  {GPIO_VER2_H_GPP_H13,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_SLOT_RST_N
   {GPIO_VER2_H_GPP_H15,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_WAKE_N
   {GPIO_VER2_H_GPP_H16,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntLevel,             GpioPlatformReset,  GpioTermNone}},  //PEG_SEL_N
-  {GPIO_VER2_H_GPP_H17,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CPU_SSD2_PWR_EN
+  {GPIO_VER2_H_GPP_H17,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CPU_SSD2_PWR_EN
 
   //{GPIO_VER2_H_GPP_I9,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PERST_N_M2_SLOTB_N
 
@@ -188,7 +188,7 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimmCfg3[] =
   {GPIO_VER2_H_GPP_B3,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioHostDeepReset,  GpioTermNone}},  //BT_RF_KILL
   {GPIO_VER2_H_GPP_B4,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DGPU_PWR_OK
   {GPIO_VER2_H_GPP_B14,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SPI1_TCH_PNL_PWREN
-  {GPIO_VER2_H_GPP_B16,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD1_PWREN
+  {GPIO_VER2_H_GPP_B16,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD1_PWREN
   // (pre-mem) {GPIO_VER2_H_GPP_B17,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DGPU_PWREN
   {GPIO_VER2_H_GPP_B18,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //I2C_TCH_PNL_PWREN
   {GPIO_VER2_H_GPP_B23,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioHostDeepReset,  GpioTermNone}},  //EC_SLP_S0_CS_N
@@ -197,18 +197,18 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimmCfg3[] =
   //{GPIO_VER2_H_GPP_C5,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntSci,  GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock}},  //CODEC_INT_N
   {GPIO_VER2_H_GPP_C12,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntApic, GpioPlatformReset,  GpioTermWpu20K, GpioPadConfigUnlock}},  //CODEC_INT_N
   {GPIO_VER2_H_GPP_C13,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SPK_PD_N
-  {GPIO_VER2_H_GPP_C14,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SSD1_RESET
+  {GPIO_VER2_H_GPP_C14,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SSD1_RESET
 
   //{GPIO_VER2_H_GPP_D7,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //I2S2_RXD
   //{GPIO_VER2_H_GPP_D8,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //I2S2_SCLK
-  {GPIO_VER2_H_GPP_D11,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_PWR_EN
+  {GPIO_VER2_H_GPP_D11,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_PWR_EN
   {GPIO_VER2_H_GPP_D12,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SPI1_TCH_PNL_RST_N
 
   //{GPIO_VER2_H_GPP_E1,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DGPU_PWR_EN_R_N
   {GPIO_VER2_H_GPP_E2,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntSci,  GpioHostDeepReset,  GpioTermNone,  GpioPadConfigUnlock}},  //PCIE_SLOT2_WAKE_N
   {GPIO_VER2_H_GPP_E3,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntEdge|GpioIntSmi,   GpioPlatformReset,  GpioTermNone,  GpioPadConfigUnlock}},  //EC_SMI_N
   {GPIO_VER2_H_GPP_E4,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntSci,  GpioHostDeepReset,  GpioTermNone,  GpioPadConfigUnlock}},  //PCIE_SLOT1_WAKE_N
-  {GPIO_VER2_H_GPP_E6,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT2_RESET_N
+  {GPIO_VER2_H_GPP_E6,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT2_RESET_N
   //{GPIO_VER2_H_GPP_E7,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DGPU_SEL_R_N
 
   //{GPIO_VER2_H_GPP_F0,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //TC_RETIMER_FORCE_PWR
@@ -223,8 +223,8 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimmCfg3[] =
   {GPIO_VER2_H_GPP_F12,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioHostDeepReset,  GpioTermNone}},  //WIFI_RF_KILL_N
   {GPIO_VER2_H_GPP_F13,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SATA_ODD_PWRGT
   {GPIO_VER2_H_GPP_F15,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioHostDeepReset,  GpioTermNone}},  //SKT OCCUPIED
-  {GPIO_VER2_H_GPP_F18,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_PWREN
-  {GPIO_VER2_H_GPP_F23,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT1_RST_N
+  {GPIO_VER2_H_GPP_F18,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_PWREN
+  {GPIO_VER2_H_GPP_F23,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT1_RST_N
 
   {GPIO_VER2_H_GPP_G2,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //TCP0_DIRECT_AUX_PBIAS
   {GPIO_VER2_H_GPP_G3,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CAM_FLASH_TRIG
@@ -237,21 +237,21 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimmCfg3[] =
   {GPIO_VER2_H_GPP_H7,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DPIN1_PRSNT
   {GPIO_VER2_H_GPP_H8,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DPIN2_PRSNT
   {GPIO_VER2_H_GPP_H9,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DPIN3_PRSNT
-  {GPIO_VER2_H_GPP_H10,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SLTA_MAIN_PWR_EN
+  {GPIO_VER2_H_GPP_H10,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SLTA_MAIN_PWR_EN
   //{GPIO_VER2_H_GPP_H11,  {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCH_PCIESLOT2_PWREN
-  {GPIO_VER2_H_GPP_H12,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SLTC_MAIN_PWR_EN
-  {GPIO_VER2_H_GPP_H13,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_SLOT_RST_N
-  {GPIO_VER2_H_GPP_H14,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT2_PWREN_N
-  {GPIO_VER2_H_GPP_H15,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_WAKE_N
+  {GPIO_VER2_H_GPP_H12,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SLTC_MAIN_PWR_EN
+  {GPIO_VER2_H_GPP_H13,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_SLOT_RST_N
+  {GPIO_VER2_H_GPP_H14,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT2_PWREN_N
+  {GPIO_VER2_H_GPP_H15,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEG_WAKE_N
   {GPIO_VER2_H_GPP_H16,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntLevel,             GpioPlatformReset,  GpioTermNone}},  //PEG_SEL_N
-  {GPIO_VER2_H_GPP_H17,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CPU_SSD2_PWR_EN
-  {GPIO_VER2_H_GPP_H18,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT1_PWREN_N
+  {GPIO_VER2_H_GPP_H17,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CPU_SSD2_PWR_EN
+  {GPIO_VER2_H_GPP_H18,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PCIE_SLOT1_PWREN_N
 
   //{GPIO_VER2_H_GPP_I5,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //GPIO_PCIE_SLOT2_WAKE_N
   //{GPIO_VER2_H_GPP_I6,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntLevel|GpioIntApic, GpioPlatformReset,  GpioTermNone,  GpioPadConfigUnlock  }},  //GPIO_PCIE_SLOT3_WAKE_N
   {GPIO_VER2_H_GPP_I8,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntLevel|GpioIntApic, GpioPlatformReset,  GpioTermNone,  GpioPadConfigUnlock}},  //FPS_INT_N
-  {GPIO_VER2_H_GPP_I9,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PERST_N_M2_SLOTB_N
-  {GPIO_VER2_H_GPP_I10,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PERST_SLTA
+  {GPIO_VER2_H_GPP_I9,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PERST_N_M2_SLOTB_N
+  {GPIO_VER2_H_GPP_I10,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PERST_SLTA
   //{GPIO_VER2_H_GPP_I11,  {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel,             GpioPlatformReset,  GpioTermNone}},  //H_SKTOCC_N_R
   //{GPIO_VER2_H_GPP_I12,  {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //TCH_PNL_RST_N
   //{GPIO_VER2_H_GPP_I13,  {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntEdge|GpioIntSci,   GpioHostDeepReset,  GpioTermNone,  GpioPadConfigUnlock}},  //PCH_RST_GPIO
@@ -260,11 +260,11 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimmCfg3[] =
   {GPIO_VER2_H_GPP_J8,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone, GpioPadConfigUnlock}},  //I2C_TCH_PNL_RST_N
   {GPIO_VER2_H_GPP_J9,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntEdge,              GpioPlatformReset,  GpioTermNone, GpioPadConfigUnlock}},  //I2C_TCH_PNL_INT_N
 
-  {GPIO_VER2_H_GPP_K0,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PERST_SLTC
+  {GPIO_VER2_H_GPP_K0,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PERST_SLTC
   {GPIO_VER2_H_GPP_K1,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //WAKE_SLTC
   {GPIO_VER2_H_GPP_K2,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //WAKE_SLTA
-  {GPIO_VER2_H_GPP_K3,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SLTB_MAIN_PWR_EN
-  {GPIO_VER2_H_GPP_K4,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PERST_SLTB
+  {GPIO_VER2_H_GPP_K3,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SLTB_MAIN_PWR_EN
+  {GPIO_VER2_H_GPP_K4,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PERST_SLTB
   {GPIO_VER2_H_GPP_K5,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //WAKE_SLTB
   //{GPIO_VER2_H_GPP_K6,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //GPIO_WLAN_RST_N
   //{GPIO_VER2_H_GPP_K7,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutLow,     GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //GPIO_PEG_RST_N
@@ -290,8 +290,8 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimmCfg5[] =
   {GPIO_VER2_H_GPP_B3,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioHostDeepReset,  GpioTermNone}},  //BT_RF_KILL
   {GPIO_VER2_H_GPP_B4,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DGPU_PWR_OK
   {GPIO_VER2_H_GPP_B14,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SPI1_TCH_PNL_PWREN
-  {GPIO_VER2_H_GPP_B15,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_PWREN
-  {GPIO_VER2_H_GPP_B16,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD1_PWREN
+  {GPIO_VER2_H_GPP_B15,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_PWREN
+  {GPIO_VER2_H_GPP_B16,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD1_PWREN
   // (pre-mem) {GPIO_VER2_H_GPP_B17,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutLow,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DGPU_PWREN
   {GPIO_VER2_H_GPP_B18,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //I2C_TCH_PNL_PWREN
   {GPIO_VER2_H_GPP_B23,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioHostDeepReset,  GpioTermNone}},  //EC_SLP_S0_CS_N
@@ -300,12 +300,12 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimmCfg5[] =
   //{GPIO_VER2_H_GPP_C5,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntSci,  GpioHostDeepReset,  GpioTermNone, GpioPadConfigUnlock}},  //CODEC_INT_N
   {GPIO_VER2_H_GPP_C12,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel|GpioIntApic, GpioPlatformReset,  GpioTermWpu20K, GpioPadConfigUnlock}},  //CODEC_INT_N
   {GPIO_VER2_H_GPP_C13,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SPK_PD_N
-  {GPIO_VER2_H_GPP_C14,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SSD1_RESET
+  {GPIO_VER2_H_GPP_C14,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SSD1_RESET
   {GPIO_VER2_H_GPP_C15,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SSD2_RESET
 
   //{GPIO_VER2_H_GPP_D7,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //I2S2_RXD
   //{GPIO_VER2_H_GPP_D8,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //I2S2_SCLK
-  {GPIO_VER2_H_GPP_D11,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_PWR_EN
+  {GPIO_VER2_H_GPP_D11,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_PWR_EN
   {GPIO_VER2_H_GPP_D12,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //SPI1_TCH_PNL_RST_N
 
   //{GPIO_VER2_H_GPP_E1,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DGPU_PWR_EN_R_N
@@ -331,7 +331,7 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimmCfg5[] =
   {GPIO_VER2_H_GPP_G4,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CAM_PWR_ON
   {GPIO_VER2_H_GPP_G6,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CAM_KL_PM_RST_N
   {GPIO_VER2_H_GPP_G7,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CAM_PMIC_FLASH_STB
-  {GPIO_VER2_H_GPP_H5,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEGX8_WAKE_N
+  {GPIO_VER2_H_GPP_H5,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEGX8_WAKE_N
   {GPIO_VER2_H_GPP_H6,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DPIN0_PRSNT
   {GPIO_VER2_H_GPP_H7,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DPIN1_PRSNT
   {GPIO_VER2_H_GPP_H8,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //DPIN2_PRSNT
@@ -340,13 +340,13 @@ static GPIO_INIT_CONFIG mGpioTableTglHDdr4SODimmCfg5[] =
   // (pre-mem) {GPIO_VER2_H_GPP_H13,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PEGx8_SLOT_RST_N
   {GPIO_VER2_H_GPP_H15,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //JTAG_ODT_Disable
   {GPIO_VER2_H_GPP_H16,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntLevel,             GpioPlatformReset,  GpioTermNone}},  //PEG_SEL_N
-  {GPIO_VER2_H_GPP_H17,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CPU_SSD2_PWR_EN
-  {GPIO_VER2_H_GPP_H23,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_RESET_N
+  {GPIO_VER2_H_GPP_H17,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CPU_SSD2_PWR_EN
+  {GPIO_VER2_H_GPP_H23,    {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //M.2_SSD2_RESET_N
 
   //{GPIO_VER2_H_GPP_I5,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //GPIO_PCIE_SLOT2_WAKE_N
   //{GPIO_VER2_H_GPP_I6,   {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirIn,    GpioOutDefault, GpioIntLevel|GpioIntApic, GpioPlatformReset,  GpioTermNone,  GpioPadConfigUnlock  }},  //GPIO_PCIE_SLOT3_WAKE_N
   {GPIO_VER2_H_GPP_I8,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirIn,    GpioOutDefault, GpioIntLevel|GpioIntApic, GpioPlatformReset,  GpioTermNone,  GpioPadConfigUnlock}},  //FPS_INT_N
-  {GPIO_VER2_H_GPP_I9,     {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PERST_N_M2_SLOTB_N
+  {GPIO_VER2_H_GPP_I9,     {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //PERST_N_M2_SLOTB_N
   // (pre-mem) {GPIO_VER2_H_GPP_I10,    {GpioPadModeGpio, GpioHostOwnGpio, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //CPU_M.2_#1_PERST
   //{GPIO_VER2_H_GPP_I11,  {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirInInv, GpioOutDefault, GpioIntLevel,             GpioPlatformReset,  GpioTermNone}},  //H_SKTOCC_N_R
   //{GPIO_VER2_H_GPP_I12,  {GpioPadModeGpio, GpioHostOwnAcpi, GpioDirOut,   GpioOutHigh,    GpioIntDis,               GpioPlatformReset,  GpioTermNone}},  //TCH_PNL_RST_N

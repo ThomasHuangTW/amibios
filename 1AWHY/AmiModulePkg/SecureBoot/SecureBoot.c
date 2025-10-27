@@ -14,7 +14,7 @@
 #include <Library/DebugLib.h>
 #include <Setup.h>
 #include <SecureBoot.h>
-#if (defined(SECUREBOOT_DEVICE_GUARD_READY_SETUP) && SECUREBOOT_DEVICE_GUARD_READY_SETUP == 1)
+#if defined(SECUREBOOT_DEVICE_GUARD_READY_SETUP) && SECUREBOOT_DEVICE_GUARD_READY_SETUP == 1
 #include <AmiDeviceGuardApi.h>
 #endif
 #include <AmiSecureBootLib.h>
@@ -30,21 +30,21 @@ static EFI_GUID guidSecurity = SECURITY_FORM_SET_GUID;
 typedef enum { Absent=0, Custom, Vendor, Mixed, AmiTest} SECURE_VAR_PRESENT_TYPE;
 static UINT8 bKey[SecureBootPolicyVariableCount] = {Absent, Absent, Absent, Absent, Absent, Absent};
 
-#if (defined(SECUREBOOT_DEVICE_GUARD_READY_SETUP) && SECUREBOOT_DEVICE_GUARD_READY_SETUP == 1)
+#if defined(SECUREBOOT_DEVICE_GUARD_READY_SETUP) && SECUREBOOT_DEVICE_GUARD_READY_SETUP == 1
 static AMI_DEVICEGUARD_SECBOOT_PROTOCOL *mAmiDeviceGuardApi = NULL;
 #endif
 static AMI_DIGITAL_SIGNATURE_PROTOCOL    *mAmiSig = NULL;
 
 static UINT8 mDigest[SHA256_DIGEST_SIZE]={0};
 #define MAX_ELEM_NUM        28 // ~28 max number of PE hdr elements to be hashed in one pass
-
+//
+#ifndef TSE_FOR_APTIO_4_50
+//
 #define StrMaxSize 200
 static CHAR16 StrTitle[StrMaxSize]; 
 static CHAR16 StrMessage[StrMaxSize];
 static CHAR16 StrTemp[StrMaxSize];
-//
-#ifndef TSE_FOR_APTIO_4_50
-//
+
 static AMI_POST_MANAGER_PROTOCOL *mPostMgr = NULL;
 
 typedef struct
@@ -670,7 +670,7 @@ Finish:
 //
 //----------------------------------------------------------------------------
 //<AMI_PHDR_END>
-#if (defined(CSM_SUPPORT) && (CSM_SUPPORT != 0))
+#if defined(CSM_SUPPORT) && CSM_SUPPORT != 0
 BOOLEAN
 IsCsmEnabled(VOID)
 {
@@ -878,7 +878,7 @@ ForceSetupModeCallback(EFI_HII_HANDLE HiiHandle, UINT16 Class, UINT16 SubClass, 
             }
             Status = EFI_SUCCESS;
             break;
-#if (defined(SECUREBOOT_DEVICE_GUARD_READY_SETUP) && SECUREBOOT_DEVICE_GUARD_READY_SETUP == 1)
+#if defined(SECUREBOOT_DEVICE_GUARD_READY_SETUP) && SECUREBOOT_DEVICE_GUARD_READY_SETUP == 1
         case REMOVE_UEFI_CA:
         case RESTORE_DB_DEFAULTS:
             GetHiiString(HiiHandle, STRING_TOKEN(STR_SECURE_BOOT_PROCEED_CANCEL), sizeof(StrMessage),StrMessage);

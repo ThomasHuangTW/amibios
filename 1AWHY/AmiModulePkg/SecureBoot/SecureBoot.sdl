@@ -9,8 +9,8 @@ End
 
 TOKEN
     Name  = "SECURE_BOOT_MODULE_REVISION"
-    Value  = "37"
-    Help  = "Version of Secure Boot module interfaces. May not match to module labels (37=label 33)"
+    Value  = "38"
+    Help  = "Version of Secure Boot module interfaces. May not match to module labels (rev38=label34)"
     TokenType = Integer
     TargetMAK = Yes
     TargetH = Yes
@@ -100,7 +100,7 @@ End
 TOKEN
     Name  = "SECUREBOOT_AUDIT_MODE_CUSTOMIZATION"
     Value  = "0"
-    Help  = "When AuditMode is activated, automatically enroll a list of\signer-chained certificates from signed Efi images to a DB variable.\Enhances AuditMode capabilities in configuring Secure Boot Key database to authenticate Efi images in Secure Boot mode"
+    Help  = "For debugging only. When AuditMode is activated, automatically enroll list of\signer-chained certificates from signed Efi images to a DB variable.\Enhances AuditMode capabilities in configuring Secure Boot Key database to authenticate Efi images in Secure Boot mode"
     TokenType = Boolean
     TargetH = Yes
 End

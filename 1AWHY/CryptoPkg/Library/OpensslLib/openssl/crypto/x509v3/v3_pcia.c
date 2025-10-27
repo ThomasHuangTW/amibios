@@ -19,7 +19,7 @@
  * This file is dual-licensed and is also available under the following
  * terms:
  *
-/* Copyright (c) 2004 Kungliga Tekniska // APTIOV OVERRIDE - Non-ASCII display
+ * Copyright (c) 2004 Kungliga Tekniska // APTIOV OVERRIDE - Non-ASCII display
  * (Royal Institute of Technology, Stockholm, Sweden).
  * All rights reserved.
  *

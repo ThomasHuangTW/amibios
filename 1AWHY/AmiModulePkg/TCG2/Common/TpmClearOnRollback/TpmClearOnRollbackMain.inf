@@ -28,7 +28,6 @@ TpmClearOnRollback.h
 
 [Packages]
   MdePkg/MdePkg.dec
-  IntelFrameworkPkg/IntelFrameworkPkg.dec
   AmiCompatibilityPkg/AmiCompatibilityPkg.dec
   AmiModulePkg/AmiModulePkg.dec
   AmiTsePkg/AmiTsePkg.dec

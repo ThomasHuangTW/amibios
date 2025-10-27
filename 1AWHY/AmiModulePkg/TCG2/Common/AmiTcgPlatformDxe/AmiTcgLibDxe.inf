@@ -29,7 +29,6 @@ AmiTcgPlatformDxeLib.c
   MdePkg/MdePkg.dec
   AmiCompatibilityPkg/AmiCompatibilityPkg.dec
   AmiModulePkg/AmiModulePkg.dec
-  IntelFrameworkPkg/IntelFrameworkPkg.dec
   MdeModulePkg/MdeModulePkg.dec
   AmiTcgPkg/AmiTcgPkg.dec
   
@@ -41,7 +40,6 @@ AmiTcgPlatformDxeLib.c
   
 [Protocols]
   gEfiTcgProtocolGuid
-  gEfiFirmwareVolumeProtocolGuid
   gEdkiiVariableLockProtocolGuid
 
 [Guids]  

@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 2015-2016 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -15,16 +7,10 @@
  * https://www.openssl.org/source/license.html
  */
 
-#ifndef HEADER_NUMBERS_H
-# define HEADER_NUMBERS_H
+#ifndef OSSL_INTERNAL_NUMBERS_H
+# define OSSL_INTERNAL_NUMBERS_H
 
 # include <limits.h>
-
-//APTIOV OVERRIDE starts - To resolve build error for openssl-1.1.0
-#ifndef CHAR_BIT
-#define CHAR_BIT 8
-#endif
-//APTIOV OVERRIDE ends - To resolve build error for openssl-1.1.0
 
 # if (-1 & 3) == 0x03		/* Two's complement */
 

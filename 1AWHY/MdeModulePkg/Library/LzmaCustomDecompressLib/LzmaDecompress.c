@@ -127,6 +127,13 @@ GetDecodedSizeOfBuf(
                           in DestinationSize and the size of the scratch
                           buffer was returned in ScratchSize.
 
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1816
+// EIP#628066
+  @retval RETURN_UNSUPPORTED  DestinationSize cannot be output because the
+                              uncompressed buffer size (in bytes) does not fit
+                              in a UINT32. Output parameters have not been
+                              modified.
+// APTIOV_OVERRIDE_END
 **/
 RETURN_STATUS
 EFIAPI
@@ -142,6 +149,12 @@ LzmaUefiDecompressGetInfo (
   ASSERT(SourceSize >= LZMA_HEADER_SIZE);
 
   DecodedSize = GetDecodedSizeOfBuf((UINT8*)Source);
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1816
+// EIP#628066
+  if (DecodedSize > MAX_UINT32) {
+    return RETURN_UNSUPPORTED;
+  }
+// APTIOV_OVERRIDE_END
 
   *DestinationSize = (UINT32)DecodedSize;
   *ScratchSize = SCRATCH_BUFFER_REQUEST_SIZE;

@@ -239,7 +239,6 @@ typedef UINT32 Clear_In;
 
 #pragma pack(push, 1)
 
-
 typedef struct
 {
     INT_TPM2_COMMAND_HEADER   Header;

@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -14,9 +14,9 @@
 #ifndef __GNUC__
 #pragma warning( disable : 4028 )
 #endif
-#include "TimeStamp.h"
-#ifdef TSE_FOR_APTIO_4_50
 
+#ifdef TSE_FOR_APTIO_4_50
+#include "TimeStamp.h"
 #include "Token.h"  
 #include <Efi.h>
 #include <Protocol/SimpleTextIn.h>
@@ -24,12 +24,8 @@
 #include "AMITSEStrTokens.h"
 #include <Protocol/FirmwareVolume.h>
 #if !TSE_USE_EDK_LIBRARY
-#include "AmiLib.h"				//Added for using CONVERT_TO_STRING macro
 #include "AmiDxeLib.h"
 #include "AutoId.h" 
-#include <Protocol/EfiOemBadging.h>
-#else
-#include <Protocol/OEMBadging.h>
 #endif
 
 VOID *
@@ -37,13 +33,34 @@ EfiLibAllocateZeroPool (
   IN  UINTN   AllocationSize
   );
 
+#if ACPI_SUPPORT    
+#include "AcpiOemElinks.h"
+#endif
+
 #else //#ifdef TSE_FOR_APTIO_4_50
 
-#include "Tiano.h"
 #include "tokens.h"
+
+#if ACPI_SUPPORT    
+//#include "AcpiOemElinks.h"
+#define ACPI_OEM_ID_MAK "ALASKA"
+#define ACPI_OEM_TBL_ID_MAK "A M I "
+#define OEM_LIST 
+#endif
+
+#define END_DEVICE_PATH                 END_DEVICE_PATH_TYPE
+#define END_ENTIRE_SUBTYPE              END_ENTIRE_DEVICE_PATH_SUBTYPE
+#define NODE_LENGTH(pPath) ((pPath)->Length[0]+((pPath)->Length[1]<<8))
+#define NEXT_NODE(pPath) ((EFI_DEVICE_PATH_PROTOCOL*)((UINT8*)(pPath)+NODE_LENGTH(pPath)))
+#define isEndNode(pDp) ((pDp)->Type==END_DEVICE_PATH)
 
 #endif //#ifdef TSE_FOR_APTIO_4_50
 
+#include <Library/BaseLib.h>
+#include <Protocol/UnicodeCollation.h>
+#include <Protocol/FormBrowser2.h>
+#include <Protocol/FirmwareVolume2.h>
+#include <Protocol/DevicePath.h>
 #include "AMITSEElinks.h"
 #include "TseElinks.h" 
 #include <Protocol/AMIPostMgr.h>
@@ -63,9 +80,7 @@ EfiLibAllocateZeroPool (
 #include "Protocol/AmiReflashProtocol.h"
 #endif
 
-#if ACPI_SUPPORT    
-#include "AcpiOemElinks.h"
-#endif
+
 
 #ifdef ACPI_OEM_ID_MAK
 UINT8   OemIdMak [7] = ACPI_OEM_ID_MAK;
@@ -90,7 +105,6 @@ VOID OEMSpecialOneOfFixup( CONTROL_INFO *control , UINT16 value );
 VOID OEMSpecialGotoFixup(CONTROL_INFO *control, UINT16 value );
 #endif //#if SETUP_OEM_SPECIAL_CONTROL_SUPPORT
 
-//#include EFI_PROTOCOL_DEFINITION(LegacyBios)
 #if TSE_CLANG_SUPPORT
 #define HiiGetString TseHiiGetString
 #endif
@@ -183,8 +197,8 @@ extern EFI_STATUS ConvertJPEGToUgaBlt ( IN VOID *JPEGImage, IN UINT32 JPEGImageS
 extern EFI_STATUS ConvertPCXToUgaBlt ( IN VOID *PCXImage, IN UINT32 PCXImageSize, IN OUT VOID **UgaBlt, 
 		IN OUT UINT32 *UgaBltSize, OUT UINT32 *PixelHeight, OUT UINT32 *PixelWidth);
 
-extern EFI_STATUS ConvertPNGToUgaBlt ( IN VOID *PCXImage, IN UINT32 PCXImageSize, IN OUT VOID **UgaBlt, 
-		IN OUT UINT32 *UgaBltSize, OUT UINT32 *PixelHeight, OUT UINT32 *PixelWidth);
+extern EFI_STATUS ConvertPNGToUgaBlt( IN VOID *PNGImage, IN UINT32 PNGImageSize, IN OUT VOID **Blt, IN OUT UINTN *BltSize, OUT UINT32 *PixelHeight, OUT UINT32 *PixelWidth );
+
 //Functions
 VOID DoAddBootOptionFixup (VOID *ControlInfo);
 VOID SpecialFixupDelBootOption( VOID *ControlInfo);
@@ -1282,7 +1296,7 @@ EFI_STATUS ConvertPNGToUgaBltWrapper (
 		PNGImage, 
 		PNGImageSize, 
 		UgaBlt, 
-		UgaBltSize, 
+		(UINTN*)UgaBltSize, 
 		PixelHeight, 
 		PixelWidth);
 #endif
@@ -1907,9 +1921,6 @@ BOOLEAN CheckSystemPasswordPolicy(UINT32 PasswordInstalled)
 
 #endif
 
-
-extern VOID EfiStrCpy(IN CHAR16 *Destination, IN CHAR16 *Source);
-
 /**
         Procedure	:	GetVariableNameByID
 
@@ -1929,9 +1940,10 @@ CHAR16 *GetVariableNameByID( UINT32 VariableID )
 		{
 			case VARIABLE_ID_LANGUAGE:
 #if SETUP_SUPPORT_PLATFORM_LANG_VAR
-				EfiStrCpy(varName, L"PlatformLang");
+				StrCpyS(varName, VARIABLE_NAME_LENGTH / sizeof(CHAR16), L"PlatformLang");
+				 
 #else
-				EfiStrCpy(varName, L"Lang");
+				StrCpyS(varName, VARIABLE_NAME_LENGTH / sizeof(CHAR16), L"Lang");
 #endif
 				break;
 
@@ -1962,9 +1974,11 @@ CHAR16 *GetGUIDNameByID( UINT32 VariableID )
 		{
 			case VARIABLE_ID_LANGUAGE:
 #if SETUP_SUPPORT_PLATFORM_LANG_VAR
-				EfiStrCpy(guidName, L"PlatformLangCodes");
+			 StrCpyS(guidName, VARIABLE_NAME_LENGTH / sizeof(CHAR16), L"PlatformLangCodes");
+			 
 #else
-				EfiStrCpy(guidName, L"LangCodes");
+			     StrCpyS(guidName, VARIABLE_NAME_LENGTH / sizeof(CHAR16), L"LangCodes");
+				
 #endif
 				break;
 			default:
@@ -2009,11 +2023,7 @@ BOOLEAN IsTseLoadPasswordOnDefaults()
 
 UINT16 GetNoVarStoreBootCountOffset()
 {
-#if NO_VARSTORE_SUPPORT
-	return (UINT16)(TSE_STRUCT_OFFSET(TSE_SETUP_DATA, BootCount));
-#else
 	return 0;
-#endif
 }
 
 
@@ -2152,33 +2162,15 @@ BOOLEAN IsPasswordSupportNonCaseSensitive()
 }
 */
 
-#if !OVERRIDE_NoVarStoreSupport
 BOOLEAN NoVarStoreSupport(VOID)
 {
-	return NO_VARSTORE_SUPPORT;
+	return 0;
 }
-#endif
 
-#if !OVERRIDE_NoVarStoreUpdateSystemAccess
-VOID NoVarStoreUpdateSystemAccess(UINT8 sysAccessValue)
-{
-}
-#endif
-
-#if !OVERRIDE_ItkSupport
 BOOLEAN ItkSupport(VOID)
 {
-	return SETUP_ITK_COMPATIBILITY;
+	return 0;
 }
-#endif
-
-
-#if !OVERRIDE_BbsItkBoot
-EFI_STATUS BbsItkBoot()
-{
-	return EFI_UNSUPPORTED;
-}
-#endif
 
 #if !OVERRIDE_GetAMITSEVariable
 VOID GetAMITSEVariableLocal(VOID **mSysConf, UINT8 **setup, UINTN *VarSize);
@@ -2212,24 +2204,10 @@ UINT16 GetBootTimeOut(UINT16 DefaultValue)
 }
 #endif
 
-#if !OVERRIDE_VarBuildItkDefaults
-VOID VarBuildItkDefaults(VOID)
-{
-}
-#endif
-
-#if !OVERRIDE_SetSystemAccessValueItk
-VOID SetSystemAccessValueItk(UINT8 sysAccessValue)
-{
-}
-#endif
-
-#if !OVERRIDE_FindVarFromITKQuestionId
 UINT32 FindVarFromITKQuestionId(UINT16 QuestionId)
 {
     return 0;
 }
-#endif
 
 #if !OVERRIDE_IsOEMLogoType
 BOOLEAN IsOEMLogoType(UINT8 *ImageData)
@@ -3208,13 +3186,9 @@ GetGraphicsBitMapFromFV ( IN EFI_GUID *FileNameGuid, OUT VOID **Image, OUT UINTN
 **/
 UINT8 *GetACPIOEMID (VOID)
 {
-#ifdef T_ACPI_OEM_ID
 #ifdef ACPI_OEM_ID_MAK
 	return (UINT8 *)&OemIdMak;
 #else   
-    return CONVERT_TO_STRING (T_ACPI_OEM_ID);
-#endif //ACPI_OEM_ID_MAK
-#else
     return 0;
 #endif
 }
@@ -3946,7 +3920,6 @@ EFI_STATUS OsUpdateCapsuleWrap (BOOT_FLOW *bootFlowPtr)
     UINTN			LogoType        = 0;
     UINTN			UgaBltSize      = 0;
     UINTN			unBufferWidth   = 0;
-    EFI_BADGING_DISPLAY_ATTRIBUTE Attribute;
     EFI_UGA_PIXEL	            	*UgaBlt = NULL;
     EFI_REFLASH_PROTOCOL        	*ReFlash = NULL;
 
@@ -3956,7 +3929,6 @@ EFI_STATUS OsUpdateCapsuleWrap (BOOT_FLOW *bootFlowPtr)
         Status = ReFlash->GetDisplayImage (ReFlash, &CoordinateX,  &CoordinateY, (VOID**)&ImageData);		//Recovery module have to allocate and send the image data
         if (!EFI_ERROR (Status))																						//TSE wont free the ImageData
         {																														//Recovery module have to provide the X,Y coordinates too
-            Attribute = EfiBadgingDisplayAttributeCustomized;	//and wont free the memory
             Height = 0;
             Width = 0;
             LogoType = GetLogoType (ImageData);

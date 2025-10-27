@@ -1064,7 +1064,11 @@ Tpm2GetCapabilityCapPCRS ()
         switch(hash)
         {
             case 0x4:
-                SupportedBankBitMap |= 1;
+                
+                if(PcdGetBool(PcdAmiSha1PCRPolicy)){
+                    SupportedBankBitMap |= 1;
+                }
+                
                 for(j=0; j<PcrSelect->sizeofSelect; j++)
                 {
                     if(PcrSelect->pcrSelect[j] ==0)continue;
@@ -1690,9 +1694,6 @@ EfiTreeSetActivePcrs(
 // Notes:
 //<AMI_PHDR_END>
 //**********************************************************************
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",off)
-#endif
 EFI_STATUS
 EFIAPI
 TreeGetCapability (
@@ -2057,13 +2058,11 @@ TpmHashLogExtendEventI(
     UINTN                    TempSize=0;
     UINTN                     RequiredSpace=0;
     TCG_PLATFORM_SETUP_PROTOCOL     *PolicyInstance;
-    TCG_PCClient_PCR_Event2_Hdr       EventData;
     static UINT32                 PcrBanks = 0;
     UINT32                        Count=0;
     UINT8                         i=0;
     UINTN                         HashSize=0;
     UINTN                         FinalsDataLen=0;
-    //Test
     static UINT8                  Events=0;
 
 
@@ -2227,9 +2226,6 @@ TpmHashLogExtendEventI(
 
     LastEventPtr = LastEntry;
 
-    EventData.pcrIndex = NewEventHdr->PCRIndex;
-    EventData.eventType = NewEventHdr->EventType;
-
     CopyMem((VOID*)(UINTN)LastEntry , NewEventHdr,
             sizeof(TCG_PCRINDEX) +  sizeof(TCG_EVENTTYPE));
 
@@ -2243,7 +2239,6 @@ TpmHashLogExtendEventI(
             SHA1_DIGEST_SIZE);
 
         TempSize+= (SHA1_DIGEST_SIZE);
-        EventData.digests.count = 1;
 
     }
     else if(Tcg2SpecVersion == TCG2_PROTOCOL_SPEC_TCG_2)
@@ -2423,9 +2418,6 @@ TreeImageRead (
 // Notes:
 //<AMI_PHDR_END>
 //**********************************************************************
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize ("",off)
-#endif
 EFI_STATUS
 EFIAPI
 TreeHashLogExtendEvent (
@@ -2629,9 +2621,6 @@ Exit:
 // Notes:
 //<AMI_PHDR_END>
 //**********************************************************************
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",off)
-#endif
 EFI_STATUS
 EFIAPI
 InternalSubmitCommand (
@@ -2711,9 +2700,6 @@ InternalSubmitCommand (
 // Notes:
 //<AMI_PHDR_END>
 //**********************************************************************
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",off)
-#endif
 EFI_STATUS
 EFIAPI
 TreeSubmitCommand (
@@ -5287,7 +5273,9 @@ EFIAPI TreeDxeEntry(
     static EFI_EVENT    gAmiSystemResetEvent;
     TCG_CONFIGURATION   Config;
     static              EFI_EVENT      Resetev;
+#if defined (ALLOCATE_PCR_AFTER_SMM_INIT) && (ALLOCATE_PCR_AFTER_SMM_INIT == 0)
     UINT32              TpmError=0;
+#endif
     static      void    * Resetreg;
     UINT8               ResetVal=0;
     UINTN               sizeofResetVal=sizeof(ResetVal);
@@ -5414,13 +5402,21 @@ static VOID             *VarLockreg;
                     Status =  TcgSetVariableWithNewAttributes(L"AMITCGPPIVAR", &AmitcgefiOsVariableGuid, \
                               EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_RUNTIME_ACCESS,\
                               sizeof (AMI_PPI_NV_VAR), &Temp);
-
+                    
+                    if(EFI_ERROR(Status))
+                    {
+                        DEBUG((DEBUG_INFO,"Status = %r \n", Status));
+                    }
             #else
                     Status =  TcgSetVariableWithNewAttributes(L"AMITCGPPIVAR", &AmitcgefiOsVariableGuid, \
                               EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS,\
                               sizeof (AMI_PPI_NV_VAR), &Temp);
+                    
+                    if(EFI_ERROR(Status))
+                    {
+                        DEBUG((DEBUG_INFO,"Status = %r \n", Status));
+                    }
             #endif
-            
                 }
             }
         }

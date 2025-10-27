@@ -161,9 +161,9 @@ extern SMIFLASH_INIT SMIFLASH_IN_SMM_LIST EndOfInSmmList;
 extern SMIFLASH_INIT SMIFLASH_NOT_IN_SMM_LIST EndOfNotInSmmList;
 SMIFLASH_INIT* SMIFlashInSmm[] = {SMIFLASH_IN_SMM_LIST NULL};
 
-#define AptioVProjectTagLength 5
-#define FlashStringTagLength 8
-#define BackupTypeTagLength 4
+#define AptioVProjectTagLength  6
+#define FlashStringTagLength    8
+#define BackupTypeTagLength     4
 #ifdef FLASH_PART_STRING_LENGTH
 VOID GetFlashPartInfomation(UINT8 *pBlockAddress, UINT8 *Buffer);
 #define ExtraFlashInfoBlockSize (AptioVProjectTagLength + FlashStringTagLength + FLASH_PART_STRING_LENGTH + BackupTypeTagLength) 
@@ -434,114 +434,107 @@ GetCurrentNvramInfo (
 /**
     Procedure to generate the Flash Blocks Information Descriptors.
 
-    @param pInfoBlock parameter that specifies the where the blocks infomation to be stored.
+    @param InfoBlock parameter that specifies the where the blocks infomation to be stored.
 
-    @retval pInfoBlock parameter that specifies the blocks infomation
+    @retval InfoBlock parameter that specifies the blocks infomation
 **/
 EFI_STATUS
 GenBlockInfoDescriptors(
-    IN  OUT AMI_SMI_FLASH_INFO_BLOCK  *pInfoBlock
+    IN  OUT AMI_SMI_FLASH_INFO_BLOCK  *InfoBlock
 )
 {
-    UINT32                      BuffLen = 0;
-    UINT64                      BlkOff;
-    UINT16                      Index;
-    UINT32                      Add;
-    UINT32                      Flash4GBMapStart;
+    UINT32                      BuffLen;
     UINT16                      NumBlocks;
-    UINT16                      LastNcb = 0xFFFF;
-    UINT8                       NcbType = AMI_SMI_FLASH_NC_BLOCK;
-    UINT8                       i;
-    UINT8                       InRomLayout;
-    UINT16                      *StartBlock, *EndBlock;
     EFI_STATUS                  Status;
-    AMI_SMI_FLASH_BLOCK_DESC    *pBlock;
-
-    // Total buffer length
-    // BuffLen = pInfoBlock->Length;
+    UINT16                      *StartBlock;
+    UINT16                      *EndBlock;
+    UINT16                      Index;
+    UINT64                      BlkOff;
+    UINT8                       NcbType;
+    UINT16                      LastNcb;
+    AMI_SMI_FLASH_BLOCK_DESC    *Block;
+    UINT64                      BlockEndAddress;
 
     // Reduce number of bytes used for header information
-    BuffLen = pInfoBlock->Length - EFI_FIELD_OFFSET(AMI_SMI_FLASH_INFO_BLOCK, Blocks);
+    BuffLen = InfoBlock->Length - EFI_FIELD_OFFSET(AMI_SMI_FLASH_INFO_BLOCK, Blocks);
 
     // Get the total block count
-    pInfoBlock->TotalBlocks = NumBlocks = NUMBER_OF_BLOCKS;
-
-    // Calculate the flash mapping start address. This is calculated
-    // as follows:
-    //  1. Find the total size of the flash (FLASH_BLOCK_SIZE *
-    //      pInfoBlock->TotalBlocks)
-    //  2. Subtract the total flash size from 4GB
-    // If flash doesn't map to any MMIO space, i.e. FlashDeviceBase equals to 0, 
-    // mapping address(Flash4GBMapStart) is zero.
-    if (FlashDeviceBase != 0) {
-        Flash4GBMapStart = 0xFFFFFFFF - (FLASH_BLOCK_SIZE * NumBlocks);
-        Flash4GBMapStart ++;
-    } else {
-        Flash4GBMapStart = 0;
-    }
-
-    BlkOff = (UINT64)&pInfoBlock->Blocks;
+    NumBlocks = NUMBER_OF_BLOCKS;
+    InfoBlock->TotalBlocks = NumBlocks;
 
     // Chek whether we have enough buffer space
-    if (BuffLen < (sizeof (AMI_SMI_FLASH_BLOCK_DESC) * NumBlocks)) {
-        pInfoBlock->TotalBlocks = 0;
-        pInfoBlock->Implemented = 1;
+    if( BuffLen < (sizeof(AMI_SMI_FLASH_BLOCK_DESC) * NumBlocks) )
+    {
+        InfoBlock->TotalBlocks = 0;
+        InfoBlock->Implemented = 1;
         return EFI_BUFFER_TOO_SMALL;
     }
 
     //Calculate RomLayout's start ant end block
-    Status = gSmst->SmmAllocatePool (
+    Status = gSmst->SmmAllocatePool(
                         EfiRuntimeServicesData,
                         gSmiFlashAreas * sizeof(UINT16),
                         (VOID**)&StartBlock );
-    if (EFI_ERROR(Status)) return Status;
-    Status = gSmst->SmmAllocatePool (
+    if( EFI_ERROR(Status) )
+        return Status;
+
+    Status = gSmst->SmmAllocatePool(
                         EfiRuntimeServicesData,
                         gSmiFlashAreas * sizeof(UINT16),
                         (VOID**)&EndBlock );
-    if (EFI_ERROR(Status)) return Status;
-    for( i = 0; i < gSmiFlashAreas; i++ )
+    if( EFI_ERROR(Status) )
     {
-        StartBlock[i] = (UINT16)(gSmiFlashLayout[i].Offset / FLASH_BLOCK_SIZE);
-        EndBlock[i] = StartBlock[i] + (UINT16)(gSmiFlashLayout[i].Size / FLASH_BLOCK_SIZE) - 1;
+        gSmst->SmmFreePool( StartBlock );
+        return Status;
+    }
+
+    for( Index = 0; Index < gSmiFlashAreas; Index++ )
+    {
+        StartBlock[Index] = (UINT16)(gSmiFlashLayout[Index].Offset / FLASH_BLOCK_SIZE);
+        EndBlock[Index] = StartBlock[Index] + (UINT16)(gSmiFlashLayout[Index].Size / FLASH_BLOCK_SIZE) - 1;
     }
 
     //Assign types
-    NcbType = NcbType + (UINT8)gNumberOfNcb - 1;
-    for (pBlock = NULL, Index = 0; Index < NumBlocks; Index++) {
+    BlkOff = (UINT64)&InfoBlock->Blocks;
+    NcbType = AMI_SMI_FLASH_NC_BLOCK + (UINT8)gNumberOfNcb - 1;
+    LastNcb = 0xFFFF;
+    for( Block = NULL, Index = 0; Index < NumBlocks; Index++ )
+    {
+        UINT8   Index2;
+        BOOLEAN InRomLayout;
 
-        pBlock = (AMI_SMI_FLASH_BLOCK_DESC *)BlkOff;
-        Add = Index * FLASH_BLOCK_SIZE;
+        Block = (AMI_SMI_FLASH_BLOCK_DESC*)BlkOff;
 
-        pBlock->StartAddress = Add;
-        Add |= Flash4GBMapStart;
-        pBlock->BlockSize = FLASH_BLOCK_SIZE;
+        Block->StartAddress = (UINT32)(Index * FLASH_BLOCK_SIZE);
+        Block->BlockSize = FLASH_BLOCK_SIZE;
 
-        InRomLayout = 0;
-        for( i = 0; i < gSmiFlashAreas; i++ )
+        InRomLayout = FALSE;
+        for( Index2 = 0; Index2 < gSmiFlashAreas; Index2++ )
         {
-            if( Index >= StartBlock[i] && Index <= EndBlock[i] )
+            if( (Index >= StartBlock[Index2]) && (Index <= EndBlock[Index2]) )
             {
-                pBlock->Type = gSmiFlashLayout[i].Type;
-                InRomLayout = 1;
+                Block->Type = gSmiFlashLayout[Index2].Type;
+                InRomLayout = TRUE;
                 break;
             }
         }
 
-        if ( InRomLayout == 0 )
+        if( InRomLayout == FALSE )
         {
-            if (LastNcb+1 != Index) NcbType++;
-            pBlock->Type = NcbType;
-            LastNcb=Index;
+            if( (LastNcb + 1) != Index )
+                NcbType++;
+            Block->Type = NcbType;
+            LastNcb = Index;
         }
-        BlkOff += sizeof (AMI_SMI_FLASH_BLOCK_DESC);
+        BlkOff += sizeof(AMI_SMI_FLASH_BLOCK_DESC);
     }
 
-    gSmst->SmmFreePool(StartBlock);
-    gSmst->SmmFreePool(EndBlock);
+    gSmst->SmmFreePool( StartBlock );
+    gSmst->SmmFreePool( EndBlock );
 
+    BlockEndAddress = (UINT64)InfoBlock + InfoBlock->Length;
     // Info AFU Project Tag length.
-    if (((UINT64)pInfoBlock + pInfoBlock->Length) > (BlkOff + AptioVProjectTagLength))
+    if( BlockEndAddress >= (BlkOff + AptioVProjectTagLength) )
     {
         CHAR8   *ProjectTag = STR(PROJECT_TAG);
         UINTN   TagLength;
@@ -550,28 +543,31 @@ GenBlockInfoDescriptors(
         TagLength = Strlen(ProjectTag);
 
         CopyMem( (VOID*)BlkOff, (VOID*)ProjectTagSign, 4 );
-        BlkOff += sizeof (UINT32);
+        BlkOff += sizeof(UINT32);
         *(UINT8*)BlkOff++ = (UINT8)TagLength;
         // Added for AFU to identify the Core Version.
-        *(UINT8*)BlkOff = 'V';
+        *(UINT8*)BlkOff++ = 'V';
     }
 
-#if defined (FLASH_PART_STRING_LENGTH) && (FLASH_PART_STRING_LENGTH != 0)
-    if (((UINT64)pInfoBlock + pInfoBlock->Length) > (++BlkOff + FLASH_PART_STRING_LENGTH + FlashStringTagLength))
-        GetFlashPartInfomation ( (UINT8*)((UINTN)Flash4GBMapStart), (UINT8*)BlkOff );
-
-    BlkOff += (FlashStringTagLength + FLASH_PART_STRING_LENGTH - 1); // BlkOff points to the end of current buffer
+#if defined(FLASH_PART_STRING_LENGTH) && (FLASH_PART_STRING_LENGTH != 0)
+    if( BlockEndAddress >= (BlkOff + FLASH_PART_STRING_LENGTH + FlashStringTagLength) )
+    {
+        //GetFlashPartInfomation() will fill tag
+        GetFlashPartInfomation( (UINT8*)FlashDeviceBase, (UINT8*)BlkOff );
+        BlkOff += (FlashStringTagLength + FLASH_PART_STRING_LENGTH);
+    }
 #endif
 
-    if (((UINT64)pInfoBlock + pInfoBlock->Length) > (++BlkOff + BackupTypeTagLength)) {
-
-#if SmiFlashBackupType_SUPPORT
+#if defined(SmiFlashBackupType_SUPPORT) && (SmiFlashBackupType_SUPPORT == 1)
+    if( BlockEndAddress >= (BlkOff + BackupTypeTagLength) )
+    {
         UINT8   BackupSupportTagSign[4] = {'$','B','T','S'};
-#else
-        UINT8   BackupSupportTagSign[4] = {0, 0, 0, 0};
-#endif
-        CopyMem ( (VOID*)BlkOff, (VOID*)BackupSupportTagSign, BackupTypeTagLength );
+
+        CopyMem( (VOID*)BlkOff, (VOID*)BackupSupportTagSign, BackupTypeTagLength );
+        BlkOff += BackupTypeTagLength;
     }
+#endif
+
     return EFI_SUCCESS;
 }
 /**
@@ -604,7 +600,7 @@ GetFlashInfo(
 #if SMI_FLASH_INTERFACE_VERSION >= 14
     pInfoBlock->BaseBlockSize = 0;
     pInfoBlock->BiosRomSize = 0;
-    MemSet( &(pInfoBlock->Reserved[0]), sizeof(pInfoBlock->Reserved), 0 );
+    SetMem( &(pInfoBlock->Reserved[0]), sizeof(pInfoBlock->Reserved), 0 );
 #endif
     switch( pInfoBlock->Implemented )
     {
@@ -614,7 +610,7 @@ GetFlashInfo(
             break;
         // Generate Block Infomation Descripters
         default :
-            Status = GenBlockInfoDescriptors( pInfoBlock);
+            Status = GenBlockInfoDescriptors( pInfoBlock );
     }
     if (!EFI_ERROR(Status)) pInfoBlock->Implemented = 0;
     return Status;
@@ -1028,14 +1024,27 @@ UpdateInfoBlocks (
 VOID
 MergeInfoBloksToUnfixedSize (
     OUT AMI_SMI_FLASH_INFO_BLOCK    *Target,
+    IN  UINT32                      TargetLength,
     IN  AMI_SMI_FLASH_INFO_BLOCK    *Source
 )
 {
     UINT32  Counter = 0;
     UINT32  Base = 0;
     UINT32  Index;
+    UINT32  MaxTargetBlock;
+
+    //Maximum target buffer length for AMI_SMI_FLASH_BLOCK_DESC
+    MaxTargetBlock = TargetLength - EFI_FIELD_OFFSET(AMI_SMI_FLASH_INFO_BLOCK, Blocks);
+    //Maximum numbers of block types
+    MaxTargetBlock = MaxTargetBlock / sizeof(AMI_SMI_FLASH_BLOCK_DESC);
 
     for(Index = 1; Index < Source->TotalBlocks; Index++){
+        //If blocks usage exceeds target buffer
+        if( Counter >= MaxTargetBlock )
+        {
+            Target->Implemented = 1;  //return error
+            return;
+        }
         if (Source->Blocks[Base].Type != Source->Blocks[Index].Type){
             UpdateInfoBlocks(Target, Source, Base, Counter);
             Counter++;
@@ -1147,9 +1156,16 @@ SmiFlashSmiHandler(
                         sizeof(AMI_SMI_FLASH_INFO_BLOCK) );
             if( !EFI_ERROR(Status) )
             {
+                AMI_SMI_FLASH_INFO_BLOCK    *InfoBlock;
+
+                InfoBlock = (AMI_SMI_FLASH_INFO_BLOCK*)BlockBuff;
+                //Info block buffer must has space to save block descriptor
+                if( InfoBlock->Length <= EFI_FIELD_OFFSET(AMI_SMI_FLASH_INFO_BLOCK, Blocks) )
+                    return EFI_SUCCESS;
+
                 Status = AmiValidateMemoryBuffer(
-                            (UINT8*)BlockBuff,
-                            ((AMI_SMI_FLASH_INFO_BLOCK*)BlockBuff)->Length );
+                            (UINT8*)InfoBlock,
+                            InfoBlock->Length );
             }
         }
         else
@@ -1226,6 +1242,7 @@ SmiFlashSmiHandler(
             //Merge the INFO_BLOCKs and convert it to new format
             MergeInfoBloksToUnfixedSize(
                 (AMI_SMI_FLASH_INFO_BLOCK*)OrgCommBuff,
+                OrgBufferSize,
                 (AMI_SMI_FLASH_INFO_BLOCK*)BlockBuff );
 
             //Roll back the original buffer size before returnning back to the flash tool
@@ -1282,7 +1299,7 @@ PrepareSmiFlashLayout(
     }
 
     //RomLayout might have several FD_INFO's area and those area might overlap.
-    //Here using offset to determin first FD_INFO's area. 
+    //Here using offset to determine first FD_INFO's area.
     for( Index = 0; Index < gSmiFlashAreas; Index++ )
     {
         if( (Index + 1) >= gSmiFlashAreas )
@@ -1337,15 +1354,6 @@ PrepareSmiFlashLayout(
                  (CompareGuid( &(SmiFlashArea->Guid), &gAmiNvramBackupRomAreaGuid ) == TRUE) )
         {
             SmiFlashArea->Type = AMI_SMI_FLASH_NV_BLOCK;
-        }
-        else if( (SmiFlashArea->Attributes & AMI_ROM_AREA_VITAL) == AMI_ROM_AREA_VITAL )
-        {
-            SmiFlashArea->Type = AMI_SMI_FLASH_BOOT_BLOCK;
-        }
-        else if( (SmiFlashArea->Attributes & AMI_ROM_AREA_NON_CRITICAL) == AMI_ROM_AREA_NON_CRITICAL )
-        {
-            SmiFlashArea->Type = AMI_SMI_FLASH_NC_BLOCK + gNumberOfNcb;
-            gNumberOfNcb++;
         }
         else if( (SmiFlashArea->Attributes & AMI_ROM_AREA_VITAL) == AMI_ROM_AREA_VITAL )
         {

@@ -1,3 +1,11 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
 /*
  * Copyright 2000-2019 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -16,7 +24,7 @@
 # define _GNU_SOURCE            /* make sure dladdr is declared */
 #endif
 
-#include "dso_locl.h"
+#include "dso_local.h"
 #include "e_os.h"
 
 #ifdef DSO_DLFCN
@@ -243,9 +251,9 @@ static char *dlfcn_merger(DSO *dso, const char *filespec1,
             DSOerr(DSO_F_DLFCN_MERGER, ERR_R_MALLOC_FAILURE);
             return NULL;
         }
-        strcpy(merged, filespec2);
+        AsciiStrCpyS(merged, (len + 2), filespec2);  //APTIOV Override to avoid buffer overlap assert.
         merged[spec2len] = '/';
-        strcpy(&merged[spec2len + 1], filespec1);
+        AsciiStrCpyS(&merged[spec2len + 1], (len + 2 - spec2len), filespec1);  //APTIOV Override to avoid buffer overlap assert.
     }
     return merged;
 }

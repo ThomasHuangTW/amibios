@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -17,56 +17,91 @@
  * https://www.openssl.org/source/license.html
  */
 
-
 #include <openssl/opensslv.h>
+
 #ifdef  __cplusplus
 extern "C" {
 #endif
-/* OpenSSL was configured with the following options: */
-#ifndef OPENSSL_SYSNAME_UEFI
-# define OPENSSL_SYSNAME_UEFI
+
+#ifdef OPENSSL_ALGORITHM_DEFINES
+# error OPENSSL_ALGORITHM_DEFINES no longer supported
 #endif
-#ifndef OPENSSL_DOING_MAKEDEPEND
 
+/*
+ * OpenSSL was configured with the following options:
+ */
 
+#ifndef OPENSSL_SYS_UEFI
+# define OPENSSL_SYS_UEFI 1
+#endif
+//#define OPENSSL_MIN_API 0x10100000L - APTIOV OVERRIDE To avoid build error
 #ifndef OPENSSL_NO_BF
 # define OPENSSL_NO_BF
+#endif
+#ifndef OPENSSL_NO_BLAKE2
+# define OPENSSL_NO_BLAKE2
 #endif
 #ifndef OPENSSL_NO_CAMELLIA
 # define OPENSSL_NO_CAMELLIA
 #endif
-
 #ifndef OPENSSL_NO_CAST
 # define OPENSSL_NO_CAST
 #endif
+//APTIOV OVERRIDE starts
+//#ifndef OPENSSL_NO_CHACHA
+//# define OPENSSL_NO_CHACHA
+//#endif //APTIOV OVERRIDE ends
 #ifndef OPENSSL_NO_CMS
 # define OPENSSL_NO_CMS
+#endif
+#ifndef OPENSSL_NO_CT
+# define OPENSSL_NO_CT
+#endif
+#ifndef OPENSSL_NO_DES
+# define OPENSSL_NO_DES
 #endif
 #ifndef OPENSSL_NO_DSA
 # define OPENSSL_NO_DSA
 #endif
-//APTIOV OVERRIDE
+//APTIOV OVERRIDE starts
 //#ifndef OPENSSL_NO_EC
 //# define OPENSSL_NO_EC
-//#endif //APTIOV OVERRIDE
+//#endif //APTIOV OVERRIDE ends
 #ifndef OPENSSL_NO_IDEA
 # define OPENSSL_NO_IDEA
 #endif
 #ifndef OPENSSL_NO_MD2
 # define OPENSSL_NO_MD2
 #endif
+#ifndef OPENSSL_NO_MD4
+# define OPENSSL_NO_MD4
+#endif
 #ifndef OPENSSL_NO_MDC2
 # define OPENSSL_NO_MDC2
 #endif
+//APTIOV OVERRIDE starts
+//#ifndef OPENSSL_NO_POLY1305
+//# define OPENSSL_NO_POLY1305
+//#endif    //APTIOV OVERRIDE ends
 #ifndef OPENSSL_NO_RC2
 # define OPENSSL_NO_RC2
+#endif
+#ifndef OPENSSL_NO_RC4
+# define OPENSSL_NO_RC4
 #endif
 #ifndef OPENSSL_NO_RC5
 # define OPENSSL_NO_RC5
 #endif
+#ifndef OPENSSL_NO_RMD160
+# define OPENSSL_NO_RMD160
+#endif
 #ifndef OPENSSL_NO_SEED
 # define OPENSSL_NO_SEED
 #endif
+//APTIOV OVERRIDE starts
+//#ifndef OPENSSL_NO_SM2
+//# define OPENSSL_NO_SM2
+//#endif   //APTIOV OVERRIDE ends
 #ifndef OPENSSL_NO_SRP
 # define OPENSSL_NO_SRP
 #endif
@@ -76,8 +111,26 @@ extern "C" {
 #ifndef OPENSSL_NO_WHIRLPOOL
 # define OPENSSL_NO_WHIRLPOOL
 #endif
+#ifndef OPENSSL_RAND_SEED_NONE
+# define OPENSSL_RAND_SEED_NONE
+#endif
+#ifndef OPENSSL_NO_AFALGENG
+# define OPENSSL_NO_AFALGENG
+#endif
+#ifndef OPENSSL_NO_APPS
+# define OPENSSL_NO_APPS
+#endif
+#ifndef OPENSSL_NO_ASAN
+# define OPENSSL_NO_ASAN
+#endif
 #ifndef OPENSSL_NO_ASM
 # define OPENSSL_NO_ASM
+#endif
+#ifndef OPENSSL_NO_ASYNC
+# define OPENSSL_NO_ASYNC
+#endif
+#ifndef OPENSSL_NO_AUTOERRINIT
+# define OPENSSL_NO_AUTOERRINIT
 #endif
 #ifndef OPENSSL_NO_AUTOLOAD_CONFIG
 # define OPENSSL_NO_AUTOLOAD_CONFIG
@@ -88,153 +141,127 @@ extern "C" {
 #ifndef OPENSSL_NO_CRYPTO_MDEBUG
 # define OPENSSL_NO_CRYPTO_MDEBUG
 #endif
+#ifndef OPENSSL_NO_CRYPTO_MDEBUG_BACKTRACE
+# define OPENSSL_NO_CRYPTO_MDEBUG_BACKTRACE
+#endif
 #ifndef OPENSSL_NO_DEPRECATED
 # define OPENSSL_NO_DEPRECATED
+#endif
+#ifndef OPENSSL_NO_DEVCRYPTOENG
+# define OPENSSL_NO_DEVCRYPTOENG
 #endif
 #ifndef OPENSSL_NO_DGRAM
 # define OPENSSL_NO_DGRAM
 #endif
-
-#ifndef OPENSSL_NO_DYNAMIC_ENGINE
-# define OPENSSL_NO_DYNAMIC_ENGINE
+#ifndef OPENSSL_NO_DTLS
+# define OPENSSL_NO_DTLS
 #endif
-//APTIOV OVERRIDE starts - Improving timing
-
+#ifndef OPENSSL_NO_DTLS1
+# define OPENSSL_NO_DTLS1
+#endif
+#ifndef OPENSSL_NO_DTLS1_2
+# define OPENSSL_NO_DTLS1_2
+#endif
+#ifndef OPENSSL_NO_EC2M
+# define OPENSSL_NO_EC2M
+#endif
 #ifndef OPENSSL_NO_EC_NISTP_64_GCC_128
 # define OPENSSL_NO_EC_NISTP_64_GCC_128
 #endif
-//#ifndef OPENSSL_NO_ECDH
-//# define OPENSSL_NO_ECDH
-//#endif
+#ifndef OPENSSL_NO_ECDH
+# define OPENSSL_NO_ECDH
+#endif
+//APTIOV OVERRIDE starts
 //#ifndef OPENSSL_NO_ECDSA
 //# define OPENSSL_NO_ECDSA
 //#endif
-//APTIOV OVERRIDE ends - Improving timing
+//APTIOV OVERRIDE ends
+#ifndef OPENSSL_NO_EGD
+# define OPENSSL_NO_EGD
+#endif
 #ifndef OPENSSL_NO_ENGINE
 # define OPENSSL_NO_ENGINE
 #endif
 #ifndef OPENSSL_NO_ERR
 # define OPENSSL_NO_ERR
 #endif
-#ifndef OPENSSL_NO_ENGINES
-# define OPENSSL_NO_ENGINES
+#ifndef OPENSSL_NO_EXTERNAL_TESTS
+# define OPENSSL_NO_EXTERNAL_TESTS
 #endif
 #ifndef OPENSSL_NO_FILENAMES
 # define OPENSSL_NO_FILENAMES
 #endif
-//#ifndef OPENSSL_NO_FP_API			//APTIOV OVERRIDE - using build option to control
-//# define OPENSSL_NO_FP_API
-//#endif
-#ifndef OPENSSL_NO_GMP
-# define OPENSSL_NO_GMP
+#ifndef OPENSSL_NO_FUZZ_AFL
+# define OPENSSL_NO_FUZZ_AFL
+#endif
+#ifndef OPENSSL_NO_FUZZ_LIBFUZZER
+# define OPENSSL_NO_FUZZ_LIBFUZZER
 #endif
 #ifndef OPENSSL_NO_GOST
 # define OPENSSL_NO_GOST
 #endif
-#ifndef OPENSSL_NO_JPAKE
-# define OPENSSL_NO_JPAKE
+#ifndef OPENSSL_NO_HEARTBEATS
+# define OPENSSL_NO_HEARTBEATS
 #endif
 #ifndef OPENSSL_NO_HW
 # define OPENSSL_NO_HW
 #endif
-#ifndef OPENSSL_NO_KRB5
-# define OPENSSL_NO_KRB5
+#ifndef OPENSSL_NO_MSAN
+# define OPENSSL_NO_MSAN
 #endif
-#ifndef OPENSSL_NO_LIBUNBOUND
-# define OPENSSL_NO_LIBUNBOUND
+#ifndef OPENSSL_NO_OCB
+# define OPENSSL_NO_OCB
 #endif
-#ifndef OPENSSL_NO_LOCKING
-# define OPENSSL_NO_LOCKING
-#endif
-
-
 #ifndef OPENSSL_NO_POSIX_IO
 # define OPENSSL_NO_POSIX_IO
-#endif
-
-#ifndef OPENSSL_NO_RCS
-# define OPENSSL_NO_RCS
 #endif
 #ifndef OPENSSL_NO_RFC3779
 # define OPENSSL_NO_RFC3779
 #endif
-#ifndef OPENSSL_NO_RIPEMD
-# define OPENSSL_NO_RIPEMD
-#endif
 #ifndef OPENSSL_NO_SCRYPT
 # define OPENSSL_NO_SCRYPT
-#endif
-#ifndef OPENSSL_NO_SCT
-# define OPENSSL_NO_SCT
 #endif
 #ifndef OPENSSL_NO_SCTP
 # define OPENSSL_NO_SCTP
 #endif
-//#ifndef OPENSSL_NO_SOCK   //APTIOV OVERRIDE for Http module
+//APTIOV OVERRIDE for Http module
+//#ifndef OPENSSL_NO_SOCK   
 //# define OPENSSL_NO_SOCK
 //#endif
-#ifndef OPENSSL_NO_SEED
-# define OPENSSL_NO_SEED
-#endif
-#ifndef OPENSSL_NO_SM2
-# define OPENSSL_NO_SM2
-#endif
-#ifndef OPENSSL_NO_SHA0
-# define OPENSSL_NO_SHA0
-#endif
-
-
 #ifndef OPENSSL_NO_SSL_TRACE
 # define OPENSSL_NO_SSL_TRACE
 #endif
-#ifndef OPENSSL_NO_SSL2
-# define OPENSSL_NO_SSL2
-#endif
 #ifndef OPENSSL_NO_SSL3
 # define OPENSSL_NO_SSL3
-
-# define OPENSSL_NO_SSL3_METHOD //APTIOV OVERRIDE Disabling SSL3 method
 #endif
-//#ifndef OPENSSL_NO_STDIO
-//# define OPENSSL_NO_STDIO     //APTIOV OVERRIDE using build option to control
+#ifndef OPENSSL_NO_SSL3_METHOD
+# define OPENSSL_NO_SSL3_METHOD
+#endif
+//#ifndef OPENSSL_NO_STDIO   //APTIOV OVERRIDE using build option to control
+//# define OPENSSL_NO_STDIO
 //#endif
-#ifndef OPENSSL_NO_STORE
-# define OPENSSL_NO_STORE
-#endif
-
-#ifndef OPENSSL_NO_UNIT_TEST
-# define OPENSSL_NO_UNIT_TEST
-#endif
-#ifndef OPENSSL_RAND_SEED_NONE
-# define OPENSSL_RAND_SEED_NONE
-#endif
-#ifndef OPENSSL_NO_WEAK_SSL_CIPHERS
-# define OPENSSL_NO_WEAK_SSL_CIPHERS
-#endif
-
-
-#endif /* OPENSSL_DOING_MAKEDEPEND */
-
-
-
-#ifndef OPENSSL_NO_EXTERNAL_TESTS
-# define OPENSSL_NO_EXTERNAL_TESTS
+#ifndef OPENSSL_NO_TESTS
+# define OPENSSL_NO_TESTS
 #endif
 #ifndef OPENSSL_NO_TLS1_3
 # define OPENSSL_NO_TLS1_3
 #endif
+#ifndef OPENSSL_NO_UBSAN
+# define OPENSSL_NO_UBSAN
+#endif
 #ifndef OPENSSL_NO_UI_CONSOLE
 # define OPENSSL_NO_UI_CONSOLE
 #endif
-#ifndef OPENSSL_NO_DEVCRYPTOENG
-# define OPENSSL_NO_DEVCRYPTOENG
+#ifndef OPENSSL_NO_UNIT_TEST
+# define OPENSSL_NO_UNIT_TEST
+#endif
+#ifndef OPENSSL_NO_WEAK_SSL_CIPHERS
+# define OPENSSL_NO_WEAK_SSL_CIPHERS
+#endif
+#ifndef OPENSSL_NO_DYNAMIC_ENGINE
+# define OPENSSL_NO_DYNAMIC_ENGINE
 #endif
 
-//APTIOV OVERRIDE starts -  EDKII SVN23965
-#ifndef GETPID_IS_MEANINGLESS
-# define GETPID_IS_MEANINGLESS
-#endif
-//APTIOV OVERRIDE ends - EDKII SVN23965
 
 /*
  * Sometimes OPENSSSL_NO_xxx ends up with an empty file and some compilers
@@ -242,7 +269,7 @@ extern "C" {
  */
 #define NON_EMPTY_TRANSLATION_UNIT static void *dummy = &dummy;
 
-
+//APTIOV OVERRIDE starts
 /* The OPENSSL_NO_* macros are also defined as NO_* if the application
    asks for it.  This is a transient feature that is provided for those
    who haven't had the time to do the appropriate changes in their
@@ -397,6 +424,7 @@ extern "C" {
 # endif
 #endif
 /* crypto/opensslconf.h.in */
+//APTIOV OVERRIDE ends
 /*
  * Applications should use -DOPENSSL_API_COMPAT=<version> to suppress the
  * declarations of functions deprecated in or before <version>. Otherwise, they
@@ -443,6 +471,7 @@ extern "C" {
 #else
 # define DEPRECATEDIN_1_2_0(f)
 #endif
+
 #if OPENSSL_API_COMPAT < 0x10100000L
 # define DEPRECATEDIN_1_1_0(f)   DECLARE_DEPRECATED(f)
 #else
@@ -463,19 +492,32 @@ extern "C" {
 
 /* Generate 80386 code? */
 #undef I386_ONLY
-
+//APTIOV OVERRIDE starts
 #if !(defined(VMS) || defined(__VMS)) /* VMS uses logical names instead */
 #if defined(HEADER_CRYPTLIB_H) && !defined(OPENSSLDIR)
 #define ENGINESDIR "/usr/local/ssl/lib/engines"
 #define OPENSSLDIR "/usr/local/ssl"
 #endif
 #endif
-
+//APTIOV OVERRIDE ends
 #undef OPENSSL_UNISTD
 #define OPENSSL_UNISTD <unistd.h>
 
 #undef OPENSSL_EXPORT_VAR_AS_FUNCTION
 
+/*
+ * The following are cipher-specific, but are part of the public API.
+ */
+#if !defined(OPENSSL_SYS_UEFI)
+# undef BN_LLONG
+/* Only one for the following should be defined */
+# undef SIXTY_FOUR_BIT_LONG
+# undef SIXTY_FOUR_BIT
+# define THIRTY_TWO_BIT
+#endif
+
+#define RC4_INT unsigned int
+//APTIOV OVERRIDE starts
 #if defined(HEADER_IDEA_H) && !defined(IDEA_INT)
 #define IDEA_INT unsigned int
 #endif
@@ -515,18 +557,6 @@ extern "C" {
 #ifndef DES_LONG
 #define DES_LONG unsigned long
 #endif
-#endif
-
-#if defined(HEADER_BN_H) && !defined(CONFIG_HEADER_BN_H) && !defined(OPENSSL_SYSNAME_UEFI)
-#define CONFIG_HEADER_BN_H
-#undef BN_LLONG
-
-/* Should we define BN_DIV2W here? */
-
-/* Only one for the following should be defined */
-#undef SIXTY_FOUR_BIT_LONG
-#undef SIXTY_FOUR_BIT
-#define THIRTY_TWO_BIT
 #endif
 
 #if defined(HEADER_RC4_LOCL_H) && !defined(CONFIG_HEADER_RC4_LOCL_H)
@@ -613,6 +643,7 @@ extern "C" {
 
 #endif /* DES_DEFAULT_OPTIONS */
 #endif /* HEADER_DES_LOCL_H */
+//APTIOV OVERRIDE ends
 #ifdef  __cplusplus
 }
 #endif

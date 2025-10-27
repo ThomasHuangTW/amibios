@@ -5,5 +5,5 @@
 	RefName = "JasperLakeSocUc"
 [files]
 "JasperLakeSocUc.sdl"
-"M01906C0_0000001D.pdb"	= "SOC MICROCODE UPDATES"
+"M01906C0_2400001E.pdb"	= "SOC MICROCODE UPDATES"
 <endComponent>

@@ -48,7 +48,6 @@
 #endif
 
 
-
 // Table 189 -- Hash Algorithm Digest and Block Size Values
 #define    SHA1_DIGEST_SIZE            20    // 20
 #define    SHA1_BLOCK_SIZE             64    // 64

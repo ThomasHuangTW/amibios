@@ -45,9 +45,6 @@
 #define CRB_TIMEOUT_C   (30 * 1000)
 #define CRB_TIMEOUT_D   (200 * 1000)
 
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",off)
-#endif
 
 UINT8 *
 EFIAPI

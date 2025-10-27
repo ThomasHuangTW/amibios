@@ -236,12 +236,9 @@ EFIAPI TpmPeiEntry(
 #else
         Status = EFI_NOT_FOUND;
 #endif
-        if ( !EFI_ERROR( Status ))
+        if ( EFI_ERROR( Status ))
         {
-            if(ConfigFlags.DeviceType != 0)
-            {
-                if(CrbSupport)return EFI_NOT_FOUND; //crb check is needed for Auto configuration
-            }
+            return EFI_NOT_FOUND;
         }
     }
 

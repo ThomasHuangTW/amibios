@@ -78,7 +78,7 @@ End
 
 TOKEN
         Name  = "MODIFY_ACMSIZE_FILENAME"
-        Value = "v1.14.20_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.DBG_signed_256K.bin"
+        Value = "v1.14.23_TigerLake_BIOSAC_TGL_BIOSAC_REL_NT_O1.DBG_signed_256K.bin"
         Help  = "This ACM bin is for ES CPU."
         TokenType = Expression
         TargetFDF = Yes
@@ -88,7 +88,7 @@ End
 
 TOKEN
         Name  = "MODIFY_ACMSIZE_FILENAME"
-        Value = "v1.14.20_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.DBG_signed_256K.bin"
+        Value = "v1.14.23_TigerLake_BIOSAC_TGL_BIOSAC_REL_NT_O1.DBG_signed_256K.bin"
         Help  = "This ACM bin is for ES CPU."
         TokenType = Expression
         TargetFDF = Yes
@@ -98,7 +98,7 @@ End
 
 TOKEN
         Name  = "MODIFY_ACMSIZE_FILENAME"
-        Value = "v1.14.20_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.NPW_signed_256K.bin"
+        Value = "v1.14.25_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.NPW_signed_256K.bin"
         Help  = "This ACM bin is for QS CPU."
         TokenType = Expression
         TargetFDF = Yes
@@ -108,7 +108,7 @@ End
 
 TOKEN
         Name  = "MODIFY_ACMSIZE_FILENAME"
-        Value = "v1.14.20_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.PW_signed_256K.bin"
+        Value = "v1.14.25_TigerLake_biosac_TGL_BIOSAC_REL_NT_O1.PW_signed_256K.bin"
         Help  = "This ACM bin is for QS CPU."
         TokenType = Expression
         TargetFDF = Yes

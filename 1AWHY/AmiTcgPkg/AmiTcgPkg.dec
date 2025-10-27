@@ -124,4 +124,5 @@
   gAmiTcgPkgTokenSpaceGuid.PcdAmiTpm2CurrentIrqActiveLevel|0|UINT32|0x00000016
   gAmiTcgPkgTokenSpaceGuid.PcdAmiGptPolicy|1|BOOLEAN|0x00000017
   gAmiTcgPkgTokenSpaceGuid.PcdAmiDbtPolicy|0|BOOLEAN|0x00000018
+  gAmiTcgPkgTokenSpaceGuid.PcdAmiSha1PCRPolicy|0|BOOLEAN|0x00000019
   

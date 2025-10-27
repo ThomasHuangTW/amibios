@@ -28,7 +28,6 @@ TpmClearOnRollbackWrapperLib.h
 
 [Packages]
   MdePkg/MdePkg.dec
-  IntelFrameworkPkg/IntelFrameworkPkg.dec
   AmiCompatibilityPkg/AmiCompatibilityPkg.dec
   AmiModulePkg/AmiModulePkg.dec
 
@@ -43,7 +42,6 @@ TpmClearOnRollbackWrapperLib.h
   
 [Protocols]
   gEfiTcgProtocolGuid
-  gEfiFirmwareVolumeProtocolGuid
   gEfiFirmwareVolume2ProtocolGuid
 
 #*************************************************************************

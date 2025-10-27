@@ -53,6 +53,9 @@ gTcgPpiSyncFlagGuid
 gTcgInternalflagGuid
 gEfiEndOfDxeEventGroupGuid
 
+[Pcd]
+ gAmiTcgPkgTokenSpaceGuid.PcdAmiSha1PCRPolicy
+
 [Packages]
 MdePkg\MdePkg.dec
 MdeModulePkg\MdeModulePkg.dec
@@ -62,7 +65,7 @@ AmiTcgPkg\AmiTcgPkg.dec
 $(AdditionalTcgSetupPolicyPackages)
 
 [Depex]
-  $(AdditionalTcgSetupPolicyDepex)
-  gEfiVariableWriteArchProtocolGuid AND
-  gEfiVariableArchProtocolGuid
+$(AdditionalTcgSetupPolicyDepex)
+gEfiVariableWriteArchProtocolGuid AND
+gEfiVariableArchProtocolGuid
 

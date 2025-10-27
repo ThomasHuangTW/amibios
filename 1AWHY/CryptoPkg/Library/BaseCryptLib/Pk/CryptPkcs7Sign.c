@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -16,7 +16,7 @@ SPDX-License-Identifier: BSD-2-Clause-Patent
 
 #include "InternalCryptLib.h"
 #include <openssl/evp.h>		//APTIOV OVERRIDE - To avoid build error for Openssl-1.1.0
-#include <internal/evp_int.h>	//APTIOV OVERRIDE - To avoid build error for Openssl-1.1.0
+#include <crypto/evp.h>	        //APTIOV OVERRIDE - To avoid build error for Openssl-1.1.0
 #include <openssl/objects.h>
 #include <openssl/x509.h>
 #include <openssl/pkcs7.h>

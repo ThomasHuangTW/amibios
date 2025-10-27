@@ -52,6 +52,8 @@ EFIAPI
 TpmPeiReportStatusCode(  IN EFI_STATUS_CODE_TYPE   Type,
                          IN EFI_STATUS_CODE_VALUE  Value);
 
+
+#if (StartupCmd_SelfTest_State == 1)
 static EFI_PEI_PPI_DESCRIPTOR Tpm_Initialized[] =
 {
     {
@@ -59,6 +61,7 @@ static EFI_PEI_PPI_DESCRIPTOR Tpm_Initialized[] =
         &gPeiTpmInitializedPpiGuid, NULL
     }
 };
+#endif
 
 
 //**********************************************************************
@@ -88,7 +91,9 @@ MemoryAbsentEntry(
     EFI_STATUS              Status;
     EFI_BOOT_MODE           BootMode;
     AMI_TCG_PEI_FUNCTION_OVERRIDE_PPI       *PpiOverride;
+#if (StartupCmd_SelfTest_State == 1)
     BOOLEAN                 SkipTpmStartup = FALSE;
+#endif
 
     Status = (*PeiServices)->LocatePpi(
                   (CONST EFI_PEI_SERVICES    **)PeiServices,
@@ -98,7 +103,9 @@ MemoryAbsentEntry(
 
     if(!EFI_ERROR(Status))
     {
+#if (StartupCmd_SelfTest_State == 1)
         SkipTpmStartup = TRUE;
+#endif
         TpmPeiReportStatusCode(EFI_PROGRESS_CODE, AMI_SPECIFIC_STARTUP_CMD_SKIP | EFI_SOFTWARE_PEI_MODULE);   
     }
 

@@ -1,16 +1,10 @@
-//**********************************************************************
-//**********************************************************************
-//**                                                                  **
-//**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
-//**                                                                  **
-//**                       All Rights Reserved.                       **
-//**                                                                  **
-//**     5555 Oakbrook Pkwy, Suite 200, Norcross, GA 30093            **
-//**                                                                  **
-//**                       Phone: (770)-246-8600                      **
-//**                                                                  **
-//**********************************************************************
-//**********************************************************************
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
 
 #include <TcgAslLib.h>
 #include <Library/IoLib.h>
@@ -340,16 +334,13 @@ EFI_STATUS GetAslObj(UINT8 *Start, UINTN Length, UINT8 *Name, ASL_OBJ_TYPE ObjTy
         {
             l-=(UINTN)(pn-s)-4;
             s=pn+4;
-            continue;
         }
+    } //while ()
 
         ObjInfo->ObjType=ObjType;
         ObjInfo->DataStart=pn+i+4;
 
         return EFI_SUCCESS;
-    } //while ()
-
-    return EFI_NOT_FOUND;
 }
 
 

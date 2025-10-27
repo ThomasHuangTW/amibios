@@ -59,10 +59,6 @@ static FW_VERSION                          Fid;
 
 extern EFI_GUID gAmiTpmRollbackSmmProtocolGuid;
 
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",off)
-#endif
-
 UINT8 SmiFlashClearTpmBeforeFlash (void)
 {
     return(ClearTpmBeforeFlash());

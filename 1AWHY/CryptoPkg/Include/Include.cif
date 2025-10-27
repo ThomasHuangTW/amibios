@@ -6,4 +6,7 @@
 [files]
 "Library\BaseCryptLib.h"	
 "Library\TlsLib.h"	
+"Library\HashApiLib.h"	
+[parts]
+"CryptoPkg.Pcd"
 <endComponent>

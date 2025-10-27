@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -32,8 +32,10 @@ typedef UINTN  size_t;
 #endif
 
 /* OpenSSL will use floating point support, and C compiler produces the _fltused
-   symbol by default. Simply define this symbol here to satisfy the linker. */
-int  GLOBAL_USED _fltused = 1;
+   symbol by default. Simply define this symbol here to satisfy the linker. 
+ APTIOV OVERRIDE - When AmiModulePkg >= 39 is used, IntrinsicsLib from AmiModulePkg will be consumed in
+ IA32 instead of CryptoPkg's IntrinsicLib. So adding "_fltused" in CrtWrapper files to avoid build error.
+ int  GLOBAL_USED _fltused = 1; */
 
 /* Sets buffers to a specified character */
 void * __memset (void *dest, int ch, size_t count) //APTIOV OVERRIDE - The original memset function is conflict with AmiDxeLib

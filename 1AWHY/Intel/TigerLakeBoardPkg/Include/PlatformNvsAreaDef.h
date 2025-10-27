@@ -1462,8 +1462,9 @@ typedef struct {
   UINT16   WwanTPer2ResDelayMs;                     ///< Offset 2741    PERST# to BBRST# delay time during WWAN OFF
   UINT16   WwanOemSvid;                             ///< Offset 2743    WWAN OEM SVID
   UINT16   WwanSvidTimeout;                         ///< Offset 2745    WWAN SVID Timeout
+  UINT8    SubBusBoundary;                          ///< Offset 2747    PCI BUS resource occupied boundary
 // AMI_OVERRIDE_START >>> EIP533268
-  UINT8    IPCMOnlinePCHMode;                       ///< Offset 2747    IPCM online PCH mode Enable/Disable
+  UINT8    IPCMOnlinePCHMode;                       ///< Offset 2748    IPCM online PCH mode Enable/Disable
 // AMI_OVERRIDE_END <<< EIP533268
 } PLATFORM_NVS_AREA;
 

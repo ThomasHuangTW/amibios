@@ -925,8 +925,14 @@
         TCG_CBX_PLATHIERARCHY
         TCG_CBX_STORAGEHIERARCHY
         TCG_CBX_ENDORSEMENTHIERARCHY
-        TCG_ONEOF_PROTOCOL_VERSION
         TCG2_PPI_SPEC_VERSION
+        SUPPRESS_GRAYOUT_ENDIF  // suppress-grayout
+        
+         suppressif ideqval SETUP_DATA.TpmSupport == 0 OR
+         ideqval SETUP_DATA.Sha1Supported == 0;
+         grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER AND
+         ideqval SETUP_DATA.TpmAuthenticate == 1;
+         TCG_ONEOF_PROTOCOL_VERSION     //remove Sha-1 support
         SUPPRESS_GRAYOUT_ENDIF  // suppress-grayout
                
 #if (defined(ALLOWINTERFACESELECT) && (ALLOWINTERFACESELECT != 0))            
@@ -1012,10 +1018,14 @@
 		TCG_CBX_PLATHIERARCHY
 		TCG_CBX_STORAGEHIERARCHY
 		TCG_CBX_ENDORSEMENTHIERARCHY
-		TCG_ONEOF_PROTOCOL_VERSION
 		TCG2_PPI_SPEC_VERSION
 		endif;
-               
+		
+		suppressif ideqval SETUP_DATA.TpmSupport == 0 OR
+        ideqval SETUP_DATA.Sha1Supported == 0;
+		TCG_ONEOF_PROTOCOL_VERSION   //remove SHA-1 support
+		endif;
+             
 #if (defined(ALLOWINTERFACESELECT) && (ALLOWINTERFACESELECT != 0))            
         suppressif ideqval SETUP_DATA.TpmSupport == 0;  
             TCG_INTERFACE_SELC

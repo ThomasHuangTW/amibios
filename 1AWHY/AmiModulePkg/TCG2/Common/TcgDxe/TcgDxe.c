@@ -64,11 +64,7 @@
 #include <AmiProtocol.h>
 #include <Guid/AmiTcgGuidIncludes.h>
 
-#if PI_SPECIFICATION_VERSION<0x00010000
-#include <Protocol/FirmwareVolume.h>
-#else
 #include <Protocol/FirmwareVolume2.h>
-#endif
 
 extern EFI_GUID TcgPlatformSetupPolicyGuid;
 extern EFI_GUID gEfiHobListGuid;
@@ -421,7 +417,6 @@ EFI_STATUS EFIAPI TcgDxeStatusCheck(
 {
     TCG_LOG_HOB   *TcgLog;
     TCG_PCR_EVENT *EventStart;
-    UINTN         Index;
 
     TpmDxeReportStatusCode(EFI_PROGRESS_CODE, AMI_SPECIFIC_TPM_PROTOCOL_GET_CAPABILITY_REQUEST | EFI_SOFTWARE_DXE_BS_DRIVER);
     if ( ProtocolCapability != NULL )
@@ -464,7 +459,6 @@ EFI_STATUS EFIAPI TcgDxeStatusCheck(
         }
         else {
             TcgLog->EventNum = (UINT32)GetLogEventCount( (TCG_PCR_EVENT_HDR*)(TcgLog + 1) );
-            Index = TcgLog->EventNum;
             *LastEvent = (EFI_PHYSICAL_ADDRESS)( UINTN )FindNextLogLocation((TCG_PCR_EVENT_HDR *)mTcgAcpiTableTemplate.LogStart,
                             (TcgLog->EventNum - ((UINT32)1)));
         }
@@ -1001,9 +995,7 @@ EFI_STATUS EFIAPI TcgDxeHashLogExtendEvent(
     EFI_STATUS          Status;
     UINT64              DigestSize;
     UINT8               *HashResult;
-    TCG_DXE_PRIVATE_DATA *Private;
 
-    Private = TCG_DXE_PRIVATE_DATA_FROM_THIS( This );
 
     TpmDxeReportStatusCode(EFI_PROGRESS_CODE, AMI_SPECIFIC_TPM_PROTOCOL_HASH_LOG_EXTEND_REQUEST | EFI_SOFTWARE_DXE_BS_DRIVER);
 #if defined LOG_EV_EFI_ACTION && LOG_EV_EFI_ACTION == 0
@@ -1467,172 +1459,6 @@ typedef struct _TCG_DXE_FWVOL_LIST
 } TCG_DXE_FWVOL_LIST;
 
 
-
-//*******************************************************************************
-//<AMI_PHDR_START>
-//
-// Procedure:   FindAndMeasureDxeFWVol
-//
-// Description: 
-//
-// Input:      
-//
-// Output:      EFI_STATUS
-//
-// Modified:
-//
-// Referrals:
-//
-// Notes:
-//<AMI_PHDR_END>
-//******************************************************************************
-EFI_STATUS FindAndMeasureDxeFWVol()
-{
-    PEI_EFI_POST_CODE       ev;
-    EFI_STATUS              Status;
-
-    UINTN                         Size;
-    void                          *Buffer = NULL;
-    UINTN                         BufferSize=0x10000;
-    EFI_TCG_PROTOCOL			  *TcgProtocol;
-    VOID                          *HobStart;
-    UINTN                          TableEntries;
-    EFI_PEI_HOB_POINTERS           FirmwareVolumeHob;
-    BOOLEAN                        Found=FALSE;
-    UINTN                          i=0;
-    SHA1_CTX                       Sha1Ctx;
-    TCG_DIGEST                    Sha1Digest;
-    TCG_DIGEST                    OutSha1Digest;
-    UINTN                         HashSize=0;
-    BOOLEAN                       BreakLoop = FALSE;
-    TCG_DXE_PRIVATE_DATA          *Private;
-    UINT32                         EventNumber;
-   
-    TableEntries = gST->NumberOfTableEntries;
-    FirmwareVolumeHob.Raw = NULL;
-
-    while ( TableEntries > 0 )
-    {
-        TableEntries--;
-
-        if ((!CompareMem(
-                 &gST->ConfigurationTable[TableEntries].VendorGuid,
-                 &gEfiHobListGuid, sizeof(EFI_GUID))))
-        {            
-            HobStart = gST->ConfigurationTable[TableEntries].VendorTable;
-            FirmwareVolumeHob.Raw = GetHob (EFI_HOB_TYPE_FV, HobStart);
-            if (FirmwareVolumeHob.Header->HobType != EFI_HOB_TYPE_FV) {
-                 continue;
-            }
-            break;   
-        }
-    }        
-    if(FirmwareVolumeHob.Raw == NULL)return EFI_NOT_FOUND;
-   
-    for (Status = EFI_NOT_FOUND; EFI_ERROR (Status);) {
-        if (TCGEND_OF_HOB_LIST (FirmwareVolumeHob)) {
-          return EFI_NOT_FOUND;
-        }
-
-        if (TCGGET_HOB_TYPE (FirmwareVolumeHob) == EFI_HOB_TYPE_FV) {
-        if ((((UINT64)FirmwareVolumeHob.FirmwareVolume->BaseAddress)\
-                < (UINT64)NVRAM_ADDRESS ) || 
-                ((UINT64)FirmwareVolumeHob.FirmwareVolume->BaseAddress) == FV_MAIN_BASE)
-            {
-                Found = TRUE;
-                break;
-            }
-        }
-        
-        FirmwareVolumeHob.Raw = TCGGET_NEXT_HOB (FirmwareVolumeHob);
-    }
-
-    DEBUG((DEBUG_INFO,"TcgDxe:: Found Volume: Base = %x Length = %x",\
-         FirmwareVolumeHob.FirmwareVolume->BaseAddress,\
-         FirmwareVolumeHob.FirmwareVolume->Length));
-
-    Status = gBS->AllocatePool(
-                    EfiBootServicesData, 
-                    BufferSize, 
-					(void **)&Buffer);
-
-    if(EFI_ERROR(Status) || Buffer == NULL) return EFI_OUT_OF_RESOURCES;
-  
-     Status = gBS->LocateProtocol (&gEfiTcgProtocolGuid,\
-                                                 NULL, (void **)&TcgProtocol);
-     if(EFI_ERROR(Status)){
-         gBS->FreePool(Buffer);
-         return Status;
-      }
-
-     Size = (UINTN)FirmwareVolumeHob.FirmwareVolume->Length;
-     
-     if(Size > TCG_SIZE)
-     {
-        Size = TCG_SIZE;
-     }
-         
-     SHA1Init(&Sha1Ctx );
-         
-     do{
-         if(Size >BufferSize){
-            gBS->CopyMem(Buffer, (UINT8 *)(EFI_PHYSICAL_ADDRESS)(FirmwareVolumeHob.FirmwareVolume->BaseAddress + i),\
-                    BufferSize);
-            HashSize = BufferSize;
-         }else{
-             gBS->CopyMem(Buffer, (UINT8 *)(EFI_PHYSICAL_ADDRESS)(FirmwareVolumeHob.FirmwareVolume->BaseAddress + i),\
-                         Size);
-             HashSize=Size;
-             BreakLoop = TRUE;
-        }
-                   
-        SHA1Update(&Sha1Ctx, Buffer, (u32)HashSize );
-             
-        if(BreakLoop == TRUE){
-            SHA1Final((unsigned char *)&Sha1Digest.digest, &Sha1Ctx);
-            
-            Private = TCG_DXE_PRIVATE_DATA_FROM_THIS( TcgProtocol );    
-                 
-            Status = Private->TpmDevice->Init( Private->TpmDevice );
-              
-            Status = TcgDxeCommonExtend (
-                         (void *)TcgProtocol,
-                         AMI_PCRi_CRTM_AND_POST_BIOS,
-                         &Sha1Digest,
-                         &OutSha1Digest
-                        );
-               
-            Status = Private->TpmDevice->Close( Private->TpmDevice );
-		    if ( EFI_ERROR( Status ))
-    		{
-        		DEBUG((DEBUG_INFO, "Error: Failure %d %a Status = %r\n", __LINE__, __FUNCTION__, Status));
-    		}
-            
-            break;
-        }
-             
-        i+=HashSize;
-        Size-=HashSize;
-     }while(Size>0);
-      
-      ev.Header.PCRIndex      = AMI_PCRi_CRTM_AND_POST_BIOS;
-      ev.Header.EventType     = EV_POST_CODE;
-      ev.Header.EventDataSize = sizeof (EFI_TCG_EV_POST_CODE);
-      ev.Event.PostCodeAddress = \
-                    (EFI_PHYSICAL_ADDRESS)FirmwareVolumeHob.FirmwareVolume->BaseAddress;
-
-  #if defined x64_TCG &&  x64_TCG == 1
-      ev.Event.PostCodeLength = FirmwareVolumeHob.FirmwareVolume->Length;
-  #else
-      ev.Event.PostCodeLength = (UINTN)FirmwareVolumeHob.FirmwareVolume->Length;
-  #endif
-      gBS->CopyMem(&ev.Header.Digest, &Sha1Digest.digest, sizeof(TCG_DIGEST));
-      Status = TcgProtocol->LogEvent(TcgProtocol, (TCG_PCR_EVENT *)&ev, &EventNumber,0x01);
-      if(Buffer!=NULL){
-          gBS->FreePool(Buffer);
-      }
-      return Status;
-}
 
 
 EFI_STATUS

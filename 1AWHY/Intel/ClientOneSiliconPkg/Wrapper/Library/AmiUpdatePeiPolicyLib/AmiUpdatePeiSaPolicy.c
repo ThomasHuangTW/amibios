@@ -46,7 +46,11 @@ AmiRestoreVmdPeiConfig(
     UINTN                           VariableSize;
     UINTN                           Index;
     EFI_PEI_READ_ONLY_VARIABLE2_PPI *VariableServices;
+#if FixedPcdGet8(PcdFspModeSelection) == 0
     VMD_PEI_CONFIG                  *VmdPeiConfig = NULL;
+#else
+    VOID                            *FspsUpd = NULL;
+#endif
     FLASH_RESTORE_SETUP_POLICY      FlashRestoreSetupPolicy;
     EFI_GUID                        FlashRestoreSetupPolicyGuid = FLASH_RESTORE_SETUP_POLICY_GUID;
 
@@ -67,6 +71,12 @@ AmiRestoreVmdPeiConfig(
     Status = GetConfigBlock((VOID *)SiPolicyPpiPtr, &gVmdPeiConfigGuid, (VOID *)&VmdPeiConfig);
     ASSERT_EFI_ERROR(Status);
     if (EFI_ERROR(Status)) {
+        return;
+    }
+#else
+    FspsUpd = (FSPS_UPD *) PcdGet32 (PcdFspsUpdDataAddress);
+    ASSERT (FspsUpd != NULL);
+    if (FspsUpd == NULL) {
         return;
     }
 #endif

@@ -18,7 +18,7 @@ SPDX-License-Identifier: BSD-2-Clause-Patent
 #include <openssl/bn.h>
 #include <openssl/dh.h>
 
-#include "dh/dh_locl.h"    //APTIOV OVERRIDE - To avoid build error for Openssl-1.1.0 
+#include "dh/dh_local.h"    //APTIOV OVERRIDE - To avoid build error for Openssl-1.1.0 
 
 /**
   Allocates and Initializes one Diffie-Hellman Context for subsequent use.

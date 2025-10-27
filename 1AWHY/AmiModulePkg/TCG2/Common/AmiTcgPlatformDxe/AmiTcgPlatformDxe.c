@@ -5287,6 +5287,10 @@ EFIAPI ProcessTcgPpiRequest()
             if ( Temp == Intrqst)
             {
                 tpmStatus = SendTpmCommand( tcg, TPM_ORD_ForceClear, 0, 0 );
+                if(tpmStatus)
+                {
+                    DEBUG((DEBUG_INFO,"tpmStatus = %x \n", tpmStatus));
+                }
 
                 if(!IsTcmSupportType())
                 {
@@ -5351,6 +5355,10 @@ EFIAPI ProcessTcgPpiRequest()
             if ( Temp == Intrqst)
             {
                 tpmStatus = SendTpmCommand( tcg, TPM_ORD_ForceClear, 0, 0 );
+                if(tpmStatus)
+                {
+                    DEBUG((DEBUG_INFO,"tpmStatus = %x \n", tpmStatus));
+                }
 
                 if(!IsTcmSupportType())
                 {
@@ -5485,6 +5493,8 @@ VOID OnLegacyBoot(
     }else{
        Status = MeasureHandoffTablesFuncPtr( );
     }
+    
+    DEBUG((DEBUG_INFO,"Status = %r \n", Status));
     return;
 }
 AMI_TCG_PLATFORM_PROTOCOL   AmiTcgPlatformProtocol =

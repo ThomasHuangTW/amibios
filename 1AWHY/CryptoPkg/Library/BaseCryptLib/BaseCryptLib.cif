@@ -5,6 +5,7 @@
     RefName = "CryptoPkg.BaseCryptLib"
 [INF]
 "CrtWrapperLib.inf"
+"PeiCrtWrapperLib.inf"
 "BaseCryptLib.inf"
 "BaseCryptLibSocket.inf"
 "PeiCryptLib.inf"

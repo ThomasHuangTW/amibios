@@ -929,94 +929,94 @@ NbAmiConOutStartedProtocolCallback(
 #endif
 
 //----------------------------------------------------------------------------
-#if (ACPI_SUPPORT)
+// #if (ACPI_SUPPORT)
 
-UINT8       ACPI_OEM_ID[7]     = ACPI_OEM_ID_MAK;
-UINT8       ACPI_OEM_TBL_ID[9] = ACPI_OEM_TBL_ID_MAK;
-UINTN       mMcfgTblHandle     = 0;
-EFI_EVENT   mAcpiEvent;
-VOID        *mAcpiReg;
+// UINT8       ACPI_OEM_ID[7]     = ACPI_OEM_ID_MAK;
+// UINT8       ACPI_OEM_TBL_ID[9] = ACPI_OEM_TBL_ID_MAK;
+// UINTN       mMcfgTblHandle     = 0;
+// EFI_EVENT   mAcpiEvent;
+// VOID        *mAcpiReg;
 
-/**
-    This function will create all ACPI components for NB when
-    ACPI support protocol is available.
+// /**
+//     This function will create all ACPI components for NB when
+//     ACPI support protocol is available.
 
-    @param Event Event of callback
-    @param Context Context of callback.
+//     @param Event Event of callback
+//     @param Context Context of callback.
 
-    @retval VOID
-**/
+//     @retval VOID
+// **/
 
-VOID
-EFIAPI
-CreateNbAcpiCallback (
-    IN EFI_EVENT        Event,
-    IN VOID             *Context
-    )
-{
-    EFI_STATUS                  Status;
-    MCFG_20                     *mcfg;
-    EFI_ACPI_TABLE_PROTOCOL     *At;
-    UINT8                       i;
-    UINTN                       TableKey;
+// VOID
+// EFIAPI
+// CreateNbAcpiCallback (
+//     IN EFI_EVENT        Event,
+//     IN VOID             *Context
+//     )
+// {
+//     EFI_STATUS                  Status;
+//     MCFG_20                     *mcfg;
+//     EFI_ACPI_TABLE_PROTOCOL     *At;
+//     UINT8                       i;
+//     UINTN                       TableKey;
 
-    // It must be only one instance of such protocol
-    Status = pBS->LocateProtocol(
-                      &gEfiAcpiTableProtocolGuid,
-                      NULL,
-                      (VOID **)&At
-                      );
-    DEBUG((DEBUG_INFO, "PciHostCSHooks: LocateProtocol(ACPITableProtocol) = %r\n", Status));
-    if(EFI_ERROR(Status)) return;
+//     // It must be only one instance of such protocol
+//     Status = pBS->LocateProtocol(
+//                       &gEfiAcpiTableProtocolGuid,
+//                       NULL,
+//                       (VOID **)&At
+//                       );
+//     DEBUG((DEBUG_INFO, "PciHostCSHooks: LocateProtocol(ACPITableProtocol) = %r\n", Status));
+//     if(EFI_ERROR(Status)) return;
 
-//--------------------------------
-  //it must be only one instance of such protocol
-    mcfg = AllocateZeroPool(sizeof(MCFG_20));
-    ASSERT(mcfg);
-    if(!mcfg) return;
+// //--------------------------------
+//   //it must be only one instance of such protocol
+//     mcfg = AllocateZeroPool(sizeof(MCFG_20));
+//     ASSERT(mcfg);
+//     if(!mcfg) return;
 
-    //Fill Table header;
-    mcfg->Header.Signature = MCFG_SIG;
-    mcfg->Header.Length    = sizeof(MCFG_20);
-    mcfg->Header.Revision  = 1;
-    mcfg->Header.Checksum  = 0;
-    for (i=0 ; i<6 ; i++) {
-      mcfg->Header.OemId[i] = ACPI_OEM_ID[i];
-    }
+//     //Fill Table header;
+//     mcfg->Header.Signature = MCFG_SIG;
+//     mcfg->Header.Length    = sizeof(MCFG_20);
+//     mcfg->Header.Revision  = 1;
+//     mcfg->Header.Checksum  = 0;
+//     for (i=0 ; i<6 ; i++) {
+//       mcfg->Header.OemId[i] = ACPI_OEM_ID[i];
+//     }
 
-    for (i=0;i<8;i++) {
-      mcfg->Header.OemTblId[i]=ACPI_OEM_TBL_ID[i];
-    }
-    mcfg->Header.OemRev     = ACPI_OEM_REV;
-    mcfg->Header.CreatorId  = 0x5446534d;  // "MSFT" 4D 53 46 54
-    mcfg->Header.CreatorRev = 0x97;
+//     for (i=0;i<8;i++) {
+//       mcfg->Header.OemTblId[i]=ACPI_OEM_TBL_ID[i];
+//     }
+//     mcfg->Header.OemRev     = ACPI_OEM_REV;
+//     mcfg->Header.CreatorId  = 0x5446534d;  // "MSFT" 4D 53 46 54
+//     mcfg->Header.CreatorRev = 0x97;
 
-    //fill MCFG Fields
-    mcfg->BaseAddr = PCIEX_BASE_ADDRESS;                // Base address of 256MB extended config space
-    mcfg->PciSeg   = 0;                                 // Segment # of PCI Bus
-    mcfg->StartBus = 0;                                 // Start bus number of PCI segment
-    mcfg->EndBus   = (UINT8)((PCIEX_LENGTH >> 20) - 1); // End bus number of PCI segment
+//     //fill MCFG Fields
+//     mcfg->BaseAddr = PCIEX_BASE_ADDRESS;                // Base address of 256MB extended config space
+//     mcfg->PciSeg   = 0;                                 // Segment # of PCI Bus
+//     mcfg->StartBus = 0;                                 // Start bus number of PCI segment
+//     mcfg->EndBus   = (UINT8)((PCIEX_LENGTH >> 20) - 1); // End bus number of PCI segment
 
-    // Add table
-    Status = At->InstallAcpiTable(
-                     At,
-                     mcfg,
-                     sizeof(MCFG_20), &TableKey
-                     );
-    DEBUG((DEBUG_INFO, "PciHostCSHooks: ACPITable->InstallAcpiTable(MCFG)=%r\n",Status));
-    ASSERT_EFI_ERROR(Status);
+//     // Add table
+//     Status = At->InstallAcpiTable(
+//                      At,
+//                      mcfg,
+//                      sizeof(MCFG_20), &TableKey
+//                      );
+//     DEBUG((DEBUG_INFO, "PciHostCSHooks: ACPITable->InstallAcpiTable(MCFG)=%r\n",Status));
+//     ASSERT_EFI_ERROR(Status);
 
-#if ACPI_MODULE_VER < 170
-    //free memory used for table image
-    pBS->FreePool(mcfg);
-#endif
+// #if ACPI_MODULE_VER < 170
+//     //free memory used for table image
+//     pBS->FreePool(mcfg);
+// #endif
 
-    //Kill the Event
-    pBS->CloseEvent(Event);
+//     //Kill the Event
+//     pBS->CloseEvent(Event);
 
-}
+// }
 
-#endif
+// #endif
 
 /**
     This function creates all ACPI components supported by NB.
@@ -1033,22 +1033,22 @@ CreateNbAcpiComponent (
 {
     EFI_STATUS      Status;
 
-#if (ACPI_SUPPORT)
-    Status = RegisterProtocolCallback(
-                 &gEfiAcpiTableProtocolGuid,
-                 CreateNbAcpiCallback,
-                 NULL,
-                 &mAcpiEvent,
-                 &mAcpiReg
-                 );
-    ASSERT_EFI_ERROR(Status);
-    // If System Description Table Protocol has been installed we can use
-    // it right on the way
-    pBS->SignalEvent(mAcpiEvent);
-#else
+// #if (ACPI_SUPPORT)
+//     Status = RegisterProtocolCallback(
+//                  &gEfiAcpiTableProtocolGuid,
+//                  CreateNbAcpiCallback,
+//                  NULL,
+//                  &mAcpiEvent,
+//                  &mAcpiReg
+//                  );
+//     ASSERT_EFI_ERROR(Status);
+//     // If System Description Table Protocol has been installed we can use
+//     // it right on the way
+//     pBS->SignalEvent(mAcpiEvent);
+// #else
     Status = EFI_SUCCESS;
-    DEBUG((DEBUG_INFO, "CreateNbAcpiComponent: Unsupportd.\n"));
-#endif
+//     DEBUG((DEBUG_INFO, "CreateNbAcpiComponent: Unsupportd.\n"));
+// #endif
 
     return Status;
 }

@@ -600,13 +600,32 @@ EFI_STATUS UpdateEventDataFirmwareDescription(  EFI_PHYSICAL_ADDRESS   BlobBase,
                                                 AMI_PLATFORM_FIRMWARE_BLOB2_STRUCT *EventData)
 {
     CHAR8 *FvName = NULL;
+#if defined (FV_MAIN_SIZE) && (FV_MAIN_SIZE > 0)   
     CHAR8 FV_MAIN[]="FV_MAIN";
+#endif
+#if defined (FV_BB_SIZE) && (FV_BB_SIZE > 0)  
     CHAR8 FV_BB[]="FV_BB";
+#endif
+#if defined (FV_BB_AFTER_MEMORY_SIZE) && (FV_BB_AFTER_MEMORY_SIZE > 0)  
     CHAR8 FV_BB_AFTER_MEMORY[]="FV_BB_AFTER_MEMORY";
+#endif
+#if defined(TcgNistSp800_155_SUPPORT) && (TcgNistSp800_155_SUPPORT == 1)
+    CHAR8 FV_NIST[]="NIST800_155_FV";
+#endif
     EFI_STATUS Status = EFI_SUCCESS;;
     
     if(EventData == NULL)
         return EFI_INVALID_PARAMETER;
+    
+#if defined(TcgNistSp800_155_SUPPORT) && (TcgNistSp800_155_SUPPORT == 1)
+    DEBUG(( DEBUG_INFO, "NIST String update \n"));
+    EventData->BlobDescriptionSize = (UINT8)(sizeof(FV_NIST)-1);
+    DEBUG(( DEBUG_INFO, "EventData->BlobDescriptionSize = %x \n", EventData->BlobDescriptionSize));
+    Status = AsciiStrnCpyS((CHAR8 *)EventData->BlobDescription, 
+                            sizeof(EventData->BlobDescription),
+                            FV_NIST, (UINTN)EventData->BlobDescriptionSize);
+    return Status;
+#endif
     
     switch(BlobBase)
     {
@@ -615,7 +634,7 @@ EFI_STATUS UpdateEventDataFirmwareDescription(  EFI_PHYSICAL_ADDRESS   BlobBase,
             if(BlobLength == FV_MAIN_SIZE)
             {
                 DEBUG(( DEBUG_INFO, "FV MAIN String update \n"));
-                EventData->BlobDescriptionSize = sizeof(FV_MAIN)-1;
+                EventData->BlobDescriptionSize = (UINT8)(sizeof(FV_MAIN)-1);
                 DEBUG(( DEBUG_INFO, "EventData->BlobDescriptionSize = %x \n", EventData->BlobDescriptionSize));
                 Status = AsciiStrnCpyS((CHAR8 *)EventData->BlobDescription, 
                             sizeof(EventData->BlobDescription),
@@ -630,7 +649,7 @@ EFI_STATUS UpdateEventDataFirmwareDescription(  EFI_PHYSICAL_ADDRESS   BlobBase,
             if(BlobBase == FV_BB_SIZE)
             {
                 DEBUG(( DEBUG_INFO, "FV BB String update \n"));
-                EventData->BlobDescriptionSize = sizeof(FV_BB)-1;
+                EventData->BlobDescriptionSize = (UINT8)(sizeof(FV_BB)-1);
                 DEBUG(( DEBUG_INFO, "EventData->BlobDescriptionSize = %x \n", EventData->BlobDescriptionSize));
                 Status = AsciiStrnCpyS((CHAR8 *)EventData->BlobDescription, 
                             sizeof(EventData->BlobDescription),
@@ -645,7 +664,7 @@ EFI_STATUS UpdateEventDataFirmwareDescription(  EFI_PHYSICAL_ADDRESS   BlobBase,
             if(BlobBase == FV_BB_AFTER_MEMORY_SIZE)
             {
                 DEBUG(( DEBUG_INFO, "FV BB After Mem String update \n"));
-                EventData->BlobDescriptionSize = sizeof(FV_BB_AFTER_MEMORY)-1;
+                EventData->BlobDescriptionSize = (UINT8)(sizeof(FV_BB_AFTER_MEMORY)-1);
                 DEBUG(( DEBUG_INFO, "EventData->BlobDescriptionSize = %x \n", EventData->BlobDescriptionSize));
                 Status = AsciiStrnCpyS((CHAR8 *)EventData->BlobDescription, 
                             sizeof(EventData->BlobDescription),
@@ -661,7 +680,7 @@ OtherFwVolume:
             FvName = TpmMeasurementGetFvName(BlobBase, BlobLength);
             if(FvName != NULL){
                 DEBUG(( DEBUG_INFO, "TpmMeasurementGetFvName String buffer\n"));
-                EventData->BlobDescriptionSize = sizeof(EventData->BlobDescription);
+                EventData->BlobDescriptionSize = (UINT8)sizeof(EventData->BlobDescription);
                 AsciiSPrint((CHAR8*)EventData->BlobDescription, sizeof(EventData->BlobDescription),
                             "Fv(%g)", FvName);
             }else{
@@ -675,7 +694,7 @@ OtherFwVolume:
             break;
     }
     
-    return EFI_SUCCESS;  
+    return Status;  
 }
 
 #ifndef EV_EFI_PLATFORM_FIRMWARE_BLOB2
@@ -697,6 +716,10 @@ EFI_STATUS UpdateLogWithVerifiedHash (CONST EFI_PEI_SERVICES  **PeiServices,
     AMI_TREE_PPI                    *TrEEPeiPpi = NULL;
     UINTN                           i = 0;
     static  BOOLEAN                 VerifiedHashUpdated = FALSE;
+#if defined(TcgNistSp800_155_SUPPORT) && (TcgNistSp800_155_SUPPORT == 1)
+    EFI_PHYSICAL_ADDRESS            Nist800_155_Base =0;
+    UINT64                          Nist800_155_Len =0;
+#endif
     
     
     DEBUG(( DEBUG_INFO, "UpdateLogWithVerifiedHash \n"));
@@ -753,6 +776,53 @@ EFI_STATUS UpdateLogWithVerifiedHash (CONST EFI_PEI_SERVICES  **PeiServices,
     TrEEEventData->Header.HeaderSize =  sizeof(AMI_TREE_EVENT_HEADER);
     TrEEEventData->Header.HeaderVersion = 1;
 
+    
+#if defined(TcgNistSp800_155_SUPPORT) && (TcgNistSp800_155_SUPPORT == 1)
+    
+    Nist800_155_Base = (EFI_PHYSICAL_ADDRESS)VerifiedHashDigestPpi->AddrList[0];
+    for(i=0; i<VerifiedHashDigestPpi->HashElemCnt; i++){
+        Nist800_155_Len+= (UINT64)VerifiedHashDigestPpi->LenList[i];
+    }
+    
+    OffSetPtr = &TrEEEventData->Event[0];
+#if defined (TCG_SPEC_ID_REVISION)  && (TCG_SPEC_ID_REVISION >= TCG_EfiSpecIDEventStruct_SPEC_ERRATA_TPM2_REV_105)
+    Status = UpdateEventDataFirmwareDescription(Nist800_155_Base, 
+                                                Nist800_155_Len,
+                                                (AMI_PLATFORM_FIRMWARE_BLOB2_STRUCT *)&TrEEEventData->Event[0]);
+    
+    if(EFI_ERROR(Status)){
+        return Status;
+    }
+
+    //printbuffer(OffSetPtr,((AMI_PLATFORM_FIRMWARE_BLOB2_STRUCT *)OffSetPtr)->BlobDescriptionSize + 1);
+    TrEEEventData->Size = ((AMI_PLATFORM_FIRMWARE_BLOB2_STRUCT *)OffSetPtr)->BlobDescriptionSize;
+    //DEBUG(( DEBUG_INFO, "TrEEEventData->Size = %x \n", TrEEEventData->Size));
+        
+    OffSetPtr += ((AMI_PLATFORM_FIRMWARE_BLOB2_STRUCT *)OffSetPtr)->BlobDescriptionSize;
+    OffSetPtr += sizeof(UINT8);
+    *(EFI_PHYSICAL_ADDRESS *)OffSetPtr = Nist800_155_Base;
+    OffSetPtr+= sizeof(EFI_PHYSICAL_ADDRESS);
+    *(UINT64 *)OffSetPtr = Nist800_155_Len;
+        
+    TrEEEventData->Size +=  sizeof(UINT8) + sizeof(EFI_PHYSICAL_ADDRESS) + sizeof (UINT64) + sizeof(AMI_TREE_EVENT_HEADER) \
+                            +sizeof(UINT32);
+        
+    //DEBUG(( DEBUG_INFO, "TrEEEventData->Size = %x \n", TrEEEventData->Size));
+#else
+    ((UEFI_PLATFORM_FIRMWARE_BLOB *) OffSetPtr)->BlobBase = (EFI_PHYSICAL_ADDRESS)Nist800_155_Base;
+    ((UEFI_PLATFORM_FIRMWARE_BLOB *) OffSetPtr)->BlobLength = (UINT64)Nist800_155_Len;
+#endif
+
+    //printbuffer(VerifiedHashDigestPpi->HashList[i],VerifiedHashDigestPpi->HashSize);
+    DEBUG(( DEBUG_INFO, "Hashing Data \n"));
+    Status = TrEEPeiPpi->HashLogExtendEvent(TrEEPeiPpi,0, (EFI_PHYSICAL_ADDRESS)(UINTN)VerifiedHashDigestPpi->FvHash, \
+                                            VerifiedHashDigestPpi->HashSize, TrEEEventData);
+
+    DEBUG(( DEBUG_INFO, "UpdateLogWithVerifiedHash - %r\n", Status));
+    if(EFI_ERROR(Status)){
+        return Status;
+    }
+#else
     for(i=0; i<VerifiedHashDigestPpi->HashElemCnt; i++){
     
         DEBUG(( DEBUG_INFO, "VerifiedHashDigestPpi->AddrList[%d] = %x \n", i,VerifiedHashDigestPpi->AddrList[i]));
@@ -795,7 +865,7 @@ EFI_STATUS UpdateLogWithVerifiedHash (CONST EFI_PEI_SERVICES  **PeiServices,
         if(EFI_ERROR(Status))
             break;
     }
-    
+#endif
     VerifiedHashUpdated = TRUE;
     return Status;
 }
@@ -878,12 +948,14 @@ EFI_STATUS MeasureLogDxeFwVol(
     UINT32                              FwVolHobCount;
     UINT32                              gTcg2SpecVersion = 0;  
     UINT32                              gPcrBanks = 0;
-    EFI_PHYSICAL_ADDRESS     FvBase;
+#if TcgNistSp800_155_SUPPORT == 0
+    EFI_PHYSICAL_ADDRESS              FvBase;
     UINTN                             FvLength=0;
 #if defined CORE_COMBINED_VERSION && CORE_COMBINED_VERSION >= 0x50015
     EFI_PEI_HOB_POINTERS              Hob;
     EDKII_MIGRATED_FV_INFO            *MigratedFvInfo;
     BOOLEAN                           MatchFound=FALSE;
+#endif
 #endif
 
     DEBUG(( DEBUG_INFO, "[%d] Enter MeasureLogDxeFwVol\n", __LINE__));
@@ -907,8 +979,10 @@ EFI_STATUS MeasureLogDxeFwVol(
     if(EFI_ERROR(Status))return EFI_OUT_OF_RESOURCES;
 #endif
 
+#if TcgNistSp800_155_SUPPORT == 0
     for(i=0; i< FwVolHobCount; i++)
     {
+
 #if defined (TCG_SPEC_ID_REVISION)  && (TCG_SPEC_ID_REVISION >= TCG_EfiSpecIDEventStruct_SPEC_ERRATA_TPM2_REV_105)  
         //update 
         Status = UpdateEventDataFirmwareDescription(TpmFwVolHob[i].baseAddress, 
@@ -936,7 +1010,6 @@ EFI_STATUS MeasureLogDxeFwVol(
         EventData.BlobBase = TpmFwVolHob[i].baseAddress;
         EventData.BlobLength = (UINT64)TpmFwVolHob[i].Size;
 #endif
-    
 
         if(gTcg2SpecVersion == TCG2_PROTOCOL_SPEC_TCG_1_2 )
         {
@@ -1090,6 +1163,138 @@ EFI_STATUS MeasureLogDxeFwVol(
 #endif
         Count = 0;
     }
+#else
+    
+    Status = UpdateEventDataFirmwareDescription(TpmFwVolHob[0].baseAddress, 
+                                               (UINT64)TpmFwVolHob[0].Size,
+                                                EventData);
+    if( EFI_ERROR(Status)) return Status;
+            
+    OffSetPtr = (UINT8 *)EventData;
+    OffSetPtr += EventData->BlobDescriptionSize;
+    OffSetPtr += sizeof(EventData->BlobDescriptionSize);
+    *(EFI_PHYSICAL_ADDRESS *)OffSetPtr = TpmFwVolHob[0].baseAddress;
+    OffSetPtr+= sizeof(EFI_PHYSICAL_ADDRESS);
+    *(UINT64 *)OffSetPtr = (UINT64)TpmFwVolHob[0].Size;
+    
+    //print EventData
+    printbuffer((UINT8 *)EventData, sizeof(AMI_PLATFORM_FIRMWARE_BLOB2_STRUCT));
+    
+    Tcg20Event.EventSize = (EventData->BlobDescriptionSize + sizeof(EventData->BlobDescriptionSize) + 
+                            sizeof(EFI_PHYSICAL_ADDRESS) + sizeof (UINT64));
+    
+    if(gTcg2SpecVersion == TCG2_PROTOCOL_SPEC_TCG_1_2 )
+    {
+        SHA1Init( &Sha1Ctx );
+    }
+    else if(gTcg2SpecVersion == TCG2_PROTOCOL_SPEC_TCG_2)
+    {
+        if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA1)
+        {
+            SHA1Init( &Sha1Ctx );
+        }
+        if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA256)
+        {
+            sha256_init(&Sha2Ctx);
+        }
+        if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA384)
+        {
+            sha384_init(&Sha384Ctx);
+        }
+        if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA512)
+        {
+            sha512_init(&Sha512Ctx);
+        }
+        if( gPcrBanks & TREE_BOOT_HASH_ALG_SM3)
+        {
+            sm3_init (&Sm3Ctx);
+        }
+    }
+    
+    DEBUG ((DEBUG_INFO, "FwVolHobCount = %x \n", FwVolHobCount));
+    for(i=0; i< FwVolHobCount; i++)
+    {
+        DEBUG ((DEBUG_INFO, "TpmFwVolHob[i].Size = %x \n", TpmFwVolHob[i].Size));
+        DEBUG ((DEBUG_INFO, "TpmFwVolHob[i].baseAddress = %lx \n", TpmFwVolHob[i].baseAddress));
+        if(gTcg2SpecVersion == TCG2_PROTOCOL_SPEC_TCG_1_2)
+        {
+            SHA1Update( &Sha1Ctx,  (unsigned char *)(UINTN)TpmFwVolHob[i].baseAddress, (u32)TpmFwVolHob[i].Size );
+        }
+        else if(gTcg2SpecVersion == TCG2_PROTOCOL_SPEC_TCG_2)
+        {
+            if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA256)
+            {
+                sha256_process( &Sha2Ctx, (unsigned char *)(UINTN)TpmFwVolHob[i].baseAddress, (u32)TpmFwVolHob[i].Size );
+            }
+            if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA1)
+            {
+                SHA1Update( &Sha1Ctx, (unsigned char *)(UINTN)TpmFwVolHob[i].baseAddress, (u32)TpmFwVolHob[i].Size );
+            }
+            if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA384)
+            {
+                sha512_process(&Sha384Ctx, (unsigned char *)(UINTN)TpmFwVolHob[i].baseAddress, (u32)TpmFwVolHob[i].Size);
+            }
+            if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA512)
+            {
+                sha512_process(&Sha512Ctx, (unsigned char *)(UINTN)TpmFwVolHob[i].baseAddress, (u32)TpmFwVolHob[i].Size);
+            }
+            if( gPcrBanks & TREE_BOOT_HASH_ALG_SM3)
+            {
+                sm3_update(&Sm3Ctx, (unsigned char *)(UINTN)TpmFwVolHob[i].baseAddress, (u32)TpmFwVolHob[i].Size);
+            }
+        }
+    }
+    
+    if(gTcg2SpecVersion == TCG2_PROTOCOL_SPEC_TCG_1_2)
+    {
+        SHA1Final((unsigned char *)&Sha1Digest, &Sha1Ctx);
+        //printbuffer(Sha1Digest,SHA1_DIGEST_SIZE );
+        CopyMem(Tcg20Event.Digests.digests[0].digest.sha1, Sha1Digest, SHA1_DIGEST_SIZE);
+        Tcg20Event.Digests.digests[0].hashAlg = TPM2_ALG_SHA1;
+    }
+    else if(gTcg2SpecVersion == TCG2_PROTOCOL_SPEC_TCG_2)
+    {
+        if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA1)
+        {
+            SHA1Final((unsigned char *)&TpmDigest.sha1, &Sha1Ctx);
+            CopyMem(&Tcg20Event.Digests.digests[Count].digest.sha1, &TpmDigest.sha1, SHA1_DIGEST_SIZE);
+            Tcg20Event.Digests.digests[Count].hashAlg = TPM2_ALG_SHA1;
+            Count+=1;
+        }
+        if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA256)
+        {
+            sha256_done(&Sha2Ctx, (unsigned char *)&TpmDigest.sha256);
+            CopyMem(&Tcg20Event.Digests.digests[Count].digest.sha256, &TpmDigest.sha256, SHA256_DIGEST_SIZE);
+            Tcg20Event.Digests.digests[Count].hashAlg = TPM2_ALG_SHA256;
+            Count+=1;
+        }
+        if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA384)
+        {
+            sha384_done(&Sha384Ctx, (unsigned char *)&TpmDigest.sha384 );
+            CopyMem(&Tcg20Event.Digests.digests[Count].digest.sha384,  &TpmDigest.sha384, SHA384_DIGEST_SIZE);
+            Tcg20Event.Digests.digests[Count].hashAlg = TPM2_ALG_SHA384;
+            Count+=1;
+        }
+        if( gPcrBanks & TREE_BOOT_HASH_ALG_SHA512)
+        {
+            sha512_done(&Sha512Ctx, (unsigned char *)&TpmDigest.sha512);
+            CopyMem(&Tcg20Event.Digests.digests[Count].digest.sha512,  &TpmDigest.sha512, SHA512_DIGEST_SIZE);
+            Tcg20Event.Digests.digests[Count].hashAlg = TPM2_ALG_SHA512;
+            Count+=1;
+        }
+        if( gPcrBanks & TREE_BOOT_HASH_ALG_SM3)
+        {
+            sm3_final((unsigned char *)&TpmDigest.sm3_256, &Sm3Ctx);
+            CopyMem(&Tcg20Event.Digests.digests[Count].digest.sm3_256,  &TpmDigest.sm3_256, SM3_256_DIGEST_SIZE);
+            Tcg20Event.Digests.digests[Count].hashAlg = TPM2_ALG_SM3_256;
+            Count+=1;
+        }
+        
+        Tcg20Event.Digests.count = (UINT32)Count;
+    }
+    
+    Status = HashLogExtendEx->AmiHashLogExtendEx(PeiServices, TrEEPeiPpi, NULL, 0, 0, &Tcg20Event, (UINT8*)EventData);
+#endif
     
     DEBUG(( DEBUG_INFO, "MeasureLogDxeFwVol - %r\n", Status));
     return Status;
@@ -2313,7 +2518,7 @@ EFI_STATUS MeasureNISTManifest(
                            "SP800-155 Event", 
                            AsciiStrLen("SP800-155 Event")); 
     
-    EventDataPtr += sizeof(EFI_GUID)
+    EventDataPtr += sizeof(EFI_GUID);
 
     *(UINT32 *)EventDataPtr = TcgOemVenderID;
     EventDataPtr += sizeof(UINT32);
@@ -2380,11 +2585,12 @@ EFI_STATUS MeasureNISTManifest2(
         return EFI_NOT_FOUND;
     }
 
-    Size += (AsciiStrLen(CONVERT_TO_STRING(NistPlatformManufacturerStr)) + 1) + 
-            (AsciiStrLen(CONVERT_TO_STRING(NistPlatformModel) + 1)) +
-            (AsciiStrLen(CONVERT_TO_STRING(NistFirmwareManufacturerStr)) + 1) + 
-            (AsciiStrLen(CONVERT_TO_STRING(NistFirmwareManufacturerId)) + 1) +
-            (AsciiStrLen(CONVERT_TO_STRING(NistFirmwareVersion)) + 1);
+    Size += (sizeof(CONVERT_TO_STRING(NistPlatformManufacturerStr))) + 1 +
+            (sizeof(CONVERT_TO_STRING(NistPlatformVersion))) + 1 +
+            (sizeof(CONVERT_TO_STRING(NistPlatformModel))) + 1 + 
+            (sizeof(CONVERT_TO_STRING(NistFirmwareManufacturerStr))) + 1 + 
+            (sizeof(CONVERT_TO_STRING(NistFirmwareManufacturerId))) + 1 + 
+            (sizeof(CONVERT_TO_STRING(NistFirmwareVersion)))+1;
             
     Status = (*PeiServices)->AllocatePool(PeiServices, Size, (void **)&TrEEEventData);
     if(EFI_ERROR(Status))return Status;
@@ -2403,7 +2609,7 @@ EFI_STATUS MeasureNISTManifest2(
                               "SP800-155 Event", 
                               AsciiStrLen("SP800-155 Event")); 
        
-    EventDataPtr += sizeof(EFI_GUID)
+    EventDataPtr += sizeof(EFI_GUID);
 
     *(UINT32 *)EventDataPtr = TcgOemVenderID;
     EventDataPtr += sizeof(UINT32);
@@ -2414,8 +2620,8 @@ EFI_STATUS MeasureNISTManifest2(
 
 
     //platform Manufacturer
-    EventDataPtr +=  sizeof(EFI_GUID));
-    StringSize = AsciiStrLen(CONVERT_TO_STRING(NistPlatformManufacturerStr))+1;
+    EventDataPtr +=  sizeof(EFI_GUID);
+    StringSize = sizeof(CONVERT_TO_STRING(NistPlatformManufacturerStr));
     *EventDataPtr = StringSize;
     EventDataPtr +=1;
     StringPtr = CONVERT_TO_STRING(NistPlatformManufacturerStr);
@@ -2427,8 +2633,7 @@ EFI_STATUS MeasureNISTManifest2(
     EventDataPtr+=StringSize;
     
     //platform Manufacturer
-    EventDataPtr +=  sizeof(EFI_GUID));
-    StringSize = AsciiStrLen(CONVERT_TO_STRING(NistPlatformVersion))+1;
+    StringSize = sizeof(CONVERT_TO_STRING(NistPlatformVersion));
     *EventDataPtr = StringSize;
     EventDataPtr +=1;
     StringPtr = CONVERT_TO_STRING(NistPlatformVersion);
@@ -2440,7 +2645,7 @@ EFI_STATUS MeasureNISTManifest2(
     EventDataPtr+=StringSize;
     
     //platformModel
-    StringSize = AsciiStrLen(CONVERT_TO_STRING(NistPlatformModel))+1;
+    StringSize = sizeof(CONVERT_TO_STRING(NistPlatformModel));
     *EventDataPtr = StringSize;
     EventDataPtr +=1;
     StringPtr = CONVERT_TO_STRING(NistPlatformModel);
@@ -2452,7 +2657,7 @@ EFI_STATUS MeasureNISTManifest2(
     EventDataPtr+=StringSize;
     
     //FirmwareManufacturerStr
-    StringSize = AsciiStrLen(CONVERT_TO_STRING(NistFirmwareManufacturerStr))+1;
+    StringSize = sizeof(CONVERT_TO_STRING(NistFirmwareManufacturerStr));
     *EventDataPtr = StringSize;
     EventDataPtr +=1;
     StringPtr = CONVERT_TO_STRING(NistFirmwareManufacturerStr);
@@ -2465,7 +2670,7 @@ EFI_STATUS MeasureNISTManifest2(
     
     
     //FirmwareManufacturerId
-    StringSize = AsciiStrLen(CONVERT_TO_STRING(NistFirmwareManufacturerId))+1;
+    StringSize = sizeof(CONVERT_TO_STRING(NistFirmwareManufacturerId));
     *EventDataPtr = StringSize;
     EventDataPtr +=1;
     StringPtr = CONVERT_TO_STRING(NistFirmwareManufacturerId);
@@ -2478,7 +2683,7 @@ EFI_STATUS MeasureNISTManifest2(
     
     
     //FirmwareVersion
-    StringSize = AsciiStrLen(CONVERT_TO_STRING(NistFirmwareVersion))+1;
+    StringSize = sizeof(CONVERT_TO_STRING(NistFirmwareVersion));
     *EventDataPtr = StringSize;
     EventDataPtr +=1;
     StringPtr = CONVERT_TO_STRING(NistFirmwareVersion);
@@ -2838,6 +3043,9 @@ EFI_PEI_NOTIFY_DESCRIPTOR   CpuMicrodeCallback =
 #endif
 
 
+
+
+
 //*******************************************************************************
 //<AMI_PHDR_START>
 //
@@ -2904,10 +3112,15 @@ EFI_STATUS FindAndMeasureDxeCore(CONST EFI_PEI_SERVICES  **PeiServices)
     {
         for(i=0; RomArea!=NULL; i++)
         {
-            
+#if defined (TCGNIST_03_OR_NEWER) && (TCGNIST_03_OR_NEWER!=0)
+            if(((RomArea->Attributes & AMI_ROM_AREA_MEASURED) == AMI_ROM_AREA_MEASURED)||
+               ((RomArea->Attributes & AMI_ROM_AREA_FV_ACCESS_ATTRIBUTES) != 0
+               &&(RomArea->Attributes & (AMI_ROM_AREA_FV_PEI | AMI_ROM_AREA_VITAL)) != (AMI_ROM_AREA_FV_PEI | AMI_ROM_AREA_VITAL)))
+#else
             if(((RomArea->Attributes & ROM_AREA_FV_SIGNED) && (RomArea->Attributes & ROM_AREA_TCG_MEASURED)) ||
                     (((RomArea->Attributes & (ROM_AREA_FV_PEI+ROM_AREA_FV_DXE)) &&
                      !(RomArea->Attributes & ROM_AREA_VITAL) ) ))  // Attributes)
+#endif
             {
                 
                 FwVolHobArray[Count].baseAddress = RomArea->Address;

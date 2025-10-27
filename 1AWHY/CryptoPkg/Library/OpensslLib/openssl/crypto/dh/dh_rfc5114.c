@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -17,10 +17,10 @@
 
 #include <stdio.h>
 #include "internal/cryptlib.h"
-#include "dh_locl.h"
+#include "dh_local.h"
 #include <openssl/bn.h>
-#include "internal/bn_dh.h"
-#include <bn/bn_lcl.h>	//APTIOV OVERRIDE - for build error 1.1.0
+#include "crypto/bn_dh.h"
+#include <bn/bn_local.h>	//APTIOV OVERRIDE - for build error 1.1.0
 
 /*
  * Macro to make a DH structure from BIGNUM data. NB: although just copying

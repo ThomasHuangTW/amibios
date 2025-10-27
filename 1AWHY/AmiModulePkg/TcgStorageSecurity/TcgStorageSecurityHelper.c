@@ -106,7 +106,7 @@ CmpName(
     UINT8   HeaderSize = 0;
     EFI_STATUS  Status;
    
-    gBS->SetMem(DecodedString, DataBufferLength, 0);
+    ZeroMem(DecodedString, DataBufferLength);
     Status = DecodeTokenHeader(ListPtr, DecodedString, &DataBufferLength, &Length, &HeaderSize);
     if (EFI_ERROR(Status)) return 1;
     return AsciiStrCmp ((const CHAR8 *)DecodedString,(const CHAR8 *) StartColumnString); 
@@ -2541,8 +2541,8 @@ OpenSessionAndAuthenticate (
 
     EFI_STATUS      Status;
 
-    gBS->SetMem(Buffer, BufferLength, 0);
-    gBS->SetMem(SessionParams, sizeof (SESSION_PARAMS), 0);
+    ZeroMem(Buffer, BufferLength);
+    ZeroMem(SessionParams, sizeof (SESSION_PARAMS));
     
     // Open session to Admin SP as the SID authority using the MSID password
     SessionParams->InvokingID = SM_UID;
@@ -2553,13 +2553,13 @@ OpenSessionAndAuthenticate (
     
     Status = SMUidStartSession (OpalDevice, SessionParams, Buffer, BufferLength);
     TCG_STORAGE_ERR_CHECK(Status);
-    gBS->SetMem(Buffer, BufferLength, 0);
+    ZeroMem(Buffer, BufferLength);
     
     // Authenticate only if pwd buffer is valid
     if (Pwd) {
         Status = SpObjectUidAuthenticate (OpalDevice, SessionParams, Buffer, BufferLength, AuthObj2, Pwd, PwdLength);
         TCG_STORAGE_ERR_CHECK_CLOSE_SESSION(Status);
-        gBS->SetMem(Buffer, BufferLength, 0);
+        ZeroMem(Buffer, BufferLength);
         Status = GetResponse (OpalDevice, Buffer, BufferLength, SessionParams);
         TCG_STORAGE_ERR_CHECK_CLOSE_SESSION(Status);
     }

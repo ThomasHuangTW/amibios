@@ -1763,7 +1763,8 @@
   Offset(2741),   TR2B, 16, // Offset(2741),  PERST# to BBRST# delay time during WWAN OFF
   Offset(2743),   WSID, 16, // Offset(2743),  WWAN OEM SVID
   Offset(2745),   WSTO, 16, // Offset(2745),  WWAN SVID Timeout
+  Offset(2747),   MSUB, 8,  // Offset(2747),  PCI BUS resource occupied boundary
 // AMI_OVERRIDE_START >>> EIP533268
-  Offset(2747),   E3EN, 8,  // Offset(2747),  IPCM online PCH mode Enable/Disable
+  Offset(2748),   E3EN, 8,  // Offset(2748),  IPCM online PCH mode Enable/Disable
 // AMI_OVERRIDE_END <<< EIP533268
   }

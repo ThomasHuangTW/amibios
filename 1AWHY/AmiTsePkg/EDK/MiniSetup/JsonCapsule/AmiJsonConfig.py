@@ -6,19 +6,18 @@ import json
 
 #This function is created to provide the help usage of the script
 def usage_AmiJsonConfig():
-    print "\nAmiJsonConfig.py v. 1.00 Copyright (C) 2020 AMI"
-    print "\nUsage: AmiJsonConfig.py [-h]"
-    print "To provide specific input file name:\n \t AmiJsonConfig.py  [-i] <input file name.(json)>"
-    print "\nTo provide specific output file name:\n \t AmiJsonConfig.py  [-o] <output file name.(json)>"
-    print "\nTo provide specific capsule Id:\n \t AmiJsonConfig.py  [-c] <CapsuleID>"
-    print "\nTo create a signed capsule with password  :\n \t AmiJsonConfig.py  [-sign] <password>"
-    print "\nTo get a report of specific capsule file:\n \t AmiJsonConfig.py  [-r] <capsule file name.(cap)>"
-    print "\n\nNotes:\n1. The expression enclosed by <> means it is a mandatory field"
-    print "2. The expression enclosed by [] means it is a optional field"
-    print "3. If you provide any option argument that is -i, -o, -c, -sign then it is must to provide the next mandatory argument"
-    print "4. If Input file name is provided then the file extension has to be (.json)\n5. If Output file name is provided then the file extension has to be (.cap)\n6. CapsuleID should be numeric"
-    print "7. If Input file name is not provided then it is must to keep a file with name (AmiJsonCapsule.json) in the root"
-    print "8. If Output file name is not provided then the script will generate a capsule file with name (AmiJsonCapsule.cap)"
+    print ("\nusage: AmiJsonConfig.py [-h]")
+    print ("To prodvide specific input file name:\n \t AmiJsonConfig.py  [-i] <input file name.(json)>")
+    print ("\nTo prodvide specific output file name:\n \t AmiJsonConfig.py  [-o] <output file name.(json)>")
+    print ("\nTo prodvide specific capsule Id:\n \t AmiJsonConfig.py  [-c] <CapsuleID>")
+    print ("\nTo create a signed capsule with password  :\n \t AmiJsonConfig.py  [-sign] <password>")
+    print ("\nTo get a report of specific capsule file:\n \t AmiJsonConfig.py  [-r] <capsule file name.(cap)>")
+    print ("\n\nNote:\n1. The expression enclosed by <> means it is a mandatory field")
+    print ("2. The expression enclosed by [] means it is a optional field")
+    print ("3. If you provide any option argument that is -i, -o, -c, -sign then it is must to provide the next mandatory argument")
+    print ("4. If Input file name is provided then the file extension has to be (.json)\n5.If Output file name is provided then the file extension has to be (.cap)\n6.CapsuleID should be numeric")
+    print ("7. If Input file name is not provided then it is must to keep a file with name (AmiJsonCapsule.json) in the root")
+    print ("8. If Output file name is not provided then the script will generate a capsule file with name (AmiJsonCapsule.cap)")
     sys.exit()
 
 #This function is created to provide the report of any existing capsule file
@@ -27,13 +26,13 @@ def Report_Capsule():
     try:
         f = open(ReportJson, "rb")
     except:
-        print "Capsule file is not available to provide the report"
+        print ("No such Capsule file is available to provide the report")
         sys.exit()
         
     file =open("ResultJson.json","wb")
     try:
         byte = f.read(1)
-        while byte != "":
+        while byte != b"":
             i = i+1
             # Do stuff with byte.
             byte = f.read(1)
@@ -51,7 +50,7 @@ def Report_Capsule():
 
         file.close()
         
-        print "Capsule result is dumped into the file:- ResultJson.json"
+        print ("Capsule result is dumped into the file:- ResultJson.json")
         sys.exit()
         
     finally:
@@ -105,21 +104,21 @@ while(arguments >= position):
        try: 
            inputfile = sys.argv[position + 1]
        except:
-           print"Please Provide the input file name"
+           print("Please Provide the input file name")
            sys.exit()
            
     if sys.argv[position] == '-o':
        try:
            outputfile = sys.argv[position + 1]
        except:
-           print"Please Provide the output file name"
+           print("Please Provide the output file name")
            sys.exit()
            
     if sys.argv[position] == '-c':
         try:
            CapsuleID = int(sys.argv[position + 1])
         except:   
-           print"Please Provide the Capsule Id"
+           print("Please Provide the Capsule Id")
            sys.exit()
 
     if sys.argv[position] == '-r':
@@ -127,7 +126,7 @@ while(arguments >= position):
         try:
            ReportJson = sys.argv[position + 1]
         except:   
-           print"Please Provide the Capsule file to get the report"
+           print("Please Provide the Capsule file to get the report")
            sys.exit()
                    
     if sys.argv[position] == '-sign':
@@ -135,7 +134,7 @@ while(arguments >= position):
        try:
         password = sys.argv[position + 1]
        except IndexError:
-        print "Please Provide the Password"
+        print ("Please Provide the Password")
         sys.exit()
        
     position = position + 1  
@@ -144,24 +143,24 @@ while(arguments >= position):
 if ReportCapsule == 1:
     Report_Capsule()
 
-#checking the existence of output capsule file    
+#checking the existance of output capsule file    
 if os.path.exists(outputfile):
     FileOverride = 1
 
 #Checking the input output file formats   
 if not(inputfile.endswith('.json')):
-    print "Wrong Input file format"
+    print ("Wrong Input file format")
     sys.exit()
     
 if not(outputfile.endswith('.cap')):
-    print "Wrong output file format"
+    print ("Wrong output file format")
     sys.exit()
        
 #Reading the Json File
 try:
     Jsonfile = open(inputfile, "rb")
 except:
-    print "No such Input file is available"
+    print ("No such Input file is available")
     sys.exit()
 
 buffer = Jsonfile.read()
@@ -170,7 +169,7 @@ buffer = Jsonfile.read()
 try:
     json.loads(buffer)
 except:
-    print "Invalid input Json file format\n Please provide the Json file with correct format"
+    print ("Invalid input Json file format\n Please provide the Json file with correct format")
     sys.exit()
 
 #parsing the Json data to get the payload length    
@@ -200,16 +199,16 @@ if signedimage == 1:
    file2.write(var1)
    file2.write(var2)
    file2.write(buffer)
-   file2.write(zero)
+   file2.write(zero.encode())
    file2.write(ffsbuffer)
-   file2.write(zero)
+   file2.write(zero.encode())
    file2.close()
    
 #creating the JSONData.bin file
    file3 =open("JSONData.bin","wb")
    file3.write(var2)
    file3.write(buffer)
-   file3.write(zero)
+   file3.write(zero.encode())
    file3.close()
 
 #defining the commands path for signing the capsule image
@@ -219,10 +218,10 @@ if signedimage == 1:
    path4 = 'cryptocon -y -c2 -s -x JSONData.bin.p7 -f TempJson.cap -o ' + outputfile
 
 #Executing the commands to sign the capsule and creating the final Capsule.cap file   
-   subprocess.call(path1)
-   subprocess.call(path2)
-   subprocess.call(path3)
-   subprocess.call(path4) 
+   subprocess.call(path1, shell=True)
+   subprocess.call(path2, shell=True)
+   subprocess.call(path3, shell=True)
+   subprocess.call(path4, shell=True) 
 
 #Capsule is not Signed
 else:
@@ -230,10 +229,10 @@ else:
     file4.write(var1)
     file4.write(var2)
     file4.write(buffer)
-    file4.write(zero)
+    file4.write(zero.encode())
     file4.close()
     if FileOverride == 1:
-        print "Capsule file is generated successfully by overriding " + outputfile  
+        print ("Capsule file is generated successfully by overriding " + outputfile ) 
     else:
-        print "Capsule file is generated successfully as " + outputfile
+        print ("Capsule file is generated successfully as " + outputfile)
         

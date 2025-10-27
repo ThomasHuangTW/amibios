@@ -1,3 +1,11 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
 /*
  * Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -10,7 +18,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>
-#include "bio_lcl.h"
+#include "bio_local.h"
 #ifndef OPENSSL_NO_SOCK
 # define SOCKET_PROTOCOL IPPROTO_TCP
 # ifdef SO_MAXCONN
@@ -236,6 +244,7 @@ int BIO_accept(int sock, char **ip_port)
 {
     BIO_ADDR res;
     int ret = -1;
+    size_t maxlen;  //APTIOV Override to avoid buffer overlap assert.
 
     ret = BIO_accept_ex(sock, &res, 0);
     if (ret == (int)INVALID_SOCKET) {
@@ -251,8 +260,12 @@ int BIO_accept(int sock, char **ip_port)
     if (ip_port != NULL) {
         char *host = BIO_ADDR_hostname_string(&res, 1);
         char *port = BIO_ADDR_service_string(&res, 1);
-        if (host != NULL && port != NULL)
-            *ip_port = OPENSSL_zalloc(strlen(host) + strlen(port) + 2);
+        if (host != NULL && port != NULL) {
+            //APTIOV Override to avoid buffer overlap assert.
+            maxlen = strlen(host) + strlen(port) + 2;
+            *ip_port = OPENSSL_zalloc(maxlen);
+            //APTIOV Override to avoid buffer overlap assert.
+        }
         else
             *ip_port = NULL;
 
@@ -261,9 +274,11 @@ int BIO_accept(int sock, char **ip_port)
             BIO_closesocket(ret);
             ret = (int)INVALID_SOCKET;
         } else {
-            strcpy(*ip_port, host);
-            strcat(*ip_port, ":");
-            strcat(*ip_port, port);
+            //APTIOV Override to avoid buffer overlap assert.
+            AsciiStrCpyS(*ip_port, maxlen, host);
+            AsciiStrCatS(*ip_port, maxlen, ":");
+            AsciiStrCatS(*ip_port, maxlen, port);
+            //APTIOV Override to avoid buffer overlap assert.
         }
         OPENSSL_free(host);
         OPENSSL_free(port);

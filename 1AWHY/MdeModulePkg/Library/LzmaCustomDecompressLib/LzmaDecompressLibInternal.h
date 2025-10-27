@@ -9,6 +9,10 @@
 #ifndef __LZMADECOMPRESSLIB_INTERNAL_H__
 #define __LZMADECOMPRESSLIB_INTERNAL_H__
 
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1816
+// EIP#628066
+#include <Base.h>
+// APTIOV_OVERRIDE_END
 #include <PiPei.h>
 #include <Library/BaseLib.h>
 #include <Library/BaseMemoryLib.h>
@@ -45,6 +49,13 @@
                           in DestinationSize and the size of the scratch
                           buffer was returned in ScratchSize.
 
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1816
+// EIP#628066
+  @retval RETURN_UNSUPPORTED  DestinationSize cannot be output because the
+                              uncompressed buffer size (in bytes) does not fit
+                              in a UINT32. Output parameters have not been
+                              modified.
+// APTIOV_OVERRIDE_END
 **/
 RETURN_STATUS
 EFIAPI

@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -16,11 +16,10 @@
 #include <Efi.h>
 #include "Token.h"
 #else
-#include "Tiano.h"
 #include "tokens.h"
 #endif
 
-/* temporary rollback
+#if TSE_STRICT_MODE_GCC_SUPPORT 
 #include "bootflow.h"
 #include "variable.h"
 
@@ -65,14 +64,16 @@ typedef struct {
 #endif
 
 #include "AMITSEElinksHooks.h"
-*/
+#endif
 #include "AMITSEElinks.h"
 
 UINTN gHookBase = TSE_HOOKBASE_VALUE;
 
 typedef VOID TSE_HOOK (VOID);
-extern TSE_HOOK HOOK_LIST_FROM_ELINKS1;
 
+#if !TSE_STRICT_MODE_GCC_SUPPORT 
+TSE_HOOK HOOK_LIST_FROM_ELINKS1;
+#endif
 #define HOOK0   (TSE_HOOK *)((UINTN)TSE_HOOKBASE_VALUE)
 #define HOOK1	(TSE_HOOK *)((UINTN)TSE_HOOKBASE_VALUE+1)
 #define HOOK2	(TSE_HOOK *)((UINTN)TSE_HOOKBASE_VALUE+2)

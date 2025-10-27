@@ -4,7 +4,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2011 - 2016 Intel Corporation.
+  Copyright 2011 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -79,13 +79,16 @@ EFI_STATUS
   This function will not invoke BIOS Guard Module, only create script required for writing to flash.
   @warning This function would be called by runtime driver, please do not use any MMIO macro here.
 
-  @param[in] This           Pointer to the BIOSGUARD_PROTOCOL instance.
-  @param[in] Address        This value specifies the offset from the start of the SPI Flash component where BIOS Image is located.
-  @param[in] DataByteCount  Number of bytes in the data portion.
-  @param[in] Buffer         Pointer to caller-allocated buffer containing the dada sent.
+  @param[in] This             Pointer to the BIOSGUARD_PROTOCOL instance.
+  @param[in] Address          This value specifies the offset from the start of the SPI Flash component where BIOS Image is located.
+  @param[in] DataByteCount    Number of bytes in the data portion.
+  @param[in] Buffer           Pointer to caller-allocated buffer containing the data sent.
+
+  @retval EFI_SUCCESS         Successfully filled the BIOS Guard script buffer.
+  @retval EFI_BAD_BUFFER_SIZE DataSectionSize in BGUP header exceeds the size of BIOS Guard script buffer
 **/
 typedef
-VOID
+EFI_STATUS
 (EFIAPI *BIOSGUARD_WRITE)(
   IN BIOSGUARD_PROTOCOL *This,
   IN UINTN              Address,

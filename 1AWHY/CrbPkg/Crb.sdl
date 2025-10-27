@@ -18,7 +18,7 @@ End
 
 TOKEN
     Name  = "CRB_PROJECT_MINOR_VERSION"
-    Value  = "47"
+    Value  = "48"
     TokenType = Integer
     TargetMAK = Yes
     TargetH = Yes

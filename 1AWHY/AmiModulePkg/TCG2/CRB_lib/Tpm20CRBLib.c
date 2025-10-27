@@ -1,15 +1,10 @@
-//**********************************************************************
-//**********************************************************************
-//**                                                                  **
-//**        (C)Copyright 1985-2013, American Megatrends, Inc.         **
-//**                                                                  **
-//**                       All Rights Reserved.                       **
-//**                                                                  **
-//**        5555 Oakbrook Pkwy, Suite 200, Norcross, GA 30093         **
-//**                                                                  **
-//**                       Phone: (770)-246-8600                      **
-//**                                                                  **
-//**********************************************************************
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
 //*************************************************************************
 // $Header: /Alaska/SOURCE/Modules/TcgNext/Libraries/Tpm20CrbLib/Tpm20CRBLib.c 1     10/08/13 11:59a Fredericko $
 //
@@ -199,10 +194,6 @@ PttHciSend(
 BOOLEAN
 EFIAPI
 PttHciPresenceCheck();
-#endif
-
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",off)
 #endif
 
 UINT8 *
@@ -702,8 +693,9 @@ CrbSubmitCmd(
 #if FTpmPlatformProfile == 1
             Status = iTpmExecuteCommand(InputBuffer,InputBufferSize,OutputBuffer, OutputBufferSize );
             return Status;
-#endif
+#else
             return EFI_UNSUPPORTED;
+#endif
         }
     }
 

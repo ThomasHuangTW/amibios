@@ -693,6 +693,17 @@ MeFormCallBackFunction (
   KeyValue = CallbackValues->QuestionId;
 // AMI_OVERRIDE_END <<< For AMI setup style
 
+// APTIOV_OVERRIDE_RC_START : EIP629708: [TGL] MeSetupStorage.AfterEoP always 0 if enable token ALWAYS_PUBLISH_HII_RESOURCES
+  Size = sizeof (ME_SETUP_STORAGE);
+  Status = gRT->GetVariable (L"MeSetupStorage", &gMeSetupVariableGuid, &VariableAttr, &Size, &MeSetupStorage);
+  if ((!EFI_ERROR (Status)) && (MeSetupStorage.AfterEoP == 0)) {
+      if (MeIsAfterEndOfPost ()) {
+          MeSetupStorage.AfterEoP = 1;
+          gRT->SetVariable (L"MeSetupStorage", &gMeSetupVariableGuid, VariableAttr, Size, &MeSetupStorage);
+      }
+  }
+// APTIOV_OVERRIDE_RC_END
+
   DEBUG ((DEBUG_INFO, "%a () enter, Action = 0x%x, KeyValue = 0x%x\n", __FUNCTION__, Action, KeyValue));
 
   if (Action >= EFI_BROWSER_ACTION_DEFAULT_STANDARD) {

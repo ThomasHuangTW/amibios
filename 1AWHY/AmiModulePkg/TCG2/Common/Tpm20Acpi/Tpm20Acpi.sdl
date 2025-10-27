@@ -49,7 +49,6 @@ TOKEN
 	TargetH = Yes
 End
 
-
 TOKEN
 	Name  = "INTELFTPMBASE"
 	Value  = "0xFED70000"

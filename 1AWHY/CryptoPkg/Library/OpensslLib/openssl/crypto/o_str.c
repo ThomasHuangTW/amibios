@@ -1,13 +1,13 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
 //***********************************************************************
 
 /*
- * Copyright 2003-2019 The OpenSSL Project Authors. All Rights Reserved.
+ * Copyright 2003-2020 The OpenSSL Project Authors. All Rights Reserved.
  *
  * Licensed under the OpenSSL license (the "License").  You may not use
  * this file except in compliance with the License.  You can obtain a copy
@@ -20,17 +20,6 @@
 #include <openssl/crypto.h>
 #include "internal/cryptlib.h"
 #include "internal/o_str.h"
-
-//APTIOV OVERRIDE starts - for build error 1.1.0
-char *
-int_strerror(error)
-    int error;			/* Integer identifying error (must be
-				         * one of the officially-defined Sprite
-				         * errors, as defined in errno.h). */
-{
-    return NULL;
-}
-//APTIOV OVERRIDE ends - for build error 1.1.0
 
 int OPENSSL_memcmp(const void *v1, const void *v2, size_t n)
 {
@@ -46,12 +35,23 @@ int OPENSSL_memcmp(const void *v1, const void *v2, size_t n)
 char *CRYPTO_strdup(const char *str, const char* file, int line)
 {
     char *ret;
-
+    size_t maxlen;   //APTIOV Override - To avoid buffer overlap assert.
+    
     if (str == NULL)
         return NULL;
-    ret = CRYPTO_malloc(strlen(str) + 1, file, line);
-    if (ret != NULL)
-        strcpy(ret, str);
+    //APTIOV Override starts - To avoid buffer overlap assert.
+    maxlen = strlen(str) + 1;
+    
+    //Prevent buffer overflow attack for BufferIn
+    if (maxlen > MAX_STRING_SIZE)
+        return NULL;        
+    
+    ret = CRYPTO_malloc(maxlen, file, line);    
+    
+    if (ret != NULL){
+        AsciiStrCpyS(ret,maxlen,str);  
+    }    
+	//APTIOV Override ends - To avoid buffer overflow assert.
     return ret;
 }
 
@@ -239,7 +239,7 @@ char *OPENSSL_buf2hexstr(const unsigned char *buffer, long len)
 
 int openssl_strerror_r(int errnum, char *buf, size_t buflen)
 {
-#if defined(_MSC_VER) && _MSC_VER>=1400
+#if defined(_MSC_VER) && _MSC_VER>=1400 && !defined(_WIN32_WCE)
     return !strerror_s(buf, buflen, errnum);
 #elif defined(_GNU_SOURCE)
     char *err;
@@ -276,7 +276,7 @@ int openssl_strerror_r(int errnum, char *buf, size_t buflen)
     /* Fall back to non-thread safe strerror()...its all we can do */
     if (buflen < 2)
         return 0;
-    err = int_strerror(errnum);	//APTIOV OVERRIDE - for build error 1.1.0
+    err = strerror(errnum);
     /* Can this ever happen? */
     if (err == NULL)
         return 0;

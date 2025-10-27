@@ -118,6 +118,13 @@ TOKEN
 End
 
 TOKEN
+    Name  = "ACPI_RC_MCFG_SSDT_PATH"
+    Value  = "Intel/TigerLakeBoardPkg/Acpi/AcpiTables/Mcfg/Mcfg.act"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
     Name  = "ACPI_RC_ECDT_PATH"
     Value  = "Intel/TigerLakeBoardPkg/Acpi/AcpiTables/Ecdt/Ecdt.act"
     TokenType = Expression
@@ -208,6 +215,12 @@ ELINK
     Parent  = "ACPI_RC_SSDT_LIST"
     InvokeOrder = AfterParent
     Token = "ACPI_APIC_TBL" "=" "0"
+End
+
+ELINK
+    Name  = "$(ACPI_RC_MCFG_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
 End
 
 ELINK

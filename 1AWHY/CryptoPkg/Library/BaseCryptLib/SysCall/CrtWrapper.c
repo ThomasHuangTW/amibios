@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -18,12 +18,15 @@ SPDX-License-Identifier: BSD-2-Clause-Patent
 #include <CrtLibSupport.h>
 #include <Token.h> //APTIOV OVERRIDE - Controlling build of wrapper methods based on SDL token
 
-//APTIOV OVERRIDE - Controlling build of wrapper methods based on SDL token
+//APTIOV OVERRIDE starts- Controlling build of wrapper methods based on SDL token
 #if defined DISABLE_STDLIB_WRAPPER_METHODS && DISABLE_STDLIB_WRAPPER_METHODS==0
 
 int errno = 0;
-#endif  //APTIOV OVERRIDE - Controlling build of wrapper methods based on SDL token
 
+/* APTIOV OVERRIDE - When AmiModulePkg >= 39 is used, IntrinsicsLib from AmiModulePkg will be consumed 
+ in IA32 instead of CryptoPkg's IntrinsicLib. So adding "_fltused" here to avoid build error.*/
+int _fltused  = 1;
+#endif  //APTIOV OVERRIDE ends- Controlling build of wrapper methods based on SDL token
 
 FILE  *stderr = NULL;
 FILE  *stdin  = NULL;
@@ -36,6 +39,17 @@ int
   IN  VOID  *Buffer2
   );
 
+int BIO_printf (void *bio, const char *format, ...)
+{
+  return 0;
+}
+
+int BIO_snprintf(char *buf, size_t n, const char *format, ...)
+{
+  return 0;
+}
+//APTIOV OVERRIDE - Controlling build of wrapper methods based on SDL token
+#if defined DISABLE_STDLIB_WRAPPER_METHODS && DISABLE_STDLIB_WRAPPER_METHODS==0
 //
 // Duplicated from EDKII BaseSortLib for qsort() wrapper
 //
@@ -120,9 +134,6 @@ QuickSortWorker (
 
   return;
 }
-
-//APTIOV OVERRIDE - Controlling build of wrapper methods based on SDL token
-#if defined DISABLE_STDLIB_WRAPPER_METHODS && DISABLE_STDLIB_WRAPPER_METHODS==0
 
 //---------------------------------------------------------
 // Standard C Run-time Library Interface Wrapper
@@ -405,20 +416,6 @@ size_t fwrite (const void *buffer, size_t size, size_t count, FILE *stream)
 //
 //  -- Dummy OpenSSL Support Routines --
 //
-/*
-//APTIOV OVERRIDE start - Commented as Openssl library provides these methods. 
-// Users not using openssl can uncomment these lines to prevent build error.
-int BIO_printf (void *bio, const char *format, ...)
-{
-  return 0;
-}
-
-int BIO_snprintf(char *buf, size_t n, const char *format, ...)
-{
-  return 0;
-}
-*/
-//APTIOV OVERRIDE ends
 
 #ifdef __GNUC__
 
@@ -437,8 +434,7 @@ NopFunction (
 {
 }
 
-//APTIOV OVERRIDE starts
-void exit (int e)
+void abort (void)
 {
   NoReturnFuncPtr NoReturnFunc;
 
@@ -449,12 +445,14 @@ void exit (int e)
 
 #else
 
-void exit (int e)
+void abort (void)
 {
+  // Do nothing
 }
 
 #endif
 
+//APTIOV OVERRIDE starts
 int fputs (const char *s, FILE *f)
 {
   return 0;

@@ -642,7 +642,7 @@ Tpm20MeasureActionI (
     EFI_STATUS                        Status=EFI_SUCCESS;
     
     if(String == NULL ) return EFI_INVALID_PARAMETER;
-    if(PCRIndex < 0 || PCRIndex > 7) return EFI_INVALID_PARAMETER;
+    if(PCRIndex > 7) return EFI_INVALID_PARAMETER;
 
     TcgEvent.PCRIndex     = PCRIndex;
     TcgEvent.EventType    = EV_EFI_ACTION;
@@ -787,7 +787,6 @@ TcgMeasureGptTable (
     UINT8                             *EntryPtr=NULL;
     UINTN                             NumberOfPartition;
     UINT32                            Index;
-    UINT64                            Flags;
     EFI_GPT_DATA                      *GptData=NULL;
     UINT32                            EventSize;
     MASTER_BOOT_RECORD                *Mbr=NULL;
@@ -862,7 +861,11 @@ TcgMeasureGptTable (
 //  if(PrimaryHeader->Header.Signature != EFI_GPT_HEADER_ID)//Check for "EFI PART" signature
     if (CompareMem(EFI_GPT_HEADER_ID, &PrimaryHeader->Header.Signature, sizeof(UINT64))) return EFI_NOT_FOUND;
 
-    if (EFI_ERROR (Status))
+    if (EFI_ERROR (Status) || 
+        (PrimaryHeader->Header.Signature != EFI_PTAB_HEADER_ID) ||  
+        (PrimaryHeader->PartitionEntryLBA > DivU64x32(MAX_UINTN, BlockIo->Media->BlockSize )) ||
+        (PrimaryHeader->SizeOfPartitionEntry != sizeof(EFI_PARTITION_ENTRY)) || 
+        (PrimaryHeader->NumberOfPartitionEntries > DivU64x32(MAX_UINTN, PrimaryHeader->SizeOfPartitionEntry)))
     {
         DEBUG ((DEBUG_ERROR, "Failed to Read Partition Table Header!\n"));
         gBS->FreePool (PrimaryHeader);
@@ -930,7 +933,6 @@ TcgMeasureGptTable (
     TcgEvent.EventType  = EV_EFI_GPT_EVENT;
     TcgEvent.EventSize  = EventSize;
 
-    Flags = 0;
 
     //
     // Copy the EFI_PARTITION_TABLE_HEADER and NumberOfPartition
@@ -1039,10 +1041,6 @@ EFI_STATUS  SkipSpecialDevicePath (EFI_DEVICE_PATH_PROTOCOL *DevicePath)
 #endif
 
 
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("",off)
-#endif
-
 EFI_STATUS
 EFIAPI
 MeasureGptTable ()
@@ -1054,7 +1052,6 @@ MeasureGptTable ()
     UINTN                       Index;
     EFI_DEVICE_PATH_PROTOCOL   *BlockIoDevicePath;
     EFI_DEVICE_PATH_PROTOCOL   *DevicePath;
-    static  BOOLEAN             mMeasureGptTableFlag = FALSE;
 
     DEBUG ((DEBUG_INFO, "MeasureGptTable\n"));
     
@@ -1096,7 +1093,7 @@ MeasureGptTable ()
                         //
                         // GPT partition check done.
                         //
-                        mMeasureGptTableFlag = TRUE;
+                        DEBUG ((DEBUG_INFO, "TcgMeasureGptTable Status = %r  \n", Status));                        
                     }
                 }
                 break;
@@ -1121,14 +1118,10 @@ MeasureSecureBootState(
     UINT64              MaxStorSize;
     UINT64              RemStorSize;
     UINT64              MaxVarSize;
-    TCG_PCR_EVENT_HDR   TcgEvent;
     CHAR16              *VarName;
     EFI_GUID            VendorGuid;
 
     Attribute = EFI_VARIABLE_RUNTIME_ACCESS | EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS;
-
-    TcgEvent.PCRIndex      = 7;
-    TcgEvent.EventType     =  EV_EFI_VARIABLE_DRIVER_CONFIG;
 
     // Query maximum size of the variable and allocate memory
 

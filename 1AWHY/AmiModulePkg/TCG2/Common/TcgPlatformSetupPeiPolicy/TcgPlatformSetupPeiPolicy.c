@@ -29,6 +29,8 @@
 //<AMI_FHDR_END>
 #include <Setup.h>
 #include <Ppi/ReadOnlyVariable2.h>
+#include <Library/PeiServicesLib.h>
+#include <Library/PeiServicesTablePointerLib.h>
 #include <Ppi/TcgPlatformSetupPeiPolicy.h>
 #include <Library/DebugLib.h>
 #include <Guid/AmiTcgGuidIncludes.h>
@@ -65,10 +67,17 @@ EFI_STATUS
 #endif
   VOID                    *pHobList;
   AMI_TCG_PEI_POLICY_HOB  *TcgPolicyHob=NULL;
+  CONST EFI_PEI_SERVICES    **PolicyPeiServices = NULL;
   //
   //
   
-  Status = (*PeiServices)->GetHobList((CONST EFI_PEI_SERVICES    **)PeiServices, (VOID**)&pHobList);
+  if(PeiServices == NULL){
+      PolicyPeiServices = GetPeiServicesTablePointer ();
+  }else{
+      PolicyPeiServices = (CONST EFI_PEI_SERVICES **)PeiServices;
+  }
+  
+  Status = (*PolicyPeiServices)->GetHobList((CONST EFI_PEI_SERVICES    **)PolicyPeiServices, (VOID**)&pHobList);
 
   TcgPolicyHob = (AMI_TCG_PEI_POLICY_HOB*)pHobList;
   while (!EFI_ERROR(Status = TcgPeiFindNextHobByType(EFI_HOB_TYPE_GUID_EXTENSION,  (void **)&TcgPolicyHob)))
@@ -221,7 +230,7 @@ TcgPlatformSetupPeiPolicyEntryPoint (
       TcgPolicyHob->ConfigInfo.DeviceType             = SetupData.DeviceType;
       TcgPolicyHob->ConfigInfo.TcmSupportEnabled      = SetupData.TcmSupportEnabled;
       TcgPolicyHob->ConfigInfo.TcgSupportEnabled      = SetupData.TcgSupportEnabled;
-      TcgPolicyHob->ConfigInfo.PcrBanks               = SetupData.Sha1 | SetupData.Sha256 | SetupData.Sha384 |\
+      TcgPolicyHob->ConfigInfo.PcrBanks               = (SetupData.Sha1 & PcdGetBool(PcdAmiSha1PCRPolicy)) | SetupData.Sha256 | SetupData.Sha384 |\
                                                          SetupData.Sha512 | ((SetupData.SM3)<<4);
 #if (defined(TPM2_DISABLE_PLATFORM_HIERARCHY_RANDOMIZATION) && (TPM2_DISABLE_PLATFORM_HIERARCHY_RANDOMIZATION == 1))            
       TcgPolicyHob->ConfigInfo.Reserved3              = SetupData.PhRandomization;

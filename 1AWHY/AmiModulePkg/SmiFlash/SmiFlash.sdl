@@ -16,6 +16,14 @@ TOKEN
 End
 
 TOKEN
+    Name  = "SMI_FLASH_LABEL_VERSION"
+    Value  = "37"
+    Help  = "Version of the SmiFlash label"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
     Name  = "SMI_FLASH_INTERFACE_VERSION"
     Value  = "14"
     Help  = "Version of the SMI Flash Interface"
@@ -171,7 +179,7 @@ ELINK
 End
 
 ELINK
-    Name  = '{L\"dbx\", {0xd719b2cb, 0x3d3a, 0x4596, 0xa3, 0xbc, 0xda, 0xd0, 0xe, 0x67, 0x65, 0x6f}, TRUE, NULL},'
+    Name  = '{L\"dbx\", {0xD719B2CB, 0x3D3A, 0x4596, {0xA3, 0xBC, 0xDA, 0xD0, 0xE, 0x67, 0x65, 0x6F}}, TRUE, NULL},'
     Parent  = "SMIFlashSaveVarsList"
     Help  = "{Name, GUID, Authentication, NULL(Don't change)}."
     InvokeOrder = AfterParent
@@ -181,7 +189,7 @@ ELINK
 End
 
 ELINK
-    Name  = '{L\"db\", {0xd719b2cb, 0x3d3a, 0x4596, 0xa3, 0xbc, 0xda, 0xd0, 0xe, 0x67, 0x65, 0x6f}, TRUE, NULL},'
+    Name  = '{L\"db\", {0xD719B2CB, 0x3D3A, 0x4596, {0xA3, 0xBC, 0xDA, 0xD0, 0xE, 0x67, 0x65, 0x6F}}, TRUE, NULL},'
     Parent  = "SMIFlashSaveVarsList"
     Help  = "{Name, GUID, Authentication, NULL(Don't change)}."
     InvokeOrder = AfterParent
@@ -191,7 +199,7 @@ ELINK
 End
 
 ELINK
-    Name  = '{L\"KEK\", {0x8BE4DF61, 0x93CA, 0x11d2, 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03, 0x2B, 0x8C}, TRUE, NULL},'
+    Name  = '{L\"KEK\", {0x8BE4DF61, 0x93CA, 0x11D2, {0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03, 0x2B, 0x8C}}, TRUE, NULL},'
     Parent  = "SMIFlashSaveVarsList"
     Help  = "{Name, GUID, Authentication, NULL(Don't change)}."
     InvokeOrder = AfterParent
@@ -201,7 +209,7 @@ ELINK
 End
 
 ELINK
-    Name  = '{L\"PK\", {0x8BE4DF61, 0x93CA, 0x11d2, 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03, 0x2B, 0x8C}, TRUE, NULL},'
+    Name  = '{L\"PK\", {0x8BE4DF61, 0x93CA, 0x11D2, {0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03, 0x2B, 0x8C}}, TRUE, NULL},'
     Parent  = "SMIFlashSaveVarsList"
     Help  = "{Name, GUID, Authentication, NULL(Don't change)}."
     InvokeOrder = AfterParent
@@ -211,7 +219,7 @@ ELINK
 End
 
 ELINK
-    Name  = '{L\"SecureBootSetup\", {0x7B59104A, 0xC00D, 0x4158, 0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15}, FALSE, NULL},'
+    Name  = '{L\"SecureBootSetup\", {0x7B59104A, 0xC00D, 0x4158, {0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15}}, FALSE, NULL},'
     Parent  = "SMIFlashSaveVarsList"
     Help  = "{Name, GUID, Authentication, NULL(Don't change)}."
     InvokeOrder = AfterParent
@@ -221,7 +229,7 @@ ELINK
 End
 
 ELINK
-    Name  = '{L\"AMITSESetup\", {0xc811fa38, 0x42c8, 0x4579, 0xa9, 0xbb, 0x60, 0xe9, 0x4e, 0xdd, 0xfb, 0x34}, FALSE, NULL},'
+    Name  = '{L\"AMITSESetup\", {0xC811FA38, 0x42C8, 0x4579, {0xA9, 0xBB, 0x60, 0xE9, 0x4E, 0xDD, 0xFB, 0x34}}, FALSE, NULL},'
     Parent  = "SMIFlashSaveVarsList"
     Help  = "{Name, GUID, Authentication, NULL(Don't change)}."
     InvokeOrder = AfterParent
@@ -230,7 +238,7 @@ ELINK
 End
 
 ELINK
-    Name  = "{ 0x77FA9ABD, 0x0359, 0x4D32, 0xBD, 0x60, 0x28, 0xF4, 0xE7, 0x8F, 0x78, 0x4B },"
+    Name  = "{ 0x77FA9ABD, 0x0359, 0x4D32, {0xBD, 0x60, 0x28, 0xF4, 0xE7, 0x8F, 0x78, 0x4B} },"
     Parent  = "SMIFlashSaveGuidsList"
     Help  = "Windows 8 Debug Variable."
     InvokeOrder = AfterParent
@@ -238,7 +246,7 @@ ELINK
 End
 
 ELINK
-    Name  = '{L\"BootOrder\", {0x8BE4DF61, 0x93CA, 0x11d2, 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03, 0x2B, 0x8C}, FALSE, NULL},'
+    Name  = '{L\"BootOrder\", {0x8BE4DF61, 0x93CA, 0x11D2, {0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03, 0x2B, 0x8C}}, FALSE, NULL},'
     Parent  = "SMIFlashSaveVarsList"
     InvokeOrder = AfterParent
     Token = "PRESERVE_EFIBOOTORDER" "=" "1"
@@ -246,7 +254,7 @@ ELINK
 End
 
 ELINK
-    Name  = '{L\"LegacyDevOrder\", {0xA56074DB, 0x65FE, 0x45F7, 0xBD, 0x21, 0x2D, 0x2B, 0xDD, 0x8E, 0x96, 0x52}, FALSE, NULL},'
+    Name  = '{L\"LegacyDevOrder\", {0xA56074DB, 0x65FE, 0x45F7, {0xBD, 0x21, 0x2D, 0x2B, 0xDD, 0x8E, 0x96, 0x52}}, FALSE, NULL},'
     Parent  = "SMIFlashSaveVarsList"
     InvokeOrder = AfterParent
     Token = "PRESERVE_EFIBOOTORDER" "=" "1"

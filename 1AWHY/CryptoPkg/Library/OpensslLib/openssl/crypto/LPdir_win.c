@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -162,11 +162,11 @@ const char *LP_find_file(LP_DIR_CTX **ctx, const char *directory)
             if (directory[dirlen - 1] != '*') {
                 char *buf = _alloca(dirlen + 3);
 
-                strcpy(buf, directory);
+                AsciiStrCpyS(buf, (dirlen + 3), directory); //APTIOV Override to avoid buffer overlap assert.
                 if (buf[dirlen - 1] != '/' && buf[dirlen - 1] != '\\')
-                    strcpy(buf + dirlen, "/*");
+                    AsciiStrCpyS(buf + dirlen, 3, "/*"); //APTIOV Override to avoid buffer overlap assert.
                 else
-                    strcpy(buf + dirlen, "*");
+                    AsciiStrCpyS(buf + dirlen, 3, "*"); //APTIOV Override to avoid buffer overlap assert.
 
                 directory = buf;
             }

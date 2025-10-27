@@ -40,7 +40,7 @@ End
 
 TOKEN
     Name  = "DEFAULT_SHA1_BANK_ENABLE"
-    Value  = "01"
+    Value  = "00"
     Help  = " 00h: Disable SHA1 Bank, 01h: Enable SHA1 Bank"
     TokenType = Boolean
     TargetH = Yes
@@ -192,6 +192,12 @@ End
 ELINK
     Name  = "gAmiPpiGuid"
     Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent    
+End
+
+ELINK
+    Name  = "gAmiTcgPkgTokenSpaceGuid.PcdAmiSha1PCRPolicy"
+    Parent  = "ADDITIONAL_AMITSE_PCDs"
     InvokeOrder = AfterParent    
 End
 

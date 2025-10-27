@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -22,13 +22,7 @@
 
 Copyright (c) 2009 - 2018, Intel Corporation. All rights reserved.<BR>
 (C) Copyright 2016 Hewlett Packard Enterprise Development LP<BR>
-This program and the accompanying materials
-are licensed and made available under the terms and conditions of the BSD License
-which accompanies this distribution.  The full text of the license may be found at
-http://opensource.org/licenses/bsd-license.php
-
-THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
-WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
 #pragma warning (disable : 4090)
@@ -38,6 +32,8 @@ WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
 #include <Protocol/Security.h>
 #include <Library/AmiImageTypeLib.h>
 #include <Library/PeCoffLib.h>
+//+ CVE-2019-14562
+#include <Library/SafeIntLib.h>
 
 #include <Setup.h>
 #include <Protocol/SimpleTextIn.h>
@@ -66,7 +62,9 @@ VOID* CopyMem (
     IN UINTN  Length
 );
 
+#if (defined(ENABLE_IMAGE_EXEC_POLICY_OVERRIDE) && ENABLE_IMAGE_EXEC_POLICY_OVERRIDE == 1)
 static EFI_GUID gSecureSetupGuid = SECURITY_FORM_SET_GUID;
+#endif
 
 static AMI_DIGITAL_SIGNATURE_PROTOCOL *mDigitalSigProtocol = NULL;
 //
@@ -1557,12 +1555,14 @@ DxeImageVerificationHandler (
   if (Policy == ALWAYS_EXECUTE) {
     return EFI_SUCCESS;
   }
-  
-  mAuditMode = AUDIT_MODE_DISABLE;
+
   VarData = GetEfiGlobalVariableEx (EFI_AUDIT_MODE_NAME, &DataSize);
   if(VarData) {
       mAuditMode = *VarData;
       FreePool(VarData);
+  } else {
+      // Assume AuditMode is Disabled on failure to get the variable
+      mAuditMode = AUDIT_MODE_DISABLE;
   }
 
   //
@@ -1605,7 +1605,7 @@ DxeImageVerificationHandler (
   // Read the Dos header.
   //
   if (FileBuffer == NULL) {
-    return EFI_INVALID_PARAMETER;
+    return EFI_ACCESS_DENIED;
   }
 
 //  PERF_START(NULL, "FileAuthenticate", NULL,0);
@@ -1712,10 +1712,17 @@ DxeImageVerificationHandler (
   // The first certificate starts at offset (SecDataDir->VirtualAddress) from the start of the file.
   //
     Action = EFI_IMAGE_EXECUTION_AUTH_SIG_FAILED;
+//+ CVE-2019-14562
+    Status = EFI_SUCCESS;
     for (OffSet = SecDataDir->VirtualAddress;
-       OffSet < (SecDataDir->VirtualAddress + SecDataDir->Size);
-       OffSet += (WinCertificate->dwLength + ALIGN_SIZE (WinCertificate->dwLength))) {
-    
+//+ CVE-2019-14562
+//-       OffSet < (SecDataDir->VirtualAddress + SecDataDir->Size);
+//-       OffSet += (WinCertificate->dwLength + ALIGN_SIZE (WinCertificate->dwLength))) {
+        !EFI_ERROR(Status) &&
+        (OffSet >= SecDataDir->VirtualAddress) && (OffSet < (SecDataDir->VirtualAddress + SecDataDir->Size));
+        Status = SafeUint32Add (OffSet, (WinCertificate->dwLength + ALIGN_SIZE (WinCertificate->dwLength)), &OffSet)
+        ) {
+//end CVE-2019-14562
         WinCertificate = (WIN_CERTIFICATE *) (mImageBase + OffSet);
         DEBUG ((SecureBoot_DEBUG_LEVEL,"\nOffSet = %X, WinCertificate->dwLength %X\n\n", OffSet, WinCertificate->dwLength));
         if ((SecDataDir->VirtualAddress + SecDataDir->Size - OffSet) <= sizeof (WIN_CERTIFICATE) ||
@@ -1895,7 +1902,7 @@ DxeImageVerificationHandler (
     // The SHA256 hash value of the image must match a record in the security database "db",
     // and not be reflected in the security data base "dbx".
     //
-    DEBUG ((SecureBoot_DEBUG_LEVEL,"IMAGE not signed or\n\tsigned but x509 Cert not found in DBX\n\tTest image's PE Hash certificate...\n"));
+    DEBUG ((SecureBoot_DEBUG_LEVEL,"IMAGE is either not signed or its X509 Certificate not found in DBX\nCheck image's PE Hash certificate in DB and DBX...\n"));
     // loop through all supported digest algorithms
     for (HashAlg = HASHALG_SHA256; HashAlg < HASHALG_MAX; HashAlg++) {
 
@@ -1908,7 +1915,7 @@ DxeImageVerificationHandler (
             //
             // Image Hash in forbidden database (DBX)
             //
-            DEBUG ((SecureBoot_DEBUG_LEVEL, "Image is revoked by %s.\n",EFI_IMAGE_SECURITY_DATABASE1));
+            DEBUG ((SecureBoot_DEBUG_LEVEL, "Image's hash%d is revoked by %s.\n",HashAlg+1,EFI_IMAGE_SECURITY_DATABASE1));
             VerifyStatus = EFI_ACCESS_DENIED;
             Action = EFI_IMAGE_EXECUTION_AUTH_SIG_FOUND;
             if (mAuditMode == AUDIT_MODE_DISABLE)
@@ -1920,7 +1927,7 @@ DxeImageVerificationHandler (
                 //
                 // Image Hash is in allowed database (DB).
                 //
-                DEBUG ((SecureBoot_DEBUG_LEVEL, "Image is allowed by %s.\n",EFI_IMAGE_SECURITY_DATABASE));
+                DEBUG ((SecureBoot_DEBUG_LEVEL, "Image's hash%d is allowed by %s.\n",HashAlg+1, EFI_IMAGE_SECURITY_DATABASE));
                 VerifyStatus = EFI_SUCCESS;
                 Action = EFI_IMAGE_EXECUTION_AUTH_SIG_PASSED;
             } else 
@@ -2042,31 +2049,25 @@ InitDigitalSignatureProtocolCallback (
         mSecureBootSetup.Load_from_FIXED_MEDIA = LOAD_FROM_FIXED_MEDIA;
     }
     //
-    // mSecureBootEnable and mAuditMode variables are to be installed at NVRAM driver init and not to be updated until re-start
+    // SecureBoot variable is installed at NVRAM driver init and not to be updated until re-start
     //
     VarData = GetEfiGlobalVariableEx (EFI_SECURE_BOOT_NAME, &DataSize);
     if(VarData) {
         mSecureBootEnable = *VarData;
         FreePool(VarData);
     } else {
-//start CVE-2019-14560 patch
-// remove--
-//        mSecureBootEnable = SECURE_BOOT_MODE_DISABLE;
-// add++
-        //
-        // Assume SecureBoot enabled in the case of error getting the variable.
-        //
+    //
+    // Assume SecureBoot is Enabled on failure to get the variable
+    //
         mSecureBootEnable = SECURE_BOOT_MODE_ENABLE;
-// end CVE-2019-14560 patch
     }
 
     pBS->LocateProtocol( &gAmiDigitalSignatureProtocolGuid, NULL, (void**)&mDigitalSigProtocol );
 
-    RegisterSecurity2Handler (
-            DxeImageVerificationHandler,
+    RegisterSecurity2Handler ( DxeImageVerificationHandler,
             EFI_AUTH_OPERATION_VERIFY_IMAGE | EFI_AUTH_OPERATION_IMAGE_REQUIRED
             );
-    
+
     return;
 }
 /**

@@ -49,9 +49,9 @@ int RAND_egd_bytes(const char *path, int bytes)
 #  include OPENSSL_UNISTD
 #  include <stddef.h>
 #  include <sys/types.h>
-//APTIOV OVERRIDE starts - To avoid build error for Openssl_1.1.1b
-//#  include <sys/socket.h> 
+#  include <sys/socket.h> 
 #  ifndef NO_SYS_UN_H
+//APTIOV OVERRIDE starts - To avoid build error for Openssl_1.1.1b
 //#   ifdef OPENSSL_SYS_VXWORKS
 //#    include <streams/un.h>  
 //#   else

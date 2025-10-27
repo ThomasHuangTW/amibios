@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2015 - 2020 Intel Corporation.
+  Copyright 2015 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -279,6 +279,8 @@ CheckSecureMemoryMapConfiguration (
   BOOLEAN           Result;
   UINT32            BarRead;
   UINT16            VendorIdRead;
+  UINT16            DeviceIdRead;
+  UINT8             Command;
   UINT32            PwrmBase;
   UINTN             PchSpiBase;
   UINT64_STRUCT     SaMchBar;
@@ -878,10 +880,13 @@ CheckSecureMemoryMapConfiguration (
   // ABAR Memory Range
   //
   VendorIdRead   = PciSegmentRead16 (SataPciCfgBase (SATA_1_CONTROLLER_INDEX));
+  DeviceIdRead   = PciSegmentRead16 (SataPciCfgBase (SATA_1_CONTROLLER_INDEX) + PCI_DEVICE_ID_OFFSET);
   DEBUG ((DEBUG_INFO, "      INFO: VendorIdRead SATA: %x\n", VendorIdRead));
 
-  if (VendorIdRead != B_PCI_VENDOR_ID_MASK) {
-    if (SataControllerFunctionDisableStatus (SATA_1_CONTROLLER_INDEX) == 0 ) {
+  if ((VendorIdRead != B_PCI_VENDOR_ID_MASK) && (DeviceIdRead != VMD_DUMMY_DEVICE_ID)) {
+    Command = PciSegmentRead8 (SataPciCfgBase (SATA_1_CONTROLLER_INDEX) + PCI_COMMAND_OFFSET);
+    if ((SataControllerFunctionDisableStatus (SATA_1_CONTROLLER_INDEX) == 0) &&
+        ((Command & EFI_PCI_COMMAND_MEMORY_SPACE) == EFI_PCI_COMMAND_MEMORY_SPACE)) {
       mNonLockableMemoryRange[NonLockableMemoryRangeABAR].Base = GetSataAhciBase (SATA_1_CONTROLLER_INDEX);
       //AMI_OVERRIDE_START >>> Non lockable MMIO ranges overlap other critical regions issue
       if (mNonLockableMemoryRange[NonLockableMemoryRangeABAR].Base == 0) {

@@ -100,8 +100,10 @@ VerifyMe(
         DEBUG((DEBUG_INFO," Capsule HeaderSize: %x\n", HeaderSize));
         DEBUG((DEBUG_INFO," BiosGuardMeFwCapSize: %x\n",BiosGuardMeFwCapSize));
         DEBUG((DEBUG_INFO," BiosGuardMeAlignmentSize: %x\n",BiosGuardMeAlignmentSize));
-        if (FLASH_SIZE > (CapsuleSize - HeaderSize))
+        if (FLASH_SIZE > (CapsuleSize - HeaderSize)) {
+            HobPointer.Raw = GET_NEXT_HOB (HobPointer);
             continue;
+        }
         for (i = FLASH_SIZE; i < CapsuleSize; i+=16) {
             if( ((EFI_FIRMWARE_VOLUME_HEADER*)(RecoveryRomAddress + \
                             i))->Signature != EFI_FVH_SIGNATURE ) continue;

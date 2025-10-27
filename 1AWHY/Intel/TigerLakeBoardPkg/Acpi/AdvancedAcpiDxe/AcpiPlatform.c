@@ -68,7 +68,9 @@
 #include <Library/GraphicsInfoLib.h>
 #include "GenSsdtLib.h"
 #include <Library/BoardConfigLib.h>
-
+#include <IndustryStandard/Pci.h>
+#include <Library/PciSegmentLib.h>
+#include <Library/PcieHelperLib.h>
 //
 // Global variables
 //
@@ -91,6 +93,7 @@ GLOBAL_REMOVE_IF_UNREFERENCED EFI_CPU_PACKAGE_INFO                      mSbspPac
 #if FixedPcdGetBool(PcdITbtEnable) == 1
 GLOBAL_REMOVE_IF_UNREFERENCED TCSS_DATA_HOB                             *mTcssHob;
 #endif
+
 //
 // Function implementations
 //
@@ -1637,30 +1640,7 @@ PlatformUpdateTables (
     break;
 
   case EFI_ACPI_3_0_PCI_EXPRESS_MEMORY_MAPPED_CONFIGURATION_SPACE_BASE_ADDRESS_DESCRIPTION_TABLE_SIGNATURE:
-    //
-    // Update MCFG base and end bus number
-    //
-    ((EFI_ACPI_MEMORY_MAPPED_CONFIGURATION_SPACE_ACCESS_DESCRIPTION_TABLE *) Table)->AllocationStructure[0].BaseAddress
-      = PcdGet64 (PcdPciExpressBaseAddress);
-
-    ((EFI_ACPI_MEMORY_MAPPED_CONFIGURATION_SPACE_ACCESS_DESCRIPTION_TABLE *) Table)->AllocationStructure[0].EndBusNumber
-      = (UINT8)(PcdGet32 (PcdPciExpressRegionLength) / 0x100000) - 1;
-
-    if ((((EFI_ACPI_MEMORY_MAPPED_CONFIGURATION_SPACE_ACCESS_DESCRIPTION_TABLE *) Table)->AllocationStructure[0].EndBusNumber == 255)
-        && (SaSetup.VmdEnable == 1)) {
-      ((EFI_ACPI_MEMORY_MAPPED_CONFIGURATION_SPACE_ACCESS_DESCRIPTION_TABLE *) Table)->AllocationStructure[0].EndBusNumber
-        = MAX_OS_VISIBLE_BUSES_WITH_VMD;
-      DEBUG((DEBUG_INFO,"VMD is enabled so restricting OS visible bus numbers to 224\n"));
-    }
-#if FixedPcdGetBool(PcdITbtEnable) == 1
-    if (mTcssHob->TcssData.PcieMultipleSegmentEnabled) {
-      ((EFI_ACPI_MEMORY_MAPPED_CONFIGURATION_SPACE_ACCESS_DESCRIPTION_TABLE *) Table)->AllocationStructure[1].BaseAddress
-      = PcdGet64 (PcdPciExpressBaseAddress) + SIZE_256MB;
-    } else
-#endif
-    {
-      ((EFI_ACPI_MEMORY_MAPPED_CONFIGURATION_SPACE_ACCESS_DESCRIPTION_TABLE *) Table)->Header.Length -= sizeof (EFI_ACPI_MEMORY_MAPPED_ENHANCED_CONFIGURATION_SPACE_BASE_ADDRESS_ALLOCATION_STRUCTURE);
-    }
+    *Version = EFI_ACPI_TABLE_VERSION_NONE;
     break;
 
   case EFI_ACPI_5_0_EMBEDDED_CONTROLLER_BOOT_RESOURCES_TABLE_SIGNATURE:
@@ -2075,6 +2055,317 @@ PlatformUpdateTables (
 }
 
 /**
+  This function install MCFG table.
+
+  @param[in]      SubBusBoundary     available pci bus resource boundary.
+**/
+VOID
+InstallMcfgAcpiTable (
+  IN UINT8 SubBusBoundary
+  )
+{
+  EFI_STATUS                    Status;
+  EFI_FIRMWARE_VOLUME2_PROTOCOL *FwVol;
+  EFI_ACPI_COMMON_HEADER        *CurrentTable;
+  UINT32                        FvStatus;
+  UINTN                         Size;
+  UINTN                         TableHandle;
+  INTN                          Instance;
+  EFI_ACPI_TABLE_PROTOCOL       *AcpiTable;
+  EFI_ACPI_DESCRIPTION_HEADER   *TableHeader;
+  EFI_GUID                      EfiAcpiMultiTableStorageGuid;
+  EFI_ACPI_MEMORY_MAPPED_CONFIGURATION_SPACE_ACCESS_DESCRIPTION_TABLE *McfgTable;
+  BOOLEAN                       McfgUpdateDone;
+
+  EfiAcpiMultiTableStorageGuid = gEfiAcpiTableStorageGuid;
+  Instance       = 0;
+  TableHandle    = 0;
+  CurrentTable   = NULL;
+  FwVol          = NULL;
+  McfgTable      = NULL;
+  McfgUpdateDone = FALSE;
+
+  DEBUG ((DEBUG_INFO, "InstallMcfgAcpiTable() Start!\n"));
+
+  //
+  // Find the AcpiSupport protocol
+  //
+  Status = LocateSupportProtocol (
+            &gEfiAcpiTableProtocolGuid,
+            EfiAcpiMultiTableStorageGuid,
+            (VOID **) &AcpiTable,
+            FALSE
+            );
+  ASSERT_EFI_ERROR (Status);
+
+  //
+  // Locate the firmware volume protocol
+  //
+  Status = LocateSupportProtocol (
+            &gEfiFirmwareVolume2ProtocolGuid,
+            EfiAcpiMultiTableStorageGuid,
+            (VOID **) &FwVol,
+            TRUE
+            );
+
+  //
+  // Read tables from the storage file.
+  //
+  while ((Status == EFI_SUCCESS) && (McfgUpdateDone == FALSE)) {
+    Status = FwVol->ReadSection (
+                      FwVol,
+                      &EfiAcpiMultiTableStorageGuid,
+                      EFI_SECTION_RAW,
+                      Instance,
+                      (VOID **) &CurrentTable,
+                      &Size,
+                      &FvStatus
+                      );
+    if (EFI_ERROR(Status)) {
+      continue;
+    }
+
+    if (!EFI_ERROR (Status)) {
+      TableHeader = (EFI_ACPI_DESCRIPTION_HEADER *) CurrentTable;
+
+      if (TableHeader->Signature == EFI_ACPI_3_0_PCI_EXPRESS_MEMORY_MAPPED_CONFIGURATION_SPACE_BASE_ADDRESS_DESCRIPTION_TABLE_SIGNATURE) {
+        DEBUG ((DEBUG_INFO, "Update MCFG table's data\n"));
+        //
+        // Add the table
+        //
+        TableHandle = 0;
+        McfgTable = (EFI_ACPI_MEMORY_MAPPED_CONFIGURATION_SPACE_ACCESS_DESCRIPTION_TABLE*)CurrentTable;
+
+        McfgTable->AllocationStructure[0].BaseAddress = PcdGet64 (PcdPciExpressBaseAddress);
+        McfgTable->AllocationStructure[0].EndBusNumber = SubBusBoundary;
+#if FixedPcdGetBool(PcdITbtEnable) == 1
+        if (mTcssHob->TcssData.PcieMultipleSegmentEnabled) {
+          McfgTable->AllocationStructure[1].BaseAddress = PcdGet64 (PcdPciExpressBaseAddress) + SIZE_256MB;
+        } else
+#endif
+        {
+          McfgTable->Header.Length -= sizeof (EFI_ACPI_MEMORY_MAPPED_ENHANCED_CONFIGURATION_SPACE_BASE_ADDRESS_ALLOCATION_STRUCTURE);
+        }
+        Status = AcpiTable->InstallAcpiTable (
+                              AcpiTable,
+                              CurrentTable,
+                              CurrentTable->Length,
+                              &TableHandle
+                              );
+        if (!EFI_ERROR (Status)) {
+          DEBUG ((DEBUG_INFO, "MCFG table is installed successfully\n"));
+          McfgUpdateDone = TRUE;
+        }
+      }
+
+      //
+      // Increment the instance
+      //
+      Instance++;
+      gBS->FreePool (CurrentTable);
+      CurrentTable = NULL;
+    }
+  }
+
+  if (CurrentTable != NULL) {
+    gBS->FreePool (CurrentTable);
+    CurrentTable = NULL;
+  }
+
+  DEBUG ((DEBUG_INFO, "InstallMcfgAcpiTable() End!\n"));
+}
+
+/**
+  To make sure there is only one MCFG table, This function is going to remove MCFG table if exists
+**/
+VOID
+CheckIfMcfgExistBeforeInstall (
+  VOID
+  )
+{
+  EFI_STATUS                    Status;
+  EFI_ACPI_TABLE_PROTOCOL       *AcpiTable;
+  EFI_ACPI_MEMORY_MAPPED_CONFIGURATION_SPACE_ACCESS_DESCRIPTION_TABLE *McfgTable;
+  UINTN                         Handle;
+
+  Handle = 0;
+
+  //
+  // Find the AcpiSupport protocol
+  //
+  Status = gBS->LocateProtocol (&gEfiAcpiTableProtocolGuid, NULL, (VOID **) &AcpiTable);
+
+  ASSERT_EFI_ERROR (Status);
+
+  Status = LocateAcpiTableBySignature (
+              EFI_ACPI_3_0_PCI_EXPRESS_MEMORY_MAPPED_CONFIGURATION_SPACE_BASE_ADDRESS_DESCRIPTION_TABLE_SIGNATURE,
+              (EFI_ACPI_DESCRIPTION_HEADER **) &McfgTable,
+              &Handle
+              );
+  if (!EFI_ERROR (Status)) {
+    DEBUG ((DEBUG_INFO, "Found existing MCFG table, remove it\n"));
+    Status = AcpiTable->UninstallAcpiTable (
+                          AcpiTable,
+                          Handle
+                          );
+    if (!EFI_ERROR (Status)) {
+      DEBUG ((DEBUG_INFO, "Remove table successfully\n"));
+    } else {
+      DEBUG ((DEBUG_INFO, "Failed to remove table\n"));
+      ASSERT(FALSE);
+    }
+  } else {
+    DEBUG ((DEBUG_INFO, "No existing MCFG table, install one\n"));
+  }
+}
+
+/**
+  This function will report available PCI BUS resource boundary to ACPI MCFG table.
+**/
+VOID
+UpdateMcfgPciBusBoundary (
+  VOID
+  )
+{
+  EFI_STATUS                Status;
+  UINTN                     HandleCount;
+  EFI_HANDLE                *HandleBuffer;
+  UINTN                     Index;
+  EFI_PCI_IO_PROTOCOL       *PciIo;
+  UINT8                     PciBaseClass;
+  UINT8                     PciSubClass;
+  PCI_REG_PCIE_CAPABILITY   PcieCap;
+  UINT8                     SubBusBoundary;
+  UINT8                     SubBus;
+  UINTN                     VariableSize;
+  SA_SETUP                  SaSetup;
+  UINT8                     Seg;
+  UINT8                     Bus;
+  UINT8                     Dev;
+  UINT8                     Fun;
+  UINT64                    PciBaseAdr;
+  UINT8                     CapHeaderOffset;
+
+  HandleCount  = 0;
+  HandleBuffer = NULL;
+  SubBusBoundary = 0xFF;
+  Seg = 0;
+
+  DEBUG ((DEBUG_INFO, "UpdateMcfgPciBusBoundary Start!\n"));
+
+  Status = gBS->LocateHandleBuffer (
+                  ByProtocol,
+                  &gEfiPciIoProtocolGuid,
+                  NULL,
+                  &HandleCount,
+                  &HandleBuffer
+                  );
+  if (EFI_ERROR (Status)) {
+    DEBUG ((DEBUG_INFO, "No available PciIo devices\n"));
+    return;
+  }
+
+  VariableSize = sizeof (SA_SETUP);
+  Status = gRT->GetVariable (
+                  L"SaSetup",
+                  &gSaSetupVariableGuid,
+                  NULL,
+                  &VariableSize,
+                  &SaSetup
+                  );
+
+  //
+  // To determine maximum valid subordinate bus number among P2P bridges(RP)
+  //
+  for (Index = 0; Index < HandleCount; Index++) {
+    Status = gBS->HandleProtocol (
+                    HandleBuffer[Index],
+                    &gEfiPciIoProtocolGuid,
+                    (VOID **) &PciIo
+                    );
+    if (EFI_ERROR (Status)) {
+      //
+      // Skip this PciIo handle
+      //
+      continue;
+    }
+
+    Status = PciIo->GetLocation (PciIo, (UINTN*)&Seg, (UINTN*)&Bus, (UINTN*)&Dev, (UINTN*)&Fun);
+    if (Bus != 0) {
+      //
+      // P2P bridge is located at Bus 0 only
+      //
+      continue;
+    }
+
+    PciBaseAdr = PCI_SEGMENT_LIB_ADDRESS (Seg, Bus, Dev, Fun, 0);
+
+    //
+    // Get pci device's class code(0xB)
+    //
+    PciBaseClass = PciSegmentRead8 (PciBaseAdr + PCI_CLASSCODE_OFFSET + 2);
+    if (PciBaseClass == PCI_CLASS_BRIDGE) {
+      //
+      // Get pci device's sub-class code(0xA)
+      //
+      PciSubClass = PciSegmentRead8 (PciBaseAdr + PCI_CLASSCODE_OFFSET + 1);
+      if (PciSubClass == PCI_CLASS_BRIDGE_P2P) {
+        CapHeaderOffset = PcieFindCapId (Seg, Bus, Dev, Fun, EFI_PCI_CAPABILITY_ID_PCIEXP);
+        PciSegmentReadBuffer (PciBaseAdr + CapHeaderOffset + OFFSET_OF (PCI_CAPABILITY_PCIEXP, Capability), sizeof (UINT16), &PcieCap);
+        if (PcieCap.Bits.DevicePortType != PCIE_DEVICE_PORT_TYPE_ROOT_PORT) {
+          //
+          // Skip non RootPort type
+          //
+          continue;
+        }
+        DEBUG ((DEBUG_INFO, "Bus: 0x%x, Dev: 0x%x, Fun:0x%x is P2P bridge (type: RootPort)\n", Bus, Dev, Fun));
+        //
+        // Get subordinate bus number(0x1A)
+        //
+        SubBus = PciSegmentRead8 (PciBaseAdr + PCI_BRIDGE_SUBORDINATE_BUS_REGISTER_OFFSET);
+        DEBUG ((DEBUG_INFO, "Subordinate bus number is : 0x%x\n", SubBus));
+        //
+        // Initial SubBusBoundary to a meaningful value only one time
+        //
+        if (SubBusBoundary == 0xFF) {
+          SubBusBoundary = SubBus;
+        }
+        if (SubBus > SubBusBoundary) {
+          SubBusBoundary = SubBus;
+        }
+      }
+    }
+  }
+  //
+  // Check if max sub bus exceeds 224 when VMD enabled
+  //
+  if (SaSetup.VmdEnable == 1) {
+    if (SubBusBoundary > MAX_OS_VISIBLE_BUSES_WITH_VMD) {
+      DEBUG ((DEBUG_ERROR, "Subordiante bus number is not allowed to exceed 224 when VMD enabled !\n"));
+      ASSERT(FALSE);
+      SubBusBoundary = MAX_OS_VISIBLE_BUSES_WITH_VMD;
+    }
+  }
+
+  mPlatformNvsAreaProtocol.Area->SubBusBoundary = SubBusBoundary;
+  DEBUG ((DEBUG_INFO, "Valid Subordinate bus is : 0x%x\n",mPlatformNvsAreaProtocol.Area->SubBusBoundary));
+  //
+  // If MCGF existed then remove it, to make sure there is only one MCFG table
+  //
+  CheckIfMcfgExistBeforeInstall ();
+  //
+  // Install MCFG table
+  //
+  InstallMcfgAcpiTable (SubBusBoundary);
+
+  if (HandleBuffer != NULL) {
+    FreePool ((VOID*)HandleBuffer);
+  }
+
+  DEBUG ((DEBUG_INFO, "UpdateMcfgPciBusBoundary End!\n"));
+}
+
+/**
   This function calculates RCR based on PCI Device ID and Vendor ID from the devices
   available on the platform.
   It also includes other instances of BIOS change to calculate CRC and provides as
@@ -2427,6 +2718,11 @@ AcpiEndOfDxeEvent (
   // Calculate Hardware Signature value based on current platform configurations
   //
   IsHardwareChange();
+
+  //
+  // This function will updaties PCI BUS resource Boundary to ACPI MCFG table
+  //
+  UpdateMcfgPciBusBoundary();
 
   //
   // Reserve memory for S3 resume

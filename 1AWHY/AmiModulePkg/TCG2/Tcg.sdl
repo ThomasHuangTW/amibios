@@ -10,13 +10,14 @@ End
 
 TOKEN
     Name  = "TCG2_VERSION"
-    Value  = "26"
+    Value  = "29"
     Help  = "TCG2 module version.\Do not change."
     TokenType = Integer
     TargetMAK = Yes
     TargetH = Yes
     Lock = Yes
 End
+
 
 TOKEN
     Name  = "MeasureCPUMicrocodeToken"
@@ -124,6 +125,16 @@ TOKEN
     Name = "ALLOWINTERFACESELECT"
     Value = "0"
     Help  = "Allows interface selection from setup"
+    TokenType = BOOLEAN
+    TargetMAK = Yes
+    TargetH   = Yes
+End
+
+
+TOKEN
+    Name = "TCGNIST_03_OR_NEWER"
+    Value = "0"
+    Help  = "Set to if the project is using TcgNist_03.1 or newer"
     TokenType = BOOLEAN
     TargetMAK = Yes
     TargetH   = Yes
@@ -346,6 +357,18 @@ PcdMapping
     Length  = 01h
     TargetDSC = Yes
     Help  = "Policy to control how GPT is measured. 0=measure all GPT on all devices, 1=measure GPT for only booting device. "
+End
+
+PcdMapping
+    Name  = "PcdAmiSha1PCRPolicy"
+    GuidSpace  = "gAmiTcgPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+    Help  = "Policy to control SHA-1 PCR policy. 1=enable Sha-1 PCR bank support, 0= disable SHA-1 PCR bank support "
 End
 
 TOKEN
@@ -646,7 +669,7 @@ End
 
 TOKEN
     Name  = "CRTM_GUID"
-    Value  = "{ 0x546BFB1E, 0x1D0C,0x4055,{ 0xA4,0xAD,0x4E,0xF4,0xBF,0x17,0xB8,0x3A} }"
+    Value  = "{ 0xa7102b05, 0xd9c7, 0x4165, { 0x81, 0x40, 0x2a, 0xdd, 0xe9, 0x4a, 0xf6, 0x3c } }"
     Help  = "GUID for CRTM..PORTING..."
     TokenType = Expression
     TargetH = Yes

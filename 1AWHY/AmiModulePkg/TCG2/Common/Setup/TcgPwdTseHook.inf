@@ -14,8 +14,6 @@
   MdePkg/MdePkg.dec
   AmiModulePkg/AmiModulePkg.dec
   MdeModulePkg/MdeModulePkg.dec
-  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
-  IntelFrameworkPkg/IntelFrameworkPkg.dec
   AmiTsePkg/AmiTsePkg.dec
   AmiTcgPkg/AmiTcgPkg.dec
   

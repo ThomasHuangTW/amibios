@@ -23,6 +23,7 @@ INFComponent
     Name  = "OpensslLibPei"
     File  = "openssl\OpensslLibPei.inf"
     Package  = "CryptoPkg"  
+    PreProcess = Yes
     ModuleTypes  = "PEIM"
 End
 
@@ -50,6 +51,7 @@ INFComponent
     Name  = "OpensslLibCrypto"
     File  = "openssl\OpensslLibCrypto.inf"
     Package  = "CryptoPkg"
+    PreProcess = Yes
     ModuleTypes  = "BASE"
 End
 

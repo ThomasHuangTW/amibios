@@ -165,7 +165,7 @@ VOID TcgUpdateDefaultsHook(VOID )
     Status = VarSetValue(0, (UINT32)(((UINTN)&SetupData.SM3  - (UINTN)&SetupData)), (UINTN)sizeof(UINT8), &AlgoVal );
 
     // Sha1Supported
-    AlgoVal = (Info.SupportedPcrBitMap & 0x01) ? 1 : 0;
+    AlgoVal = (Info.SupportedPcrBitMap & PcdGetBool(PcdAmiSha1PCRPolicy)) ? 1 : 0;
     Status = VarSetValue(0, (UINT32)(((UINTN)&SetupData.Sha1Supported - (UINTN)&SetupData)), (UINTN)sizeof(UINT8), &AlgoVal );
     // Sha256Supported
     AlgoVal = (Info.SupportedPcrBitMap & 0x02) ? 1 : 0;
@@ -244,7 +244,7 @@ VOID TcgSetupDataSync( VOID )
     Status = VarSetValue(0, (UINT32)(((UINTN)&SetupData.SM3  - (UINTN)&SetupData)), (UINTN)sizeof(UINT8), &AlgoVal );
 
     // Sha1Supported
-    AlgoVal = (Info.SupportedPcrBitMap & 0x01) ? 1 : 0;
+    AlgoVal = (Info.SupportedPcrBitMap & PcdGetBool(PcdAmiSha1PCRPolicy)) ? 1 : 0;
     Status = VarSetValue(0, (UINT32)(((UINTN)&SetupData.Sha1Supported - (UINTN)&SetupData)), (UINTN)sizeof(UINT8), &AlgoVal );
     // Sha256Supported
     AlgoVal = (Info.SupportedPcrBitMap & 0x02) ? 1 : 0;

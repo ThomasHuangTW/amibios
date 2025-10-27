@@ -1,3 +1,10 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
 /*
  * Copyright 2016-2019 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -8,25 +15,26 @@
  */
 
 #include "e_os.h"
-#include "internal/cryptlib_int.h"
+#include "crypto/cryptlib.h"
 #include <openssl/err.h>
-#include "internal/rand_int.h"
+#include "crypto/rand.h"
 #include "internal/bio.h"
 #include <openssl/evp.h>
-#include "internal/evp_int.h"
+#include "crypto/evp.h"
 #include "internal/conf.h"
-#include "internal/async.h"
-#include "internal/engine.h"
+#include "crypto/async.h"
+#include "crypto/engine.h"
 #include "internal/comp.h"
 #include "internal/err.h"
-#include "internal/err_int.h"
-#include "internal/objects.h"
+#include "crypto/err.h"
+#include "crypto/objects.h"
 #include <stdlib.h>
 #include <assert.h>
 #include "internal/thread_once.h"
-#include "internal/dso_conf.h"
+#include "internal/dso_conf.h" //APTIOV Override - To avoid build error as 
+                               //dso_conf.h is defined under internal path.
 #include "internal/dso.h"
-#include "internal/store.h"
+#include "crypto/store.h"
 
 static int stopped = 0;
 
@@ -766,14 +774,17 @@ int OPENSSL_atexit(void (*handler)(void))
 #if !defined(OPENSSL_USE_NODELETE)\
     && !defined(OPENSSL_NO_PINSHARED)
     {
-        union {
-            void *sym;
-            void (*func)(void);
-        } handlersym;
-
-        handlersym.func = handler;
 # if defined(DSO_WIN32) && !defined(_WIN32_WCE)
         {
+            // APTIOV OVERRIDE starts - To resolve unsued variable "handlersym" GCC warning.
+            union {
+                void *sym;
+                void (*func)(void);
+            } handlersym;
+
+            handlersym.func = handler;
+            // APTIOV OVERRIDE starts - To resolve unsued variable "handlersym" GCC warning.
+                    
             HMODULE handle = NULL;
             BOOL ret;
 
@@ -796,6 +807,15 @@ int OPENSSL_atexit(void (*handler)(void))
          * unnecessary.
          */
         {
+            // APTIOV OVERRIDE starts - To resolve unsued variable "handlersym" GCC warning.
+            union {                
+                void *sym;
+                void (*func)(void);
+            } handlersym;
+
+            handlersym.func = handler;
+            // APTIOV OVERRIDE ends - To resolve unsued variable "handlersym" GCC warning.
+                    
             DSO *dso = NULL;
 
             ERR_set_mark();

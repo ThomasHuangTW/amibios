@@ -25,6 +25,8 @@ CONSTRUCTOR                    = DxeImageVerificationLibConstructor
  PeCoffLib
  DebugLib
  AmiSecureBootLib
+# + CVE-2019-14562 
+ SafeIntLib
 # DBG
 #  PerformanceLib
 

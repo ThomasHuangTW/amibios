@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -21,9 +21,7 @@
 #include "AMITSEStrTokens.h"
 #include "AMITSEElinks.h"
 #if !TSE_USE_EDK_LIBRARY
-#include <Protocol/EfiOemBadging.h>
 #include <AmiDxeLib.h>
-#else
 #include <Protocol/OEMBadging.h>
 #endif
 
@@ -422,12 +420,12 @@ VOID DrawQuietBootLogo(VOID)
 			Instance = 0;
 			gBS->HandleProtocol(Handles[HandleIndex],&gEfiOEMBadgingProtocolGuid,(VOID**)&Badging);
 			if(Badging != NULL)
+			{    
 				LogoToDo = TRUE;
-
-		    //Draw all Logo obtained from Badging protocol or FV
-			while ( LogoToDo )
-		    {
-	            Status = Badging->GetImage (
+				//Draw all Logo obtained from Badging protocol or FV
+				while ( LogoToDo )
+				{
+				    Status = Badging->GetImage (
 	                            Badging,
 	                            &Instance,
 	                            &Format,
@@ -437,12 +435,12 @@ VOID DrawQuietBootLogo(VOID)
 	                            (UINTN*)&CoordinateX,
 	                            (UINTN*)&CoordinateY
 	                            );
-	            if(EFI_ERROR (Status))
-	            {
-	                LogoToDo = FALSE;
-	                break;
-	            }
-		        Status = DrawImage( 
+				    if(EFI_ERROR (Status))
+				    {
+				        LogoToDo = FALSE;
+				        break;
+				    }
+				    Status = DrawImage( 
 		                        ImageData,
 		                        ImageSize,
 		                        (CO_ORD_ATTRIBUTE)Attribute,
@@ -452,15 +450,16 @@ VOID DrawQuietBootLogo(VOID)
 		                        &Width,
 		                        &Height
 		                        );
-				if (EFI_SUCCESS != Status)			//Not Adding BGRT table to ACPI
-				{
-					AddBgrtToAcpi = FALSE;
-				}
-		        AdjustSize = FALSE;
+				    if (EFI_SUCCESS != Status)			//Not Adding BGRT table to ACPI
+				    {
+				        AddBgrtToAcpi = FALSE;
+				    }
+				    AdjustSize = FALSE;
 
-		        //In case of gif animation not to clear the image data
-		        if(!GifImageFlag)
-		            MemFreePointer((VOID **)&ImageData);	        
+				    //In case of gif animation not to clear the image data
+				    if(!GifImageFlag)
+				        MemFreePointer((VOID **)&ImageData);	        
+				}
 			}
 	  	}
 		if(NoOfHandles)
@@ -2148,8 +2147,7 @@ BOOLEAN HideDynamicFormsets (EFI_GUID *FormSetGuid )
     @retval BOOLEAN. Return TRUE handle matches with elink else FALSE
 
 **/
-CHAR8* StrDup16to8(CHAR16 *String);
-INTN EfiStrCmp (IN CHAR16   *String, IN CHAR16   *String2);
+extern CHAR8* StrDup16to8(CHAR16 *String);
 BOOLEAN VariableHandleSuppressed (EFI_GUID *VariableGuid, CHAR16	*VariableName)
 {
 #if SUPPRESS_HANDLE_FOR_VAR_CREATION	
@@ -2164,7 +2162,7 @@ BOOLEAN VariableHandleSuppressed (EFI_GUID *VariableGuid, CHAR16	*VariableName)
 	}
 	for(i=0; i < HandleSuppressListCount; i++)
 	{
-		if ( (EfiCompareGuid(VariableGuid, &(gHandleSuppressVarList [i].VariableGuid))) && (Strcmp (VariableNameStr8, gHandleSuppressVarList [i].VariableName) ==0) )
+		if ( (EfiCompareGuid(VariableGuid, &(gHandleSuppressVarList [i].VariableGuid))) && (AsciiStrCmp (VariableNameStr8, gHandleSuppressVarList [i].VariableName) ==0) )
 		{
 			return TRUE;
 		}

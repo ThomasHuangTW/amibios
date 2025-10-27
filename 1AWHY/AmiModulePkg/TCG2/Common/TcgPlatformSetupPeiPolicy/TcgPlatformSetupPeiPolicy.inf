@@ -68,6 +68,9 @@ ENTRY_POINT = TcgPlatformSetupPeiPolicyEntryPoint
  MdePkg\MdePkg.dec
  AmiTcgPkg/AmiTcgPkg.dec
  $(AdditionalTcgSetupPeiPolicyPackages)
+ 
+ [Pcd]
+  gAmiTcgPkgTokenSpaceGuid.PcdAmiSha1PCRPolicy
 
 [Depex]
  gEfiPeiReadOnlyVariable2PpiGuid

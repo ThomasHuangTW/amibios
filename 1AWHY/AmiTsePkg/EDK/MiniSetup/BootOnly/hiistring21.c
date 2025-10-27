@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -13,14 +13,18 @@
 
 #ifdef TSE_FOR_APTIO_4_50
 #include "Token.h"  
-#include "Efi.h"
 #include "Protocol/DevicePath.h"
 #else
 #include "tokens.h"
 #if TSE_USE_EDK_LIBRARY
-#include "Tiano.h"
-#else
-#include "efi.h"
+#define ___INTERNAL_CONVERT_TO_STRING___(a) #a 
+#define CONVERT_TO_STRING(a) ___INTERNAL_CONVERT_TO_STRING___(a)
+#define ___INTERNAL_CONVERT_TO_WSTRING___(a) L###a 
+#define CONVERT_TO_WSTRING(a) ___INTERNAL_CONVERT_TO_WSTRING___(a)
+#define SHIFT_STATE_VALID       0x80000000
+#define MENU_KEY_PRESSED        0x00000100
+#define SYS_REQ_PRESSED         0x00000200
+VOID MemCpy(VOID* pDestination, VOID* pSource, UINTN Length);
 #endif
 #endif
 
@@ -28,24 +32,18 @@
 #include "Library/FileBrowser/FileBrowser.h"
 #endif
 
-
-#ifdef TSE_FOR_APTIO_4_50
-#ifndef EFI_PROTOCOL_DEFINITION
-#define TSE_STRINGIZE(a) #a
-#define EFI_PROTOCOL_DEFINITION(a) TSE_STRINGIZE(Protocol/a.h)
-#endif
-#endif
-
-#include EFI_PROTOCOL_DEFINITION (HiiString)
-#include EFI_PROTOCOL_DEFINITION (HiiDatabase)
-#include EFI_PROTOCOL_DEFINITION (HiiFont)
-#include EFI_PROTOCOL_DEFINITION (LoadedImage)
-#include EFI_PROTOCOL_DEFINITION (SimpleTextIn)
-#include EFI_PROTOCOL_DEFINITION (SimpleTextInEx)
+#include <Protocol/HiiString.h>
+#include <Protocol/HiiDatabase.h>
+#include <Protocol/HiiFont.h>
+#include <Protocol/LoadedImage.h>
+#include <Protocol/SimpleTextIn.h>
+#include <Protocol/SimpleTextInEx.h>
+#include <Library/DebugLib.h>
 #if TSE_USE_AMI_EFI_KEYCODE_PROTOCOL
-#include EFI_PROTOCOL_DEFINITION (AmiKeycode)
+#include <Protocol/AmiKeycode.h>
 #endif
-#include EFI_PROTOCOL_DEFINITION (FormBrowser2)
+#include <Protocol/FormBrowser2.h>
+#include <Library/BaseLib.h>
 
 #include "mem.h"
 #include "HiiLib.h"
@@ -167,7 +165,6 @@ extern VOID *EfiLibAllocatePool(IN UINTN AllocationSize);
 extern EFI_STATUS HiiExtendedInitializeProtocol();
 extern CHAR8* StrDup16to8(CHAR16 *String);
 extern VOID *VarGetNvram( UINT32 variable, UINTN *size );
-extern INTN EfiAsciiStrCmp(IN CHAR8 *String, IN CHAR8 *String2);
 extern CHAR8 *StrDup8( CHAR8 *string );
 extern EFI_STATUS ReadImageResource(EFI_HANDLE ImageHandle, EFI_GUID *pGuid,
 					VOID **ppData, UINTN *pDataSize);
@@ -267,6 +264,11 @@ VOID EFIAPI SetupDebugPrint(IN CONST CHAR8  *Format, ...) ;
 #else //Else of BUILD_OS == BUILD_OS_LINUX
     #define SETUP_DEBUG_TSE(format,...) SetupDebugPrint(format, __VA_ARGS__)
 #endif //End of BUILD_OS == BUILD_OS_LINUX
+#endif
+
+#ifndef TSE_FIRST_BOOT_GUID
+#define TSE_FIRST_BOOT_GUID \
+    { 0xc5912ed9, 0x83c2, 0x4bff, {0x99, 0x36, 0x23, 0x1f, 0xeb, 0x85, 0xf3, 0xe8 }}
 #endif
 /**
 
@@ -437,7 +439,6 @@ EFI_STATUS HiiLibGetStringEx(
 	IN EFI_HII_HANDLE HiiHandle, IN UINT16 StringId, IN CHAR8 *Language,
 	IN OUT UINTN *StringSize, OUT EFI_STRING String
 );
-VOID EfiStrCpy (IN CHAR16   *Destination, IN CHAR16   *Source);
 #define EfiCopyMem(_Destination, _Source, _Length)  gBS->CopyMem((_Destination), (_Source), (_Length))
 #define EfiZeroMem(_Destination, _Length)  gBS->SetMem((_Destination), (_Length), 0)
   
@@ -457,8 +458,7 @@ CHAR16 *Uefi21HiiGetStringLanguage(EFI_HII_HANDLE handle, UINT16 token, CHAR16 *
 	EFI_STATUS status;
 	CHAR16 *buffer = NULL;
 	UINTN bufferSize = 0,Size=0;
-//  UINT8 *language = NULL;
- CHAR8 *language = NULL;
+    CHAR8 *language = NULL;
 
 	status = HiiInitializeProtocol();
 	if ( EFI_ERROR(status) )
@@ -478,7 +478,8 @@ CHAR16 *Uefi21HiiGetStringLanguage(EFI_HII_HANDLE handle, UINT16 token, CHAR16 *
 			language = EfiLibAllocateZeroPool (20 * sizeof (CHAR16));
 			if (NULL != language)
 			{
-				EfiStrCpy ((CHAR16 *)language, gPlatformLang);
+			StrCpyS ((CHAR16 *)language, 20, gPlatformLang);
+			
 			}
 		}
 		else
@@ -523,7 +524,7 @@ CHAR16 *Uefi21HiiGetStringLanguage(EFI_HII_HANDLE handle, UINT16 token, CHAR16 *
 		// String not found in Default Language
 		if (( EFI_ERROR(status) )&&(bufferSize==0))
 		{
-			if(EfiAsciiStrCmp(language, "en-US")!=0)
+			if(AsciiStrCmp(language, "en-US")!=0)
 			{
 				MemFreePointer( (VOID **)&language );
 				language = StrDup8("en-US");
@@ -810,24 +811,27 @@ UINTN UefiHiiTestPrintLength ( IN CHAR16   *String )
   			        }
   			        
   			        gHiiFont->GetGlyph(gHiiFont, SpaceCharacter, NULL, &Blt, &Baseline);
-  			        //in the current string replace the missing character with space
-  			        for (i = 0; i < StringLen; i++)
-  				    {
-  				        if(String[i] == Character)
-  				            String[i] = SpaceCharacter;
-  				    }
-  			        // update the BackupString with the string. do not update the size again
-  				    if (BackupString != String)
-  				    {
-                        for (i = 0; i < EfiStrLen(BackupString); i++)
-                        {                   
-                            if(BackupString[i] == Character)
-                                BackupString[i] = SpaceCharacter;
+  			        if(Blt)
+  			        {  
+                        //in the current string replace the missing character with space
+                        for (i = 0; i < StringLen; i++)
+                        {
+                            if(String[i] == Character)
+                                String[i] = SpaceCharacter;
                         }
-  				    }
-  				    //do not update *(GlyphWidthCache+Character) so that if the character is encountered again it gets replaced.
-  				    // update the size once
-  				    Size += (CHAR8) Blt->Width;
+                        // update the BackupString with the string. do not update the size again
+                        if (BackupString != String)
+                        {
+                            for (i = 0; i < EfiStrLen(BackupString); i++)
+                            {                   
+                                if(BackupString[i] == Character)
+                                    BackupString[i] = SpaceCharacter;
+                            }
+                        }
+                        //do not update *(GlyphWidthCache+Character) so that if the character is encountered again it gets replaced.
+                        // update the size once
+                        Size += (CHAR8) Blt->Width;
+  			        }
   			    }
   			    else
   			    {
@@ -844,7 +848,7 @@ UINTN UefiHiiTestPrintLength ( IN CHAR16   *String )
   		    Index++;
   	    }
   	    
-  	    if(String != NULL && gSkipEscCode)
+  	    if(gSkipEscCode)
   	       gBS->FreePool( String );
   	    
   	    Size = ((Size/GLYPH_WIDTH)*NG_SIZE);
@@ -1486,7 +1490,6 @@ EFI_STATUS InitEsaTseInterfaces (void)
 			Status = gEsaInterfaceForTSE->EsaTseSetGetVariables (PostStatus, 1, 0, &gPostStatus);
 		}
 		Status = gEsaInterfaceForTSE->EsaTseSetGetVariables (QuietBoot, 1, 0, (UINTN*)&gQuietBoot);
-		Status = gEsaInterfaceForTSE->EsaTseSetGetVariables (TSEDEBUG, 1, 0, (UINTN*)&gDbgPrint);
 		Status = gEsaInterfaceForTSE->EsaTseSetGetVariables (BOOTDISABLEDOPTION, 1, 0, (UINTN*)&DISABLED_BOOT_OPTION);
 		Status = gEsaInterfaceForTSE->EsaTseSetGetVariables (DRIVERDISABLEDOPTION, 1, 0, (UINTN*)&DISABLED_DRIVER_OPTION);
 		Status = gEsaInterfaceForTSE->EsaTseSetGetVariables (BgrtSafeBuffer, 1, 0, (UINTN*)&gBgrtSafeBuffer);
@@ -1812,6 +1815,21 @@ UINT8 PcdPasswordPolicy()
 {
 return PcdGet8(AmiTsePcdPasswordPolicy);
 }
+
+/**
+    Returns value of the reconnect pxe PCD
+
+    @param VOID
+
+    @retval UINT8
+
+**/
+
+UINT8 PcdReconnectPxe()
+{
+return PcdGet8(AmiTsePcdReconnectPxe);
+}
+
 /**
 	Returns POPUP_MENU_ENTER_SETUP token value
 
@@ -2369,7 +2387,7 @@ EFI_STATUS ExportSetupNVLockPassword(CHAR16* Password)
     
     if ((PwdSize < gSetupNVLockPwdSize)&& gSetupNVLockPwd)
     {
-        EfiStrCpy( gSetupNVLockPwd, Password );
+        StrCpyS( gSetupNVLockPwd, gSetupNVLockPwdSize, Password );
         return EFI_SUCCESS;
     }
     else
@@ -2616,4 +2634,75 @@ AmiTimeToSec(EFI_TIME *EfiTime, UINT64 *t)
     return EFI_UNSUPPORTED;
 }
 #endif
+
+/**
+   Wrapper function to return Boot option name, oem can override this function by enabling the token OVERRIDE_BootGetBootOptionNameUEFIAndLegacy in AMITSE.sdl.
+**/
+#if !OVERRIDE_BootGetBootOptionNameUEFIAndLegacy
+CHAR16 *BootGetBootOptionNameUEFIAndLegacy( BOOT_DATA *bootData)
+{
+    return bootData->Name;
+}
+#endif
+
+/**
+    Returns TSE_ALT_DEFAULTS_CONFIGURATION token value
+    
+    @param VOID
+
+    @retval BOOLEAN
+
+**/
+
+BOOLEAN GetDefaultfromAltcfgenabled(VOID)
+{
+#if TSE_ALT_DEFAULTS_CONFIGURATION
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+/**
+    This function is used to get the MonotonicCount
+
+    @param VOID  
+
+    @retval VOID                        
+   .
+**/
+VOID FirstBootVariableCheck(VOID)
+{    
+    UINT64 MonotonicCount =0;
+    EFI_STATUS Status;
+    Status =  gBS->GetNextMonotonicCount(&MonotonicCount);
+    if( EFI_ERROR(Status) )
+        return;
+    MonotonicCount = RShiftU64(MonotonicCount, 32) & 0xffffffff;
+    if(MonotonicCount == 1)
+    {
+        EFI_GUID   BootGuid = TSE_FIRST_BOOT_GUID;
+        Status = VarSetNvramName( L"ConstructDefaults4FirstBoot", &BootGuid, EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_NON_VOLATILE, 0, 0 );
+        Status = VarSetNvramName( L"EvaluateDefaults4FirstBoot", &gEvaluateDefaults4FirstBootGuid, EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_NON_VOLATILE, 0, 0 );
+        Status =VarSetNvramName( L"TseFirstBootFlag", &BootGuid, EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_NON_VOLATILE, 0, 0 );   
+    }
+}
+
+/**
+    Returns TSE_INCONSISTENT_IF_POLICY token value
+    
+    @param VOID
+
+    @retval BOOLEAN
+
+**/
+
+BOOLEAN GetTseInconsistentPolicy(VOID)
+{
+#if TSE_INCONSISTENT_IF_POLICY
+    return 1;
+#else
+    return 0;
+#endif
+}
 

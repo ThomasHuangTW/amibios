@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -23,12 +23,13 @@
  * the pointer and can't assume that it points to any function in
  * particular (such as memset, which it then might further "optimize")
  */
-//typedef void *(*memset_t)(void *, int, size_t);	//APTIOV OVERRIDE - for build error 1.1.0
+//APTIOV Override starts - To avoid build error with 32-bit build
+//typedef void *(*memset_t)(void *, int, size_t); 
 
-//static volatile memset_t memset_func = memset;	//APTIOV OVERRIDE - for build error 1.1.0
-
+//static volatile memset_t memset_func = memset;	
+//APTIOV Override ends
 void OPENSSL_cleanse(void *ptr, size_t len)
 {
-    //memset_func(ptr, 0, len);	                    //APTIOV OVERRIDE - for build error 1.1.0
-	SetMem(ptr,len,0);	                            //APTIOV OVERRIDE - for build error 1.1.0
+    //memset_func(ptr, 0, len);	      //APTIOV Override starts - To avoid build error with 32-bit build          
+	SetMem(ptr,len,0);	               //APTIOV Override starts - To avoid build error with 32-bit build              
 }

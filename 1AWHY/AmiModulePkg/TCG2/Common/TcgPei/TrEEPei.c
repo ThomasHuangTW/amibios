@@ -1,16 +1,10 @@
-//**********************************************************************
-//**********************************************************************
-//**                                                                  **
-//**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
-//**                                                                  **
-//**                       All Rights Reserved.                       **
-//**                                                                  **
-//**     5555 Oakbrook Pkwy, Suite 200, Norcross, GA 30093            **
-//**                                                                  **
-//**                       Phone: (770)-246-8600                      **
-//**                                                                  **
-//**********************************************************************
-//**********************************************************************
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
 //*************************************************************************
 // $Header:  $
 //
@@ -121,9 +115,6 @@ EFIAPI Tpm20GetEventLog(
 
 #define TCG2_PROTOCOL_SPEC_TCG_1_2  0x01
 #define TCG2_PROTOCOL_SPEC_TCG_2    0x02
-
-static UINT32 gPcrBanks =0;
-static TCG_CONFIGURATION   gInternalConfigFlags;
 
 
 EFI_STATUS
@@ -941,10 +932,10 @@ EFI_STATUS DigestListBufferToArray(TPML_DIGEST_VALUES *Buffer, TPML_DIGEST_VALUE
         return EFI_INVALID_PARAMETER;
     }
     
-    if(((TPML_DIGEST_VALUES *)Buffer)->count < 0)
-        return EFI_INVALID_PARAMETER;
     
     iter += sizeof(UINT32);
+    
+    Array->count = ((TPML_DIGEST_VALUES *)Buffer)->count;
         
     for(i=0;i<((TPML_DIGEST_VALUES *)Buffer)->count; i++){
         Algo = *((TPMI_ALG_HASH *)iter);
@@ -998,6 +989,9 @@ HashAndExtend(
     AMI_TREE_PPI    *gTreePpi = NULL;
     CONST EFI_PEI_SERVICES    **PeiServices = NULL;
     TPML_DIGEST_VALUES DigestListArray;
+    TCG_PLATFORM_SETUP_INTERFACE *TcgPeiPolicy;
+    TCG_CONFIGURATION   gInternalConfigFlags;
+    UINT32 gPcrBanks =0;
     
     if(DataToHash == NULL || DataToHashLen == 0)
         return EFI_INVALID_PARAMETER;
@@ -1016,6 +1010,20 @@ HashAndExtend(
                                            (void **)&gTreePpi);
 
     if((EFI_ERROR(Status)) || (gTreePpi == NULL))return EFI_NOT_READY;
+    
+    Status = PeiServicesLocatePpi (
+                     &gTcgPeiPolicyGuid,
+                     0,
+                     NULL,
+                     (VOID **) &TcgPeiPolicy
+                     );
+
+    if(EFI_ERROR(Status))return Status;
+    
+    Status = TcgPeiPolicy->getTcgPeiPolicy(NULL, &gInternalConfigFlags);
+    if(EFI_ERROR(Status))return Status;
+    
+    gPcrBanks = gInternalConfigFlags.PcrBanks;
     
     Status = AmiPeiHashAllInterfaceInternal(gTreePpi, DataToHash, DataToHashLen, 
                                     &DigestListArray, &gPcrBanks);
@@ -1096,6 +1104,9 @@ LogHashEvent ( TPML_DIGEST_VALUES *DigestList,
     UINTN               TreeEventLogLocation = 0;
     UINT32             *Counter=NULL;
     UINT32              Count=0;
+    TCG_PLATFORM_SETUP_INTERFACE *TcgPeiPolicy;
+    TCG_CONFIGURATION   gInternalConfigFlags;
+    UINT32              gPcrBanks =0;    
     
     if(DigestList == NULL || NewEventHdr == NULL 
             || NewEventData == NULL){
@@ -1105,6 +1116,19 @@ LogHashEvent ( TPML_DIGEST_VALUES *DigestList,
     
     Status = Tpm20GetEventLog (&TcgLog);
     if(EFI_ERROR(Status))return Status;
+    
+    Status = PeiServicesLocatePpi (
+                 &gTcgPeiPolicyGuid,
+                 0,
+                 NULL,
+                 (VOID **) &TcgPeiPolicy
+                 );
+
+    if(EFI_ERROR(Status))return Status;
+    
+    Status = TcgPeiPolicy->getTcgPeiPolicy(NULL, &gInternalConfigFlags);
+    
+    gPcrBanks = gInternalConfigFlags.PcrBanks;
     
     RequiredSpace = getHashLogSpaceFromTPML(DigestList);
 
@@ -2149,7 +2173,8 @@ Tpm2DisabledStartUpCmd(IN CONST EFI_PEI_SERVICES    **PeiServices,
     }
     
     if((StartupReponse.ResponseCode) != TPM_RC_SUCCESS 
-            && ((SwapBytes32(StartupReponse.ResponseCode))!= TPM_RC_INITIALIZE))
+            && ((SwapBytes32(StartupReponse.ResponseCode))!= TPM_RC_INITIALIZE)
+            &&  ((SwapBytes32(StartupReponse.ResponseCode))!= TPM_BAD_ORDINAL))  //TPM_BAD_ORDINAL for TPM 1.2 Device
     {
         DEBUG((DEBUG_INFO, "StartupReponse.ResponseCode = %x \n", SwapBytes32(StartupReponse.ResponseCode)));
         DEBUG((DEBUG_INFO, "StartupReponse.Status = %r \n", Status));
@@ -2342,6 +2367,8 @@ InternalTpmPei2HierarchyControl (
                                     ResultBuf);
                       
         DEBUG ((DEBUG_INFO, "TrEECRBPeiTransmit :: Status = %r\n", Status));                            
+    }else{
+        Status = EFI_INVALID_PARAMETER;
     }
     
     if(EFI_ERROR(Status))return Status;
@@ -2374,9 +2401,6 @@ InternalTpmPei2HierarchyControl (
     return EFI_SUCCESS;
 }
     
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("", off)
-#endif
 EFI_STATUS
 EFIAPI
 ExtendPCRSTpm2(IN CONST EFI_PEI_SERVICES    **ps,
@@ -2544,9 +2568,6 @@ ExtendSeparatorEvent (
     Status = ExtendPCRSTpm2(PeiServices, PCRIndex, &Digests, IntefaceType);    
     return Status;
 }
-#if defined(_MSC_EXTENSIONS)
-#pragma optimize("", on)
-#endif
 
 
 EFI_STATUS
@@ -2657,13 +2678,13 @@ EFIAPI TrEEPeiEntry(
 
     if(ConfigFlags.DeviceType == 0) return EFI_SUCCESS;
 
+    if(IsTcmSupportType())return EFI_SUCCESS; 
     
     if(ConfigFlags.TpmSupport == 0){
         Status = ProcessTpmSupportDisabled(PeiServices);
         return Status;
     }
 
-    if(IsTcmSupportType())return EFI_SUCCESS;
 
 #if (defined(ALLOWINTERFACESELECT) && (ALLOWINTERFACESELECT == 1))
     if(ConfigFlags.InterfaceSel == 0)
@@ -2768,12 +2789,9 @@ EFIAPI TrEEPeiEntry(
             Status = (*PeiServices)->InstallPpi( PeiServices, mAmiHashInterfacePpiList );
             ASSERT_EFI_ERROR(Status);
             
-            Status = TcgPeiPolicy->getTcgPeiPolicy((EFI_PEI_SERVICES **)PeiServices, 
-                                                   &gInternalConfigFlags);
             if(!EFI_ERROR(Status)){
                    //set callback to install edk2 ppi later
                    DEBUG((DEBUG_INFO, "Setting Notify for EdkiiPpiCallback \n"));
-                   gPcrBanks = gInternalConfigFlags.PcrBanks;
                    Status = (**PeiServices).NotifyPpi (PeiServices, &InstallEDKII_TCG_PPICallback);
                    if(EFI_ERROR(Status)){
                        DEBUG((DEBUG_INFO,  "Installing Edk2Ppi failed \n"));
@@ -2818,16 +2836,3 @@ EFIAPI TrEEPeiEntry(
 
     return Status;
 }
-//**********************************************************************
-//**********************************************************************
-//**                                                                  **
-//**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
-//**                                                                  **
-//**                       All Rights Reserved.                       **
-//**                                                                  **
-//**     5555 Oakbrook Pkwy, Suite 200, Norcross, GA 30093            **
-//**                                                                  **
-//**                       Phone: (770)-246-8600                      **
-//**                                                                  **
-//**********************************************************************
-//**********************************************************************

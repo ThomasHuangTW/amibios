@@ -963,6 +963,12 @@ CreateChildNode (
                                  This is an in/out parameter to deal with
                                  recursions.
   @param  SectionDefinitionGuid  Guid of section definition
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1743
+// EIP#628066
+  @param  Depth                  Nesting depth of encapsulation sections.
+                                 Callers different from FindChildNode() are
+                                 responsible for passing in a zero Depth.
+// APTIOV_OVERRIDE_END
   @param  FoundChild             Output indicating the child node that is found.
   @param  FoundStream            Output indicating which section stream the child
                                  was found in.  If this stream was generated as a
@@ -976,6 +982,12 @@ CreateChildNode (
   @retval EFI_NOT_FOUND          Requested child node does not exist.
   @retval EFI_PROTOCOL_ERROR     a required GUIDED section extraction protocol
                                  does not exist
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1743
+// EIP#628066
+  @retval EFI_ABORTED            Recursion aborted because Depth has been
+                                 greater than or equal to
+                                 PcdFwVolDxeMaxEncapsulationDepth.
+// APTIOV_OVERRIDE_END
 
 **/
 EFI_STATUS
@@ -984,6 +996,10 @@ FindChildNode (
   IN     EFI_SECTION_TYPE                           SearchType,
   IN OUT UINTN                                      *SectionInstance,
   IN     EFI_GUID                                   *SectionDefinitionGuid,
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1743
+// EIP#628066
+  IN     UINT32                                     Depth,
+// APTIOV_OVERRIDE_END
   OUT    CORE_SECTION_CHILD_NODE                    **FoundChild,
   OUT    CORE_SECTION_STREAM_NODE                   **FoundStream,
   OUT    UINT32                                     *AuthenticationStatus
@@ -996,6 +1012,12 @@ FindChildNode (
   EFI_STATUS                                    ErrorStatus;
   EFI_STATUS                                    Status;
 
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1743
+// EIP#628066
+  if (Depth >= PcdGet32 (PcdFwVolDxeMaxEncapsulationDepth)) {
+    return EFI_ABORTED;
+  }
+// APTIOV_OVERRIDE_END
   CurrentChildNode = NULL;
   ErrorStatus = EFI_NOT_FOUND;
 
@@ -1054,6 +1076,10 @@ FindChildNode (
                 SearchType,
                 SectionInstance,
                 SectionDefinitionGuid,
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1743
+// EIP#628066
+                Depth + 1,
+// APTIOV_OVERRIDE_END
                 &RecursedChildNode,
                 &RecursedFoundStream,
                 AuthenticationStatus
@@ -1068,6 +1094,21 @@ FindChildNode (
         *FoundStream = RecursedFoundStream;
         return EFI_SUCCESS;
       } else {
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1743
+// EIP#628066
+        if (Status == EFI_ABORTED) {
+          //
+          // If the recursive call was aborted due to nesting depth, stop
+          // looking for the requested child node. The skipped subtree could
+          // throw off the instance counting.
+          //
+          return Status;
+        }
+        //
+        // Save the error code and continue to find the requested child node in
+        // the rest of the stream.
+        //
+// APTIOV_OVERRIDE_END
         ErrorStatus = Status;
       }
     } else if ((CurrentChildNode->Type == EFI_SECTION_GUID_DEFINED) && (SearchType != EFI_SECTION_GUID_DEFINED)) {
@@ -1269,11 +1310,26 @@ GetSection (
                *SectionType,
                &Instance,
                SectionDefinitionGuid,
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1743
+// EIP#628066
+               0,                             // encapsulation depth
+// APTIOV_OVERRIDE_END
                &ChildNode,
                &ChildStreamNode,
                &ExtractedAuthenticationStatus
                );
     if (EFI_ERROR (Status)) {
+// APTIOV_OVERRIDE_START : SA50088 TianoCore 1743
+// EIP#628066
+      if (Status == EFI_ABORTED) {
+        DEBUG ((DEBUG_ERROR, "%a: recursion aborted due to nesting depth\n",
+          __FUNCTION__));
+        //
+        // Map "aborted" to "not found".
+        //
+        Status = EFI_NOT_FOUND;
+      }
+// APTIOV_OVERRIDE_END
       goto GetSection_Done;
     }
 

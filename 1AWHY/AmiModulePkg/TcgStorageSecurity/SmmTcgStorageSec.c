@@ -2140,17 +2140,21 @@ SendSecurityUnlockCommand (
     }
 
     if (IS_ENTERPRISE_DEVICE(OpalDevConfig)) {
-        gBS->SetMem(Buffer, BufferLength, 0);
+        ZeroMem(Buffer, BufferLength);
         ColumnValue = 0;
+
         Status = BuildSetCmdBlock (OpalDevConfig, &SessionParams, Buffer, BufferLength, LockingRangeUid,\
                          7, ColumnName7, &ColumnValue, 1, TRUE, ENUMERATION_TYPES, TRUE, FALSE);
         TCG_STORAGE_ERR_CHECK_CLOSE_SESSION(Status);
+
         Status = BuildSetCmdBlock (OpalDevConfig, &SessionParams, Buffer, BufferLength, LockingRangeUid,\
                          8, ColumnName8, &ColumnValue, 1, TRUE, ENUMERATION_TYPES, FALSE, TRUE);
         TCG_STORAGE_ERR_CHECK_CLOSE_SESSION(Status);
+
         Status = ExecuteSendTcgCmd(OpalDevConfig, SECURITY_PROTOCOL_1, SPSpecificID, Buffer, BufferLength);
         TCG_STORAGE_ERR_CHECK_CLOSE_SESSION(Status);
-        gBS->SetMem(Buffer, BufferLength, 0);
+
+        ZeroMem(Buffer, BufferLength);
         Status = GetResponse (OpalDevConfig, Buffer, BufferLength, &SessionParams);
         TCG_STORAGE_ERR_CHECK_CLOSE_SESSION(Status);
     } else {

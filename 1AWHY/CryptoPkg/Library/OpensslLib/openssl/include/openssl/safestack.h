@@ -1,11 +1,3 @@
-//***********************************************************************
-//*                                                                     *
-//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
-//*                                                                     *
-//*      All rights reserved. Subject to AMI licensing agreement.       *
-//*                                                                     *
-//***********************************************************************
-
 /*
  * Copyright 1999-2019 The OpenSSL Project Authors. All Rights Reserved.
  *
@@ -155,7 +147,7 @@ extern "C" {
  * string at all.
  */
 typedef char *OPENSSL_STRING;
-typedef char *OPENSSL_CSTRING;      //APTIOV OVERRIDE - To resolve build error for openssl-1.1.0
+typedef const char *OPENSSL_CSTRING;
 
 /*-
  * Confusingly, LHASH_OF(STRING) deals with char ** throughout, but

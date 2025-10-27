@@ -71,6 +71,10 @@ STATIC CONST TLS_CIPHER_MAPPING TlsCipherMappingTable[] = {
   MAP ( 0x0068, "DH-DSS-AES256-SHA256" ),           /// TLS_DH_DSS_WITH_AES_256_CBC_SHA256
   MAP ( 0x0069, "DH-RSA-AES256-SHA256" ),           /// TLS_DH_RSA_WITH_AES_256_CBC_SHA256
   MAP ( 0x006B, "DHE-RSA-AES256-SHA256" ),          /// TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+  MAP ( 0xC02F, "ECDHE-RSA-AES128-GCM-SHA256" ),    /// TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 - APTIOV OVERRIDE
+  MAP ( 0xC030, "ECDHE-RSA-AES256-GCM-SHA384" ),    /// TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 - APTIOV OVERRIDE
+  MAP ( 0xCCA8, "ECDHE-RSA-CHACHA20-POLY1305" ),    /// TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 - APTIOV OVERRIDE
+  
 };
 
 /**
@@ -161,7 +165,10 @@ STATIC CONST TLS_CIPHER_PAIR TlsCipherMappingTable[] = {
   { 0x0067, "DHE-RSA-AES128-SHA256" },    /// TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
   { 0x0068, "DH-DSS-AES256-SHA256" },     /// TLS_DH_DSS_WITH_AES_256_CBC_SHA256
   { 0x0069, "DH-RSA-AES256-SHA256" },     /// TLS_DH_RSA_WITH_AES_256_CBC_SHA256
-  { 0x006B, "DHE-RSA-AES256-SHA256" }     /// TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+  { 0x006B, "DHE-RSA-AES256-SHA256" },     /// TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+  { 0xC02F, "ECDHE-RSA-AES128-GCM-SHA256" },    /// TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+  { 0xC030, "ECDHE-RSA-AES256-GCM-SHA384" },     /// TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+  { 0xCCA8, "ECDHE-RSA-CHACHA20-POLY1305" },     /// TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
 };
 
 /**
@@ -963,12 +970,10 @@ TlsSetHostPrivateKey (
 //APTIOV OVERRIDE starts - Added TlsSetHostPrivateKey to support KMIP server implementation
     BIO             *in;
     EVP_PKEY        *pkey = NULL;
-    EFI_STATUS      Status;
     TLS_CONNECTION  *TlsConn;
     SSL_CTX         *ctx;
-    int ret = 0;
+    int ret;
 
-    Status  = EFI_SUCCESS;
     TlsConn = (TLS_CONNECTION *) Tls;
 
     if (TlsConn == NULL || TlsConn->Ssl == NULL || Data == NULL || DataSize == 0) {
@@ -990,6 +995,9 @@ TlsSetHostPrivateKey (
         return EFI_ABORTED;
 
     ret = SSL_CTX_use_PrivateKey(ctx, pkey);
+    if(ret == 0) {
+        return EFI_ABORTED;
+    }
 
     EVP_PKEY_free(pkey);
     BIO_free(in);

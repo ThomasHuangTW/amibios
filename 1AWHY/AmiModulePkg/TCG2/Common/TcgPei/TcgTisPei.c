@@ -19,6 +19,13 @@
    PEIM that provides TCG services
 
    --*/
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
 //*************************************************************************
 // $Header: /Alaska/SOURCE/Modules/TcgNext/Common/TcgPei/TcgTisPei.c 1     10/08/13 12:02p Fredericko $
 //
@@ -541,7 +548,7 @@ HashLogExtendEvent (
    
    if(EFI_ERROR(Status)) return Status;
    
-   CopyMem (TcgEvent, NewEventHdr, sizeof(NewEventHdr));
+   CopyMem (TcgEvent, NewEventHdr, sizeof(TCG_PCR_EVENT_HDR));
    CopyMem (&TcgEvent->Event, NewEventData, NewEventHdr->EventSize);
    
    Status = TcgPeiLogEvent( NULL, PeiServices, TcgEvent, &EventNum );

@@ -722,38 +722,9 @@ TransitionFromDeployedMode(
   )
 {
   EFI_STATUS  Status;
-//  VOID        *DeployedVarData;
-//  VOID        *SetupVarData;
-//  UINTN       DataSize;
-
   //
   // AuditMode/DeployedMode/SetupMode/SecureBoot are all NON_NV variable maintained by Variable driver
   // they can be RW. but can't be deleted. so they can always be found.
-  //
-/*  Status = AuthServiceInternalFindVariable (
-             EFI_DEPLOYED_MODE_NAME,
-             &gEfiGlobalVariableGuid,
-             NULL,
-             &DeployedVarData,
-             &DataSize
-             );
-  if (EFI_ERROR (Status)) {
-    ASSERT(FALSE);
-    return Status;
-  }
-
-  Status = AuthServiceInternalFindVariable (
-             EFI_SETUP_MODE_NAME,
-             &gEfiGlobalVariableGuid,
-             NULL,
-             &SetupVarData,
-             &DataSize
-             );
-  if (EFI_ERROR (Status)) {
-    ASSERT(FALSE);
-    return Status;
-  }
-*/
   //
   // Make Secure Boot Mode transition ATOMIC
   // Update Private NV SecureBootMode Variable first, because it may fail due to NV range overflow.
@@ -782,7 +753,7 @@ TransitionFromDeployedMode(
                &mSecureBootState[NewMode].DeployedMode,
                sizeof(UINT8)
                );
-//      CopyMem (DeployedVarData, &mSecureBootState[NewMode].DeployedMode, sizeof(UINT8));
+
       break;
 
     case SecureBootModeTypeSetupMode:
@@ -824,7 +795,6 @@ TransitionFromDeployedMode(
           ASSERT(FALSE);
           return Status;
         }
-//      CopyMem (DeployedVarData, &mSecureBootState[NewMode].DeployedMode, sizeof(UINT8));
         Status = AuthServiceInternalUpdateVariable (
                EFI_SETUP_MODE_NAME,
                &gEfiGlobalVariableGuid,
@@ -832,7 +802,6 @@ TransitionFromDeployedMode(
                &mSecureBootState[NewMode].SetupMode,
                sizeof(UINT8)
                );
-//      CopyMem (SetupVarData, &mSecureBootState[NewMode].SetupMode, sizeof(UINT8));
 
       break;
 
@@ -1012,7 +981,6 @@ TransitionFromSetupMode(
   // AuditMode/DeployedMode/SetupMode/SecureBoot are all NON_NV variable maintained by Variable driver
   // they can be RW. but can't be deleted. so they can always be found.
   //
-
   //
   // Make Secure Boot Mode transition ATOMIC
   // Update Private NV SecureBootMode Variable first, because it may fail due to NV range overflow.
@@ -1187,7 +1155,7 @@ IsKekVar(
 {
     return ((guidcmp(VendorGuid, &gEfiGlobalVariableGuid) == 0) && 
             (StrCmp16 ((CHAR16 *)VariableName, (CHAR16 *)EFI_KEY_EXCHANGE_KEY_NAME) == 0));
-}    
+}
 
 /**
   This function determines if variable is a VendorKeys database
@@ -1253,7 +1221,7 @@ IsDbrVar(
     IsOsRecoveryXXXX = (StrCmp16(VariableName, EFI_OS_RECOVERY_XXXX_VARIABLE_NAME) == 0);
     // convert XXXX to integer and iterate 0 - FFFF to verify if one of OsRecoveryXXXX    
     while(IsOsRecoveryXXXX && Index<=0xFFFF) {
-        UnicodeSPrint(OsRecoveryNameBuffer, sizeof(OsRecoveryNameBuffer)/sizeof(CHAR16), L"%s%04X", EFI_OS_RECOVERY_XXXX_VARIABLE_NAME, Index);
+        UnicodeSPrint(OsRecoveryNameBuffer, sizeof(OsRecoveryNameBuffer), L"%s%04X", EFI_OS_RECOVERY_XXXX_VARIABLE_NAME, Index);
         if(StrCmp16 ((CHAR16 *)VariableName, (CHAR16 *)&OsRecoveryNameBuffer) == 0)
             return TRUE;
         Index++;

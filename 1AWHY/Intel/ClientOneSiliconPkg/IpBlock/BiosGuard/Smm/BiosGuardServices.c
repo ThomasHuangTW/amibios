@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2011 - 2020 Intel Corporation.
+  Copyright 2011 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -680,6 +680,8 @@ BiosGuardProtocolExecute (
   BOOLEAN            OcWdtEnabled;
   BOOLEAN            ReloadOcWdt;
   UINT8              RetryTrigger;
+  UINT64             DataSectionSizeCopy;
+  UINT32             ScriptSectionSize;
 
   ///
   /// Initialize local variables
@@ -717,7 +719,21 @@ BiosGuardProtocolExecute (
     /// First, finalize the script by adding the "End" command
     ///
     mBiosGuardUpdatePackagePtr->BgupBuffer[mBiosGuardUpdateCounter++]  = BIOSGUARD_COMMAND_END;
-    mBiosGuardUpdatePackagePtr->BgupHeader.ScriptSectionSize           = (mBiosGuardUpdateCounter * 8);
+
+    ///
+    /// Save the script section size
+    ///
+    ScriptSectionSize = mBiosGuardUpdateCounter * 8;
+    mBiosGuardUpdatePackagePtr->BgupHeader.ScriptSectionSize = ScriptSectionSize;
+
+    ///
+    /// Verify the DataSectionSize
+    ///
+    DataSectionSizeCopy = mBiosGuardUpdatePackagePtr->BgupHeader.DataSectionSize;
+    if ((((UINT64) ScriptSectionSize) + DataSectionSizeCopy) >= BGUP_TSEG_BUFFER_SIZE) {
+      DEBUG ((DEBUG_ERROR, "Buffer overflow while placing the data from the caller into the global BIOS Guard Update data\n"));
+      return EFI_BAD_BUFFER_SIZE;
+    }
 
     ///
     /// Copy the BIOS Guard Update Data member variable into the BGUP buffer directly after the "End" command
@@ -725,7 +741,7 @@ BiosGuardProtocolExecute (
     CopyMem (
       &mBiosGuardUpdatePackagePtr->BgupBuffer[mBiosGuardUpdateCounter],
       &mBiosGuardUpdateData,
-      (mBiosGuardUpdatePackagePtr->BgupHeader.DataSectionSize)
+      DataSectionSizeCopy
       );
   } else {
     ///
@@ -921,8 +937,11 @@ BiosGuardProtocolExecute (
   @param[in] Offset         This value specifies the offset from the start of the SPI Flash component.
   @param[in] DataByteCount  Number of bytes in the data portion.
   @param[in] Buffer         Pointer to caller-allocated buffer containing the data sent.
+
+  @retval EFI_SUCCESS            Successfully filled the BIOS Guard script buffer.
+  @retval EFI_BAD_BUFFER_SIZE    DataSectionSize in BGUP header exceeds the size of BIOS Guard script buffer
 **/
-VOID
+EFI_STATUS
 EFIAPI
 BiosGuardProtocolWrite (
   IN BIOSGUARD_PROTOCOL *This,
@@ -931,11 +950,13 @@ BiosGuardProtocolWrite (
   IN OUT UINT8          *Buffer
   )
 {
+  UINT64 DataSectionSizeCopy = ((UINT64) mBiosGuardUpdatePackagePtr->BgupHeader.DataSectionSize);
+
   ///
   /// Set Buffer Offset Index immediate command
   ///
   mBiosGuardUpdatePackagePtr->BgupBuffer[mBiosGuardUpdateCounter++] =
-    (LShiftU64 ((UINTN) mBiosGuardUpdatePackagePtr->BgupHeader.DataSectionSize, 32)) |
+    (LShiftU64 ((UINTN) DataSectionSizeCopy, 32)) |
     (LShiftU64 (BIOSGUARD_B0_INDEX, 16)) |
     BIOSGUARD_COMMAND_SET_BUFFER_INDEX;
   ///
@@ -953,16 +974,24 @@ BiosGuardProtocolWrite (
   mBiosGuardUpdatePackagePtr->BgupBuffer[mBiosGuardUpdateCounter++] = (LShiftU64 (BIOSGUARD_IF_INDEX, 16)) | BIOSGUARD_COMMAND_RD_STS;
 
   ///
+  /// Verify the DataSectionSize
+  ///
+  if ((DataSectionSizeCopy + ((UINT64) DataByteCount)) >= BGUP_TSEG_BUFFER_SIZE) {
+    DEBUG ((DEBUG_ERROR, "Buffer overflow while placing the data from the caller into the global BIOS Guard Update data\n"));
+    return EFI_BAD_BUFFER_SIZE;
+  }
+
+  ///
   /// Place the data from the caller into the global BIOS Guard Update data
   ///
-  CopyMem (&mBiosGuardUpdateData[mBiosGuardUpdatePackagePtr->BgupHeader.DataSectionSize], Buffer, DataByteCount);
+  CopyMem (&mBiosGuardUpdateData[DataSectionSizeCopy], Buffer, DataByteCount);
 
   ///
   /// Update the size of the data section to match the input data size
   ///
-  mBiosGuardUpdatePackagePtr->BgupHeader.DataSectionSize += DataByteCount;
+  mBiosGuardUpdatePackagePtr->BgupHeader.DataSectionSize = ((UINT32) DataSectionSizeCopy) + DataByteCount;
 
-  return;
+  return EFI_SUCCESS;
 }
 
 /**

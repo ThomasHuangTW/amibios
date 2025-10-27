@@ -2908,14 +2908,6 @@ TOKEN
 End
 
 TOKEN
-    Name  = "SPI_BAR0_PCI_ADDRESS"
-    Value  = "0x0000FD10"
-    Help  = "This defines the PCI Address of SPI bar 0 in the system. [31:24]=0x00,[23:16]=SPI Bus #,[15:11]=SPI Dev #,[10:8]=SPI Func #,[7:0]=SPI Bar0 Register."
-    TokenType = Integer
-    TargetH = Yes
-End
-
-TOKEN
     Name  = "SPI_BASE"
     Value  = "0xFE010000"
     Help  = "This defines the SPI bar address in the system"

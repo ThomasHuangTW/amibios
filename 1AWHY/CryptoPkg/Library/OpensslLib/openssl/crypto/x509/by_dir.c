@@ -27,8 +27,8 @@
 //#endif
 //APTIOV OVERRIDE ends - To avoid build error for Openssl_1.1.1b
 #include <openssl/x509.h>
-#include "internal/x509_int.h"
-#include "x509_lcl.h"
+#include "crypto/x509.h"
+#include "x509_local.h"
 
 struct lookup_dir_hashes_st {
     unsigned long hash;
