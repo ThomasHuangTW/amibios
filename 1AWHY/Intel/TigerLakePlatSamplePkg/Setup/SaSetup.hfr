@@ -1073,10 +1073,15 @@
       endoneof;
 
       suppressif ideqval SA_SETUP.RhPrevention == 0;
-        oneof varid    = SA_SETUP.RhSolution,
-          prompt   = STRING_TOKEN(STR_RH_SOLUTION_PROMPT),
-          help     = STRING_TOKEN(STR_RH_SOLUTION_HELP),
-          option text = STRING_TOKEN (STR_2X_REFRESH), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        oneof varid    = SA_SETUP.RhRefreshSolution,
+          prompt   = STRING_TOKEN(STR_RH_REFRESH_SOLUTION_PROMPT),
+          help     = STRING_TOKEN(STR_RH_REFRESH_SOLUTION_HELP),
+          suppressif ideqvallist SETUP_VOLATILE_DATA.MemoryType == 0 1;
+            option text = STRING_TOKEN (STR_1X_REFRESH), value = 1, flags = RESET_REQUIRED;
+          endif;
+          option text = STRING_TOKEN (STR_2X_REFRESH), value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_4X_REFRESH), value = 3, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_NORMAL_REFRESH), value = 4, flags = RESET_REQUIRED;
         endoneof;
       endif;
 

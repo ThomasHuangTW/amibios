@@ -1251,13 +1251,44 @@ MrcRhPrevention (
       if (MrcChannelExist (MrcData, Controller, Channel)) {
         for (Dimm = 0; Dimm < MAX_DIMMS_IN_CHANNEL; Dimm++) {
           DimmStatus = IsDimmPresent (MrcData, 0, Controller, Channel, Dimm);
-          if ((DimmStatus == mrcSuccess) && (Inputs->RhSolution == Refresh2x)) { // Refresh2x on channel
+          if (DimmStatus == mrcSuccess) {
             IpChannel = LP_IP_CH (Lpddr, Channel);
             Offset = OFFSET_CALC_MC_CH (MC0_CH0_CR_MCMNTS_SPARE_REG, MC1_CH0_CR_MCMNTS_SPARE_REG, Controller, MC0_CH1_CR_MCMNTS_SPARE_REG, IpChannel);
             McmntsSpare.Data = MrcReadCR (MrcData, Offset);
-            McmntsSpare.Bits.ForceX2Ref = 1;  // force 2X refresh
+            switch(Inputs->RhRefreshSolution){
+                case Refresh1x:
+                    McmntsSpare.Bits.ForceX2Ref = 0;  // force 1X refresh
+                    McmntsSpare.Bits.ForceX4Ref = 0;
+                    McmntsSpare.Bits.ForceX8Ref = 0;
+                    McmntsSpare.Bits.DisLowRefRate = 1;
+                    MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, " M%dC%d:1x Refresh on\n", Controller, Channel);
+                break;
+                case Refresh2x:
+                    McmntsSpare.Bits.ForceX2Ref = 1;  // force 2X refresh
+                    McmntsSpare.Bits.ForceX4Ref = 0;
+                    McmntsSpare.Bits.ForceX8Ref = 0;
+                    McmntsSpare.Bits.DisLowRefRate = 0;
+                    MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, " M%dC%d:2x Refresh on\n", Controller, Channel);
+                break;
+                case Refresh4x:
+                    McmntsSpare.Bits.ForceX2Ref = 0;
+                    McmntsSpare.Bits.ForceX4Ref = 1;  // force 4X refresh
+                    McmntsSpare.Bits.ForceX8Ref = 0;
+                    McmntsSpare.Bits.DisLowRefRate = 0;
+                    MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, " M%dC%d:4x Refresh on\n", Controller, Channel);
+                break;
+                case RefreshNORMAL:
+                    McmntsSpare.Bits.ForceX2Ref = 0;  // force Normal refresh
+                    McmntsSpare.Bits.DisLowRefRate = 0;
+                    McmntsSpare.Bits.ForceX4Ref = 0;
+                    McmntsSpare.Bits.ForceX8Ref = 0;
+                    MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, " M%dC%d:NORAML Refresh on\n", Controller, Channel);
+                break;
+                default:
+                    MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, " M%dC%d: Inputs->RhSolution is not  supported! q\n", Controller, Channel);
+                break;
+            }
             MrcWriteCR (MrcData, Offset, McmntsSpare.Data);
-            MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, " M%dC%d:2x Refresh on\n", Controller, Channel);
             break;
           }  // IsDimmPresent
         }  // for Dimm
@@ -3671,6 +3702,7 @@ MrcPrintInputParameters (
   MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, "AutoSelfRefreshSupport: %u\n", Inputs->AutoSelfRefreshSupport);
   MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, "ExtTemperatureSupport: %u\n", Inputs->ExtTemperatureSupport);
   MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, "RhPrevention: %u\nRhSolution: %u\n", Inputs->RhPrevention, Inputs->RhSolution);
+  MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, "RhRefreshSolution: %u\n", Inputs->RhRefreshSolution);
   MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, "RefreshWm: %Xh\n", Inputs->RefreshWm);
   MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, "RefreshPanicWm: %Xh\n", Inputs->RefreshPanicWm);
   MRC_DEBUG_MSG (Debug, MSG_LEVEL_NOTE, "RefreshHpWm: %Xh\n", Inputs->RefreshHpWm);

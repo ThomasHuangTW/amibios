@@ -24,7 +24,6 @@
 #include <Protocol/SmmCommunication.h>
 #include <AmiBiosGuard.h>
 #include <Pi/PiHob.h>
-#include "BiosGuardSfam.h"
 
 // #define FLASH_DEVICE_BASE        (0xFFFFFFFF - (BIOSGUARD_RECOVERY_IMAGE_SIZE & 0xFFF00000) + 1)
 #define FLASH_DEVICE_BASE        (0xFFFFFFFF - (FULL_BIOS_IMAGE_SIZE) + 1)
@@ -241,16 +240,13 @@ BiosGuardRecoveryBeforeFlash (
     EFI_HOB_HANDOFF_INFO_TABLE        *HobList = NULL;
     UINT32                            Index;
     UINT8                             InProtect;
-    SFAM_DATA                         AmiSfamOemData[] = { 
-                                                        BIOS_GUARD_SFAM_MAP
-                                                        AMI_BIOS_GUARD_SFAM_OEM_1, 
-                                                        AMI_BIOS_GUARD_SFAM_OEM_2, 
-                                                        AMI_BIOS_GUARD_SFAM_OEM_3, 
-                                                        AMI_BIOS_GUARD_SFAM_OEM_4,
-                                                        {0xffffffff, 0xffffffff} };
-    BGAUTOFLASH                         FlashUpdateControl;
-    UINTN                               Size = sizeof(FlashUpdateControl);
-    EFI_GUID                            gAmiRecoveryFormsetGuid = BGRECOVERY_FORM_SET_GUID;
+    BGAUTOFLASH                       FlashUpdateControl;
+    UINTN                             Size = sizeof(FlashUpdateControl);
+    EFI_GUID                          gAmiRecoveryFormsetGuid = BGRECOVERY_FORM_SET_GUID;
+    EFI_GUID                          BiosGuardHobGuid = BIOSGUARD_HOB_GUID;
+    BIOSGUARD_HOB                     *BiosGuardHobPtr = NULL;
+    UINT32                            BiosGuardBiosRomOffsetAddress = 0;
+    UINT32                            AmiBiosStartRomAddress2 = 0;
 
     if (!AmiGetBiosGuard()){
         //
@@ -258,6 +254,11 @@ BiosGuardRecoveryBeforeFlash (
         //
         DEBUG ((DEBUG_INFO, "BiosGuardRecoveryWorker.c : BIOS Guard is disabled or not supported\n"));
         return;
+    }
+
+    BiosGuardHobPtr = GetFirstGuidHob (&BiosGuardHobGuid);
+    if (BiosGuardHobPtr == NULL) {
+        DEBUG ((DEBUG_ERROR, "Error! Can not get BiosGuard HOB!!!\n"));
     }
 
     FlashUpdateControl.PartialUpdateAllowed = 0; // Provide the default vale to False.
@@ -368,6 +369,15 @@ BiosGuardRecoveryBeforeFlash (
     BiosGuardInfo.BiosGuardIoTrapAddress = AmiBiosGuardNvsProtocol->Area->AmiBiosGuardIoTrapAddress;
     BiosGuardInfo.BgupCertificate = BiosGuardInfo.BiosGuardMemAddress + BiosGuardInfo.BiosGuardMemSize - BGUPC_MEMORY_OFFSET;
 
+    AmiBiosStartRomAddress2 = AmiGetBiosGuardStartAddress();
+    DEBUG ((DEBUG_INFO, "\n########### Show SFAM Region ###########\n"));
+    if (BiosGuardHobPtr != NULL) { 
+        for (Index = 0; Index <= BiosGuardHobPtr->Bgpdt.LastSfam; Index++) {
+            DEBUG ((DEBUG_INFO, "BiosGuardConfig->Bgpdt.SfamData[%d].FirstByte: %X \n", Index, BiosGuardHobPtr->Bgpdt.SfamData[Index].FirstByte));
+            DEBUG ((DEBUG_INFO, "BiosGuardConfig->Bgpdt.SfamData[%d].LastByte: %X \n", Index, BiosGuardHobPtr->Bgpdt.SfamData[Index].LastByte));
+        }
+    }
+
     //
     // Update BiosGuard Block to BlockToUpdate structure.
     //
@@ -382,22 +392,18 @@ BiosGuardRecoveryBeforeFlash (
         InProtect = 0;
         // Check the RomFileOffset if not in Protect range.
         // If PartialUpdateAllowed == False that all Block need use BiosGuard Block update.
-        if (FlashUpdateControl.PartialUpdateAllowed == TRUE){
-            for (Index = 0; AmiSfamOemData[Index].FirstByte != 0xffffffff; Index++) {
-                if ( AmiSfamOemData[Index].LastByte != 0 ) {
-                    DEBUG((DEBUG_INFO,"FirstByte:%x\n",AmiSfamOemData[Index].FirstByte));
-                    DEBUG((DEBUG_INFO,"LastByte:%x\n",AmiSfamOemData[Index].FirstByte + AmiSfamOemData[Index].LastByte -1));
-                    if (BlocksToUpdate[i].RomFileOffset >= AmiSfamOemData[Index].FirstByte){
-                        if (BlocksToUpdate[i].RomFileOffset < \
-                            AmiSfamOemData[Index].FirstByte + AmiSfamOemData[Index].LastByte -1){
-                                DEBUG((DEBUG_INFO,"This in protect range.\n"));
-                                InProtect = 1;
-                        }
+        if (FlashUpdateControl.PartialUpdateAllowed == TRUE && BiosGuardHobPtr != NULL) {
+            BiosGuardBiosRomOffsetAddress = BlocksToUpdate[i].RomFileOffset + AmiBiosStartRomAddress2;
+            for (Index = 0; Index <= BiosGuardHobPtr->Bgpdt.LastSfam; Index++) {
+                if (BiosGuardBiosRomOffsetAddress >= BiosGuardHobPtr->Bgpdt.SfamData[Index].FirstByte){
+                    if (BiosGuardBiosRomOffsetAddress < BiosGuardHobPtr->Bgpdt.SfamData[Index].LastByte){
+                        DEBUG((DEBUG_INFO,"RomFileOffset :%x FlasehOffset: %x in protect range.\n",BlocksToUpdate[i].RomFileOffset,BiosGuardBiosRomOffsetAddress));
+                        InProtect = 1;
                     }
                 }
             }
             if (InProtect == 0){
-                DEBUG((DEBUG_INFO,"Skip this RomFileOffset :%x not in protect range\n",BlocksToUpdate[i].RomFileOffset));
+                DEBUG((DEBUG_INFO,"Skip RomFileOffset :%x FlasehOffset: %x not in protect range\n",BlocksToUpdate[i].RomFileOffset,BiosGuardBiosRomOffsetAddress));
                 continue;
             }
         }

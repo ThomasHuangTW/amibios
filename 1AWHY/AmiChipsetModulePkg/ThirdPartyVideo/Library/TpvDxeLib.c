@@ -1,6 +1,6 @@
 //*************************************************************************
 //**                                                                     **
-//**   Copyright (c) 1985-2019, American Megatrends International LLC.   **
+//**   Copyright (c) 1985-2021, American Megatrends International LLC.   **
 //**                                                                     **
 //**      All rights reserved. Subject to AMI licensing agreement.       **
 //**                                                                     **
@@ -27,11 +27,11 @@ DxeScanEndpointBusDevFunc(
 {
   UINT8       ClassCode = 0;
   UINT8       Bus = 0;
-  UINT8       Device = 0; 
-  UINT8       Function = 0;
+  UINT8       Device;
+  UINT8       Function;
   UINT8       HeaderType; 
-  BOOLEAN     MultiFunc = FALSE;  
-  UINT16      VendorID = 0;
+  BOOLEAN     MultiFunc;
+  UINT16      VendorID;
   UINT8       NextBusNum = 0;  
   UINT32      TmpBus = 0;
   UINT32      TmpDev = 0;
@@ -41,12 +41,23 @@ DxeScanEndpointBusDevFunc(
   DEBUG ((DEBUG_INFO, "TpvDxeLib.c:: DxeScanEndpointBusDevFunc() start\n"));
   
   for (Bus = SecBus; Bus <= SubBus; Bus++) {
-    for (Device; Device <= PCI_MAX_DEVICE; Device++) {
-      for (Function; Function <= PCI_MAX_FUNC; Function++) {
+    for (Device = 0; Device <= PCI_MAX_DEVICE; Device++) {
+      MultiFunc = FALSE;
+      for (Function = 0; Function <= PCI_MAX_FUNC; Function++) {
+        // Skip high function if not multple function controller
+        if ((Function > 0) && !MultiFunc) {
+          break;
+        }
+        
+        VendorID = MmioRead16(MmPciBase((UINT32)Bus, (UINT32)Device, (UINT32)Function) + PCI_VENDOR_ID_OFFSET);
+        if (VendorID == 0xFFFF) {
+          continue;
+        }
+            
         DEBUG((DEBUG_INFO ,"Enumerating Bus:%x Dev:%x Func:%x\n", Bus, Device, Function));
-	    HeaderType = MmioRead8(MmPciBase((UINT32)Bus, (UINT32)Device, (UINT32)Function) + PCI_HEADER_TYPE_OFFSET);
+        HeaderType = MmioRead8(MmPciBase((UINT32)Bus, (UINT32)Device, (UINT32)Function) + PCI_HEADER_TYPE_OFFSET);
 
-	    if (Function == 0) {
+        if (Function == 0) {
           if (HeaderType & HEADER_TYPE_MULTI_FUNCTION) {
             MultiFunc = TRUE;
           }
@@ -54,64 +65,48 @@ DxeScanEndpointBusDevFunc(
 
         HeaderType &= 3;
 	
-	    switch(HeaderType) {
-        
-	    case HEADER_TYPE_DEVICE:               
-          	
-          DEBUG ((DEBUG_INFO, "HeaderType is Device type\n"));
-	  
-          //Check VGA Class code	    
-          ClassCode = MmioRead8(MmPciBase((UINT32)Bus, (UINT32)Device, (UINT32)Function) + PCI_BASE_CLASS_CODE);
-          if (ClassCode == PCI_CLASS_DISPLAY) {
-              VendorID = MmioRead16(MmPciBase((UINT32)Bus, (UINT32)Device, (UINT32)Function) + PCI_VENDOR_ID_OFFSET);
-              if ((VendorID == NVIDIA_VID) || (VendorID == AMD_VID)) {
-                DEBUG ((DEBUG_INFO, "TPV card VID = %x\n", VendorID));
-                *EndpointBus = (UINT32)Bus;
-                *EndpointDev = (UINT32)Device;
-                *EndpointFunc = (UINT32)Function;
-                return EFI_SUCCESS;
+        switch(HeaderType) {
+            case HEADER_TYPE_DEVICE:
+              DEBUG ((DEBUG_INFO, "HeaderType is Device type\n"));
+              //Check VGA Class code	    
+              ClassCode = MmioRead8(MmPciBase((UINT32)Bus, (UINT32)Device, (UINT32)Function) + PCI_BASE_CLASS_CODE);
+              if (ClassCode == PCI_CLASS_DISPLAY) {
+                  VendorID = MmioRead16(MmPciBase((UINT32)Bus, (UINT32)Device, (UINT32)Function) + PCI_VENDOR_ID_OFFSET);
+                  if ((VendorID == NVIDIA_VID) || (VendorID == AMD_VID)) {
+                    DEBUG ((DEBUG_INFO, "TPV card VID = %x\n", VendorID));
+                    *EndpointBus = (UINT32)Bus;
+                    *EndpointDev = (UINT32)Device;
+                    *EndpointFunc = (UINT32)Function;
+                    return EFI_SUCCESS;
+                  }
+                  DEBUG ((DEBUG_INFO, "It is a special gfx card, VID = %x\n", VendorID));    
+                  return EFI_NOT_FOUND;              
               }
+              break;
 
-              DEBUG ((DEBUG_INFO, "It is a special gfx card, VID = %x\n", VendorID));    
-              return EFI_NOT_FOUND;              
-	      }
-          
-          break;
-          
-        case HEADER_TYPE_PCI_TO_PCI_BRIDGE : 
- 
-          DEBUG ((DEBUG_INFO, "HeaderType is Bridge type\n"));  
-          *IsBridgeDevice = TRUE;       
-          //find next bus 
-          NextBusNum = Bus+1;
-          Status = DxeScanEndpointBusDevFunc(NextBusNum, SubBus, &TmpBus, &TmpDev, &TmpFunc, IsBridgeDevice); 
-          *EndpointBus = TmpBus;
-          *EndpointDev = TmpDev;
-          *EndpointFunc = TmpFunc;
-          DEBUG((DEBUG_INFO ,"After DxeScanEndpointBusDevFunc() EndpointBus:%x EndpointDev:%x EndpointFunc:%x , IsBridgeDevice = %d, Status = %r\n", *EndpointBus, *EndpointDev, *EndpointFunc, *IsBridgeDevice, Status));
-          return Status;
-          
-        default:
-          break;          
-	    }      
+            case HEADER_TYPE_PCI_TO_PCI_BRIDGE : 
+              DEBUG ((DEBUG_INFO, "HeaderType is Bridge type\n"));  
+              *IsBridgeDevice = TRUE;       
+              //find next bus 
+              NextBusNum = Bus+1;
+              Status = DxeScanEndpointBusDevFunc(NextBusNum, SubBus, &TmpBus, &TmpDev, &TmpFunc, IsBridgeDevice); 
+              *EndpointBus = TmpBus;
+              *EndpointDev = TmpDev;
+              *EndpointFunc = TmpFunc;
+              DEBUG((DEBUG_INFO ,"After DxeScanEndpointBusDevFunc() EndpointBus:%x EndpointDev:%x EndpointFunc:%x , IsBridgeDevice = %d, Status = %r\n", *EndpointBus, *EndpointDev, *EndpointFunc, *IsBridgeDevice, Status));
+              return Status;
 
-        // Continue if PCI is multi functional device
-        if ((Function == 0) && !MultiFunc) {        
-          DEBUG ((DEBUG_INFO, "It is not a multi-function  PCIe device & not a gfx card\n"));    
-          return EFI_NOT_FOUND;
-        } else if ((Function == 0) && MultiFunc) {
-          DEBUG ((DEBUG_INFO, "It is a multi-function PCIe device\n"));    
-          MultiFunc = FALSE;
-          continue;
-        } else {
-          DEBUG ((DEBUG_INFO, "There is no extra gfx card\n"));    
-          return EFI_NOT_FOUND;
+            default:
+              break;
         }
       }
+    }
+    if (Bus == SubBus) {
+      return EFI_NOT_FOUND;
     }
   }
   
   DEBUG ((DEBUG_INFO, "TpvDxeLib.c:: DxeScanEndpointBusDevFunc() End\n"));
-  return EFI_SUCCESS;
+  return EFI_NOT_FOUND;
 }
 

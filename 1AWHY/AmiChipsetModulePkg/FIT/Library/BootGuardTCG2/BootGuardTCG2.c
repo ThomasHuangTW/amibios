@@ -534,7 +534,7 @@ EFI_STATUS FindEntryInFit(
     EFI_STATUS          Status;
     //UINT32              FitEntryPointer, FitEntryNumber, i;
     //FIT_ENTRY           *FitEntry;
-    BOOLEAN             bFoundTbl = FALSE;
+    //BOOLEAN             bFoundTbl = FALSE;
     UINTN               FvNum=0;
     EFI_PEI_FV_HANDLE   FvHandle;
     EFI_FFS_FILE_HEADER *FfsFile;

@@ -62,15 +62,15 @@ endif
 ifeq ($(INTEL_BOOT_GUARD_SUPPORT), 1)
 ifeq ($(INTEL_BOOT_GUARD_SAVE_DATA_ON_THE_ROM_SUPPORT), 1)
 ifeq ($(BUILD_OS), $(BUILD_OS_LINUX))
-	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen -SRDATA $(FitFirstEndPatchBIOSRomPath) $(BootGuardSaveTokenValue1_PartA) $(BootGuardSaveTokenValue1_PartB) $(BPM_IBB_SEGMENTS_2_to_8) $(BootGuardSaveTokenValue2) $(BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(BootGuardSignInterLockTokens)
+	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen -SRDATA $(FitFirstEndPatchBIOSRomPath) $(BootGuardSaveTokenValue1_PartA) $(BootGuardSaveTokenValue1_PartB) $(BPM_IBB_SEGMENTS_2_to_8) $(BootGuardSaveTokenValue2) $(BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(PFR_SUPPORT_CHECK) $(BootGuardSignInterLockTokens)
 else
-	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen.exe -SRDATA $(FitFirstEndPatchBIOSRomPath) $(BootGuardSaveTokenValue1_PartA) $(BootGuardSaveTokenValue1_PartB) $(BPM_IBB_SEGMENTS_2_to_8) $(BootGuardSaveTokenValue2) $(BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(BootGuardSignInterLockTokens)
+	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen.exe -SRDATA $(FitFirstEndPatchBIOSRomPath) $(BootGuardSaveTokenValue1_PartA) $(BootGuardSaveTokenValue1_PartB) $(BPM_IBB_SEGMENTS_2_to_8) $(BootGuardSaveTokenValue2) $(BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(PFR_SUPPORT_CHECK) $(BootGuardSignInterLockTokens)
 endif
 ifeq ($(BOOT_GUARD_BUILD_TIME_BACKUP), 1)
 ifeq ($(BUILD_OS), $(BUILD_OS_LINUX))
-	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen -DUALSAV $(FitFirstEndPatchBIOSRomPath) $(BAK_BootGuardSaveTokenValue1_PartA) $(BAK_BootGuardSaveTokenValue1_PartB) $(BAK_BPM_IBB_SEGMENTS_2_to_8) $(BAK_BootGuardSaveTokenValue2) $(BAK_BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(BootGuardSignInterLockTokens)
+	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen -DUALSAV $(FitFirstEndPatchBIOSRomPath) $(BAK_BootGuardSaveTokenValue1_PartA) $(BAK_BootGuardSaveTokenValue1_PartB) $(BAK_BPM_IBB_SEGMENTS_2_to_8) $(BAK_BootGuardSaveTokenValue2) $(BAK_BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(PFR_SUPPORT_CHECK) $(BootGuardSignInterLockTokens)
 else
-	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen.exe -DUALSAV $(FitFirstEndPatchBIOSRomPath) $(BAK_BootGuardSaveTokenValue1_PartA) $(BAK_BootGuardSaveTokenValue1_PartB) $(BAK_BPM_IBB_SEGMENTS_2_to_8) $(BAK_BootGuardSaveTokenValue2) $(BAK_BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(BootGuardSignInterLockTokens)
+	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen.exe -DUALSAV $(FitFirstEndPatchBIOSRomPath) $(BAK_BootGuardSaveTokenValue1_PartA) $(BAK_BootGuardSaveTokenValue1_PartB) $(BAK_BPM_IBB_SEGMENTS_2_to_8) $(BAK_BootGuardSaveTokenValue2) $(BAK_BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(PFR_SUPPORT_CHECK) $(BootGuardSignInterLockTokens)
 endif
 endif
 endif
@@ -82,15 +82,15 @@ ifeq ($(INTEL_BOOT_GUARD_SUPPORT), 1)
 
 ifeq ($(INTEL_BOOT_GUARD_SAVE_DATA_ON_THE_ROM_SUPPORT), 0)
 ifeq ($(BUILD_OS), $(BUILD_OS_LINUX))
-	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen -DATAOUT $(FitFirstEndPatchBIOSRomPath) $(BootGuardSaveTokenValue1_PartA) $(BootGuardSaveTokenValue1_PartB) $(BPM_IBB_SEGMENTS_2_to_8) $(BootGuardSaveTokenValue2) $(BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(BootGuardSignInterLockTokens)
+	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen -DATAOUT $(FitFirstEndPatchBIOSRomPath) $(BootGuardSaveTokenValue1_PartA) $(BootGuardSaveTokenValue1_PartB) $(BPM_IBB_SEGMENTS_2_to_8) $(BootGuardSaveTokenValue2) $(BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(PFR_SUPPORT_CHECK) $(BootGuardSignInterLockTokens)
 else
-	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen.exe -DATAOUT $(FitFirstEndPatchBIOSRomPath) $(BootGuardSaveTokenValue1_PartA) $(BootGuardSaveTokenValue1_PartB) $(BPM_IBB_SEGMENTS_2_to_8) $(BootGuardSaveTokenValue2) $(BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(BootGuardSignInterLockTokens)
+	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen.exe -DATAOUT $(FitFirstEndPatchBIOSRomPath) $(BootGuardSaveTokenValue1_PartA) $(BootGuardSaveTokenValue1_PartB) $(BPM_IBB_SEGMENTS_2_to_8) $(BootGuardSaveTokenValue2) $(BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(PFR_SUPPORT_CHECK) $(BootGuardSignInterLockTokens)
 endif
 ifeq ($(BOOT_GUARD_BUILD_TIME_BACKUP), 1)
 ifeq ($(BUILD_OS), $(BUILD_OS_LINUX))
-	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen -DUALOUT $(FitFirstEndPatchBIOSRomPath) $(BAK_BootGuardSaveTokenValue1_PartA) $(BAK_BootGuardSaveTokenValue1_PartB) $(BAK_BPM_IBB_SEGMENTS_2_to_8) $(BAK_BootGuardSaveTokenValue2) $(BAK_BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(BootGuardSignInterLockTokens)
+	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen -DUALOUT $(FitFirstEndPatchBIOSRomPath) $(BAK_BootGuardSaveTokenValue1_PartA) $(BAK_BootGuardSaveTokenValue1_PartB) $(BAK_BPM_IBB_SEGMENTS_2_to_8) $(BAK_BootGuardSaveTokenValue2) $(BAK_BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(PFR_SUPPORT_CHECK) $(BootGuardSignInterLockTokens)
 else
-	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen.exe -DUALOUT $(FitFirstEndPatchBIOSRomPath) $(BAK_BootGuardSaveTokenValue1_PartA) $(BAK_BootGuardSaveTokenValue1_PartB) $(BAK_BPM_IBB_SEGMENTS_2_to_8) $(BAK_BootGuardSaveTokenValue2) $(BAK_BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(BootGuardSignInterLockTokens)
+	$(FIT_TOOLS_DIR)$(PATH_SLASH)BpmKmGen.exe -DUALOUT $(FitFirstEndPatchBIOSRomPath) $(BAK_BootGuardSaveTokenValue1_PartA) $(BAK_BootGuardSaveTokenValue1_PartB) $(BAK_BPM_IBB_SEGMENTS_2_to_8) $(BAK_BootGuardSaveTokenValue2) $(BAK_BPM_IBB_SEGMENTS_FLAG_1_to_8) $(BPM_BSI_SEGMENTS_DATA_STRUCTER) $(BPM_MIN_CPU_LLC_SIZE) $(PFR_SUPPORT_CHECK) $(BootGuardSignInterLockTokens)
 endif
 endif
 endif

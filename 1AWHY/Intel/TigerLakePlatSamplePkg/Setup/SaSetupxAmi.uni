@@ -35,6 +35,8 @@
 
 #string STR_RH_PREVENTION_PROMPT                #language x-AMI "SA01T"
 
+#string STR_RH_REFRESH_SOLUTION_PROMPT          #language x-AMI "SA15C"
+
 #string STR_RH_SOLUTION_PROMPT                  #language x-AMI "SA01U"
 
 #string STR_RH_ACT_PROBABILITY_PROMPT           #language x-AMI "SA01V"
@@ -3239,4 +3241,4 @@
 #string STR_WEAKLOCK_SUPPORT_PROMPT             #language x-AMI "SA03E"
 
 
-// ***Don't modify this line, its automatically generated.?#15B#!***
+// ***Don't modify this line, its automatically generated.?#15C#!***

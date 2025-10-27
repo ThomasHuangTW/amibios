@@ -9,7 +9,7 @@ End
 TOKEN
     Name  = "MOBILE_M8290671"
     Value  = "1"
-    Help  = "Intel(R) Mobile Alder Lake-S/P B-0/J-0 Stepping(90671)"
+    Help  = "Intel(R) Mobile Alder Lake-P J-0 Stepping(90671)"
     TokenType = Boolean
 End
 
@@ -20,19 +20,33 @@ TOKEN
     TokenType = Boolean
 End
 
+TOKEN
+    Name  = "MOBILE_M80906A2"
+    Value  = "1"
+    Help  = "Intel(R) Mobile Alder Lake-P K-0 Stepping(906A2)"
+    TokenType = Boolean
+End
+
 ELINK
-    Name  = "$(MICROCODE_MOBILE_DIR)/M8290671_0000001A.pdb"
+    Name  = "$(MICROCODE_MOBILE_DIR)/M8290671_0000001C.pdb"
     Parent  = "MICROCODE_FILES"
-    Help  = "Intel(R) Mobile Alder Lake-S/P B-0/J-0 Stepping(90671)"
+    Help  = "Intel(R) Mobile Alder Lake-P J-0 Stepping(90671)"
     Token = "MOBILE_M8290671" "=" "1"
     InvokeOrder = AfterParent
 End
 
 ELINK
-    Name  = "$(MICROCODE_MOBILE_DIR)/M82906A1_0000011B.pdb"
+    Name  = "$(MICROCODE_MOBILE_DIR)/M82906A1_0000011C.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Mobile Alder Lake-M/P28 Q-0 Stepping(906A1)"
     Token = "MOBILE_M82906A1" "=" "1"
     InvokeOrder = AfterParent
 End
 
+ELINK
+    Name  = "$(MICROCODE_MOBILE_DIR)/M80906A2_00000306.pdb"
+    Parent  = "MICROCODE_FILES"
+    Help  = "Intel(R) Mobile Alder Lake-P K-0 Stepping(906A2)"
+    Token = "MOBILE_M80906A2" "=" "1"
+    InvokeOrder = AfterParent
+End

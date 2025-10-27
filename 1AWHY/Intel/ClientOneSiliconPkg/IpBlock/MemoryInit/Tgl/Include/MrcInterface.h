@@ -930,7 +930,10 @@ typedef enum {
 
 typedef enum {
   HardwareRhp,
-  Refresh2x
+  Refresh1x,
+  Refresh2x,
+  Refresh4x,
+  RefreshNORMAL
 } MrcRhpType;
 
 typedef enum {
@@ -1744,7 +1747,8 @@ typedef struct {
   UINT8   RsvdO209;               ///< Offset 209 Rsvd
   UINT16  MarginLimitL2;          ///< Offset 210 Margin limit check L2 threshold: <b>100=Default</b>
   UINT8   RefreshWm;              ///< Offset 211 Refresh Watermark, <b>High</b>, Low
-  UINT8   Reserved214[3];         ///< Reserved for natural alignment
+  UINT8   RhRefreshSolution;      ///< Offset 212 - Type of solution to be used for RHP - 0/1/2/3/4 = HardwareRhp/Refresh1x/Refresh2x/Refresh4x/RefreshNORMAL
+  UINT8   Reserved214[2];         ///< Reserved for natural alignment
   // End of synchronization to the SA MEMORY_CONFIGURATION structure.
   UINT64          TscTimeBase;                 ///< CPU TSC timebase in [us] : (BCLK * Ratio / 1000 / 1000)
   MrcFrequency    FreqMax;                     ///< The requested maximum valid frequency.

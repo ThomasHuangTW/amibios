@@ -590,14 +590,12 @@ End
 ELINK
 	Name  = "$(RC_SETUP_DIR)/OverClockSetup.c"
 	Parent  = "SetupCallbackFiles"
-	Token = "OVER_CLOCK_SUPPORT" "=" "1"
 	InvokeOrder = AfterParent
 End
 
 ELINK
 	Name  = "InitOverClockStrings,"
 	Parent  = "SetupStringInit"
-	Token = "OVER_CLOCK_SUPPORT" "=" "1"
 	InvokeOrder = AfterParent
 End
 
@@ -1453,10 +1451,76 @@ ELINK
 End
 
 TOKEN
-    Name = "SERIAL_SETUP_OPTION"
-    Value = "1"
-    Help  = "Enable/Disbale SerialDebug setup setting options."
-    TokenType = Boolean
-    TargetMAK = Yes
-    TargetH = Yes
+	Name = "SERIAL_SETUP_OPTION"
+	Value = "1"
+	Help  = "Enable/Disbale SerialDebug setup setting options."
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,KEY_MEMINFO,OverClockSetupCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,KEY_MEMINFO1,OverClockSetupCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,KEY_MEMINFO3,OverClockSetupCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,KEY_MEMINFO11,OverClockSetupCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,KEY_MEMINFO10,OverClockSetupCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,KEY_MEMINFO13,OverClockSetupCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,KEY_MEMINFO5,OverClockSetupCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,KEY_MEMINFO6,OverClockSetupCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,KEY_MEMINFO8,OverClockSetupCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,KEY_MEMINFO7,OverClockSetupCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,KEY_MEMINFO4,OverClockSetupCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
 End

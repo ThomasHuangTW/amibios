@@ -416,7 +416,7 @@ End
 
 TOKEN
         Name = "RESERVE_BPM_BIN_SIZE"
-        Value = "0x500"
+        Value = "0x500 + 0"
         Help = "Size of the ReserveBpmTable.bin"
         TokenType = Integer
         TargetMAK = Yes

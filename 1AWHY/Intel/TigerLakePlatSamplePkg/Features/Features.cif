@@ -22,7 +22,6 @@
 "TigerLakePlatSamplePkg.Features.Me"
 "TigerLakePlatSamplePkg.Features.NiftyRock"
 "TigerLakePlatSamplePkg.Features.Nvme"
-"TigerLakePlatSamplePkg.Features.OverClocking"
 "TigerLakePlatSamplePkg.Features.Pct"
 "TigerLakePlatSamplePkg.Features.Pep"
 "TigerLakePlatSamplePkg.Features.Rst"

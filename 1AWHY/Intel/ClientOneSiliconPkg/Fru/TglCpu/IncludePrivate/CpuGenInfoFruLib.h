@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2019 - 2020 Intel Corporation.
+  Copyright 2019 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -75,9 +75,12 @@ typedef enum {
   EnumTglH25Watt81CpuId       = 0x34,
   EnumTglH25Watt61CpuId       = 0x35,
   EnumTglH25Watt41CpuId       = 0x36,
-  EnumTglH65Watt81CpuId       = 0x37,
-  EnumTglH65Watt61CpuId       = 0x38,
-  EnumTglH65Watt41CpuId       = 0x39,
+  EnumTglH25Watt21CpuId       = 0x37,
+  EnumTglH35Watt41CpuId       = 0x38,
+  EnumTglH35Watt21CpuId       = 0x39,
+  EnumTglH65Watt81CpuId       = 0x3A,
+  EnumTglH65Watt61CpuId       = 0x3B,
+  EnumTglH65Watt41CpuId       = 0x3C,
   EnumTglHMaxCpuId            = EnumTglH65Watt41CpuId,
 
   ///

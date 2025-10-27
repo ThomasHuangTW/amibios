@@ -80,8 +80,8 @@ BiosGuardFMPUpdateProcess (
     UINT32                            BiosGuardDataLength;
     BGUP_HEADER                       *BgupHdr;
     EFI_HOB_HANDOFF_INFO_TABLE        *HobList = NULL;
-    UINT32                            FullBlock = 0;
-    UINT32                            percentage = 80;
+    UINTN                             FullBlock = 0;
+    UINTN                             percentage = 80;
 
     if (!AmiGetBiosGuard()){
         //
@@ -148,6 +148,10 @@ BiosGuardFMPUpdateProcess (
     for (i = 0; gBiosGuardRecoveryMap[i].Name != NULL; i++) {
         FullBlock = gBiosGuardRecoveryMap[i].NumOfBlocks + FullBlock;
     }
+    if (FullBlock == 0) {
+        DEBUG((DEBUG_INFO,"Can't find gBiosGuardRecoveryMap data!! skip update."));   
+        return EFI_NOT_READY;
+    }
     percentage= percentage/FullBlock;
     FullBlock = 1;
     DEBUG((DEBUG_INFO,"\n###############################################\n"));
@@ -197,6 +201,12 @@ BiosGuardFMPUpdateProcess (
             }
         }
     }
+
+    // 
+    // Clear BiosGuardRecoveryMap name memory.
+    // 
+    FreeBiosGuardRecoveryMapName(gBiosGuardRecoveryMap);
+
     return Status;
 
 }

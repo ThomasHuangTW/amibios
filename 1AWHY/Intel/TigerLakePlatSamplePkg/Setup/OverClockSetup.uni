@@ -53,19 +53,11 @@
 #string STR_PER_CORE_HT_DISABLE                                 #language en-US "Per-core HT Disable"
 #string STR_PER_CORE_HT_DISABLE_HELP                            #language en-US "Defines the per-core HT disable mask where: 1 - Disable selected logical core HT, 0 - is ignored. Input is in HEX and each bit maps to a logical core. Ex. A value of '1F' would disable HT for cores 4,3,2,1 and 0. Default is 0, all cores have HT enabled."
 
-#string STR_XTU_INTERFACE_ENABLE                                #language en-US "XTU Interface"
-#string STR_XTU_INTERFACE_ENABLE_HELP                           #language en-US "Enable/Disable XTU Interface. BIOS will only expose XTU interface when enabled."
-
 #string STR_FIVR_FAULTS_ENABLE                                  #language en-US "FIVR Faults"
 #string STR_FIVR_FAULTS_ENABLE_HELP                             #language en-US "Enable/Disable Fivr Faults. Default is enabled. When FIVR faults are disabled, over-voltage and over-current protections are disabled. Extreme OC will require faults to be disabled, but presents reliability risks."
 
 #string STR_FIVR_EFFICIENCY_ENABLE                              #language en-US "FIVR Efficiency"
 #string STR_FIVR_EFFICIENCY_ENABLE_HELP                         #language en-US "Enable/Disable FIVR Effiency. Default is enabled. Efficiency management is good for power delivery, but may impede OC. Disabling FIVR efficiency will force FIVR to always run in max power delivery mode."
-
-#string STR_ISO_ENABLE                                         #language en-US "Intel Speed Optimizer (ISO)"
-#string STR_ISO_ENABLE_HELP                                    #language en-US "When enabled Intel Speed Optimizer (ISO) feature will automatically overclocks your processor and depends on Board thermal design. When ISO supported then XTU can change the Core Frequency along with PL1, PL2, and IccMax automatically."
-#string STR_ISO_SUPPORT                                        #language en-US "Supported"
-#string STR_ISO_UNSUPPORT                                      #language en-US "Unsupported"
 
 #string STR_WDT_ENABLE                                          #language en-US "WDT Enable"
 #string STR_WDT_ENABLE_HELP                                     #language en-US "Enable/Disable WatchDog Timer. Note: This option is ignored on debug BIOS."

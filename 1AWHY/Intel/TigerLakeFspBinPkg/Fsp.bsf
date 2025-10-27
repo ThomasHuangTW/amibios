@@ -675,6 +675,7 @@ StructDef
         $gPlatformFspPkgTokenSpaceGuid_BoostRefVoltage                 1 bytes    $_DEFAULT_ = 0x00
         $gPlatformFspPkgTokenSpaceGuid_PcieRefPllSsc                   1 bytes    $_DEFAULT_ = 0xFF
         $gPlatformFspPkgTokenSpaceGuid_RefreshWm                       1 bytes    $_DEFAULT_ = 0x01
+        $gPlatformFspPkgTokenSpaceGuid_RhRefreshSolution               1 bytes    $_DEFAULT_ = 0x02
 
     Find "TGLUPD_S"
         $gPlatformFspPkgTokenSpaceGuid_Revision                        1 bytes    $_DEFAULT_ = 0x00
@@ -2188,6 +2189,14 @@ List &gPlatformFspPkgTokenSpaceGuid_RefreshWm
     Selection 0 , "Enable Refresh Watermark Low"
 EndList
 
+List &gPlatformFspPkgTokenSpaceGuid_RhRefreshSolution
+    Selection 0 , "Hardware RHP"
+    Selection 1 , "1x Refresh"
+    Selection 2 , "2x Refresh"
+    Selection 3 , "4x Refresh"
+    Selection 4 , "NORMAL Refresh"
+EndList
+
 List &gPlatformFspPkgTokenSpaceGuid_SataMode
     Selection 0 , "AHCI"
     Selection 1 , "RAID"
@@ -3221,6 +3230,8 @@ Page "Memory Reference Code"
              "Valid range: 0x00 ~ 0xFF"
     Combo $gPlatformFspPkgTokenSpaceGuid_RefreshWm, "Refresh Watermarks", &gPlatformFspPkgTokenSpaceGuid_RefreshWm,
         Help "Refresh Watermark, High, Low"
+    Combo $gPlatformFspPkgTokenSpaceGuid_RhRefreshSolution, "Row Hammer Refresh Solution", &gPlatformFspPkgTokenSpaceGuid_RhRefreshSolution,
+        Help "Type of Refresh Rate used to prevent Row Hammer. Default is 2x Refresh"
 EndPage
 
 Page "CPU (Pre-Mem)"

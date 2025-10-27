@@ -60,7 +60,7 @@ End
 
 TOKEN
     Name  = "FV_FSP_S_SIZE"
-    Value  = "0xAC000"
+    Value  = "0xAE000"
     Help  = "Size of FSP S area"
     TokenType = Integer
     TargetH = Yes

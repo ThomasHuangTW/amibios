@@ -28,6 +28,9 @@
 
 CONST EFI_PEI_SERVICES  **gPeiServices;
 static AMI_CRYPT_DIGITAL_SIGNATURE_PPI *gpAmiSigPPI=NULL;
+static UINTN *gBBAddrList=NULL;
+static UINTN *gBGLenList=NULL;
+static UINTN gBGHashNumElem=0;
 
 /**    
     Swap byte reverse.
@@ -151,9 +154,6 @@ EFI_STATUS BgHashFwRomMapImage (
     EFI_STATUS  Status = EFI_SUCCESS;
     ROM_AREA    *RomAreaTbl;
 // Allocate Hash Descr table
-    UINTN *AddrList=NULL;
-    UINTN *LenList=NULL;
-    UINTN HashNumElem=0;
 
     UINTN    i, RomMap_size, max_num_elem, num_elem;
 
@@ -174,16 +174,16 @@ EFI_STATUS BgHashFwRomMapImage (
     if(num_elem == 0) return EFI_SECURITY_VIOLATION;
     max_num_elem=i;
     num_elem+=2; // add 2 extra entries
-    if(!AddrList || !HashNumElem || HashNumElem<num_elem) {
-        HashNumElem = num_elem;
+    if(!gBBAddrList || !gBGHashNumElem || gBGHashNumElem<num_elem) {
+        gBGHashNumElem = num_elem;
         i = num_elem*sizeof(UINTN);
-        Status = (*gPeiServices)->AllocatePool(gPeiServices, i*2, (void**)&AddrList);
+        Status = (*gPeiServices)->AllocatePool(gPeiServices, i*2, (void**)&gBBAddrList);
         ASSERT_EFI_ERROR (Status);
         if(EFI_ERROR(Status)) return Status;
-        LenList = (UINTN*)((UINTN)AddrList + i);
+        gBGLenList = (UINTN*)((UINTN)gBBAddrList + i);
     }
     num_elem = 0;
-    for(i=0; i < max_num_elem && num_elem < HashNumElem && RomAreaTbl[i].Size != 0; i++)
+    for(i=0; i < max_num_elem && num_elem < gBGHashNumElem && RomAreaTbl[i].Size != 0; i++)
     {
         if(!(RomAreaTbl[i].Attributes & ROM_AREA_FV_SIGNED)) 
             continue;
@@ -192,30 +192,30 @@ EFI_STATUS BgHashFwRomMapImage (
            ((UINT64)RomAreaTbl[i].Offset + RomAreaTbl[i].Size) > RomSize )
             return EFI_SECURITY_VIOLATION;
     // RomArea only holds offsets within a payload
-        AddrList[num_elem] = (UINTN)Payload + RomAreaTbl[i].Offset;
-        LenList[num_elem] = RomAreaTbl[i].Size;
+        gBBAddrList[num_elem] = (UINTN)Payload + RomAreaTbl[i].Offset;
+        gBGLenList[num_elem] = RomAreaTbl[i].Size;
 
         num_elem++;
     }
-    if(num_elem >= HashNumElem) return EFI_SECURITY_VIOLATION;
+    if(num_elem >= gBGHashNumElem) return EFI_SECURITY_VIOLATION;
 //
 //  Hash of Capsule Hdr + FW Certificate Hdr
 //
     if(FWCapsuleHdr->CapHdr.Flags & CAPSULE_FLAGS_CAPHDR_IN_SIGNCERT) {
-        AddrList[num_elem] = (UINTN) FWCapsuleHdr;
-        LenList[num_elem] = (UINTN)&FWCapsuleHdr->FWCert.SignCert.CertData - (UINTN)FWCapsuleHdr;
+        gBBAddrList[num_elem] = (UINTN) FWCapsuleHdr;
+        gBGLenList[num_elem] = (UINTN)&FWCapsuleHdr->FWCert.SignCert.CertData - (UINTN)FWCapsuleHdr;
         num_elem++;
-        if(num_elem >= HashNumElem) return EFI_SECURITY_VIOLATION;
+        if(num_elem >= gBGHashNumElem) return EFI_SECURITY_VIOLATION;
     }
 //
 //  Hash of the ROM_MAP table
 //
-    AddrList[num_elem] = (UINTN)RomAreaTbl;
-    LenList[num_elem] = (i+1)*sizeof(ROM_AREA);
+    gBBAddrList[num_elem] = (UINTN)RomAreaTbl;
+    gBGLenList[num_elem] = (i+1)*sizeof(ROM_AREA);
     num_elem++;
 
     Status = gpAmiSigPPI->Hash(gpAmiSigPPI, HashAlgorithm,
-                 num_elem, (const UINT8**)AddrList,  (const UINTN*)LenList, HashDB );
+                 num_elem, (const UINT8**)gBBAddrList,  (const UINTN*)gBGLenList, HashDB );
 
     DEBUG ((DEBUG_INFO, "FW Hash: %r\nSHA Algorithm: %g\n", Status, HashAlgorithm));
 

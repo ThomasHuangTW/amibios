@@ -695,7 +695,7 @@ EFI_STATUS FindEntryInFit(VOID)
     FitEntryPointer = MmioRead32(IBB_ENTRYPOINT_M);
     DEBUG((DEBUG_INFO, "FitEntryPoint = %x\n", FitEntryPointer));
     // Set FitEntryPoint to PCD
-    PcdSet32(PcdBtgIbbEntryPoint, FitEntryPointer);
+    PcdSet32S(PcdBtgIbbEntryPoint, FitEntryPointer);
         
     FitEntry = (FIT_ENTRY*)(UINTN)FitEntryPointer;
 

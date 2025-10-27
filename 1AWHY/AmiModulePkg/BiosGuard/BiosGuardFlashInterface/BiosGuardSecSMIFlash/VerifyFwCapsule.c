@@ -18,6 +18,7 @@
 #include "AmiCertificate.h"
 #include <AmiRomLayout.h>
 #include <Library/DebugLib.h>
+#include <Pi/PiFirmwareFile.h>
 
 //----------------------------------------------------------------------------
 // Function Externs
@@ -272,7 +273,7 @@ EFI_STATUS FindCapHdrFFS(
             ){
                 FwCapHdr = (APTIO_FW_CAPSULE_HEADER*)(FileSection->pFvSigHeader);
                 // just a sanity check - Cap Size must match the Section size
-                if(((*(UINT32 *)FileSection->FfsHdr.Size) & 0xffffff) >=
+                if(((UINT32)(FFS_FILE_SIZE (&FileSection->FfsHdr)) & 0xffffff) >=
                         FwCapHdr->CapHdr.HeaderSize + sizeof(AMI_FFS_COMMON_SECTION_HEADER) &&
                     !guidcmp((EFI_GUID*)&FwCapHdr->CapHdr.CapsuleGuid, &gFWCapsuleGuid)
                 ){

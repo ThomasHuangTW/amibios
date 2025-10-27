@@ -221,7 +221,7 @@ LoadMemConfigDefault (
   MemConfig->Idd3p                = 11;
 
   MemConfig->RhPrevention         = FALSE;        // Row Hammer prevention.
-  MemConfig->RhSolution           = Refresh2x;    // Type of solution to be used for RHP only Refresh2x is supported on TGL
+  MemConfig->RhRefreshSolution    = Refresh2x;    // Type of solution to be used for RHP
   MemConfig->RefreshPanicWm       = 8;            // Refresh Panic Watermark
   MemConfig->RefreshHpWm          = 7;            // Refresh High Profile Watermark
   MemConfig->RefreshWm            = 1;            // Refresh Watermark

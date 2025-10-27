@@ -1,6 +1,6 @@
 //#***********************************************************************
 //#*                                                                     *
-//#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//#*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //#*                                                                     *
 //#*      All rights reserved. Subject to AMI licensing agreement.       *
 //#*                                                                     *
@@ -76,218 +76,73 @@ VerifyMe(
     UINT8*                  MePtr;
     EFI_PHYSICAL_ADDRESS    TempAddress = 0;
     UINTN                   HeaderSize;
-#if defined (BIOS_GUARD_ECFW_UPDATE_SUPPORT) && (BIOS_GUARD_ECFW_UPDATE_SUPPORT == 1)
-    UINT8*                  EcPtr;
-    EFI_PHYSICAL_ADDRESS    EcTempAddress = 0;
-#endif
-    
+    EFI_CAPSULE_HEADER      *FwCapHdr = (EFI_CAPSULE_HEADER*)NULL;
+    UINT8                   FindMeFVData = 0;
+    UINT32                  CapsuleSize = 0;
+    UINT32                  MeOffset;
+    UINT32                  BiosGuardMeFwCapSize;
+    const UINT32            BiosGuardMeAlignmentHdrSize = BIOSGUARD_ME_ALIGNMENT_SIZE - FV_MEFW_CAPSULE_SIZE;
+    UINT32                  BiosGuardMeAlignmentSize = 0;
+    EFI_GUID                mMeFwCapsuleFvGuid = {0x9F8B1DEF, 0xB62B, 0x45F3, 0x82, 0x82, 0xBF, 0xD7, 0xEA, 0x19, 0x80, 0x1B};
+
+    DEBUG((DEBUG_INFO," VerifyMe\n"));
+
     HobPointer.Raw = GetHobList ();
-    while ( (HobPointer.Raw = GetNextHob (EFI_HOB_TYPE_UEFI_CAPSULE, HobPointer.Raw)) != NULL ) {
-        RecoveryRomAddress = (UINT8 *)HobPointer.Capsule->BaseAddress;
-        
-        DEBUG((DEBUG_INFO, "Capsule Length = %x\n", HobPointer.Capsule->Length));
+    while ( (HobPointer.Raw = GetNextHob (EFI_HOB_TYPE_UEFI_CAPSULE, HobPointer.Raw)) != NULL ) {    
+        FwCapHdr = (EFI_CAPSULE_HEADER*)((UINTN)HobPointer.Capsule->BaseAddress);
 
-#if defined (FWCAPSULE_FILE_FORMAT) && (FWCAPSULE_FILE_FORMAT == 1)
-        if (HobPointer.Capsule->Length == (FWCAPSULE_MAX_HDR_SIZE + FLASH_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE)) {
-            HeaderSize = ((APTIO_FW_CAPSULE_HEADER*)RecoveryRomAddress)->CapHdr.HeaderSize;
-            DEBUG((DEBUG_INFO, "HeaderSize = %x\n", HeaderSize));
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize);
-            Status = VerifyMeImage(PeiServices, (EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize, BIOSGUARD_ME_ALIGNMENT_SIZE);
-            DEBUG ((DEBUG_INFO, "Verify ME Image Status(%r)\n", Status));
-            if (EFI_ERROR(Status)) {            
-                for (i = 0; i < 0x100; i++) {
-                    *MePtr = 0xFF;
-                    MePtr++;
-                }
-                return Status;
+        CapsuleSize = (UINT32)HobPointer.Capsule->Length;
+        RecoveryRomAddress = (UINT8*)FwCapHdr;
+        HeaderSize = ((APTIO_FW_CAPSULE_HEADER*)RecoveryRomAddress)->CapHdr.HeaderSize;
+        BiosGuardMeFwCapSize = ((APTIO_FW_CAPSULE_HEADER *)(RecoveryRomAddress + FLASH_SIZE + HeaderSize))->CapHdr.CapsuleImageSize - ((APTIO_FW_CAPSULE_HEADER *)(RecoveryRomAddress + FLASH_SIZE + HeaderSize))->RomImageOffset;
+        BiosGuardMeAlignmentSize = BiosGuardMeFwCapSize + BiosGuardMeAlignmentHdrSize;
+        DEBUG((DEBUG_INFO," Capsule Length: %x\n", CapsuleSize));
+        DEBUG((DEBUG_INFO," Capsule HeaderSize: %x\n", HeaderSize));
+        DEBUG((DEBUG_INFO," BiosGuardMeFwCapSize: %x\n",BiosGuardMeFwCapSize));
+        DEBUG((DEBUG_INFO," BiosGuardMeAlignmentSize: %x\n",BiosGuardMeAlignmentSize));
+        if (FLASH_SIZE > (CapsuleSize - HeaderSize))
+            continue;
+        for (i = FLASH_SIZE; i < CapsuleSize; i+=16) {
+            if( ((EFI_FIRMWARE_VOLUME_HEADER*)(RecoveryRomAddress + \
+                            i))->Signature != EFI_FVH_SIGNATURE ) continue;
+            if( !CompareMem( (UINT8*)RecoveryRomAddress + i + ((EFI_FIRMWARE_VOLUME_HEADER*)(RecoveryRomAddress + i))->ExtHeaderOffset, &mMeFwCapsuleFvGuid, sizeof(EFI_GUID)) ) {
+                // DEBUG((DEBUG_INFO," ((EFI_FIRMWARE_VOLUME_HEADER*)(RecoveryRomAddress + i))->ExtHeaderOffset:%x\n",((EFI_FIRMWARE_VOLUME_HEADER*)(RecoveryRomAddress + i))->ExtHeaderOffset));
+                FindMeFVData = 1;
+                MeOffset = i - HeaderSize;
+                DEBUG((DEBUG_INFO," Find the MeFwCapusleFv Guid!!!\n"));
+                DEBUG((DEBUG_INFO," MeOffset: %x\n",MeOffset));
+                break;
             }
-            
-            Status = PeiServicesAllocatePages (EfiBootServicesData, EFI_SIZE_TO_PAGES (FV_MEFW_CAPSULE_SIZE), &TempAddress);
-            ASSERT_EFI_ERROR(Status);
-            if ( EFI_ERROR( Status ) ) {
-                ASSERT_EFI_ERROR (Status);
-                return Status;
-            }
-            
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize + ((APTIO_FW_CAPSULE_HEADER *)(RecoveryRomAddress + FLASH_SIZE + HeaderSize))->RomImageOffset);
-            CopyMem((UINT8*)TempAddress, MePtr, FV_MEFW_CAPSULE_SIZE);
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize);
-            CopyMem(MePtr, (UINT8*)TempAddress, FV_MEFW_CAPSULE_SIZE);
-        } else if (HobPointer.Capsule->Length == (FWCAPSULE_MAX_HDR_SIZE + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE)) {
-            HeaderSize = ((APTIO_FW_CAPSULE_HEADER*)RecoveryRomAddress)->CapHdr.HeaderSize;
-            DEBUG((DEBUG_INFO, "HeaderSize = %x\n", HeaderSize));
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + HeaderSize);
-            Status = VerifyMeImage(PeiServices, (EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + HeaderSize, BIOSGUARD_ME_ALIGNMENT_SIZE);
-            DEBUG ((DEBUG_INFO, "Verify ME Image Status(%r)\n", Status));
-            if (EFI_ERROR(Status)) {            
-                for (i = 0; i < 0x100; i++) {
-                    *MePtr = 0xFF;
-                    MePtr++;
-                }
-                return Status;
-            }
-            
-            Status = PeiServicesAllocatePages (EfiBootServicesData, EFI_SIZE_TO_PAGES (FV_MEFW_CAPSULE_SIZE), &TempAddress);
-            ASSERT_EFI_ERROR(Status);
-            if ( EFI_ERROR( Status ) ) {
-                ASSERT_EFI_ERROR (Status);
-                return Status;
-            }
-            
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + HeaderSize + ((APTIO_FW_CAPSULE_HEADER *)(RecoveryRomAddress + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + HeaderSize))->RomImageOffset);
-            CopyMem((UINT8*)TempAddress, MePtr, FV_MEFW_CAPSULE_SIZE);
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + HeaderSize);
-            CopyMem(MePtr, (UINT8*)TempAddress, FV_MEFW_CAPSULE_SIZE);
+            i += (UINT32)(((EFI_FIRMWARE_VOLUME_HEADER*)(RecoveryRomAddress + i))->FvLength - 16);
         }
-#if defined (BIOS_GUARD_ECFW_UPDATE_SUPPORT) && (BIOS_GUARD_ECFW_UPDATE_SUPPORT == 1)
-        else if (HobPointer.Capsule->Length == (FWCAPSULE_MAX_HDR_SIZE + FLASH_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE + EC_FIRMWARE_BIN_ALIGNMENT_SIZE)) {
-            HeaderSize = ((APTIO_FW_CAPSULE_HEADER*)RecoveryRomAddress)->CapHdr.HeaderSize;
-            DEBUG((DEBUG_INFO, "HeaderSize = %x\n", HeaderSize));
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize);
-            Status = VerifyMeImage(PeiServices, (EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize, BIOSGUARD_ME_ALIGNMENT_SIZE);
-            DEBUG ((DEBUG_INFO, "Verify ME Image Status(%r)\n", Status));
-            if (EFI_ERROR(Status)) {            
-                for (i = 0; i < 0x100; i++) {
-                    *MePtr = 0xFF;
-                    MePtr++;
-                }
-                return Status;
-            }
-            
-            Status = PeiServicesAllocatePages (EfiBootServicesData, EFI_SIZE_TO_PAGES (FV_MEFW_CAPSULE_SIZE), &TempAddress);
-            ASSERT_EFI_ERROR(Status);
-            if ( EFI_ERROR( Status ) ) {
-                ASSERT_EFI_ERROR (Status);
-                return Status;
-            }
-
-            Status = PeiServicesAllocatePages (EfiBootServicesData, EFI_SIZE_TO_PAGES (EC_FIRMWARE_BIN_SIZE), &EcTempAddress);
-            ASSERT_EFI_ERROR(Status);
-            if ( EFI_ERROR( Status ) ) {
-                ASSERT_EFI_ERROR (Status);
-                return Status;
-            }
-
-            
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize + ((APTIO_FW_CAPSULE_HEADER *)(RecoveryRomAddress + FLASH_SIZE + HeaderSize))->RomImageOffset);
-            CopyMem((UINT8*)TempAddress, MePtr, FV_MEFW_CAPSULE_SIZE);
-            EcPtr = (UINT8 *)(MePtr + FV_MEFW_CAPSULE_SIZE);
-            CopyMem((UINT8*)EcTempAddress, EcPtr, EC_FIRMWARE_BIN_SIZE);
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize);
-            EcPtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize + FV_MEFW_CAPSULE_SIZE);
-            CopyMem(MePtr, (UINT8*)TempAddress, FV_MEFW_CAPSULE_SIZE);
-            CopyMem(EcPtr, (UINT8*)TempAddress, EC_FIRMWARE_BIN_SIZE);         
-        } else if (HobPointer.Capsule->Length == (FWCAPSULE_MAX_HDR_SIZE + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE + EC_FIRMWARE_BIN_ALIGNMENT_SIZE)) {
-            HeaderSize = ((APTIO_FW_CAPSULE_HEADER*)RecoveryRomAddress)->CapHdr.HeaderSize;
-            DEBUG((DEBUG_INFO, "HeaderSize = %x\n", HeaderSize));
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + HeaderSize);
-            Status = VerifyMeImage(PeiServices, (EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + HeaderSize, BIOSGUARD_ME_ALIGNMENT_SIZE);
-            DEBUG ((DEBUG_INFO, "Verify ME Image Status(%r)\n", Status));
-            if (EFI_ERROR(Status)) {            
-                for (i = 0; i < 0x100; i++) {
-                    *MePtr = 0xFF;
-                    MePtr++;
-                }
-                return Status;
-            }
-            
-            Status = PeiServicesAllocatePages (EfiBootServicesData, EFI_SIZE_TO_PAGES (FV_MEFW_CAPSULE_SIZE), &TempAddress);
-            ASSERT_EFI_ERROR(Status);
-            if ( EFI_ERROR( Status ) ) {
-                ASSERT_EFI_ERROR (Status);
-                return Status;
-            }
-
-            Status = PeiServicesAllocatePages (EfiBootServicesData, EFI_SIZE_TO_PAGES (EC_FIRMWARE_BIN_SIZE), &EcTempAddress);
-            ASSERT_EFI_ERROR(Status);
-            if ( EFI_ERROR( Status ) ) {
-                ASSERT_EFI_ERROR (Status);
-                return Status;
-            }
-
-            
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + HeaderSize + ((APTIO_FW_CAPSULE_HEADER *)(RecoveryRomAddress + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + HeaderSize))->RomImageOffset);
-            CopyMem((UINT8*)TempAddress, MePtr, FV_MEFW_CAPSULE_SIZE);
-            EcPtr = (UINT8 *)(MePtr + FV_MEFW_CAPSULE_SIZE);
-            CopyMem((UINT8*)EcTempAddress, EcPtr, EC_FIRMWARE_BIN_SIZE);
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + HeaderSize);
-            EcPtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + HeaderSize + FV_MEFW_CAPSULE_SIZE);
-            CopyMem(MePtr, (UINT8*)TempAddress, FV_MEFW_CAPSULE_SIZE);
-            CopyMem(EcPtr, (UINT8*)TempAddress, EC_FIRMWARE_BIN_SIZE);         
-        }
-#endif
-#else
-        if (HobPointer.Capsule->Length == (FWCAPSULE_MAX_HDR_SIZE + FLASH_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE)) {
-            HeaderSize = ((APTIO_FW_CAPSULE_HEADER*)RecoveryRomAddress)->CapHdr.HeaderSize;
-            DEBUG((DEBUG_INFO, "HeaderSize = %x\n", HeaderSize));
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize);
-            Status = VerifyMeImage(PeiServices, (EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize, BIOSGUARD_ME_ALIGNMENT_SIZE);
-            DEBUG ((DEBUG_INFO, "Verify ME Image Status(%r)\n", Status));
-            if (EFI_ERROR(Status)) {            
-                for (i = 0; i < 0x100; i++) {
-                    *MePtr = 0xFF;
-                    MePtr++;
-                }
-                return Status;
-            }
-            
-            Status = PeiServicesAllocatePages (EfiBootServicesData, EFI_SIZE_TO_PAGES (FV_MEFW_CAPSULE_SIZE), &TempAddress);
-            ASSERT_EFI_ERROR(Status);
-            if ( EFI_ERROR( Status ) ) {
-                ASSERT_EFI_ERROR (Status);
-                return Status;
-            }
-            
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize + ((APTIO_FW_CAPSULE_HEADER *)(RecoveryRomAddress + FLASH_SIZE + HeaderSize))->RomImageOffset);
-            CopyMem((UINT8*)TempAddress, MePtr, FV_MEFW_CAPSULE_SIZE);
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize);
-            CopyMem(MePtr, (UINT8*)TempAddress, FV_MEFW_CAPSULE_SIZE);
-        } 
-#if defined (BIOS_GUARD_ECFW_UPDATE_SUPPORT) && (BIOS_GUARD_ECFW_UPDATE_SUPPORT == 1)
-        else if (HobPointer.Capsule->Length == (FWCAPSULE_MAX_HDR_SIZE + FLASH_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE + EC_FIRMWARE_BIN_ALIGNMENT_SIZE)) {
-            HeaderSize = ((APTIO_FW_CAPSULE_HEADER*)RecoveryRomAddress)->CapHdr.HeaderSize;
-            DEBUG((DEBUG_INFO, "HeaderSize = %x\n", HeaderSize));
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize);
-            Status = VerifyMeImage(PeiServices, (EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize, BIOSGUARD_ME_ALIGNMENT_SIZE);
-            DEBUG ((DEBUG_INFO, "Verify ME Image Status(%r)\n", Status));
-            if (EFI_ERROR(Status)) {            
-                for (i = 0; i < 0x100; i++) {
-                    *MePtr = 0xFF;
-                    MePtr++;
-                }
-                return Status;
-            }
-            
-            Status = PeiServicesAllocatePages (EfiBootServicesData, EFI_SIZE_TO_PAGES (FV_MEFW_CAPSULE_SIZE), &TempAddress);
-            ASSERT_EFI_ERROR(Status);
-            if ( EFI_ERROR( Status ) ) {
-                ASSERT_EFI_ERROR (Status);
-                return Status;
-            }
-
-            Status = PeiServicesAllocatePages (EfiBootServicesData, EFI_SIZE_TO_PAGES (EC_FIRMWARE_BIN_SIZE), &EcTempAddress);
-            ASSERT_EFI_ERROR(Status);
-            if ( EFI_ERROR( Status ) ) {
-                ASSERT_EFI_ERROR (Status);
-                return Status;
-            }
-
-            
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize + ((APTIO_FW_CAPSULE_HEADER *)(RecoveryRomAddress + FLASH_SIZE + HeaderSize))->RomImageOffset);
-            CopyMem((UINT8*)TempAddress, MePtr, FV_MEFW_CAPSULE_SIZE);
-            EcPtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize + BIOSGUARD_ME_ALIGNMENT_SIZE);
-            CopyMem((UINT8*)EcTempAddress, EcPtr, EC_FIRMWARE_BIN_SIZE);
-            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize);
-            EcPtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + FLASH_SIZE + HeaderSize + FV_MEFW_CAPSULE_SIZE);
-            CopyMem(MePtr, (UINT8*)TempAddress, FV_MEFW_CAPSULE_SIZE);
-            CopyMem(EcPtr, (UINT8*)EcTempAddress, EC_FIRMWARE_BIN_SIZE);
-        }
-#endif
-#endif
-        
+        if (FindMeFVData)
+            break;
         HobPointer.Raw = GET_NEXT_HOB (HobPointer);
-    }  
-    
+    }
+    if (FindMeFVData) {
+        MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + MeOffset);
+        Status = VerifyMeImage(PeiServices, (EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + MeOffset, CapsuleSize);
+        DEBUG ((DEBUG_INFO, "Verify ME Image Status(%r)\n", Status));
+        if (EFI_ERROR(Status)) {            
+            for (i = 0; i < 0x100; i++) {
+                *MePtr = 0xFF;
+                MePtr++;
+            }
+            return Status;
+        }
+        if (BiosGuardMeAlignmentSize != 0) {
+            Status = PeiServicesAllocatePages (EfiBootServicesData, EFI_SIZE_TO_PAGES (BiosGuardMeAlignmentSize), &TempAddress);
+            if ( EFI_ERROR( Status ) ) {
+                ASSERT_EFI_ERROR (Status);
+                return Status;
+            }
+            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + MeOffset + ((APTIO_FW_CAPSULE_HEADER *)(RecoveryRomAddress + MeOffset))->RomImageOffset);
+            CopyMem((UINT8*)TempAddress, MePtr, BiosGuardMeAlignmentSize);
+            MePtr = (UINT8 *)((EFI_PHYSICAL_ADDRESS)RecoveryRomAddress + MeOffset);
+            CopyMem(MePtr, (UINT8*)TempAddress, BiosGuardMeAlignmentSize);
+        }
+    }
+
     return EFI_SUCCESS;
 }
 #endif
@@ -322,7 +177,7 @@ BiosGuardFindCapHdrFFS (
             if ( CompareGuid(&FwCapFfsGuid, &(FileSection->FfsHdr.Name)) && CompareGuid(&FwCapSectionGuid, &(FileSection->SectionGuid)) ) {
                 pFwCapHdr = (APTIO_FW_CAPSULE_HEADER*)(FileSection->FwCapHdr);
                 // just a sanity check - Cap Size must match the Section size
-                if (((*(UINT32 *)FileSection->FfsHdr.Size) & 0xffffff) >= pFwCapHdr->CapHdr.HeaderSize + sizeof(AMI_FFS_COMMON_SECTION_HEADER) &&
+                if(((UINT32)(FFS_FILE_SIZE (&FileSection->FfsHdr)) & 0xffffff) >= pFwCapHdr->CapHdr.HeaderSize + sizeof(AMI_FFS_COMMON_SECTION_HEADER) &&
                         CompareGuid((EFI_GUID*)&pFwCapHdr->CapHdr.CapsuleGuid, &FWCapsuleGuid)) {
                     *pFfsData = (UINT8*)pFwCapHdr;
                     return EFI_SUCCESS;
@@ -436,7 +291,6 @@ BiosGuardVerifyRomImageEntry (
 {
     EFI_STATUS                       Status;
     EFI_BOOT_MODE                    BootMode;
-
     
     Status = PeiServicesGetBootMode (&BootMode);
     if ( EFI_ERROR( Status ) ) {
@@ -446,9 +300,9 @@ BiosGuardVerifyRomImageEntry (
     
     if ( PcdGet8 (PcdAmiBiosGuard) == 1 && BootMode == BOOT_ON_FLASH_UPDATE) {
         BiosGuardVerifyCapsule(PeiServices);
-#if defined(BIOS_GUARD_MEUD_SUPPORT) && (BIOS_GUARD_MEUD_SUPPORT == 1)          
+#if defined(BIOS_GUARD_MEUD_SUPPORT) && (BIOS_GUARD_MEUD_SUPPORT == 1)
         VerifyMe(PeiServices);
-#endif        
+#endif
     }
 
     return Status;

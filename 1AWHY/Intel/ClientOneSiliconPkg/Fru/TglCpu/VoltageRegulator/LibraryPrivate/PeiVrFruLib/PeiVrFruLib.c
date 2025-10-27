@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2019 - 2020 Intel Corporation.
+  Copyright 2019 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -80,10 +80,13 @@ GLOBAL_REMOVE_IF_UNREFERENCED CPU_VR_OVERRIDE_TABLE mCpuVrOverrideTable[] = {
   { EnumTglH45Watt81CpuId,           105*4,              61*8,               170,            150},
   { EnumTglH45Watt81CTdpCpuId,       105*4,              61*8,               170,            150},
   { EnumTglH45Watt61CpuId,            73*4,              45*8,               200,            150},
-  { EnumTglH45Watt41CpuId,            36*4,              28*8,               230,            150},
-  { EnumTglH25Watt81CpuId,           105*4,              61*8,               170,            150},
-  { EnumTglH25Watt61CpuId,            73*4,              45*8,               200,            150},
-  { EnumTglH25Watt41CpuId,            36*4,              28*8,               230,            150},
+  { EnumTglH45Watt41CpuId,            47*4,              28*8,               230,            150},
+  { EnumTglH25Watt81CpuId,            77*4,              55*8,               200,            150},
+  { EnumTglH25Watt61CpuId,            59*4,              45*8,               240,            150},
+  { EnumTglH25Watt41CpuId,            36*4,              20*8,               440,            150},
+  { EnumTglH25Watt21CpuId,            36*4,              20*8,               440,            150},
+  { EnumTglH35Watt41CpuId,            36*4,              20*8,               440,            150},
+  { EnumTglH35Watt21CpuId,            36*4,              20*8,               440,            150},
   { EnumTglH65Watt81CpuId,           105*4,              61*8,               170,            150},
   { EnumTglH65Watt61CpuId,            73*4,              45*8,               200,            150},
   { EnumTglH65Watt41CpuId,            36*4,              28*8,               230,            150}

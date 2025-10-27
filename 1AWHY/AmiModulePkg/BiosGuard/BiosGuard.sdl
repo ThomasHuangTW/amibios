@@ -9,6 +9,16 @@ TOKEN
 End
 
 TOKEN
+	Name  = "BIOSGUARD_VERSION"
+	Value = "29"
+	Help  = "Flash module version.\Do not change."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Lock = Yes
+End
+
+TOKEN
 	Name  = "NVRAM_SMM_SUPPORT"
 	Value  = "1"
 	Help  = "Enables/disable NVRAM SMM driver.\"

@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2015 - 2020 Intel Corporation.
+  Copyright 2015 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -135,7 +135,7 @@ typedef struct{
   //
   // Intel Speed Optimizer
   //
-  UINT8  IntelSpeedOptimizer;
+  UINT8  IntelSpeedOptimizer;     // @deprecated for XTU SW ACPI/SMM interface had been deprecated
   UINT8  Reserved[3];
 
   //

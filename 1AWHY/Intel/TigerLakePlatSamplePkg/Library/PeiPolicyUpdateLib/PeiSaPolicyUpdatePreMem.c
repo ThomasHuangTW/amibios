@@ -615,6 +615,7 @@ UpdatePeiSaPolicyPreMem (
   UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.RhPrevention,          MemConfig->RhPrevention,        SaSetup.RhPrevention);
   UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.RhSolution,            MemConfig->RhSolution,          SaSetup.RhSolution);
   UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.RefreshWm,             MemConfig->RefreshWm,           SaSetup.RefreshWm);
+  UPDATE_POLICY (((FSPM_UPD *) FspmUpd)->FspmConfig.RhRefreshSolution,     MemConfig->RhRefreshSolution,   SaSetup.RhRefreshSolution);
 
 
 

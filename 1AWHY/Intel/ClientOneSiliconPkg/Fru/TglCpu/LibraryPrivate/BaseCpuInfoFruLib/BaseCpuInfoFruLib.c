@@ -93,10 +93,13 @@ GLOBAL_REMOVE_IF_UNREFERENCED PPM_OVERRIDE_TABLE mPowerLimitsOverrideTable[] = {
   {EnumTglH45Watt81CpuId,          4500,    4500,    10900,     0,     10900,    0,          10900,       0,       10900,     19600}, /// 45W TGL-H 8+1
   {EnumTglH45Watt81CTdpCpuId,      6500,    6500,    10900,     0,     10900,    0,          10900,       0,       10900,     19600}, /// 65W TGL-H 8+1 cTDP
   {EnumTglH45Watt61CpuId,          4500,    4500,     8300,     0,      8300,    0,           8300,       0,        8300,     14800}, /// 45W TGL-H 6+1
-  {EnumTglH45Watt41CpuId,          4500,    4500,     5500,     0,      5500,    0,           5500,       0,        5500,      8800}, /// 45W TGL-H 4+1
-  {EnumTglH25Watt81CpuId,          2500,    2500,    10900,     0,     10900,    0,          10900,       0,       10900,     19600}, /// 25W TGL-H 8+1
-  {EnumTglH25Watt61CpuId,          2500,    2500,     8300,     0,      8300,    0,           8300,       0,        8300,     14800}, /// 25W TGL-H 6+1
-  {EnumTglH25Watt41CpuId,          2500,    2500,     5500,     0,      5500,    0,           5500,       0,        5500,      8800}, /// 25W TGL-H 4+1
+  {EnumTglH45Watt41CpuId,          4500,    4500,     6500,     0,      6500,    0,           6500,       0,        6500,      8800}, /// 45W TGL-H 4+1
+  {EnumTglH25Watt81CpuId,          2500,    2500,    10900,     0,     10900,    0,          10900,       0,       10900,     16000}, /// 25W TGL-H 8+1
+  {EnumTglH25Watt61CpuId,          2500,    2500,     8900,     0,      8900,    0,           8900,       0,        8900,     13200}, /// 25W TGL-H 6+1
+  {EnumTglH25Watt41CpuId,          2500,    2500,     5500,     0,      5500,    0,           5500,       0,        5500,      6300}, /// 25W TGL-H 4+1
+  {EnumTglH25Watt21CpuId,          2500,    2500,     5500,     0,      5500,    0,           5500,       0,        5500,      6300}, /// 25W TGL-H 2+1
+  {EnumTglH35Watt41CpuId,          3500,    3500,     5500,     0,      5500,    0,           5500,       0,        5500,      6300}, /// 35W TGL-H 4+1
+  {EnumTglH35Watt21CpuId,          3500,    3500,     5500,     0,      5500,    0,           5500,       0,        5500,      6300}, /// 35W TGL-H 2+1
   {EnumTglH65Watt61CpuId,          6500,    6500,     8300,     0,      8300,    0,           8300,       0,        8300,     14800}, /// 65W TGL-H 6+1
   {EnumTglH65Watt41CpuId,          6500,    6500,     6500,     0,      6500,    0,           6500,       0,        6500,      8800}, /// 65W TGL-H 4+1
   {EnumTglH65Watt41CpuId,          6500,    6500,     6500,     0,      6500,    0,           6500,       0,        6500,      8800}, /// 65W TGL-H 4+1
@@ -192,6 +195,7 @@ GetCpuSkuInfo (
         case V_SA_DEVICE_ID_HALO_3:      // Halo (8+1)
         case V_SA_DEVICE_ID_HALO_4:      // Halo (6+1)
         case V_SA_DEVICE_ID_HALO_5:      // Halo (4+1)
+        case V_SA_DEVICE_ID_HALO_6:      // Halo (2+1)
           CpuType = EnumCpuHalo;
           break;
         case V_SA_DEVICE_ID_DT_1:        // Desktop (6+1)
@@ -637,12 +641,32 @@ GetCpuSkuIdentifier (
             ///
             DEBUG ((DEBUG_INFO, "CPU Identifier = TGL-H 6+1 25W\n"));
             CpuIdentifier = EnumTglH25Watt61CpuId;
-          } else if ((CpuDid == V_SA_DEVICE_ID_HALO_5) || (CpuDid == V_SA_DEVICE_ID_HALO_6)) {
+          } else if (CpuDid == V_SA_DEVICE_ID_HALO_5) {
             ///
             ///  TGL-H 4+1 25W
             ///
-            DEBUG ((DEBUG_INFO, "CPU Identifier = TGL-H 4+1/2+1 25W\n"));
+            DEBUG ((DEBUG_INFO, "CPU Identifier = TGL-H 4+1 25W\n"));
             CpuIdentifier = EnumTglH25Watt41CpuId;
+          } else if (CpuDid == V_SA_DEVICE_ID_HALO_6) {
+            ///
+            ///  TGL-H 2+1 25W
+            ///
+            DEBUG ((DEBUG_INFO, "CPU Identifier = TGL-H 2+1 25W\n"));
+            CpuIdentifier = EnumTglH25Watt21CpuId;
+          }
+        } else if (PackageTdp == CPU_TDP_35_WATTS) {
+          if (CpuDid == V_SA_DEVICE_ID_HALO_5) {
+            ///
+            ///  TGL-H 4+1 35W
+            ///
+            DEBUG ((DEBUG_INFO, "CPU Identifier = TGL-H 4+1 35W\n"));
+            CpuIdentifier = EnumTglH35Watt41CpuId;
+          } else if (CpuDid == V_SA_DEVICE_ID_HALO_6) {
+            ///
+            ///  TGL-H 2+1 35W
+            ///
+            DEBUG ((DEBUG_INFO, "CPU Identifier = TGL-H 2+1 35W\n"));
+            CpuIdentifier = EnumTglH35Watt21CpuId;
           }
         } else if (PackageTdp == CPU_TDP_65_WATTS) {
           if (CpuDid == V_SA_DEVICE_ID_HALO_3) {

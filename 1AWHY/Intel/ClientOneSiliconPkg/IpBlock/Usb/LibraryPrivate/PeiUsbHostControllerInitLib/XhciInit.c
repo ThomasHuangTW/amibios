@@ -1641,7 +1641,7 @@ XhciHcInit (
     }
     if (HcInfo->IpVersion >= V18_0) {
       Data32Or |= BIT24;
-      if (UsbConfig->LtrModeEnable) {
+      if ((UsbConfig->LtrModeEnable) && (HcInfo->DeviceId == V_XHCI_DID_PCH_H_V18_1)) {
         Data32Or |= BIT12;
       }
     }

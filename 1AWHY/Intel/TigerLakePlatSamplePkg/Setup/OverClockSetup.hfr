@@ -80,13 +80,6 @@ endif;
       option text = STRING_TOKEN(STR_0_7V), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
       option text = STRING_TOKEN(STR_1_0V), value = 1, flags =  RESET_REQUIRED;
     endoneof;
-
-    oneof varid   = CPU_SETUP.IntelSpeedOptimizer,
-      prompt      = STRING_TOKEN(STR_ISO_ENABLE),
-      help        = STRING_TOKEN(STR_ISO_ENABLE_HELP),
-      option text = STRING_TOKEN(STR_ISO_UNSUPPORT), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
-      option text = STRING_TOKEN(STR_ISO_SUPPORT), value = 1, flags =  RESET_REQUIRED;
-    endoneof;
   endif;
 
   oneof varid   = PCH_SETUP.WdtEnable,
@@ -116,15 +109,6 @@ endif;
         step      = 1,
         default   = 0, //this value is ignored, default values are retrieved from C code
       endnumeric;
-    endif;
-
-    suppressif TRUE;
-      oneof varid   = CPU_SETUP.XtuInterfaceEnable,
-        prompt      = STRING_TOKEN(STR_XTU_INTERFACE_ENABLE),
-        help        = STRING_TOKEN(STR_XTU_INTERFACE_ENABLE_HELP),
-        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
-        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags =  RESET_REQUIRED;
-      endoneof;
     endif;
 
     oneof varid   = CPU_SETUP.BclkAdaptiveVoltageEnable,

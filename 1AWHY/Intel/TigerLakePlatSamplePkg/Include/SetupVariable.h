@@ -1399,9 +1399,10 @@ typedef struct {
  <b>Revision 34</b>: - Add VCCIN_AUX voltage override support
  <b>Revision 35</b>: - Add Boost Reference Voltage configuration
  <b>Revision 36</b>: - Add RaceConditionResponse field
+ <b>Revision 37</b>: - Deprecated XtuInterfaceEnble and IntelSpeedOptimizer
 **/
 
-#define CPU_SETUP_REVISION  36
+#define CPU_SETUP_REVISION  37
 
 typedef struct {
   UINT8   Revision;
@@ -1625,7 +1626,7 @@ typedef struct {
   // OverClocking setup options
   //
   UINT8   OverclockingSupport;
-  UINT8   XtuInterfaceEnable;
+  UINT8   XtuInterfaceEnable;     // @deprecated since revison 37 for XTU SW ACPI/SMM interface had been deprecated
 
   UINT8   CoreMaxOcRatio;
   UINT8   CoreVoltageMode;
@@ -1754,7 +1755,7 @@ typedef struct {
   //
   // Intel Speed Optimizer
   //
-  UINT8   IntelSpeedOptimizer;
+  UINT8   IntelSpeedOptimizer;    //@deprecated since revison 37 for XTU SW ACPI/SMM interface had been deprecated
 
   // Unlimited ICCMAX
   //
@@ -1975,9 +1976,10 @@ typedef struct {
   <b>Revision 25</b>: - Added TccoldOnUsbConnected, TcColdPowerSavingFactorSwitch, IomStayInTCColdeSeconds, IomBeforeEnteringTCCodeSeconds
   <b>Revision 26</b>: - Added OverrideDowngradeForMixedMemory
   <b>Revision 27</b>: - Added RefreshWm
+  <b>Revision 28</b>: - Added RhRefreshSolution
 **/
 
-#define SA_SETUP_REVISION   27
+#define SA_SETUP_REVISION   28
 
 typedef struct {
   UINT8   Revision;
@@ -2571,6 +2573,7 @@ typedef struct {
   UINT8   IomBeforeEnteringTCCodeSeconds;
   UINT8   OverrideDowngradeForMixedMemory;
   UINT8   RefreshWm;
+  UINT8   RhRefreshSolution;
 } SA_SETUP;
 
 /**

@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2015 - 2019 Intel Corporation.
+  Copyright 2015 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -160,6 +160,18 @@ SecurePchAcsEchPortsConfiguration (
     AcsEchPortRegValue = PciSegmentRead32 (RpPcieBase + R_PCH_PCIE_CFG_EX_ACSECH);
     if (!((AcsEchPortRegValue & (V_PCH_PCIE_CFG_EX_ACS_CV << N_PCIE_EXCAP_CV)) &&
          ((AcsEchPortRegValue & V_PCIE_EX_ACS_CID) == V_PCIE_EX_ACS_CID))) {
+
+      //
+      // If the PCI device ID equals to VMD_DUMMY_DEVICE_ID, that means this port is a dummy device.
+      // once VMD is enabled and if PCIe root port (on function0) is mapped under VMD, then the
+      // root port config space will be hidden behind VMD and user cannot read the original root port
+      // config space. In that case, dummy device will appear, just for the enumeration purpose.
+      // That's why we should skip this check.
+      //
+      if ((PciSegmentRead16 (RpPcieBase + PCI_DEVICE_ID_OFFSET) == VMD_DUMMY_DEVICE_ID)) {
+        continue;
+      }
+
       DEBUG ((DEBUG_INFO, "          Unexpected Status: ACS feature is not Enabled or ACS ECH is incorrectly Configured = 0x%x\n", AcsEchPortRegValue));
 
       BuildAndAppendHstiStatusString (

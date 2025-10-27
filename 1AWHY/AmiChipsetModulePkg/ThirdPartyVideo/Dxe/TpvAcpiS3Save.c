@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -238,7 +238,7 @@ SgTpvAcpiS3Save (
           );
             if ((DeviceId >> 8) <= 0x1D) {// If it is N17 Serials
                 Data16 = READ_PCI16(EndpointBus, EndpointDev, EndpointFunc, PCI_COMMAND_OFFSET);
-                Data16 = (Data16 & (!(BIT0+BIT1+BIT2)));
+                Data16 = (Data16 & (~(BIT0+BIT1+BIT2)));
                 Data16 = (Data16 | (BIT1+BIT2));
                 WRITE_PCI16 (EndpointBus, EndpointDev, EndpointFunc, PCI_COMMAND_OFFSET, Data16);
                 BOOT_SCRIPT_S3_MEM_WRITE_MACRO (

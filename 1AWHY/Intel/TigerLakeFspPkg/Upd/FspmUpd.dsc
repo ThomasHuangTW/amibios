@@ -2916,6 +2916,11 @@
   # !BSF HELP:{Refresh Watermark, High, Low}
   gPlatformFspPkgTokenSpaceGuid.RefreshWm                   | * | 0x01 | 0x01
 
+  # !BSF NAME:{Row Hammer Refresh Solution}
+  # !BSF TYPE:{Combo} OPTION:{0:Hardware RHP, 1:1x Refresh, 2:2x Refresh, 3:4x Refresh, 4:NORMAL Refresh}
+  # !BSF HELP:{Type of Refresh Rate used to prevent Row Hammer. Default is 2x Refresh}
+  gPlatformFspPkgTokenSpaceGuid.RhRefreshSolution         | * | 0x01 | 0x02
+
   # !HDR EMBED:{FSP_M_CONFIG:FspmConfig:END}
   gPlatformFspPkgTokenSpaceGuid.ReservedFspmUpd2            | * | 0x01 | {0x00}
 

@@ -410,6 +410,28 @@ CreatetheBiosGuardMapS (
 }
 
 /**
+    This function is used to Free BIOS_GUARD_DESC_INFO name memory.
+    After Call CreatetheBiosGuardMapS or CreatetheBiosGuardMapS2.
+    That can Free the mamoery by this function.
+
+    @param *BiosGuardRecoveryMap
+    @retval VOID
+**/
+VOID FreeBiosGuardRecoveryMapName(
+    IN  BIOS_GUARD_DESC_INFO *BiosGuardRecoveryMap
+){
+    UINT8  index;
+    if (BiosGuardRecoveryMap == NULL)
+        return;
+    for (index = 0; index < AmiBiosGuardMapSize ; index++) {
+        if (BiosGuardRecoveryMap[index].Name != NULL) {
+            FreePool(BiosGuardRecoveryMap[index].Name);
+            BiosGuardRecoveryMap[index].Name = NULL;
+        }
+    }
+}
+
+/**
     This function is used to re-organize original pure Bios image.
 
     @param OriBiosGuardImageAddr - Original BiosGuard image address.
@@ -456,6 +478,10 @@ AmiBiosGuardReOrgnizeRomImageBios(
     if ( EFI_ERROR(Status) ) {
         return Status;
     }    
+    // 
+    // Clear BiosGuardRecoveryMap name memory.
+    // 
+    FreeBiosGuardRecoveryMapName(BiosGuardRecoveryMap);
 
     index = 0;
     do {
@@ -568,6 +594,10 @@ AmiBiosGuardReOrgnizeRomImageS(
     if ( EFI_ERROR(Status) ) {
         return Status;
     }    
+    // 
+    // Clear BiosGuardRecoveryMap name memory.
+    // 
+    FreeBiosGuardRecoveryMapName(BiosGuardRecoveryMap);
 
     index = 0;
     do {

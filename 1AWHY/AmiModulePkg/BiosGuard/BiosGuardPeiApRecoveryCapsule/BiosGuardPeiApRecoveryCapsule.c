@@ -154,7 +154,7 @@ BiosGuardFindCapHdrFFS (
             if ( CompareGuid(&FwCapFfsGuid, &(FileSection->FfsHdr.Name)) && CompareGuid(&FwCapSectionGuid, &(FileSection->SectionGuid)) ) {
                 pFwCapHdr = (APTIO_FW_CAPSULE_HEADER*)(FileSection->FwCapHdr);
                 // just a sanity check - Cap Size must match the Section size
-                if (((*(UINT32 *)FileSection->FfsHdr.Size) & 0xffffff) >= pFwCapHdr->CapHdr.HeaderSize + sizeof(AMI_FFS_COMMON_SECTION_HEADER) &&
+                if(((UINT32)(FFS_FILE_SIZE (&FileSection->FfsHdr)) & 0xffffff) >= pFwCapHdr->CapHdr.HeaderSize + sizeof(AMI_FFS_COMMON_SECTION_HEADER) &&
                         CompareGuid((EFI_GUID*)&pFwCapHdr->CapHdr.CapsuleGuid, &FWCapsuleGuid)) {
                     *pFfsData = (UINT8*)pFwCapHdr;
                     return EFI_SUCCESS;
@@ -206,7 +206,7 @@ BiosGuardGetCapsuleImage (
     UINT8                               *MePayload = NULL;   
     BOOLEAN                             EcUpdate = FALSE;
     BOOLEAN                             BiosUpdate = FALSE;  //EIP429536
-    UINT8                               *EcPayload = NULL;
+    // UINT8                               *EcPayload = NULL;
 #if defined(SecureMod_SUPPORT) && SecureMod_SUPPORT == 1    
     APTIO_FW_CAPSULE_HEADER             *FWCapsuleHdr;
 #endif //#if defined(SecureMod_SUPPORT) && SecureMod_SUPPORT == 1
@@ -216,6 +216,7 @@ BiosGuardGetCapsuleImage (
     BOOLEAN                             FoundBiosGuardUpdateImage = FALSE;
     UINT32                              FwCapsuleHdrSize;
     UINT32                              BiosOffset = 0;
+    UINT32                              ExtractBinSize = 0;
 #if BIOS_GUARD_DEBUG_MODE
     UINTN                               i, j;
 #endif    
@@ -270,10 +271,14 @@ BiosGuardGetCapsuleImage (
             continue;
         }
         FoundBiosGuardUpdateImage = TRUE;
+        if ((UINTN)BiosGuardCapsuleHeader->CapsuleImageSize <= (UINTN)BiosGuardCapsuleHeader->HeaderSize) {
+            DEBUG ((DEBUG_INFO, "CapsuleImageSize tool small %x.\n",BiosGuardCapsuleHeader->CapsuleImageSize));
+            HobPointer.Raw = GET_NEXT_HOB (HobPointer);
+            continue;
+        }
         CapsuleSize = BiosGuardCapsuleHeader->CapsuleImageSize - BiosGuardCapsuleHeader->HeaderSize;
         DEBUG ((DEBUG_INFO, "BiosGuardCapsuleHeader->HeaderSize = %X\n", BiosGuardCapsuleHeader->HeaderSize));
         DEBUG ((DEBUG_INFO, "CapsuleSize = %X\n", CapsuleSize));            
-        if (CapsuleSize > INVALID_IMAGE_SIZE) continue;
 
 #if defined(SecureMod_SUPPORT) && SecureMod_SUPPORT == 1
         FwCapsuleHdrSize = FWCAPSULE_MAX_HDR_SIZE;
@@ -335,12 +340,11 @@ BiosGuardGetCapsuleImage (
                 MeUpdate = TRUE;
                 EcUpdate = TRUE;
                 MePayload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)RecoveryRomAddress + BIOSGUARD_MEUD_BIOS_SIZE);
-                EcPayload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)RecoveryRomAddress + BIOSGUARD_MEUD_BIOS_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE);
                 break;
             case BiosGuardUpdateImageBiosEc:
                 DEBUG ((DEBUG_INFO, "BiosGuardPeiAPRecoveryCapusle.c : Bios + EC recovery image found!.\n"));
                 EcUpdate = TRUE;
-                EcPayload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)RecoveryRomAddress + BIOSGUARD_MEUD_BIOS_SIZE);        
+                MePayload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)RecoveryRomAddress + BIOSGUARD_MEUD_BIOS_SIZE);
                 break;
             default:
                 //
@@ -364,11 +368,10 @@ BiosGuardGetCapsuleImage (
                         MeUpdate = TRUE;
                         EcUpdate = TRUE;
                         MePayload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)RecoveryRomAddress + BIOSGUARD_MEUD_BIOS_SIZE);
-                        EcPayload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)RecoveryRomAddress + BIOSGUARD_MEUD_BIOS_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE);
                         break;
                     case (BIOSGUARD_MEUD_BIOS_SIZE + EC_FIRMWARE_BIN_ALIGNMENT_SIZE):
                         EcUpdate = TRUE;
-                        EcPayload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)RecoveryRomAddress + BIOSGUARD_MEUD_BIOS_SIZE);
+                        MePayload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)RecoveryRomAddress + BIOSGUARD_MEUD_BIOS_SIZE);
                         break;          
                     default:    
                         DEBUG ((DEBUG_ERROR, "Capsuletype and CapsuleSize not match, Stop doing BiosGuard Capsule.\n"));
@@ -407,40 +410,24 @@ BiosGuardGetCapsuleImage (
 #if defined(SecureMod_SUPPORT) && SecureMod_SUPPORT == 1
         CopyMem ((UINT8*)(UINTN)TempAddress, FWCapsuleHdr, FwCapsuleHdrSize);
 #endif //#if defined(SecureMod_SUPPORT) && SecureMod_SUPPORT == 1
-        if ((MeUpdate == FALSE) && (EcUpdate == FALSE)) {
-            //EIP429536 >>
-            if (BiosUpdate){
-                CopyMem ((UINT8*)(UINTN)(TempAddress + FwCapsuleHdrSize), (UINT8*)(UINTN)SaveCapsuleImage, FLASH_SIZE );
-            }
-            else
-            //EIP429536 <<
-                CopyMem ((UINT8*)(UINTN)(TempAddress + FwCapsuleHdrSize), (UINT8*)((UINT32)SaveCapsuleImage + BiosGuardBiosStartRomAddress), FLASH_SIZE );
-        } else {
+        if (MeUpdate || EcUpdate || BiosUpdate) {
             CopyMem ((UINT8*)(UINTN)(TempAddress + FwCapsuleHdrSize), (UINT8*)(UINTN)SaveCapsuleImage, FLASH_SIZE );
+        } else {
+            CopyMem ((UINT8*)(UINTN)(TempAddress + FwCapsuleHdrSize), (UINT8*)((UINT32)SaveCapsuleImage + BiosGuardBiosStartRomAddress), FLASH_SIZE );
         }
         CopyMem ((UINT8*)(UINTN)SaveCapsuleImage, (UINT8*)(UINTN)TempAddress, FLASH_SIZE + FwCapsuleHdrSize);
         
-        if (MeUpdate) {
-            // Copy ME capsule image to the end of SaveCapsuleImage
-            CopyMem ((UINT8*)(UINTN)SaveCapsuleImage + FwCapsuleHdrSize + FLASH_SIZE, MePayload, BIOSGUARD_ME_ALIGNMENT_SIZE);
-            HobPointer.Capsule->Length = FwCapsuleHdrSize + FLASH_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE;
-            if (EcUpdate) {
-                // Copy EC Fw capsule image to the end of SaveCapsuleImage
-                if (EcPayload != NULL){
-                    CopyMem ((UINT8*)(UINTN)SaveCapsuleImage + FwCapsuleHdrSize + FLASH_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE, EcPayload, EC_FIRMWARE_BIN_ALIGNMENT_SIZE);
-                    HobPointer.Capsule->Length = FwCapsuleHdrSize + FLASH_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE + EC_FIRMWARE_BIN_ALIGNMENT_SIZE;
-                }
-            }
-        } else {
-            // MeUpdate == FALSE
-            if (EcUpdate) {
-                // Copy EC Fw capsule image to the end of SaveCapsuleImage
-                if (EcPayload != NULL){
-                    CopyMem ((UINT8*)(UINTN)SaveCapsuleImage + FwCapsuleHdrSize + FLASH_SIZE, EcPayload, EC_FIRMWARE_BIN_ALIGNMENT_SIZE);
-                    HobPointer.Capsule->Length = FwCapsuleHdrSize + FLASH_SIZE + EC_FIRMWARE_BIN_ALIGNMENT_SIZE;
-                }
-            }
+        // Copy append Bin data at capsule image to the end of SaveCapsuleImage
+        if (MeUpdate || EcUpdate) {
+            if (CapsuleSize > BIOSGUARD_MEUD_BIOS_SIZE)
+                ExtractBinSize = (CapsuleSize - BIOSGUARD_MEUD_BIOS_SIZE);
         }
+        if (ExtractBinSize) {
+            DEBUG((DEBUG_INFO,"Find Capsule ExtractBin data append to Capsule Bios, ExtractBinSize:%x\n",ExtractBinSize));
+            CopyMem ((UINT8*)(UINTN)SaveCapsuleImage + FwCapsuleHdrSize + FLASH_SIZE, MePayload, ExtractBinSize);
+            HobPointer.Capsule->Length = FwCapsuleHdrSize + FLASH_SIZE + ExtractBinSize;
+        }
+        DEBUG((DEBUG_INFO,"HobPointer.Capsule->Length:%x\n",HobPointer.Capsule->Length));
 
 #if BIOS_GUARD_DEBUG_MODE
         SaveCapsuleImage = HobPointer.Capsule->BaseAddress;
@@ -540,7 +527,6 @@ BiosGuardMeFwBootOnFlashUpdateNotify(
     UINT8                       *p;
     UINT32                      i;
     EFI_GUID mMeFwCapsuleFvGuid = {0x9F8B1DEF, 0xB62B, 0x45F3, 0x82, 0x82, 0xBF, 0xD7, 0xEA, 0x19, 0x80, 0x1B};
-
     HobPointer.Raw = GetHobList ();
     while ( (HobPointer.Raw = GetNextHob (EFI_HOB_TYPE_UEFI_CAPSULE, HobPointer.Raw)) != NULL ) {    
         FwCapHdr = (EFI_CAPSULE_HEADER*)((UINTN)HobPointer.Capsule->BaseAddress);
@@ -590,7 +576,6 @@ BiosGuardMeFwBootOnFlashUpdateNotify(
             HobPointer.Raw = GET_NEXT_HOB (HobPointer);
             continue;
         }
-                                      
         ResetForHECI();
     }
 #endif    

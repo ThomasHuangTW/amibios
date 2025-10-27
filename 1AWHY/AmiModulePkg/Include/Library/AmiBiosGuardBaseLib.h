@@ -87,4 +87,17 @@ CreatetheBiosGuardMapS2 (
     IN UINT32               offset
 );
 
+/**
+    This function is used to Free BIOS_GUARD_DESC_INFO name memory.
+    After Call CreatetheBiosGuardMapS or CreatetheBiosGuardMapS2.
+    That can Free the mamoery by this function.
+
+    @param *BiosGuardRecoveryMap
+    @retval VOID
+**/
+VOID FreeBiosGuardRecoveryMapName(
+    IN  BIOS_GUARD_DESC_INFO *BiosGuardRecoveryMap
+);
+
+
 #endif

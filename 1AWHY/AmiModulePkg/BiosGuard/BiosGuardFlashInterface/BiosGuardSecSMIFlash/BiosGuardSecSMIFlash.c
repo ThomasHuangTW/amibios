@@ -65,7 +65,6 @@ UINT32                      gBiosGuardFwCapsuleSize = 0;
 UINT32                      gBiosguardFwCapMaxSize = 0;
 static EFI_PHYSICAL_ADDRESS gpFwBiosGuardCapsuleMailbox = 0;
 static EFI_PHYSICAL_ADDRESS gpFwBiosGuardHeader = 0;
-UINT32                      gpFwBiosGuardHeaderSize = 0;
 static UINTN                gpFwBiosGuardCapsuleMailboxSize = 0;
 static CHAR16               gCapsuleNameBuffer[30];
 EFI_CAPSULE_HEADER          *gBiosGuardCapsuleHdr;
@@ -238,7 +237,13 @@ EFI_STATUS BIOS_Verify256(
 
     Status = gSmst->SmmAllocatePool(EfiRuntimeServicesData, pDecDataSize, (VOID **)&pDecData);
     ASSERT_EFI_ERROR(Status);
-    if (EFI_ERROR(Status)) return Status;
+    if (EFI_ERROR(Status)) {
+        if( pPubkey ) {
+            SetMem(pPubkey, PubKeySize, 0xff);
+            gSmst->SmmFreePool(pPubkey);
+        }
+        return Status;
+    }
     ResetCRmm();
 
     pEncData = SignValue;
@@ -387,6 +392,7 @@ VerifyBiosGuardImage (VOID)
     // Verify BiosGuard public key
     if( CompareMem( BiosGuardHash256Val, BiosGuardPubKeyHash256Val, SHA256_DIGEST_SIZE) ) {
         DEBUG((DEBUG_ERROR, "Error! Invalid key.\n"));
+        gSmst->SmmFreePool(BiosGuardSha256Context);
         return EFI_ABORTED;
     }
 
@@ -395,7 +401,11 @@ VerifyBiosGuardImage (VOID)
     {
         DEBUG((DEBUG_INFO,"Find FW_CAPSULE HDR\n"));
         Status = HashFwRomMapImage(FWCapsuleHdr, (VOID *)gBiosGuardFwCapsuleBuffer, gBiosGuardFwCapsuleSize - FWCAPSULE_IMAGE_ALLIGN, &gEfiHashAlgorithmSha256Guid, BiosGuardHash256Val);
-        if (EFI_ERROR(Status)) return Status;
+        if (EFI_ERROR(Status)){
+            DEBUG((DEBUG_ERROR, "Hash FwRomMap Error!!\n"));
+            gSmst->SmmFreePool(BiosGuardSha256Context);
+            return Status;
+        } 
         SingData = (void*)FWCapsuleHdr->FWCert.SignCert.CertData.Signature;
     } else {
         // Get the hash value of the image
@@ -409,14 +419,12 @@ VerifyBiosGuardImage (VOID)
 
     // Verify Image
     Status = BIOS_Verify256(Pubkey, VKEYMOD_SIZE, BiosGuardHash256Val, SingData, SIGNATURE_SIZE);
-    if (EFI_ERROR(Status)) {
+    if (EFI_ERROR(Status)) 
         DEBUG((DEBUG_ERROR, "Error! Image verify fail.\n"));
-        return EFI_ABORTED;
-    }
     
     gSmst->SmmFreePool(BiosGuardSha256Context);
     
-    return EFI_SUCCESS;
+    return Status;
 }
 #else
 EFI_STATUS 
@@ -731,27 +739,10 @@ SetBiosGuardFlUpdMethod(
                     }
                     return EFI_DEVICE_ERROR;
                 }
-                if (gpFwBiosGuardHeader == 0){
-                    gpFwBiosGuardHeaderSize = AmiBiosGuardHeaderLength;
+                if (gpFwBiosGuardHeader == 0) {
                     Status = gSmst->SmmAllocatePool(EfiRuntimeServicesData, AmiBiosGuardHeaderLength, (VOID **)&Memory);
                     if (!EFI_ERROR (Status)) {
                         gpFwBiosGuardHeader = (EFI_PHYSICAL_ADDRESS)(UINTN)Memory;    
-                        CopyMem((UINT8*)(UINTN)gpFwBiosGuardHeader,(UINT8*)(UINTN)gBiosGuardFwCapsuleBuffer,AmiBiosGuardHeaderLength);
-                    }
-                }else{
-                    if (gpFwBiosGuardHeaderSize >= AmiBiosGuardHeaderLength){
-                        CopyMem((UINT8*)(UINTN)gpFwBiosGuardHeader,(UINT8*)(UINTN)gBiosGuardFwCapsuleBuffer,AmiBiosGuardHeaderLength);
-                    }else {
-                        if( gpFwBiosGuardHeader ) {
-                            gSmst->SmmFreePool((UINT8*)(UINTN)gpFwBiosGuardHeader);
-                        }
-                        gpFwBiosGuardHeader = 0;
-                        gpFwBiosGuardHeaderSize = AmiBiosGuardHeaderLength;
-                        Status = gSmst->SmmAllocatePool(EfiRuntimeServicesData, AmiBiosGuardHeaderLength, (VOID **)&Memory);
-                        if (!EFI_ERROR (Status)) {
-                            gpFwBiosGuardHeader = (EFI_PHYSICAL_ADDRESS)(UINTN)Memory;    
-                            CopyMem((UINT8*)(UINTN)gpFwBiosGuardHeader,(UINT8*)(UINTN)gBiosGuardFwCapsuleBuffer,AmiBiosGuardHeaderLength);
-                        }
                     }
                 }
                 Status = VerifyBiosGuardImage();
@@ -763,19 +754,12 @@ SetBiosGuardFlUpdMethod(
                 }
 #endif //#if defined(SecureMod_SUPPORT) && SecureMod_SUPPORT == 1
                 if (!EFI_ERROR(Status) && AmiBiosGuardHeaderLength != 0 && gpFwBiosGuardHeader != 0) {
-                    if (CompareMem ((UINT8*)(UINTN)gpFwBiosGuardHeader, (UINT8*)(UINTN)gBiosGuardFwCapsuleBuffer, AmiBiosGuardHeaderLength)){
-                        if( gpFwBiosGuardHeader ) {
-                            gSmst->SmmFreePool((UINT8*)(UINTN)gpFwBiosGuardHeader);
-                        }
-                        gpFwBiosGuardHeader = 0;
-                        gpFwBiosGuardHeaderSize = 0;
-                    }
+                    CopyMem((UINT8*)(UINTN)gpFwBiosGuardHeader,(UINT8*)(UINTN)gBiosGuardFwCapsuleBuffer,AmiBiosGuardHeaderLength);
                 }else {
                     if( gpFwBiosGuardHeader ) {
                         gSmst->SmmFreePool((UINT8*)(UINTN)gpFwBiosGuardHeader);
                     }
                     gpFwBiosGuardHeader = 0;
-                    gpFwBiosGuardHeaderSize = 0;
                 }
             } else {
                 Status = VerifiyOemBinImage((UINT8 *)gBiosGuardFwCapsuleBuffer, gBiosGuardFwCapsuleSize);
@@ -934,6 +918,7 @@ GetBiosGuardOderList (
         // DEBUG((DEBUG_INFO,"sizeof(FlashFlowData):%x \n",length));
 
 	}
+    FreePool (FlashFlowData);
 
     return Status;
 }
@@ -969,12 +954,14 @@ BiosGuardStatusInfo(
     FuncBlock.AmiBiosGuardEnable = AmiGetBiosGuard();
     FuncBlock.AmiBiosGuardBgtSupportVersion = BIOS_GUARD_BGT_VERSION;
     if (IsAmiBiosGuardRom()) {
-        if(gpFwBiosGuardHeader == 0)
-            return EFI_SUCCESS;
-        GetBiosGuardOderList(gpFwBiosGuardHeader,&FuncBlock);
-        #if BIOSGUARD_FLASH_CONTROL_SUPPORT == 1
-        UpdateFlashRegionAccess(gpFwBiosGuardHeader, &FuncBlock);
-        #endif //#if BIOSGUARD_FLASH_CONTROL_SUPPORT == 1
+        if(gpFwBiosGuardHeader) {
+            GetBiosGuardOderList(gpFwBiosGuardHeader,&FuncBlock);
+            #if BIOSGUARD_FLASH_CONTROL_SUPPORT == 1
+            UpdateFlashRegionAccess(gpFwBiosGuardHeader, &FuncBlock);
+            #endif //#if BIOSGUARD_FLASH_CONTROL_SUPPORT == 1
+            gSmst->SmmFreePool((UINT8*)(UINTN)gpFwBiosGuardHeader);
+            gpFwBiosGuardHeader = 0;
+        }
     }
     CopyMem((VOID*)pFuncBlock, (VOID*)&FuncBlock, sizeof(AMI_BIOS_GUARD_AREA));
 

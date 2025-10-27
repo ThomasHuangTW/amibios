@@ -46,7 +46,8 @@
 // MEMORY_CONFIG_REVISION 8 adds ExtendedBankHashing option within MEMORY_CONFIGURATION
 // MEMORY_CONFIG_REVISION 9 adds IbeccErrorInj option within MEMORY_CONFIGURATION
 // MEMORY_CONFIG_REVISION 10 adds DdrMemoryDown option within MEMORY_CONFIGURATION
-#define MEMORY_CONFIG_REVISION 10
+// MEMORY_CONFIG_REVISION 11 adds RhSolution option within MEMORY_CONFIGURATION
+#define MEMORY_CONFIG_REVISION 11
 ///
 /// MEMORY_CONFIG interface definitions
 ///
@@ -477,7 +478,8 @@ typedef struct {
   UINT8   RsvdO209;               ///< Offset 209
   UINT16  MarginLimitL2;          ///< Offset 210 Margin limit check L2 threshold: <b>100=Default</b>
   UINT8   RefreshWm;              ///< Offset 211 Refresh Watermark, <b>High</b>, Low
-  UINT8   Reserved214[3];         ///< Reserved for natural alignment
+  UINT8   RhRefreshSolution;      ///< Offset 212 Type of solution to be used for RHP - 0/1/2/3/4 = HardwareRhp/Refresh2x/Refresh1x/RefreshNORMAL
+  UINT8   Reserved214[2];         ///< Reserved for natural alignment
 } MEMORY_CONFIGURATION;
 
 /// Memory Configuration

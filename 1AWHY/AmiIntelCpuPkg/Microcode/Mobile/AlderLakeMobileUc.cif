@@ -5,6 +5,7 @@
 	RefName = "AlderLakeMobileUc"
 [files]
 "AlderLakeMobileUc.sdl"
-"M8290671_0000001A.pdb"	= "Mobile MICROCODE UPDATES"
-"M82906A1_0000011B.pdb"	= "Mobile MICROCODE UPDATES"
+"M8290671_0000001C.pdb"	= "Mobile MICROCODE UPDATES"
+"M82906A1_0000011C.pdb"	= "Mobile MICROCODE UPDATES"
+"M80906A2_00000306.pdb"	= "Mobile MICROCODE UPDATES"
 <endComponent>

@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -77,21 +77,32 @@ ScanEndpointBusDevFunc(
 {
   UINT8       ClassCode = 0;
   UINT8       Device = 0;
-  UINT8       Function = 0;
+  UINT8       Function;
   UINT8       NextBusNum = 0;
-  BOOLEAN     MultiFunc = FALSE;
+  BOOLEAN     MultiFunc;
   UINT8       HeaderType;
   EFI_STATUS  Status = EFI_SUCCESS;
-  UINT16      VendorID = 0;
+  UINT16      VendorID;
 
 
   DEBUG ((DEBUG_INFO, "TpvPei.c:: ScanEndpointBusDevFunc() start\n"));
 
-  for (Device; Device <= PCI_MAX_DEVICE; Device++) {
-    for (Function; Function <= PCI_MAX_FUNC; Function++) {	  
+  for (Device = 0; Device <= PCI_MAX_DEVICE; Device++) {
+    MultiFunc = FALSE;
+    for (Function = 0; Function <= PCI_MAX_FUNC; Function++) {
+      // Skip high function if not multple function controller
+      if ((Function > 0) && !MultiFunc) {
+        break;
+      }
+
+      VendorID = READ_PCI16 (Bus, Device, Function, PCI_VENDOR_ID_OFFSET);
+      if (VendorID == 0xFFFF) {
+        continue;
+      }
+      
       DEBUG((DEBUG_INFO ,"Enumerating Bus:%x Dev:%x Func:%x\n", Bus, Device, Function));
       HeaderType = READ_PCI8 (Bus, Device, Function, PCI_HEADER_TYPE_OFFSET);
-        
+
       if (Function == 0) {
         if (HeaderType & HEADER_TYPE_MULTI_FUNCTION) {
           MultiFunc = TRUE;
@@ -101,9 +112,7 @@ ScanEndpointBusDevFunc(
       HeaderType &= 3;
       
       switch(HeaderType) {
-		
         case HEADER_TYPE_DEVICE:               
-          
           DEBUG ((DEBUG_INFO, "HeaderType is Device type\n"));    
           //Check VGA Class code	    
           ClassCode = READ_PCI8 (Bus, Device, Function, PCI_BASE_CLASS_CODE);
@@ -118,11 +127,9 @@ ScanEndpointBusDevFunc(
             DEBUG ((DEBUG_INFO, "It is a special gfx card, VID = %x\n", VendorID));    
             return EFI_NOT_FOUND;
           }
-            
 	      break;
 
         case HEADER_TYPE_PCI_TO_PCI_BRIDGE : 
-
           //Enumerate bus	  
           DEBUG ((DEBUG_INFO, "HeaderType is Bridge type\n"));             
 	      NextBusNum = Bus + 1;
@@ -141,24 +148,11 @@ ScanEndpointBusDevFunc(
 	    default:
           break;
       }
-
-      // Continue if PCI is multi functional device
-      if ((Function == 0) && !MultiFunc) {	      
-        DEBUG ((DEBUG_INFO, "It is not a multi-function  PCIe device & not a gfx card\n"));    
-        return EFI_NOT_FOUND;
-      } else if ((Function == 0) && MultiFunc) {
-        DEBUG ((DEBUG_INFO, "It is a multi-function PCIe device\n"));    
-        MultiFunc = FALSE;
-	    continue;
-      } else {
-        DEBUG ((DEBUG_INFO, "There is no extra gfx card\n"));    
-        return EFI_NOT_FOUND;
-      }
     }
   }
 
   DEBUG ((DEBUG_INFO, "TpvPei.c:: ScanEndpointBusDevFunc() End\n"));
-  return EFI_SUCCESS;
+  return EFI_NOT_FOUND;
 }
 
 VOID
@@ -297,6 +291,21 @@ TpvGpioConfigDoneNotify (
   return EFI_SUCCESS;
 }
 
+VOID
+TpvAssignRpDevFun(
+  IN  UINT8        Slot,
+  OUT UINT8        *RootPortDev,
+  OUT UINT8        *RootPortFun
+)
+{
+  if (Slot) {
+    *RootPortDev = SG_H_PORT_DEV;
+    *RootPortFun = SG_H_PORT_FUNC;   
+  } else {
+    *RootPortDev = SG_ULT_PORT_DEV;
+    *RootPortFun = SG_ULT_PORT_FUNC;
+  }
+}
 
 EFI_STATUS
 EFIAPI
@@ -316,14 +325,8 @@ TpvEndOfPeiNotify (
 
   HgInfoHob = (HG_INFO_HOB *) GetFirstGuidHob (&gHybridGraphicsInfoHobGuid);
   if (HgInfoHob == NULL) return EFI_NOT_FOUND; 
-
-  if (HgInfoHob->HgInfo.HgSlot) {
-    RootPortDev = SG_H_PORT_DEV;
-    RootPortFun = SG_H_PORT_FUNC;   
-  } else {
-    RootPortDev = SG_ULT_PORT_DEV;
-    RootPortFun = SG_ULT_PORT_FUNC;
-  }
+  
+  TpvAssignRpDevFun(HgInfoHob->HgInfo.HgSlot, &RootPortDev, &RootPortFun);
 
   DEBUG ((DEBUG_INFO, " TpvEndOfPeiNotify::dGPU Rootport info[B/D/F] : [0x00/0x%x/0x%x]\n", RootPortDev, RootPortFun));
 

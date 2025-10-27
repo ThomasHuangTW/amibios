@@ -3,7 +3,7 @@
 
 @copyright
   INTEL CONFIDENTIAL
-  Copyright 2014 - 2020 Intel Corporation.
+  Copyright 2014 - 2021 Intel Corporation.
 
   The source code contained or described herein and all documents related to the
   source code ("Material") are owned by Intel Corporation or its suppliers or
@@ -110,7 +110,8 @@ IsHaloSku (
       (DeviceId == V_SA_DEVICE_ID_HALO_2) || \
       (DeviceId == V_SA_DEVICE_ID_HALO_3) || \
       (DeviceId == V_SA_DEVICE_ID_HALO_4) || \
-      (DeviceId == V_SA_DEVICE_ID_HALO_5) \
+      (DeviceId == V_SA_DEVICE_ID_HALO_5) || \
+      (DeviceId == V_SA_DEVICE_ID_HALO_6) \
     ) {
       return TRUE;
   }

@@ -499,6 +499,7 @@ FspUpdatePeiSaPolicyPreMem (
 
   MemConfig->RhPrevention     = FspmUpd->FspmConfig.RhPrevention;
   MemConfig->RhSolution       = FspmUpd->FspmConfig.RhSolution;
+  MemConfig->RhRefreshSolution = FspmUpd->FspmConfig.RhRefreshSolution;
   MemConfig->RefreshWm        = FspmUpd->FspmConfig.RefreshWm;
 
   if (Vtd != NULL) {

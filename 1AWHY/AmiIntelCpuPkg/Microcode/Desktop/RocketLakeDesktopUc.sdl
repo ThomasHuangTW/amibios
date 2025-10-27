@@ -40,7 +40,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_DESKTOP_DIR)/M02A0671_00000040.pdb"
+    Name  = "$(MICROCODE_DESKTOP_DIR)/M02A0671_00000044.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Desktop RocketLake-S B-0 Stepping(A0671) with TGL PCH "
     Token = "DESKTOP_M02A0671_ROCKETLAKE" "=" "1"
@@ -48,7 +48,7 @@ ELINK
 End
 
 ELINK
-    Name  = "$(MICROCODE_DESKTOP_DIR)/M02A0671_00000040.pdb"
+    Name  = "$(MICROCODE_DESKTOP_DIR)/M02A0671_00000044.pdb"
     Parent  = "MICROCODE_FILES"
     Help  = "Intel(R) Desktop RocketLake-S B-0 Stepping(A0671) with CML PCH"
     Token = "DESKTOP_M02A0671_ROCKETLAKE" "=" "2"

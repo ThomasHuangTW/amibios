@@ -10,7 +10,7 @@ End
 
 TOKEN
 	Name  = "INTEL_FIT_MODULE_MAJOR_VERSION"
-	Value  = "23"
+	Value  = "24"
 	Help  = "The major version of IntelFIT module"
 	TokenType = Integer
 	TargetMAK = Yes
@@ -1916,7 +1916,7 @@ End
 
 TOKEN
 	Name  = "BPM_PFR_SETTING"
-	Value  = "0 0 0 0 0 0 0 0 $(PFR_SUPPORT_CHECK)"
+	Value  = "0 0 0 0 0 0 0 0"
 	Help  = "Token value for PFR setting"
 	TokenType = Expression
 	TargetMAK = Yes
@@ -1925,7 +1925,7 @@ End
 
 TOKEN
 	Name  = "BPM_PFR_SETTING"
-	Value  = "$(PFR_CONTROL_FLAG) $(PFR_CPLD_SMBUS_ADDR) $(PFR_ACT_REG_PCH_OFFSET) $(PFR_RCV_REG_PCH_OFFSET) $(PFR_STG_REG_PCH_OFFSET) $(PFR_ACT_REG_BMC_OFFSET) $(PFR_RCV_REG_BMC_OFFSET) $(PFR_STG_REG_BMC_OFFSET) $(PFR_SUPPORT_CHECK)"
+	Value  = "$(PFR_CONTROL_FLAG) $(PFR_CPLD_SMBUS_ADDR) $(PFR_ACT_REG_PCH_OFFSET) $(PFR_RCV_REG_PCH_OFFSET) $(PFR_STG_REG_PCH_OFFSET) $(PFR_ACT_REG_BMC_OFFSET) $(PFR_RCV_REG_BMC_OFFSET) $(PFR_STG_REG_BMC_OFFSET)"
 	Help  = "Token value for PFR setting"
 	TokenType = Expression
 	TargetMAK = Yes

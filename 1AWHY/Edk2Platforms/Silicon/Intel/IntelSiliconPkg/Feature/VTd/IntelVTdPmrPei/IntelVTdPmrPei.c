@@ -335,11 +335,12 @@ PeiIoMmuUnmap (
   }
 
   Length = MapInfo->NumberOfBytes + sizeof(MAP_INFO);
-  if (DmaBufferInfo->DmaBufferCurrentBottom == MapInfo->DeviceAddress + Length) {
 // AMI_OVERRIDE_START <<< Verify that recovery from Nvme device with IOMMU support enabled.
 #if 0
+  if (DmaBufferInfo->DmaBufferCurrentBottom == MapInfo->DeviceAddress + Length) {
     DmaBufferInfo->DmaBufferCurrentBottom -= Length;
 #else 
+  if (DmaBufferInfo->DmaBufferCurrentBottom == MapInfo->DeviceAddress + ((Length & 0xFFFFFFFC)+4)) {
     DmaBufferInfo->DmaBufferCurrentBottom -= ((Length & 0xFFFFFFFC) +4);
 #endif
 // AMI_OVERRIDE_END <<< Verify that recovery from Nvme device with IOMMU support enabled.

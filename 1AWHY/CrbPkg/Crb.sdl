@@ -18,7 +18,7 @@ End
 
 TOKEN
     Name  = "CRB_PROJECT_MINOR_VERSION"
-    Value  = "46"
+    Value  = "47"
     TokenType = Integer
     TargetMAK = Yes
     TargetH = Yes
@@ -3482,13 +3482,6 @@ FFS_FILE
     Name  = "S3Resume2Pei"
     FD_AREA  = "FV_BB_AFTER_MEMORY"
     INFComponent  = "UefiCpuPkg.S3Resume2Pei"
-End
-
-FFS_FILE
-    Name  = "PeiOverClock"
-    FD_AREA  = "FV_BB_AFTER_MEMORY"
-    INFComponent  = "TigerLakePlatSamplePkg.PeiOverClock"
-    Token = "OVER_CLOCK_SUPPORT" "=" "1"
 End
 
 FFS_FILE

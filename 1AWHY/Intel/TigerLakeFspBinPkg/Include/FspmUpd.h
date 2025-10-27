@@ -3595,9 +3595,15 @@ typedef struct {
 **/
   UINT8                       RefreshWm;
 
-/** Offset 0x094B
+/** Offset 0x094B - Row Hammer Refresh Solution
+  Type of Refresh Rate used to prevent Row Hammer. Default is 2x Refresh
+  0:Hardware RHP, 1:1x Refresh, 2:2x Refresh, 3:4x Refresh, 4:NORMAL Refresh
 **/
-  UINT8                       UnusedUpdSpace27[4];
+  UINT8                       RhRefreshSolution;
+
+/** Offset 0x094C
+**/
+  UINT8                       UnusedUpdSpace27[3];
 
 /** Offset 0x094F
 **/

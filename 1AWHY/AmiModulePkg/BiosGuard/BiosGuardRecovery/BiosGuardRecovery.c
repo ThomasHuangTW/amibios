@@ -163,6 +163,7 @@ BiosGuardRecoveryFileLoaded (
     UINT32                  BiosOffset = 0;
     UINT8                   *Payload = NULL;   
     EFI_GUID                FWCapsuleGuid = APTIO_FW_CAPSULE_GUID;
+    UINT32                  ExtractBinSize = 0;
 
 
     DEBUG ((DEBUG_INFO, "BiosGuardRecovery.c : BiosGuardRecoveryFileLoaded Start\n"));
@@ -310,6 +311,7 @@ BiosGuardRecoveryFileLoaded (
     // Make sure the RecoveryHob->Address data is clear.
     //
     SetMem((UINT8*)(UINTN)RecoveryHob->Address, BIOSGUARD_RECOVERY_IMAGE_SIZE, 0);
+    BiosOffset = 0;
 #if defined(SecureMod_SUPPORT) && SecureMod_SUPPORT == 1
     if (FWCAPSULE_FILE_FORMAT) {
         FWCapsuleHdr = (APTIO_FW_CAPSULE_HEADER*)((UINTN)SavedBiosGuardImage + RecoveryImageSize - FWCAPSULE_IMAGE_ALLIGN - SIGNATURE_SIZE);
@@ -321,55 +323,24 @@ BiosGuardRecoveryFileLoaded (
         //
         (*PeiServices)->CopyMem ((UINT8*)(UINTN)RecoveryHob->Address, FWCapsuleHdr, FWCAPSULE_IMAGE_ALLIGN );
 
-        if (MeUpdate || EcUpdate || BiosUpdate) {  //EIP429536
-            (*PeiServices)->CopyMem ((UINT8*)(UINTN)RecoveryHob->Address + FWCAPSULE_IMAGE_ALLIGN, (UINT8*)(UINTN)(Buffer), FLASH_SIZE );
-        } else {
-            (*PeiServices)->CopyMem ((UINT8*)(UINTN)RecoveryHob->Address + FWCAPSULE_IMAGE_ALLIGN, (UINT8*)(UINTN)(Buffer + BiosGuardBiosStartRomAddress), FLASH_SIZE );
-        }
-        // Copy EC bin
-        if (EcUpdate) {
-            if (MeUpdate) {
-                Payload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)SavedBiosGuardImage + BIOSGUARD_MEUD_BIOS_SIZE);
-                (*PeiServices)->CopyMem ((UINT8*)(UINTN)(RecoveryHob->Address + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE), Payload, BIOSGUARD_ME_ALIGNMENT_SIZE );
-                Payload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)SavedBiosGuardImage + BIOSGUARD_MEUD_BIOS_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE);
-                (*PeiServices)->CopyMem ((UINT8*)(UINTN)(RecoveryHob->Address + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE), Payload, EC_FIRMWARE_BIN_SIZE );
-            } else {
-                Payload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)SavedBiosGuardImage + BIOSGUARD_MEUD_BIOS_SIZE);
-                (*PeiServices)->CopyMem ((UINT8*)(UINTN)(RecoveryHob->Address + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE), Payload, EC_FIRMWARE_BIN_SIZE );
-            }
-        }else{
-            if (MeUpdate) {
-                Payload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)SavedBiosGuardImage + BIOSGUARD_MEUD_BIOS_SIZE);
-                (*PeiServices)->CopyMem ((UINT8*)(UINTN)(RecoveryHob->Address + FWCAPSULE_IMAGE_ALLIGN + FLASH_SIZE), Payload, BIOSGUARD_ME_ALIGNMENT_SIZE );
-            }
-        }
-    } else {
-#else
-    {
+        BiosOffset = FWCAPSULE_IMAGE_ALLIGN;
+    }
 #endif //#if defined(SecureMod_SUPPORT) && SecureMod_SUPPORT == 1
+    if (MeUpdate || EcUpdate || BiosUpdate) {
+        (*PeiServices)->CopyMem ((UINT8*)(UINTN)RecoveryHob->Address + BiosOffset, (UINT8*)(UINTN)(Buffer), FLASH_SIZE );
+    } else {
+        (*PeiServices)->CopyMem ((UINT8*)(UINTN)RecoveryHob->Address + BiosOffset, (UINT8*)(UINTN)(Buffer + BiosGuardBiosStartRomAddress), FLASH_SIZE );
+    }
 
-        if (MeUpdate || EcUpdate || BiosUpdate) {  //EIP429536
-            (*PeiServices)->CopyMem ((UINT8*)(UINTN)RecoveryHob->Address, (UINT8*)(UINTN)(Buffer), FLASH_SIZE );
-        } else {
-            (*PeiServices)->CopyMem ((UINT8*)(UINTN)RecoveryHob->Address, (UINT8*)(UINTN)(Buffer + BiosGuardBiosStartRomAddress), FLASH_SIZE );
-        }
-        // Copy EC bin
-        if (EcUpdate) {
-            if (MeUpdate) {
-                Payload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)SavedBiosGuardImage + BIOSGUARD_MEUD_BIOS_SIZE);
-                (*PeiServices)->CopyMem ((UINT8*)(UINTN)(RecoveryHob->Address + FLASH_SIZE), Payload, BIOSGUARD_ME_ALIGNMENT_SIZE );
-                Payload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)SavedBiosGuardImage + BIOSGUARD_MEUD_BIOS_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE);
-                (*PeiServices)->CopyMem ((UINT8*)(UINTN)(RecoveryHob->Address + FLASH_SIZE + BIOSGUARD_ME_ALIGNMENT_SIZE), Payload, EC_FIRMWARE_BIN_SIZE );
-            } else {
-                Payload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)SavedBiosGuardImage + BIOSGUARD_MEUD_BIOS_SIZE);
-                (*PeiServices)->CopyMem ((UINT8*)(UINTN)(RecoveryHob->Address + FLASH_SIZE), Payload, EC_FIRMWARE_BIN_SIZE );
-            }
-        }else{
-            if (MeUpdate) {
-                Payload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)SavedBiosGuardImage + BIOSGUARD_MEUD_BIOS_SIZE);
-                (*PeiServices)->CopyMem ((UINT8*)(UINTN)(RecoveryHob->Address + FLASH_SIZE), Payload, BIOSGUARD_ME_ALIGNMENT_SIZE );
-            }
-        }
+    // Copy append Bin data at capsule image to the end of SaveCapsuleImage
+    if (MeUpdate || EcUpdate) {
+        if (RecoveryImageSize > BIOSGUARD_MEUD_BIOS_SIZE)
+            ExtractBinSize = (RecoveryImageSize - BIOSGUARD_MEUD_BIOS_SIZE);
+    }
+    if (ExtractBinSize) {
+        DEBUG((DEBUG_INFO,"Find Recovery ExtractBin data append to Capsule Bios, ExtractBinSize:%x\n",ExtractBinSize));
+        Payload = (UINT8 *)(UINTN)((EFI_PHYSICAL_ADDRESS)(UINTN)SavedBiosGuardImage + BIOSGUARD_MEUD_BIOS_SIZE);
+        (*PeiServices)->CopyMem ((UINT8*)(UINTN)(RecoveryHob->Address + BiosOffset + FLASH_SIZE), Payload, ExtractBinSize );
     }
 
     ReportBiosGuardRecoverySize (PeiServices, FLASH_SIZE);

@@ -914,7 +914,6 @@ OcFormMemoryTimingCallBackFunction (
   return EFI_SUCCESS;
 }
 
-
 // AMI_OVERRIDE_START >>> Overclocking callback for memory timing.
 EFI_STATUS
 EFIAPI

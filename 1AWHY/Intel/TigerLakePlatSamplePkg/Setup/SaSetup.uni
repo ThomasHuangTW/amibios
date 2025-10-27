@@ -247,7 +247,13 @@
 #string STR_RH_SOLUTION_PROMPT                  #language en-US "Row Hammer Solution"
 #string STR_RH_SOLUTION_HELP                    #language en-US "Type of method used to prevent Row Hammer"
 #string STR_HARDWARE_RHP                        #language en-US "Hardware RHP"
+#string STR_NORMAL_REFRESH                      #language en-US "NORMAL Refresh"
+#string STR_1X_REFRESH                          #language en-US "1x Refresh"
 #string STR_2X_REFRESH                          #language en-US "2x Refresh"
+#string STR_4X_REFRESH                          #language en-US "4x Refresh"
+
+#string STR_RH_REFRESH_SOLUTION_PROMPT          #language en-US "Row Hammer Refresh Solution"
+#string STR_RH_REFRESH_SOLUTION_HELP            #language en-US "Type of Refresh Rate used to prevent Row Hammer"
 
 #string STR_REFRESH_WM_PROMPT                   #language en-US  "Refresh Watermarks"
 #string STR_REFRESH_WM_HELP                     #language en-US  "Sets Refresh Panic Watermark and Refresh High-Profile Watermark to HIGH or LOW values"

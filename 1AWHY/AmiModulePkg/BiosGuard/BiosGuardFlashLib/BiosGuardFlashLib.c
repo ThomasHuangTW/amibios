@@ -1,6 +1,6 @@
 //***********************************************************************
 //*                                                                     *
-//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
 //*                                                                     *
 //*      All rights reserved. Subject to AMI licensing agreement.       *
 //*                                                                     *
@@ -18,7 +18,11 @@
 #include <Library/UefiBootServicesTableLib.h>
 #include <Library/AmiBiosGuardMiscLib.h>
 #include <Library/DebugLib.h>
+#include <Library/MemoryAllocationLib.h>
+#include <Library/BaseMemoryLib.h>
 #include <Protocol/SmmBase2.h>
+#include <Library/HobLib.h>
+#include <AmiBiosGuard.h>
 
 typedef BOOLEAN (IDENTIFY)(
     volatile UINT8*     pBlockAddress,
@@ -35,6 +39,9 @@ extern IDENTIFY*        gFlashList[];
 EFI_SMM_SYSTEM_TABLE2   *gBiosGuardSmst = NULL;
 EFI_SMM_BASE2_PROTOCOL  *gBiosGuardSmmBase2 = NULL;
 UINT32                  gBiosGuardBiosStartRomAddress = 0;
+SFAM_DATA2              *gSfamData = NULL;
+UINT32                  gLastSfam = 0;
+
 
 extern BOOLEAN OemBGProgramsHookCommand (
     IN volatile UINT8*      pByteAddress,
@@ -322,17 +329,47 @@ BiosGuardFlashEraseCommandEx   (
     EFI_STATUS Status;
 #if FLASH_VERSION >29        
     volatile UINTN  SectorAddr;
-    volatile UINT32 FlashOffset;
-
     SectorAddr = (UINTN)pBlockAddress;
 #endif
+    volatile UINT32 FlashOffset;
     BOOLEAN BiosGuardInterface = TRUE;
 
-#if FLASH_VERSION < 30
-    BiosGuardInterface = OemBGEraseHookCommand(pBlockAddress,Length);
-#else
-    BiosGuardInterface = OemBGEraseHookCommand(pBlockAddress,Length,IsMappedAddress);
-#endif
+    UINT32  BiosGuardSfamCount;
+    UINT8   InProtect = 0;
+    if (gSfamData == NULL) {
+        DEBUG((DEBUG_INFO,"gSfamData is Null\n"));
+    } else {
+        #if FLASH_VERSION < 30
+        FlashOffset = (UINT32)(UINTN)(pBlockAddress - BIOS_GUARD_FLASH_START_ADDRESS + gBiosGuardBiosStartRomAddress);
+        #else        
+        if( IsMappedAddress == TRUE )
+        {
+            if( EFI_ERROR(CommonConvertSpiAddress( (volatile UINT8*)SectorAddr, (UINT32*)(&FlashOffset) )) )
+                return EFI_INVALID_PARAMETER;
+        }
+        else
+            FlashOffset = (UINT32)(UINTN)pBlockAddress;
+        #endif
+        for (BiosGuardSfamCount = 0; BiosGuardSfamCount <= gLastSfam; BiosGuardSfamCount++) {
+            // DEBUG ((DEBUG_INFO, "[BiosGuardPolicyOverride.c] BiosGuardConfig->Bgpdt.SfamData[%d].FirstByte: %X \n", BiosGuardSfamCount, gBiosGuardHobPtr->Bgpdt.SfamData[BiosGuardSfamCount].FirstByte));
+            // DEBUG ((DEBUG_INFO, "[BiosGuardPolicyOverride.c] BiosGuardConfig->Bgpdt.SfamData[%d].LastByte: %X \n", BiosGuardSfamCount, gBiosGuardHobPtr->Bgpdt.SfamData[BiosGuardSfamCount].LastByte));
+            if (FlashOffset >= gSfamData[BiosGuardSfamCount].FirstByte) {
+                if(FlashOffset < gSfamData[BiosGuardSfamCount].LastByte) {
+                    DEBUG((DEBUG_INFO,"This address:%x in SFAM protect region skip call OemBGEraseHookCommand\n",FlashOffset));
+                    InProtect = 1;
+                    break;
+                }
+            }
+        }
+        if (InProtect == 0) {
+            DEBUG((DEBUG_INFO,"This address:%x NOT in SFAM protect region call OemBGEraseHookCommand\n",FlashOffset));
+        #if FLASH_VERSION < 30
+            BiosGuardInterface = OemBGEraseHookCommand(pBlockAddress,Length);
+        #else
+            BiosGuardInterface = OemBGEraseHookCommand(pBlockAddress,Length,IsMappedAddress);
+        #endif
+        }
+    }
 
     if(IsBiosGuardFlashInitialized() && BiosGuardInterface) {        
 #if BIOS_GUARD_DEBUG_MODE	    
@@ -473,16 +510,44 @@ BiosGuardProgramCommand (
 )
 {
     EFI_STATUS Status;
-#if FLASH_VERSION > 29
     UINT32  FlashOffset;
-#endif 
     BOOLEAN BiosGuardInterface = TRUE;
-
-#if FLASH_VERSION < 30
-    BiosGuardInterface = OemBGProgramsHookCommand(pByteAddress,Byte,Length);
-#else
-    BiosGuardInterface = OemBGProgramsHookCommand(pByteAddress,Byte,Length,IsMappedAddress);
-#endif
+    UINT32  BiosGuardSfamCount;
+    UINT8   InProtect = 0;
+    if (gSfamData == NULL) {
+        DEBUG((DEBUG_INFO,"gSfamData is Null\n"));
+    } else {
+        #if FLASH_VERSION < 30
+        FlashOffset = (UINT32)(UINTN)(pByteAddress - BIOS_GUARD_FLASH_START_ADDRESS + gBiosGuardBiosStartRomAddress);
+        #else
+        if( IsMappedAddress == TRUE )
+        {
+            if( EFI_ERROR(CommonConvertSpiAddress( pByteAddress, &FlashOffset )) )
+                return FALSE;
+        }
+        else
+            FlashOffset = (UINT32)(UINTN)pByteAddress;
+        #endif
+        for (BiosGuardSfamCount = 0; BiosGuardSfamCount <= gLastSfam; BiosGuardSfamCount++) {
+            // DEBUG ((DEBUG_INFO, "[BiosGuardPolicyOverride.c] BiosGuardConfig->Bgpdt.SfamData[%d].FirstByte: %X \n", BiosGuardSfamCount, gBiosGuardHobPtr->Bgpdt.SfamData[BiosGuardSfamCount].FirstByte));
+            // DEBUG ((DEBUG_INFO, "[BiosGuardPolicyOverride.c] BiosGuardConfig->Bgpdt.SfamData[%d].LastByte: %X \n", BiosGuardSfamCount, gBiosGuardHobPtr->Bgpdt.SfamData[BiosGuardSfamCount].LastByte));
+            if (FlashOffset >= gSfamData[BiosGuardSfamCount].FirstByte) {
+                if(FlashOffset < gSfamData[BiosGuardSfamCount].LastByte) {
+                    DEBUG((DEBUG_INFO,"This address:%x in SFAM protect region skip call OemBGProgramsHookCommand\n",FlashOffset));
+                    InProtect = 1;
+                    break;
+                }
+            }
+        }
+        if (InProtect == 0) {
+            DEBUG((DEBUG_INFO,"This address:%x NOT in SFAM protect region call OemBGProgramsHookCommand\n",FlashOffset));
+        #if FLASH_VERSION < 30
+            BiosGuardInterface = OemBGProgramsHookCommand(pByteAddress,Byte,Length);
+        #else
+            BiosGuardInterface = OemBGProgramsHookCommand(pByteAddress,Byte,Length,IsMappedAddress);
+        #endif
+        }
+    }
 
     if(IsBiosGuardFlashInitialized() && BiosGuardInterface) {        
 #if BIOS_GUARD_DEBUG_MODE	    
@@ -568,12 +633,7 @@ BiosGuardReadCommand    (
 )
 {
 #if FLASH_VERSION < 30    
-    UINT32              dNumBytes = 0;
-
-    for ( dNumBytes = 0; dNumBytes < *Length ; dNumBytes++ )
-        *( Byte + dNumBytes ) = *(UINT8*)((UINTN)pByteAddress + dNumBytes );
-
-    *Length = 0;
+    gFlashInitialized->FlashReadCommand( pByteAddress, Byte, Length);
 #else
     gFlashInitialized->FlashReadCommand( pByteAddress, Byte, Length, IsMappedAddress);
 #endif
@@ -781,8 +841,10 @@ BiosGuardFlashLibConstructor (
   IN EFI_SYSTEM_TABLE  *SystemTable
   )
 {
-    EFI_STATUS         Status;
-
+    EFI_STATUS         Status = EFI_SUCCESS;
+    EFI_GUID           BiosGuardHobGuid = BIOSGUARD_HOB_GUID;
+    BIOSGUARD_HOB      *BiosGuardHobPtr = NULL;
+    UINT32             Index;
 #if BIOS_GUARD_DEBUG_MODE    
         DEBUG((DEBUG_INFO, "[BiosGuardFlashLib.c] BiosGuardFlashLibConstructor Start\n"));
 #endif        
@@ -796,7 +858,23 @@ BiosGuardFlashLibConstructor (
 #endif        
         return EFI_SUCCESS;
     }
-    
+
+    BiosGuardHobPtr = GetFirstGuidHob (&BiosGuardHobGuid);
+    if (BiosGuardHobPtr == NULL) {
+        DEBUG ((DEBUG_ERROR, "Error! Can not get BiosGuard HOB!!!\n"));
+    } else {
+        // Allocate memory for save BiosGuard hob SFAM data region.
+        if (gSfamData == NULL) {
+            gLastSfam = BiosGuardHobPtr->Bgpdt.LastSfam;
+            // DEBUG((DEBUG_INFO,"gLastSfam:%x\n",gLastSfam));
+            // DEBUG((DEBUG_INFO,"(gLastSfam+1)*sizeof(SAFM_DATA2):%d\n",(gLastSfam+1)*sizeof(SFAM_DATA2)));
+            gSfamData = (SFAM_DATA2*)AllocateZeroPool (gLastSfam*sizeof(SFAM_DATA2));
+            for (Index = 0; Index <= gLastSfam; Index++) {
+                gSfamData[Index].FirstByte = BiosGuardHobPtr->Bgpdt.SfamData[Index].FirstByte;
+                gSfamData[Index].LastByte = BiosGuardHobPtr->Bgpdt.SfamData[Index].LastByte;
+            }
+        }
+    }
     if ( gBiosGuardSmst == NULL ) {
         if( gBiosGuardSmmBase2 == NULL ) {
             Status = gBS->LocateProtocol( &gEfiSmmBase2ProtocolGuid, NULL, (VOID **)&gBiosGuardSmmBase2 );
